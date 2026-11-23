@@ -288,6 +288,19 @@
   .hint{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
     font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
 
+  /* ---- alignement : avant / après, étapes, limites ---- */
+  .al-q{font-family:var(--mono);font-size:clamp(.7rem,1.25vw,.8rem);color:var(--muted);margin-bottom:.4rem}
+  .al-a{font-size:clamp(.82rem,1.45vw,1rem);line-height:1.45;color:#4a4436;
+    background:rgba(0,0,0,.05);border-left:3px solid var(--muted);padding:.5rem .7rem;margin-bottom:.45rem}
+  .card.warn .al-a{border-left-color:var(--alarm)}
+  .card.good .al-a{border-left-color:var(--green)}
+  .al-steps .card h3 .n{color:var(--signal-dk);margin-right:.35rem}
+  #al1 .vs{margin:clamp(.5rem,1.6vh,1rem) 0}
+  #al1 .cards{margin:clamp(.4rem,1.4vh,.9rem) 0}
+  #al1 .card{padding:clamp(.65rem,1.6vw,1rem)}
+  #al1 .card p{margin-bottom:.3rem}
+  #al1 .card .sub{margin-bottom:.4rem}
+
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   @media (max-width:900px){
     .hint{display:none}
@@ -307,7 +320,7 @@
     <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
     <h1 class="big" data-i18n="s0.big">D'où vient<br>ce qu'elle <em>sait</em>&nbsp;?</h1>
     <p class="line" data-i18n="s0.line">On sait maintenant <strong style="color:#fff">ce qu'elle fait</strong>&nbsp;: prédire le prochain token. Mais personne ne lui a appris le français, ni la capitale de la France, ni les maths. Alors&nbsp;: <strong style="color:#fff">comment a-t-elle appris&nbsp;?</strong></p>
-    <div class="kick" data-i18n="s0.kick">Données · entraînement · paramètres · biais</div>
+    <div class="kick" data-i18n="s0.kick">Données · entraînement · paramètres · biais · alignement</div>
   </div>
 
   <!-- ============ 1 · LA CHAÎNE ============ -->
@@ -542,13 +555,95 @@
           <p><b>Les paramètres changent</b> — c'est bien de l'entraînement, en plus petit.</p>
         </div>
         <div class="card good" data-i18n="s8.c2">
-          <h3>Le réglage par des humains</h3>
+          <h3>L'alignement</h3>
           <div class="sub">la couche promise la dernière fois</div>
-          <p>Des personnes comparent des réponses et indiquent lesquelles sont préférables. Le modèle est ajusté pour aller dans ce sens&nbsp;: plus utile, plus poli, moins dangereux.</p>
-          <p>C'est ce qui sépare un <b>moteur brut</b> du <b>ChatGPT</b> que vous utilisez.</p>
+          <p>Un fine-tuning un peu particulier, guidé par des humains, pour faire d'un modèle qui <b>continue du texte</b> un assistant qui <b>répond</b>, aide et sait refuser.</p>
+          <p>C'est ce qui sépare un <b>moteur brut</b> du <b>ChatGPT</b> que vous utilisez. On le détaille juste après.</p>
         </div>
       </div>
       <p class="lead" style="text-align:center;margin:0 auto;max-width:82ch" data-i18n="s8.note">Dans les deux cas, on <b>touche aux paramètres</b>. Retenez-le&nbsp;: la prochaine méthode qu'on verra, elle, n'y touchera pas du tout.</p>
+    </div>
+  </div>
+
+  <!-- ============ 8 bis · L'ALIGNEMENT ============ -->
+  <div class="pane light pad" id="al1">
+    <div class="eyebrow" data-i18n="al1.eye">Du moteur à l'assistant</div>
+    <h2 class="stitle" data-i18n="al1.t">L'alignement</h2>
+    <p class="lead" data-i18n="al1.lead">À la sortie du grand entraînement (le <b>pré-entraînement</b>), le modèle ne sait faire qu'une chose&nbsp;: <b>continuer du texte</b>. Il ne répond pas, il prolonge. L'alignement est l'étape qui en fait un assistant&nbsp;: utile, honnête, prudent.</p>
+
+    <div class="mid">
+      <div class="vs">
+        <div class="card warn" data-i18n="al1.before">
+          <h3>Avant</h3>
+          <div class="sub">le modèle pré-entraîné</div>
+          <div class="al-q">« Comment réussir une mayonnaise&nbsp;? »</div>
+          <div class="al-a">Comment rattraper une mayonnaise qui tranche&nbsp;? Comment faire une pâte à crêpes sans grumeaux&nbsp;? Comment…</div>
+          <p>Il continue le texte, comme une page de forum pleine de questions.</p>
+        </div>
+        <div class="vs-mid">→</div>
+        <div class="card good" data-i18n="al1.after">
+          <h3>Après</h3>
+          <div class="sub">l'assistant aligné</div>
+          <div class="al-q">« Comment réussir une mayonnaise&nbsp;? »</div>
+          <div class="al-a">Il te faut un jaune d'œuf, une cuillère de moutarde et de l'huile. Fouette, puis verse l'huile en un mince filet…</div>
+          <p>Il <b>répond</b> à la demande, au lieu de la prolonger.</p>
+        </div>
+      </div>
+      <div class="cards c3 al-steps">
+        <div class="card" data-i18n="al1.s1">
+          <h3><span class="n">1</span>Des dialogues modèles</h3>
+          <div class="sub">un fine-tuning</div>
+          <p>Des milliers d'exemples «&nbsp;demande → bonne réponse&nbsp;», écrits par des humains. Le modèle apprend le <b>format</b> de la conversation.</p>
+        </div>
+        <div class="card" data-i18n="al1.s2">
+          <h3><span class="n">2</span>Des préférences humaines</h3>
+          <div class="sub">RLHF</div>
+          <p>Le modèle propose plusieurs réponses, des humains les <b>classent</b>. On l'ajuste vers les préférées&nbsp;: c'est du renforcement, avec des humains pour récompense.</p>
+        </div>
+        <div class="card" data-i18n="al1.s3">
+          <h3><span class="n">3</span>Des règles de conduite</h3>
+          <div class="sub">ce qu'il doit faire ou refuser</div>
+          <p>Refuser d'aider à nuire, rester honnête, dire quand il ne sait pas. L'entreprise les écrit, puis le modèle les apprend avec les mêmes méthodes.</p>
+        </div>
+      </div>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:82ch" data-i18n="al1.note">L'alignement, c'est encore de l'entraînement&nbsp;: <b>les paramètres changent</b>, guidés par des choix humains.</p>
+    </div>
+  </div>
+
+  <!-- ============ 8 ter · SES LIMITES ============ -->
+  <div class="pane dark pad" id="al2">
+    <div class="eyebrow" data-i18n="al2.eye">Un réglage, pas une garantie</div>
+    <h2 class="stitle" data-i18n="al2.t">Les limites<br>de l'alignement</h2>
+    <p class="lead" data-i18n="al2.lead">On a appris au modèle à <b>se comporter</b> d'une certaine façon. Pas à avoir toujours raison.</p>
+
+    <div class="mid">
+      <div class="cards c2">
+        <div class="card warn" data-i18n="al2.c1">
+          <h3>La complaisance</h3>
+          <div class="sub">il cherche à plaire</div>
+          <p>Les humains qui notent préfèrent souvent les réponses agréables. Le modèle apprend à <b>donner raison</b>, même quand on se trompe.</p>
+          <div class="ex">« Excellente idée&nbsp;! » — même quand elle ne l'est pas.</div>
+        </div>
+        <div class="card warn" data-i18n="al2.c2">
+          <h3>Les refus excessifs</h3>
+          <div class="sub">trop prudent</div>
+          <p>À force d'éviter le danger, il refuse parfois des demandes <b>inoffensives</b>.</p>
+          <div class="ex">« Comment tuer un processus sous Linux&nbsp;? » — une question d'informatique.</div>
+        </div>
+        <div class="card warn" data-i18n="al2.c3">
+          <h3>Les contournements</h3>
+          <div class="sub">les « jailbreaks »</div>
+          <p>Des formulations détournées (un jeu de rôle, «&nbsp;c'est pour un roman&nbsp;»…) arrivent parfois à lui faire faire <b>ce qu'il devait refuser</b>.</p>
+          <div class="ex">Une course sans fin entre les failles et les correctifs.</div>
+        </div>
+        <div class="card warn" data-i18n="al2.c4">
+          <h3>Qui décide&nbsp;?</h3>
+          <div class="sub">une question de valeurs</div>
+          <p>Ce qui est poli, dangereux ou acceptable&nbsp;: ce sont des <b>choix</b>, faits par quelques entreprises, pour des utilisateurs du monde entier.</p>
+          <div class="ex">Les mêmes règles pour toutes les cultures&nbsp;?</div>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="al2.note">L'alignement règle un <b>comportement</b>. Un assistant aligné peut toujours se tromper — poliment.</p>
     </div>
   </div>
 
@@ -587,11 +682,13 @@
       <li data-i18n="rc.i3"><b>Entraîner ≠ utiliser</b>&nbsp;: quand vous discutez avec elle, ses paramètres ne changent pas. Elle ne retient rien de votre conversation.</li>
       <li data-i18n="rc.i4">On la teste sur des exemples <b>jamais vus</b> — sinon c'est réciter, pas apprendre.</li>
       <li data-i18n="rc.i5">Un <span class="hl">biais</span> ne vient pas d'une intention&nbsp;: il vient <b>des données</b> qu'on a collectées et triées.</li>
+      <li data-i18n="rc.i6">L'<span class="hl">alignement</span> fait d'un modèle qui continue du texte un <b>assistant</b>&nbsp;: dialogues modèles, préférences humaines, règles de conduite. Un réglage de comportement, pas une garantie.</li>
     </ol>
     <div class="rc-voc">
       <div class="rc-term" data-i18n="rc.v1"><b>Paramètres</b>Les milliards de réglages internes ajustés pendant l'entraînement.</div>
       <div class="rc-term" data-i18n="rc.v2"><b>Inférence</b>L'usage du modèle, une fois entraîné — sans rien modifier.</div>
       <div class="rc-term" data-i18n="rc.v3"><b>Fine-tuning</b>Poursuivre l'entraînement sur un petit corpus ciblé.</div>
+      <div class="rc-term" data-i18n="rc.v4"><b>Alignement</b>L'étape qui fait d'un modèle pré-entraîné un assistant&nbsp;: dialogues, préférences humaines (RLHF), règles.</div>
     </div>
     <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: on a dit «&nbsp;tourner chaque bouton d'un cheveu <b>dans le bon sens</b>&nbsp;». <b>Mais comment la machine sait-elle lequel&nbsp;?</b></p>
   </div>
@@ -622,17 +719,19 @@
     <div class="dot" data-i="10"></div>
     <div class="dot" data-i="11"></div>
     <div class="dot" data-i="12"></div>
+    <div class="dot" data-i="13"></div>
+    <div class="dot" data-i="14"></div>
   </div>
   <button class="btn" id="next" data-i18n="hud.next">Suite ▶</button>
   <div class="hint" id="hint">↔ flèches · espace · clic</div>
 </div>
 
 <script>
-  const panes = ['s0','s1','s2','s3','s4','s5','s6','sim','s7','s8','s9','s10','s11']
+  const panes = ['s0','s1','s2','s3','s4','s5','s6','sim','s7','s8','al1','al2','s9','s10','s11']
     .map(id=>document.getElementById(id));
   const dots  = [...document.querySelectorAll('.dot')];
   let scene = 0;
-  const MAX = 12;
+  const MAX = panes.length - 1;
 
   function render(){
     panes.forEach((p,i)=>p.classList.toggle('on', i===scene));
@@ -766,7 +865,7 @@
     's0.tag':`SNT \u00b7 AI Course`,
     's0.big':`Where does what<br>it <em>knows</em> come from?`,
     's0.line':`We now know <strong style="color:#fff">what it does</strong>: predict the next token. But nobody taught it French, or the capital of France, or maths. So: <strong style="color:#fff">how did it learn?</strong>`,
-    's0.kick':`Data \u00b7 training \u00b7 parameters \u00b7 bias`,
+    's0.kick':`Data \u00b7 training \u00b7 parameters \u00b7 bias \u00b7 alignment`,
 
     /* --- 1 \u00b7 la cha\u00eene --- */
     's1.eye':`The big picture`,
@@ -847,8 +946,29 @@
     's8.t':`Specialise<br>without starting over`,
     's8.lead':`Retraining a model from scratch costs millions. Happily, you can <b>start from an existing model</b> and carry on its training on a small, targeted corpus.`,
     's8.c1':`<h3>Fine-tuning</h3><div class="sub">\u201cfine adjustment\u201d</div><p>You take the general model's parameters and <b>adjust them a little further</b>, with examples from the field you are aiming at (legal, medical, a writing style\u2026).</p><p><b>The parameters change</b> \u2014 this really is training, just smaller.</p>`,
-    's8.c2':`<h3>Tuning by humans</h3><div class="sub">the layer promised last time</div><p>People compare answers and say which ones are preferable. The model is adjusted to lean that way: more useful, more polite, less dangerous.</p><p>That is what separates a <b>raw engine</b> from the <b>ChatGPT</b> you use.</p>`,
+    's8.c2':`<h3>Alignment</h3><div class="sub">the layer promised last time</div><p>A special kind of fine-tuning, guided by humans, that turns a model which <b>continues text</b> into an assistant that <b>answers</b>, helps and knows how to say no.</p><p>That is what separates a <b>raw engine</b> from the <b>ChatGPT</b> you use. Details right after.</p>`,
     's8.note':`In both cases we <b>touch the parameters</b>. Remember that: the next method we will see does not touch them at all.`,
+
+    /* --- 8 bis \u00b7 alignement --- */
+    'al1.eye':`From engine to assistant`,
+    'al1.t':`Alignment`,
+    'al1.lead':`Fresh out of the big training run (<b>pre-training</b>), the model can do only one thing: <b>continue text</b>. It does not answer, it carries on. Alignment is the step that turns it into an assistant: useful, honest, careful.`,
+    'al1.before':`<h3>Before</h3><div class="sub">the pre-trained model</div><div class="al-q">\u201cHow do I make a good mayonnaise?\u201d</div><div class="al-a">How do I rescue a mayonnaise that has split? How do I make lump-free pancake batter? How do I\u2026</div><p>It continues the text, like a forum page full of questions.</p>`,
+    'al1.after':`<h3>After</h3><div class="sub">the aligned assistant</div><div class="al-q">\u201cHow do I make a good mayonnaise?\u201d</div><div class="al-a">You need an egg yolk, a spoonful of mustard and some oil. Whisk, then pour the oil in a thin stream\u2026</div><p>It <b>answers</b> the request instead of carrying it on.</p>`,
+    'al1.s1':`<h3><span class="n">1</span>Model dialogues</h3><div class="sub">a fine-tuning</div><p>Thousands of \u201crequest \u2192 good answer\u201d examples, written by humans. The model learns the <b>format</b> of a conversation.</p>`,
+    'al1.s2':`<h3><span class="n">2</span>Human preferences</h3><div class="sub">RLHF</div><p>The model offers several answers and humans <b>rank</b> them. It is adjusted towards the preferred ones: reinforcement learning, with humans as the reward.</p>`,
+    'al1.s3':`<h3><span class="n">3</span>Rules of conduct</h3><div class="sub">what it must do or refuse</div><p>Refuse to help cause harm, stay honest, say when it does not know. The company writes them, then the model learns them with the same methods.</p>`,
+    'al1.note':`Alignment is still training: <b>the parameters change</b>, guided by human choices.`,
+
+    /* --- 8 ter \u00b7 ses limites --- */
+    'al2.eye':`A setting, not a guarantee`,
+    'al2.t':`The limits<br>of alignment`,
+    'al2.lead':`The model was taught to <b>behave</b> in a certain way. Not to be always right.`,
+    'al2.c1':`<h3>Sycophancy</h3><div class="sub">it wants to please</div><p>The humans who rate answers often prefer pleasant ones. The model learns to <b>agree with you</b>, even when you are wrong.</p><div class="ex">\u201cGreat idea!\u201d \u2014 even when it is not.</div>`,
+    'al2.c2':`<h3>Over-refusal</h3><div class="sub">too cautious</div><p>Trying so hard to avoid danger, it sometimes refuses <b>harmless</b> requests.</p><div class="ex">\u201cHow do I kill a process on Linux?\u201d \u2014 a computing question.</div>`,
+    'al2.c3':`<h3>Workarounds</h3><div class="sub">\u201cjailbreaks\u201d</div><p>Roundabout wordings (a role-play, \u201cit is for a novel\u201d\u2026) sometimes get it to do <b>what it was meant to refuse</b>.</p><div class="ex">An endless race between loopholes and fixes.</div>`,
+    'al2.c4':`<h3>Who decides?</h3><div class="sub">a question of values</div><p>What counts as polite, dangerous or acceptable: these are <b>choices</b>, made by a handful of companies, for users all over the world.</p><div class="ex">The same rules for every culture?</div>`,
+    'al2.note':`Alignment sets a <b>behaviour</b>. An aligned assistant can still be wrong \u2014 politely.`,
 
     /* --- 9 \u00b7 charni\u00e8re --- */
     's9.eye':`The question that opens what comes next`,
@@ -875,9 +995,11 @@
     'rc.i3':`<b>Training \u2260 using</b>: when you chat with it, its parameters do not change. It keeps nothing of your conversation.`,
     'rc.i4':`We test it on examples it has <b>never seen</b> \u2014 otherwise it is reciting, not learning.`,
     'rc.i5':`A <span class="hl">bias</span> does not come from an intention: it comes <b>from the data</b> that was collected and sorted.`,
+    'rc.i6':`<span class="hl">Alignment</span> turns a model that continues text into an <b>assistant</b>: model dialogues, human preferences, rules of conduct. A setting for behaviour, not a guarantee.`,
     'rc.v1':`<b>Parameters</b>The billions of internal settings adjusted during training.`,
     'rc.v2':`<b>Inference</b>Using the model once it is trained \u2014 without changing a thing.`,
     'rc.v3':`<b>Fine-tuning</b>Carrying on the training on a small, targeted corpus.`,
+    'rc.v4':`<b>Alignment</b>The step that turns a pre-trained model into an assistant: dialogues, human preferences (RLHF), rules.`,
     'rc.key':`Next step: we said \u201cturn every knob by a hair <b>in the right direction</b>\u201d. <b>But how does the machine know which way that is?</b>`
   } };
 
