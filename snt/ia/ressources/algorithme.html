@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr" data-ordre="programme" data-seance="5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une instruction après l'autre</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+    overflow:hidden;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,.05) 0, transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;opacity:.7}
+  .stage{position:relative;flex:1 1 auto;min-height:0;width:100%;z-index:1;overflow:hidden}
+
+  .pane{position:absolute;inset:0;z-index:10;opacity:0;pointer-events:none;
+    transition:opacity .5s ease;display:flex;flex-direction:column;overflow-y:auto}
+  .pane.on{opacity:1;pointer-events:auto}
+  .pane.dark{background:var(--ink);color:var(--paper)}
+  .pane.light{background:var(--paper);color:var(--ink)}
+  .pad{padding:clamp(1rem,3vh,2rem) clamp(1.2rem,4.5vw,3.6rem)}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
+  .pane.light .eyebrow{color:var(--signal-dk)}
+  .stitle{font-family:var(--display);line-height:1;
+    font-size:clamp(1.45rem,4.2vw,2.9rem)}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
+  .pane.light .lead b{color:var(--ink)}
+  .pane.dark .lead b{color:#fff}
+  .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+  /* ouverture */
+  .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
+    font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
+    border-bottom:1px solid rgba(143,156,184,.35)}
+  .intro .back:hover{color:var(--paper)}
+  .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
+  .intro .big{font-family:var(--display);line-height:.88;
+    font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
+    opacity:0;animation:rise .7s ease .35s forwards}
+  .intro .big em{font-style:normal;color:var(--signal);
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
+  .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
+  .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
+    margin-bottom:1rem;opacity:0;animation:rise .7s ease .1s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* cartes */
+  .cards{display:grid;gap:clamp(.8rem,2.2vw,1.6rem);margin:clamp(.9rem,2.6vh,1.5rem) 0}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c2{grid-template-columns:1fr 1fr}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);
+    padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
+  .card.warn{border-top-color:var(--alarm)}
+  .card.good{border-top-color:var(--green)}
+  .card h3{font-family:var(--display);line-height:1.05;
+    font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
+  .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
+  .card p b{color:var(--ink)}
+  .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
+  .card.warn .ex{color:var(--alarm)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
+  .pane.dark .card.warn{border-top-color:var(--alarm)}
+  .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
+  .pane.dark .card.good{border-top-color:var(--green)}
+  .pane.dark .card p{color:#adb8ce}
+  .pane.dark .card p b{color:#fff}
+  .pane.dark .card .ex{color:#7fa0ff}
+  .pane.dark .card .sub{color:#8c98b1}
+
+  /* chaîne */
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
+    margin:clamp(1rem,3vh,1.8rem) 0}
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
+    padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
+  .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
+  .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
+  .cbox.hot{border-color:var(--alarm)}
+  .cbox.hot .v{color:#ff8a72}
+  .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
+  .chain-note b{color:#fff}
+  .pane.light .chain-note{color:#252e41}
+  .pane.light .chain-note b{color:var(--signal-dk)}
+
+  /* tableau */
+  .tbl{border-collapse:collapse;font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.82rem);
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);width:100%}
+  .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
+    border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
+    letter-spacing:.06em;text-transform:uppercase}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
+  .tbl td b{color:var(--ink)}
+  .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
+    white-space:pre;overflow-x:auto}
+  .codebox .k{color:var(--signal-dk);font-weight:bold}
+  .codebox .r{color:var(--alarm);font-weight:bold}
+
+  /* chips */
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
+  .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
+    margin:clamp(.8rem,2.4vh,1.4rem) 0}
+  .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
+  .eq{color:var(--alarm);font-size:1.5rem;font-family:var(--display)}
+
+  /* charnière */
+  .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
+  .hinge .a b{color:#fff}
+  .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#7db0ff}
+
+  /* activité */
+  .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1rem}
+  .act h2{font-family:var(--display);line-height:.98;
+    font-size:clamp(1.5rem,4.8vw,3.3rem)}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
+  .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+    width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
+    font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
+  .act .steps li b{color:var(--paper)}
+
+  /* récap */
+  .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--signal-dk);margin-bottom:.45rem}
+  .rc-title{font-family:var(--display);line-height:1;
+    font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
+  .rc-title span{color:var(--signal)}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
+  .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
+  .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
+    width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
+  .rc-list li b{color:var(--ink)}
+  .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
+  .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
+    font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
+  .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
+    border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
+  .rc-key b{font-style:normal}
+
+  /* HUD */
+  .hud{position:relative;flex:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:center;
+    gap:1rem;padding:.65rem 1.1rem;background:var(--paper-2);border-top:2px solid var(--ink);
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25);transition:.3s;cursor:pointer}
+  .dot.active{background:var(--signal);transform:scale(1.3)}
+  .btn{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .9rem;transition:.2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .homelink{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);border:1px solid rgba(0,0,0,.22);padding:.42rem .7rem;transition:.18s}
+  .homelink:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .homelink b{font-weight:normal;font-size:1.05em;line-height:1}
+  .homelink.fixedleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);z-index:3}
+  @media (max-width:900px){.homelink span{display:none}}
+  .hint{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
+
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media (max-width:900px){
+    .hint{display:none}
+    .c3,.c2,.c4{grid-template-columns:1fr}
+    .homelink.fixedleft{position:static;transform:none}
+    .hud{gap:.6rem;padding:.55rem .6rem}
+    .btn{padding:.45rem .6rem}
+  }
+  .hudleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;gap:.55rem;z-index:3}
+  .langsw{display:flex;gap:.25rem}
+  .langsw button{cursor:pointer;border:1px solid transparent;background:transparent;color:var(--muted);
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;padding:.28rem .42rem;border-radius:4px;transition:.15s}
+  .langsw button:hover{color:var(--ink)}
+  .langsw button.on{background:var(--ink);color:var(--paper)}
+
+  /* ---------- boutons de choix (communs aux manipulations) ---------- */
+  .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
+  .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
+  .qb:hover{border-color:var(--signal)}
+  .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
+  .pane.light .qb:hover{border-color:var(--signal-dk)}
+  .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd b{color:#fff}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd b{color:var(--signal-dk)}
+
+  /* ---------- bouton d'action ---------- */
+  .bigbtn{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .95rem;transition:.18s}
+  .bigbtn:hover{background:var(--signal-dk)}
+  .bigbtn.off{background:transparent;color:var(--signal-dk)}
+  .pane.dark .bigbtn.off{color:#7fa0ff;border-color:#7fa0ff}
+  .btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 .45rem;align-items:center}
+  .plbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:.25rem}
+
+  /* ---------- s2 : la machine à jetons ---------- */
+  .tok{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(.8rem,2.6vw,2rem);align-items:center}
+  .algo{font-family:var(--mono);font-size:clamp(.76rem,1.4vw,.96rem);line-height:1.4;display:grid;gap:.24rem}
+  .algo .al{padding:.36rem .65rem;border:1px solid rgba(190,208,245,.22);background:rgba(255,255,255,.04);
+    color:#adb8ce;white-space:pre;border-radius:3px;transition:.15s}
+  .algo .al.cur{border-color:#8fb1ff;background:rgba(37,99,240,.3);color:#fff}
+  .algo .al.end{border-style:dashed;color:#8c98b1}
+  .tokrow{display:grid;grid-template-columns:1.5rem minmax(0,1fr) 2rem;gap:.6rem;align-items:center;margin-bottom:.5rem}
+  .tokrow .tl{font-family:var(--display);font-size:1.35rem;color:#8fb1ff}
+  .tokens{display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.5rem;align-items:center;
+    border:1px dashed rgba(190,208,245,.34);padding:.38rem .5rem;border-radius:3px}
+  .tk{width:1.4rem;height:1.4rem;border-radius:50%;background:#ffd166;border:2px solid #b98a1c;flex:0 0 auto}
+  .tokrow b{font-family:var(--mono);font-size:1.05rem;color:#fff;text-align:right}
+  #s2 .plbl{color:#9aa9c6}
+
+  /* ---------- s5, s6 : exécution pas à pas ---------- */
+  .trace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(.8rem,2.4vw,1.8rem);align-items:start}
+  .tcode{font-family:var(--mono);font-size:clamp(.74rem,1.32vw,.92rem);line-height:1.5;background:#fff;
+    border:1px solid #cdd6e5;padding:.45rem 0;border-radius:3px}
+  .tcode .cl{display:grid;grid-template-columns:2.1rem minmax(0,1fr);white-space:pre;padding:.07rem .7rem .07rem 0;color:#2d3a53}
+  .tcode .cl i{font-style:normal;color:#9aa6bd;text-align:right;padding-right:.7rem}
+  .tcode .cl.cur{background:rgba(37,99,240,.14);box-shadow:inset 3px 0 0 var(--signal)}
+  .tcode .cl.mod{color:var(--alarm);font-weight:600}
+  .tcode .k{color:var(--signal-dk);font-weight:600}
+  .tcode .cl.mod .k{color:var(--alarm)}
+  .tside .tbl td,.tside .tbl th{padding:.24rem .6rem}
+  .tside .tbl td:first-child{width:6.2em;color:var(--signal-dk);font-weight:600}
+  .tside .tbl td.chg{background:rgba(37,99,240,.13);color:var(--ink);font-weight:600}
+  .tside .tbl td.und{color:#a3aec2}
+  .tout{font-family:var(--mono);font-size:clamp(.8rem,1.4vw,.96rem);background:var(--ink);color:#bff3d4;
+    padding:.4rem .7rem;min-height:2.1rem;border-radius:3px;line-height:1.4}
+  .tout .ph{color:#6f7f9f}
+  #s5 .verd,#s6 .verd{font-size:clamp(.8rem,1.42vw,.97rem);line-height:1.38;min-height:2.7em}
+  #s6 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s6 .qbtns{margin:.1rem 0 .5rem}
+
+  /* ---------- s7 : trois constructions ---------- */
+  #s7 .codebox{margin-top:.5rem;font-size:clamp(.68rem,1.22vw,.84rem);line-height:1.5}
+
+  /* ---------- resserrements de projection ---------- */
+  #s11 .rc-list{gap:.3rem}
+  #s11 .rc-list li{font-size:clamp(.78rem,1.4vw,.94rem);line-height:1.34}
+  #s11 .rc-voc{gap:.35rem}
+  #s11 .rc-term{font-size:.74rem;padding:.4rem .55rem}
+
+</style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============ 0 · OUVERTURE ============ -->
+  <div class="pane dark intro on" id="s0">
+    <a class="back" href="la-donnee.html" data-i18n="s0.back">◂ Séance précédente · Qu'est-ce qu'une donnée&nbsp;?</a>
+    <div class="tag" data-i18n="s0.tag">Question 2 · Séance 5</div>
+    <h1 class="big" data-i18n="s0.big">Elle ne<br><em>comprend</em> rien.<br>Elle exécute.</h1>
+    <p class="line" data-i18n="s0.line">Une vidéo proposée, dix résultats de recherche, une moyenne sur un bulletin&nbsp;: chaque fois, des données entrent et d'autres sortent. Entre les deux, une machine applique <strong style="color:#fff">des instructions écrites par des gens</strong> — une à la fois, sans se demander ce qu'elles veulent dire.</p>
+    <div class="kick" data-i18n="s0.kick">Traitement · algorithme · programme · variable · état · boucle</div>
+  </div>
+
+  <!-- ============ 1 · ENTRÉE, SORTIE ============ -->
+  <div class="pane light pad" id="s1">
+    <div class="eyebrow" data-i18n="s1.eye">Avant la moindre instruction</div>
+    <h2 class="stitle" data-i18n="s1.t">Ce qui entre,<br>ce qui sort</h2>
+    <p class="lead" data-i18n="s1.lead">Un <b>traitement</b> transforme des <b>données d'entrée</b> en <b>données de sortie</b>. Poser un problème à une machine commence toujours par là&nbsp;: dire, en langage courant, ce qui est fourni et ce qui est attendu.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s1.c1">
+          <h3>La moyenne</h3>
+          <div class="sub">un bulletin</div>
+          <p><b>Entrée</b>&nbsp;: une liste de notes.</p>
+          <p><b>Sortie</b>&nbsp;: un nombre.</p>
+          <p class="ex">12, 8, 15, 9 → 11</p>
+        </div>
+        <div class="card" data-i18n="s1.c2">
+          <h3>La recommandation</h3>
+          <div class="sub">une application vidéo</div>
+          <p><b>Entrée</b>&nbsp;: ce que vous avez regardé, et ce qu'ont regardé les autres.</p>
+          <p><b>Sortie</b>&nbsp;: la vidéo suivante.</p>
+          <p class="ex">la règle arrive à la séance 6</p>
+        </div>
+        <div class="card" data-i18n="s1.c3">
+          <h3>La recherche</h3>
+          <div class="sub">un moteur</div>
+          <p><b>Entrée</b>&nbsp;: quelques mots tapés, et des milliards de pages déjà recensées.</p>
+          <p><b>Sortie</b>&nbsp;: une liste ordonnée de liens.</p>
+          <p class="ex">ordonnée selon quoi&nbsp;? séance 8</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s1.note">Tant qu'on ne sait pas dire ce qui entre et ce qui sort, il n'y a <b>rien à programmer</b>. Et remarquez ce que la sortie ne contient jamais&nbsp;: un avis. Une machine ne rend pas «&nbsp;une bonne moyenne&nbsp;»&nbsp;: elle rend <b>un nombre</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ 2 · LA MACHINE À JETONS ============ -->
+  <div class="pane dark pad" id="s2">
+    <div class="eyebrow" data-i18n="s2.eye">Manipulation · exécutez vous-même</div>
+    <h2 class="stitle" data-i18n="s2.t">Deux compteurs,<br>trois gestes</h2>
+    <p class="lead" data-i18n="s2.lead">Une machine très pauvre&nbsp;: deux compteurs de jetons, A et B, et trois gestes possibles — <b>ajouter</b> un jeton, en <b>retirer</b> un, <b>tester</b> si un compteur est vide. Le problème&nbsp;: en entrée, des jetons dans A&nbsp;; en sortie, le double dans B.</p>
+
+    <div class="mid">
+      <div class="qbtns nostep" id="s2btns"></div>
+      <div class="tok">
+        <div class="algo" id="s2algo"></div>
+        <div>
+          <div class="tokrow"><span class="tl">A</span><div class="tokens" id="s2a"></div><b id="s2na">0</b></div>
+          <div class="tokrow"><span class="tl">B</span><div class="tokens" id="s2b"></div><b id="s2nb">0</b></div>
+          <div class="btnrow nostep">
+            <button class="bigbtn" id="s2step"></button>
+            <button class="bigbtn off" id="s2reset"></button>
+            <span class="plbl" id="s2count" style="margin:0 0 0 .4rem"></span>
+          </div>
+        </div>
+      </div>
+      <p class="verd" id="s2verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 3 · ALGORITHME, PROGRAMME, INSTRUCTION ============ -->
+  <div class="pane light pad" id="s3">
+    <div class="eyebrow" data-i18n="s3.eye">Trois mots à ne plus confondre</div>
+    <h2 class="stitle" data-i18n="s3.t">Algorithme, programme,<br>instruction</h2>
+    <p class="lead" data-i18n="s3.lead">Vous venez d'exécuter un <b>algorithme</b>&nbsp;: une suite finie d'instructions qui, appliquées dans l'ordre, transforment l'entrée en sortie. Le mot n'a rien de mystérieux — et rien à voir, en lui-même, avec l'intelligence artificielle.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s3.c1">
+          <h3>L'algorithme</h3>
+          <div class="sub">la méthode</div>
+          <p>Il ne dépend pas de la machine&nbsp;: celui des jetons s'exécute avec des cailloux, un crayon ou un processeur. <b>Vous en connaissez depuis l'école primaire</b>&nbsp;: poser une addition en est un.</p>
+          <p class="ex">le mot vient du nom d'al-Khwârizmî, mathématicien du IX<sup>e</sup>&nbsp;siècle</p>
+        </div>
+        <div class="card" data-i18n="s3.c2">
+          <h3>Le programme</h3>
+          <div class="sub">la méthode, écrite pour une machine</div>
+          <p>Le même algorithme, rédigé dans un <b>langage</b> que la machine sait exécuter. Ici, ce sera Python. Le langage impose son orthographe&nbsp;: une virgule de travers, et rien ne s'exécute.</p>
+          <p class="ex">un algorithme, mille programmes possibles</p>
+        </div>
+        <div class="card" data-i18n="s3.c3">
+          <h3>L'instruction élémentaire</h3>
+          <div class="sub">ce que la machine sait déjà faire</div>
+          <p>Additionner deux nombres, en comparer deux, ranger une valeur en mémoire, aller la relire. <b>Rien de plus compliqué.</b> Tout le reste — trier un fil, calculer un itinéraire — est un empilement de ces gestes-là.</p>
+          <p class="ex">un processeur courant en exécute des milliards par seconde</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s3.note">Un algorithme n'a pas d'opinion, un programme ne «&nbsp;veut&nbsp;» rien. Quand on dit «&nbsp;c'est l'algorithme qui a décidé&nbsp;», il faut entendre&nbsp;: <b>des personnes ont écrit des instructions, et une machine les a exécutées</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ 4 · VARIABLE, AFFECTATION, ÉTAT ============ -->
+  <div class="pane dark pad" id="s4">
+    <div class="eyebrow" data-i18n="s4.eye">Le vocabulaire d'un programme</div>
+    <h2 class="stitle" data-i18n="s4.t">Variable, affectation,<br>état</h2>
+    <p class="lead" data-i18n="s4.lead">Les compteurs A et B avaient un nom et un contenu. Dans un programme, cela s'appelle une <b>variable</b>. Trois idées suffisent pour lire tout ce qui suit.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s4.c1">
+          <h3>Variable</h3>
+          <div class="sub">un nom, une valeur</div>
+          <p>Une étiquette collée sur une valeur rangée en mémoire. <b>total</b> vaut 0, puis 12, puis 20&nbsp;: le nom reste, la valeur change.</p>
+          <p class="ex">total → 20</p>
+        </div>
+        <div class="card warn" data-i18n="s4.c2">
+          <h3>Affectation</h3>
+          <div class="sub">le signe = n'est pas une égalité</div>
+          <p><b>total = total + n</b> se lit de droite à gauche&nbsp;: calculer <b>total + n</b>, puis ranger le résultat sous le nom <b>total</b>. En mathématiques, cette ligne serait absurde. En Python, c'est la plus courante.</p>
+          <p class="ex">«&nbsp;total reçoit total + n&nbsp;»</p>
+        </div>
+        <div class="card" data-i18n="s4.c3">
+          <h3>État</h3>
+          <div class="sub">la photo à un instant</div>
+          <p>L'ensemble des valeurs de toutes les variables, à un moment donné. <b>Exécuter une instruction, c'est passer d'un état au suivant.</b> Suivre un programme, c'est tenir ce tableau à jour — rien d'autre.</p>
+          <p class="ex">notes · total · n · moyenne</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s4.note">Vous avez déjà manipulé variables et affectations au collège, avec des blocs. Ce qui change ici, c'est seulement l'écriture&nbsp;: <b>du texte à la place des blocs</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ 5 · SUIVRE L'ÉTAT ============ -->
+  <div class="pane light pad" id="s5">
+    <div class="eyebrow" data-i18n="s5.eye">Manipulation · suivez l'état, ligne par ligne</div>
+    <h2 class="stitle" data-i18n="s5.t">Six lignes,<br>treize étapes</h2>
+    <p class="lead" data-i18n="s5.lead">Ce programme calcule la moyenne de quatre notes. <b>Avant de cliquer</b>, prévoyez ce qu'il affiche. Puis exécutez-le comme la machine&nbsp;: une ligne à la fois, en regardant le tableau d'état changer.</p>
+
+    <div class="mid">
+      <div class="trace">
+        <div class="tcode" id="s5code"></div>
+        <div class="tside">
+          <div class="plbl" data-i18n="s5.st">État du programme</div>
+          <table class="tbl" id="s5state"></table>
+          <div class="plbl" style="margin-top:.55rem" data-i18n="s5.out">Affichage</div>
+          <div class="tout" id="s5out"></div>
+          <div class="btnrow nostep" style="margin-top:.55rem">
+            <button class="bigbtn" id="s5step"></button>
+            <button class="bigbtn off" id="s5all"></button>
+            <button class="bigbtn off" id="s5reset"></button>
+          </div>
+        </div>
+      </div>
+      <p class="verd" id="s5verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 6 · MODIFIER, PRÉVOIR ============ -->
+  <div class="pane light pad" id="s6">
+    <div class="eyebrow" data-i18n="s6.eye">Manipulation · modifiez, prévoyez, vérifiez</div>
+    <h2 class="stitle" data-i18n="s6.t">Une ligne change,<br>tout change</h2>
+    <p class="lead" data-i18n="s6.lead">Quatre modifications du même programme. Pour chacune&nbsp;: <b>prévoyez l'affichage</b>, puis exécutez. La machine ne signalera jamais qu'un résultat est idiot — c'est à vous de le voir.</p>
+
+    <div class="mid">
+      <div class="qbtns nostep" id="s6btns"></div>
+      <div class="trace">
+        <div class="tcode" id="s6code"></div>
+        <div class="tside">
+          <table class="tbl" id="s6state"></table>
+          <div class="tout" id="s6out" style="margin-top:.45rem"></div>
+          <div class="btnrow nostep" style="margin-top:.5rem">
+            <button class="bigbtn" id="s6step"></button>
+            <button class="bigbtn off" id="s6all"></button>
+            <button class="bigbtn off" id="s6reset"></button>
+          </div>
+        </div>
+      </div>
+      <p class="verd" id="s6verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 7 · SÉQUENCE, CONDITION, BOUCLE ============ -->
+  <div class="pane light pad" id="s7">
+    <div class="eyebrow" data-i18n="s7.eye">Tout programme est fait de ça</div>
+    <h2 class="stitle" data-i18n="s7.t">Trois façons<br>d'enchaîner</h2>
+    <p class="lead" data-i18n="s7.lead">Vous les avez toutes rencontrées dans les deux manipulations. Elles portent un nom, et elles suffisent&nbsp;: avec l'affectation, ces trois constructions permettent d'écrire n'importe quel programme.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s7.c1">
+          <h3>La séquence</h3>
+          <div class="sub">l'une après l'autre</div>
+          <p>Les instructions s'exécutent <b>de haut en bas</b>, dans l'ordre où elles sont écrites. Changer l'ordre, c'est changer le programme.</p>
+          <div class="codebox">total = 0
+total = total + 12
+<span class="k">print</span>(total)</div>
+        </div>
+        <div class="card" data-i18n="s7.c2">
+          <h3>L'instruction conditionnelle</h3>
+          <div class="sub">si… sinon…</div>
+          <p>Un test décide quelles instructions sont exécutées. <b>Le décalage vers la droite</b> dit ce qui dépend du test.</p>
+          <div class="codebox"><span class="k">if</span> n &gt;= 10:
+    <span class="k">print</span>("admis")
+<span class="k">else</span>:
+    <span class="k">print</span>("à revoir")</div>
+        </div>
+        <div class="card" data-i18n="s7.c3">
+          <h3>La boucle</h3>
+          <div class="sub">répéter</div>
+          <p><b>for</b>&nbsp;: le nombre de tours est connu d'avance, un par note. <b>while</b>&nbsp;: on répète <b>tant qu'</b>une condition est vraie — c'était la machine à jetons.</p>
+          <div class="codebox"><span class="k">while</span> a &gt; 0:
+    a = a - 1
+    b = b + 2</div>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s7.note">Écrire un programme complet n'est pas l'objectif de l'année. <b>Lire</b> un programme court, dire ce qu'il affiche, le <b>modifier</b> et prévoir l'effet&nbsp;: c'est exactement ce que vous venez de faire, et c'est ce qui est attendu.</p>
+    </div>
+  </div>
+
+  <!-- ============ 8 · EXÉCUTER N'EST PAS INTERPRÉTER ============ -->
+  <div class="pane dark pad" id="s8">
+    <div class="eyebrow" data-i18n="s8.eye">Ce qu'il faut garder de la séance</div>
+    <h2 class="stitle" data-i18n="s8.t">Exécuter n'est pas<br>interpréter</h2>
+    <p class="lead" data-i18n="s8.lead">La machine n'a pas trouvé 6.75 étrange. Elle ne trouve rien étrange&nbsp;: elle passe d'un état au suivant. Ce constat, banal pour une moyenne, devient <b>décisif</b> quand le traitement choisit ce que des millions de gens voient.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s8.c1">
+          <h3>Elle ne devine pas l'intention</h3>
+          <div class="sub">ce qui est écrit, rien d'autre</div>
+          <p>Une consigne floue reste compréhensible pour un humain. Pour une machine, il n'existe que des instructions&nbsp;: <b>ce qui n'est pas écrit n'est pas fait</b>, ce qui est mal écrit est exécuté quand même.</p>
+        </div>
+        <div class="card" data-i18n="s8.c2">
+          <h3>Elle ne s'arrête pas d'elle-même</h3>
+          <div class="sub">la boucle sans fin</div>
+          <p>Remplacez <b>a = a - 1</b> par <b>a = a + 1</b> dans la boucle <b>while</b>&nbsp;: la condition reste vraie pour toujours. La machine ne se lasse pas, ne doute pas&nbsp;: <b>elle continue</b>.</p>
+          <p class="ex">c'est à la personne qui programme de garantir la fin</p>
+        </div>
+        <div class="card warn" data-i18n="s8.c3">
+          <h3>Quelqu'un a écrit les instructions</h3>
+          <div class="sub">la question de toute la suite</div>
+          <p>Si la machine exécute sans interpréter, alors <b>l'objectif d'un traitement n'est jamais le sien</b>. C'est celui des personnes et des organisations qui ont conçu les instructions — avec leur intérêt propre.</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s8.note">D'où la seconde moitié de la question 2&nbsp;: <b>qui fixe l'objectif&nbsp;?</b> Pour une moyenne, la réponse est sans enjeu. Pour le classement d'un fil d'actualité ou d'une page de résultats, elle ne l'est plus du tout (séances 7 et 8).</p>
+    </div>
+  </div>
+
+  <!-- ============ 9 · CHARNIÈRE ============ -->
+  <div class="pane dark hinge" id="s9">
+    <div class="eyebrow" style="color:var(--signal)" data-i18n="s9.eye">La question qui ouvre la suite</div>
+    <div class="q" data-i18n="s9.q">Et avec un<br><em>milliard</em><br>de notes&nbsp;?</div>
+    <p class="a" data-i18n="s9.a">Quatre notes, treize étapes. Cinq notes, quinze. Le programme n'a pas changé&nbsp;: c'est la quantité de données qui décide du <b>nombre d'opérations</b>. Or les traitements qui vous concernent ne portent pas sur quatre notes, mais sur les activités de centaines de millions de personnes. Certains algorithmes le supportent. D'autres deviennent <b>impraticables</b> — et cela change ce qu'une application peut calculer pour vous.</p>
+    <div class="next" data-i18n="s9.next">Séance suivante · Une règle pour recommander</div>
+  </div>
+
+  <!-- ============ 10 · ACTIVITÉ ============ -->
+  <div class="pane dark act" id="s10">
+    <div class="tag" data-i18n="s10.tag">Activité de la séance · débranchée, puis sur machine · 40 minutes</div>
+    <h2 data-i18n="s10.t">La machine,<br>c'est <em>vous</em></h2>
+    <p class="sub" data-i18n="s10.sub">Par deux&nbsp;: l'un lit les instructions à voix haute, l'autre les exécute — sans jamais prendre d'initiative. Une feuille pour noter l'état après chaque instruction.</p>
+    <ol class="steps">
+      <li data-i18n="s10.l1"><b>Doubler.</b> Des jetons ou des trombones, deux zones A et B. Exécutez l'algorithme de la manipulation pour 3 jetons, puis pour 5. Notez l'état après <b>chaque</b> instruction.</li>
+      <li data-i18n="s10.l2"><b>Compter.</b> Combien d'instructions pour 3 jetons&nbsp;? Pour 5&nbsp;? Prévoyez le nombre pour 100 — sans l'exécuter.</li>
+      <li data-i18n="s10.l3"><b>Inventer.</b> Avec les trois mêmes gestes, écrivez un algorithme qui <b>additionne</b> A et B, résultat dans B. Faites-le exécuter par un autre binôme, qui applique ce qui est écrit — pas ce que vous vouliez dire.</li>
+      <li data-i18n="s10.l4"><b>Prévoir.</b> Sur machine&nbsp;: le programme de la moyenne vous est fourni. Écrivez ce qu'il affichera, exécutez, comparez.</li>
+      <li data-i18n="s10.l5"><b>Modifier.</b> Faites-lui afficher la plus petite note, puis le nombre de notes au moins égales à 10. Pour chaque modification&nbsp;: une prévision écrite <b>avant</b> l'exécution.</li>
+      <li data-i18n="s10.l6"><b>Rendre.</b> La trace d'exécution des jetons et vos deux programmes modifiés, chacun avec sa prévision et son résultat. C'est la production de la séance.</li>
+    </ol>
+  </div>
+
+  <!-- ============ 11 · RÉCAP ============ -->
+  <div class="pane light pad" id="s11">
+    <div class="rc-eye" data-i18n="rc.eye">Séance 5 · à retenir</div>
+    <h2 class="rc-title" data-i18n="rc.t">Une instruction <span>après l'autre</span></h2>
+    <ol class="rc-list">
+      <li data-i18n="rc.i1">Un <span class="hl">traitement</span> transforme des données d'entrée en données de sortie. On commence par dire ce qui est fourni et ce qui est attendu.</li>
+      <li data-i18n="rc.i2">Un <span class="hl">algorithme</span> est une suite finie d'instructions&nbsp;; un <span class="hl">programme</span> est un algorithme écrit dans un langage qu'une machine exécute.</li>
+      <li data-i18n="rc.i3">Une <span class="hl">variable</span> est un nom donné à une valeur. L'<span class="hl">affectation</span> <b>total = total + n</b> calcule à droite, puis range à gauche.</li>
+      <li data-i18n="rc.i4">L'<span class="hl">état</span> d'un programme est l'ensemble des valeurs de ses variables à un instant. Suivre un programme, c'est tenir ce tableau à jour.</li>
+      <li data-i18n="rc.i5">Trois constructions&nbsp;: la <b>séquence</b>, l'<b>instruction conditionnelle</b> (if), la <b>boucle</b> — <b>for</b> quand le nombre de tours est connu, <b>while</b> tant qu'une condition est vraie.</li>
+      <li data-i18n="rc.i6">Le même programme exécute plus d'étapes quand on lui fournit plus de données.</li>
+      <li data-i18n="rc.i7">La machine <b>exécute sans interpréter</b>&nbsp;: un résultat absurde ne déclenche aucune alerte.</li>
+      <li data-i18n="rc.i8">L'objectif d'un traitement n'est donc jamais celui de la machine&nbsp;: c'est celui des personnes qui ont écrit les instructions.</li>
+    </ol>
+    <div class="rc-voc">
+      <div class="rc-term" data-i18n="rc.v1"><b>Traitement</b>Des données entrent, d'autres sortent.</div>
+      <div class="rc-term" data-i18n="rc.v2"><b>Algorithme</b>La méthode, instruction par instruction.</div>
+      <div class="rc-term" data-i18n="rc.v3"><b>Programme</b>L'algorithme, écrit pour une machine.</div>
+      <div class="rc-term" data-i18n="rc.v4"><b>Variable</b>Un nom pour une valeur.</div>
+      <div class="rc-term" data-i18n="rc.v5"><b>Affectation</b>Calculer, puis ranger sous un nom.</div>
+      <div class="rc-term" data-i18n="rc.v6"><b>État</b>Toutes les valeurs, à un instant.</div>
+    </div>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>une règle écrite pour recommander — et le nombre d'opérations qu'elle coûte.</b></p>
+  </div>
+
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hudleft">
+    <div class="langsw" id="langsw">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a class="homelink" href="../index.html" title="Retour au parcours IA"><b>☰</b> <span data-i18n="hud.menu">Parcours</span></a>
+  </div>
+  <button class="btn" id="prev" data-i18n="hud.prev">◀ Retour</button>
+  <div class="dots">
+    <div class="dot active" data-i="0"></div><div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div><div class="dot" data-i="3"></div>
+    <div class="dot" data-i="4"></div><div class="dot" data-i="5"></div>
+    <div class="dot" data-i="6"></div><div class="dot" data-i="7"></div>
+    <div class="dot" data-i="8"></div><div class="dot" data-i="9"></div>
+    <div class="dot" data-i="10"></div><div class="dot" data-i="11"></div>
+  </div>
+  <button class="btn" id="next" data-i18n="hud.next">Suite ▶</button>
+  <div class="hint" id="hint">↔ flèches · espace · clic</div>
+</div>
+
+<script>
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+var panes = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11']
+  .map(function(id){ return document.getElementById(id); });
+var dots = [].slice.call(document.querySelectorAll('.dot'));
+var scene = 0, MAX = 11;
+
+function render(){
+  panes.forEach(function(p,i){ p.classList.toggle('on', i===scene); });
+  dots.forEach(function(d,i){ d.classList.toggle('active', i===scene); });
+}
+function go(n){ scene = Math.max(0, Math.min(MAX, n)); render(); }
+
+document.getElementById('next').onclick = function(){ go(scene+1); };
+document.getElementById('prev').onclick = function(){ go(scene-1); };
+dots.forEach(function(d){ d.onclick = function(){ go(+d.dataset.i); }; });
+
+window.addEventListener('keydown', function(e){
+  if(e.target && e.target.matches && e.target.matches('input,select')) return;
+  if(e.target && e.target.closest && e.target.closest('#langsw') && (e.key===' '||e.key==='Enter')) return;
+  if(['ArrowRight',' ','Enter'].indexOf(e.key)>=0){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowDown'){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); go(scene-1); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); go(scene-1); }
+});
+document.querySelector('.stage').addEventListener('click', function(e){
+  if(e.target.closest('a,button,input,select,option,.nostep')) return;
+  go(scene+1);
+});
+
+var curLang = 'fr';
+function LG(){ return curLang === 'en' ? 'en' : 'fr'; }
+function pickbtns(host, labels, cur, cb){
+  var h = document.getElementById(host);
+  h.innerHTML = labels.map(function(l,i){
+    return '<button class="qb nostep' + (i===cur ? ' on' : '') + '" data-i="' + i + '">' + l + '</button>';
+  }).join('');
+  [].slice.call(h.querySelectorAll('button')).forEach(function(b){
+    b.onclick = function(){ cb(+b.dataset.i); };
+  });
+}
+
+/* =========================================================
+   SCÈNE 2 — la machine à jetons
+   Deux compteurs, trois gestes : tester si A est vide,
+   retirer un jeton de A, ajouter un jeton à B.
+   pc = ligne à exécuter ; n instructions comptées.
+   ========================================================= */
+var S2 = {
+  fr:{
+    btn:['A = 2 jetons','A = 3 jetons','A = 4 jetons','A = 5 jetons'],
+    lines:['tant que A n’est pas vide :','    retirer un jeton de A','    ajouter un jeton à B','    ajouter un jeton à B','fin — le résultat est dans B'],
+    step:'Exécuter une instruction', reset:'Recommencer',
+    count:function(n){ return n + (n > 1 ? ' instructions exécutées' : ' instruction exécutée'); },
+    start:function(a){ return '<b>Entrée</b>&nbsp;: A = ' + a + ', B = 0. <b>Sortie attendue</b>&nbsp;: le double dans B. Exécutez une instruction à la fois — la ligne surlignée est la prochaine.'; },
+    testNo:function(a){ return '<b>Test</b>&nbsp;: A est-il vide&nbsp;? Non, A = ' + a + '. On entre dans la boucle.'; },
+    testYes:function(b, n, a0){ return '<b>Test</b>&nbsp;: A est-il vide&nbsp;? Oui. <b>Terminé&nbsp;: B = ' + b + '.</b> Il a fallu ' + n + ' instructions pour doubler ' + a0 + ' — et il en faudra ' + (n + 4) + ' pour doubler ' + (a0 + 1) + '&nbsp;: quatre de plus par jeton.'; },
+    rem:function(a, b){ return '<b>Retirer</b> un jeton de A. État&nbsp;: A = ' + a + ', B = ' + b + '.'; },
+    add:function(a, b){ return '<b>Ajouter</b> un jeton à B. État&nbsp;: A = ' + a + ', B = ' + b + '.'; },
+    back:' Fin du tour&nbsp;: retour au test.'
+  },
+  en:{
+    btn:['A = 2 tokens','A = 3 tokens','A = 4 tokens','A = 5 tokens'],
+    lines:['while A is not empty:','    remove one token from A','    add one token to B','    add one token to B','end — the result is in B'],
+    step:'Run one instruction', reset:'Start again',
+    count:function(n){ return n + (n > 1 ? ' instructions run' : ' instruction run'); },
+    start:function(a){ return '<b>Input</b>: A = ' + a + ', B = 0. <b>Expected output</b>: twice as many in B. Run one instruction at a time — the highlighted line is the next one.'; },
+    testNo:function(a){ return '<b>Test</b>: is A empty? No, A = ' + a + '. Enter the loop.'; },
+    testYes:function(b, n, a0){ return '<b>Test</b>: is A empty? Yes. <b>Done: B = ' + b + '.</b> It took ' + n + ' instructions to double ' + a0 + ' — and it will take ' + (n + 4) + ' to double ' + (a0 + 1) + ': four more per token.'; },
+    rem:function(a, b){ return '<b>Remove</b> one token from A. State: A = ' + a + ', B = ' + b + '.'; },
+    add:function(a, b){ return '<b>Add</b> one token to B. State: A = ' + a + ', B = ' + b + '.'; },
+    back:' End of the turn: back to the test.'
+  }
+};
+var s2 = { start:1, a:3, b:0, pc:0, n:0, done:false, msg:null };
+function s2reset(){ s2.a = s2.start + 2; s2.b = 0; s2.pc = 0; s2.n = 0; s2.done = false; s2.msg = null; }
+function s2step(){
+  if(s2.done) return;
+  var t = S2[LG()];
+  s2.n++;
+  if(s2.pc === 0){
+    if(s2.a === 0){ s2.done = true; s2.pc = 4; s2.msg = ['testYes']; }
+    else { s2.pc = 1; s2.msg = ['testNo']; }
+  } else if(s2.pc === 1){ s2.a--; s2.pc = 2; s2.msg = ['rem']; }
+  else if(s2.pc === 2){ s2.b++; s2.pc = 3; s2.msg = ['add']; }
+  else { s2.b++; s2.pc = 0; s2.msg = ['add', true]; }
+}
+function tokens(n){ var h = ''; for(var i = 0; i < n; i++) h += '<span class="tk"></span>'; return h; }
+function drawS2(){
+  var t = S2[LG()];
+  pickbtns('s2btns', t.btn, s2.start, function(i){ s2.start = i; s2reset(); drawS2(); });
+  document.getElementById('s2algo').innerHTML = t.lines.map(function(l, i){
+    return '<div class="al' + (i === s2.pc ? ' cur' : '') + (i === 4 ? ' end' : '') + '">' + l + '</div>';
+  }).join('');
+  document.getElementById('s2a').innerHTML = tokens(s2.a);
+  document.getElementById('s2b').innerHTML = tokens(s2.b);
+  document.getElementById('s2na').textContent = s2.a;
+  document.getElementById('s2nb').textContent = s2.b;
+  document.getElementById('s2step').textContent = t.step;
+  document.getElementById('s2reset').textContent = t.reset;
+  document.getElementById('s2step').classList.toggle('off', s2.done);
+  document.getElementById('s2count').textContent = t.count(s2.n);
+  var v;
+  if(!s2.msg) v = t.start(s2.a);
+  else if(s2.msg[0] === 'testYes') v = t.testYes(s2.b, s2.n, s2.start + 2);
+  else if(s2.msg[0] === 'testNo') v = t.testNo(s2.a);
+  else if(s2.msg[0] === 'rem') v = t.rem(s2.a, s2.b);
+  else v = t.add(s2.a, s2.b) + (s2.msg[1] ? t.back : '');
+  document.getElementById('s2verd').innerHTML = v;
+}
+document.getElementById('s2step').onclick = function(){ s2step(); drawS2(); };
+document.getElementById('s2reset').onclick = function(){ s2reset(); drawS2(); };
+
+/* =========================================================
+   SCÈNES 5 et 6 — exécution pas à pas d'un programme Python
+   Le programme « moyenne » et ses variantes sont décrits par
+   une configuration ; runProg() en déduit le texte du programme
+   et la liste des étapes (ligne exécutée, état, affichage).
+   ========================================================= */
+var TR = {
+  fr:{
+    step:'Ligne suivante', all:'Tout exécuter', reset:'Recommencer',
+    vr:'variable', vl:'valeur', und:'pas encore définie', ph:'(rien pour l’instant)',
+    pos:function(i, n){ return 'Étape ' + i + ' sur ' + n + '. '; },
+    c_list:function(k){ return 'La variable <b>notes</b> reçoit une liste de ' + k + ' valeurs.'; },
+    c_zero:'<b>total</b> reçoit 0&nbsp;: on part de rien.',
+    c_nb0:'<b>nb</b> reçoit 0&nbsp;: aucune note retenue pour l’instant.',
+    c_for:function(i, n){ return 'Tour ' + i + ' de la boucle&nbsp;: <b>n</b> reçoit la valeur suivante de la liste, ' + n + '.'; },
+    c_if:function(n, ok){ return 'Test&nbsp;: ' + n + ' ≥ 10&nbsp;? ' + (ok ? '<b>Vrai</b>&nbsp;: les lignes décalées sont exécutées.' : '<b>Faux</b>&nbsp;: les lignes décalées sont sautées.'); },
+    c_add:function(o, n, t){ return 'On calcule ' + o + ' + ' + n + ', puis <b>total</b> reçoit ' + t + '.'; },
+    c_set:function(n){ return '<b>total</b> reçoit ' + n + '&nbsp;: l’ancienne valeur est écrasée.'; },
+    c_inc:function(k){ return '<b>nb</b> reçoit ' + k + '&nbsp;: une note retenue de plus.'; },
+    c_end:'La liste est épuisée&nbsp;: la boucle se termine, on passe à la ligne non décalée.',
+    c_moy:function(t, d, m){ return 'On calcule ' + t + ' / ' + d + ', puis <b>moyenne</b> reçoit ' + m + '.'; },
+    c_print:function(m){ return 'Le programme affiche la valeur de <b>moyenne</b>&nbsp;: ' + m + '. Fin de l’exécution.'; },
+    s5start:'Prévoyez l’affichage, puis cliquez. La ligne surlignée est celle qui <b>vient d’être exécutée</b>&nbsp;; la case en bleu, la variable qu’elle a modifiée.',
+    s5end:' Remarquez <b>11.0</b> et non 11&nbsp;: en Python, une division donne toujours un nombre à virgule.',
+    btn:['Une note de plus','total = n','Seulement les notes ≥ 10','…et on les compte'],
+    pre:[
+      'Une donnée de plus en entrée, aucune instruction de plus. Que devient l’affichage&nbsp;? Et le nombre d’étapes&nbsp;?',
+      'Une seule ligne modifiée&nbsp;: <b>total = n</b> au lieu de <b>total = total + n</b>. Prévoyez l’affichage.',
+      'On veut la moyenne des seules notes au moins égales à 10&nbsp;: on ajoute une <b>instruction conditionnelle</b>. Prévoyez l’affichage.',
+      'La réparation&nbsp;: une variable de plus, <b>nb</b>, qui compte les notes retenues. Prévoyez l’affichage.'
+    ],
+    post:[
+      '<b>12.8</b> — et quinze étapes au lieu de treize. Le programme n’a pas changé d’une ligne&nbsp;: c’est la <b>quantité de données</b> qui a allongé l’exécution. À retenir pour la séance 6.',
+      '<b>2.25</b>. À chaque tour, l’ancienne valeur de total est <b>écrasée</b> au lieu d’être complétée&nbsp;: il ne reste que la dernière note, 9, divisée par 4. Aucun message d’erreur&nbsp;: pour la machine, tout s’est bien passé.',
+      '<b>6.75</b> — la moyenne de notes toutes supérieures à 10 serait inférieure à 10&nbsp;? Le total ne compte que deux notes (27), mais on divise encore par quatre. <b>Le programme fait ce qui est écrit, pas ce qu’on voulait.</b>',
+      '<b>13.5</b>, soit 27 divisé par 2. Il a fallu une variable de plus pour dire à la machine ce qui, pour nous, allait de soi. On corrige presque toujours un programme ainsi&nbsp;: en <b>suivant son état</b> jusqu’à la ligne où il s’écarte de ce qu’on attendait.'
+    ]
+  },
+  en:{
+    step:'Next line', all:'Run it all', reset:'Start again',
+    vr:'variable', vl:'value', und:'not defined yet', ph:'(nothing so far)',
+    pos:function(i, n){ return 'Step ' + i + ' of ' + n + '. '; },
+    c_list:function(k){ return 'The variable <b>notes</b> receives a list of ' + k + ' values.'; },
+    c_zero:'<b>total</b> receives 0: we start from nothing.',
+    c_nb0:'<b>nb</b> receives 0: no mark kept so far.',
+    c_for:function(i, n){ return 'Turn ' + i + ' of the loop: <b>n</b> receives the next value in the list, ' + n + '.'; },
+    c_if:function(n, ok){ return 'Test: ' + n + ' ≥ 10? ' + (ok ? '<b>True</b>: the indented lines are run.' : '<b>False</b>: the indented lines are skipped.'); },
+    c_add:function(o, n, t){ return 'Compute ' + o + ' + ' + n + ', then <b>total</b> receives ' + t + '.'; },
+    c_set:function(n){ return '<b>total</b> receives ' + n + ': the old value is overwritten.'; },
+    c_inc:function(k){ return '<b>nb</b> receives ' + k + ': one more mark kept.'; },
+    c_end:'The list is exhausted: the loop ends, on to the line that is not indented.',
+    c_moy:function(t, d, m){ return 'Compute ' + t + ' / ' + d + ', then <b>moyenne</b> receives ' + m + '.'; },
+    c_print:function(m){ return 'The program prints the value of <b>moyenne</b>: ' + m + '. End of the run.'; },
+    s5start:'Predict the output, then click. The highlighted line is the one that <b>has just been run</b>; the blue cell is the variable it changed.',
+    s5end:' Note <b>11.0</b>, not 11: in Python a division always gives a decimal number.',
+    btn:['One more mark','total = n','Only marks ≥ 10','…and count them'],
+    pre:[
+      'One more piece of input data, not one more instruction. What happens to the output? And to the number of steps?',
+      'A single line changed: <b>total = n</b> instead of <b>total = total + n</b>. Predict the output.',
+      'We want the average of the marks of 10 or more only, so we add a <b>conditional statement</b>. Predict the output.',
+      'The repair: one more variable, <b>nb</b>, counting the marks that were kept. Predict the output.'
+    ],
+    post:[
+      '<b>12.8</b> — and fifteen steps instead of thirteen. Not one line of the program changed: it is the <b>amount of data</b> that made the run longer. Keep that for lesson 6.',
+      '<b>2.25</b>. On every turn the old value of total is <b>overwritten</b> instead of added to: only the last mark, 9, is left, divided by 4. No error message: as far as the machine is concerned, all went well.',
+      '<b>6.75</b> — the average of marks all above 10 is below 10? The total only counts two marks (27), but we still divide by four. <b>The program does what is written, not what was meant.</b>',
+      '<b>13.5</b>, that is 27 divided by 2. It took one more variable to tell the machine what, to us, went without saying. That is nearly always how a program gets fixed: by <b>following its state</b> to the line where it departs from what was expected.'
+    ]
+  }
+};
+function pyf(x){ return Number.isInteger(x) ? x + '.0' : String(Math.round(x * 1000) / 1000); }
+function runProg(cfg, T){
+  var code = [], steps = [], st = {};
+  function K(w){ return '<span class="k">' + w + '</span>'; }
+  function ln(h, m){ code.push({ h:h, m:!!m }); return code.length - 1; }
+  function push(l, c, chg, out){
+    var o = {}; for(var k in st) o[k] = st[k];
+    steps.push({ l:l, st:o, c:c, chg:chg || '', out:out || null });
+  }
+  var lNotes = ln('notes = [' + cfg.notes.join(', ') + ']', cfg.mark === 'notes');
+  var lTot = ln('total = 0');
+  var lNb = cfg.count ? ln('nb = 0', true) : -1;
+  var lFor = ln(K('for') + ' n ' + K('in') + ' notes:');
+  var ind = '    ';
+  var lIf = cfg.cond ? ln(ind + K('if') + ' n &gt;= 10:', !cfg.count) : -1;
+  if(cfg.cond) ind += '    ';
+  var lAdd = ln(ind + (cfg.set ? 'total = n' : 'total = total + n'), !!cfg.set || (cfg.cond && !cfg.count));
+  var lInc = cfg.count ? ln(ind + 'nb = nb + 1', true) : -1;
+  var lMoy = ln('moyenne = total / ' + (cfg.count ? 'nb' : 'len(notes)'), !!cfg.count);
+  var lPr = ln(K('print') + '(moyenne)');
+  var vars = ['notes', 'total'].concat(cfg.count ? ['nb'] : [], ['n', 'moyenne']);
+
+  st.notes = '[' + cfg.notes.join(', ') + ']'; push(lNotes, T.c_list(cfg.notes.length), 'notes');
+  var total = 0, nb = 0;
+  st.total = '0'; push(lTot, T.c_zero, 'total');
+  if(cfg.count){ st.nb = '0'; push(lNb, T.c_nb0, 'nb'); }
+  cfg.notes.forEach(function(n, i){
+    st.n = String(n); push(lFor, T.c_for(i + 1, n), 'n');
+    if(cfg.cond){
+      var ok = n >= 10; push(lIf, T.c_if(n, ok));
+      if(!ok) return;
+    }
+    var old = total; total = cfg.set ? n : total + n; st.total = String(total);
+    push(lAdd, cfg.set ? T.c_set(n) : T.c_add(old, n, total), 'total');
+    if(cfg.count){ nb++; st.nb = String(nb); push(lInc, T.c_inc(nb), 'nb'); }
+  });
+  push(lFor, T.c_end);
+  var den = cfg.count ? nb : cfg.notes.length, m = pyf(total / den);
+  st.moyenne = m; push(lMoy, T.c_moy(total, den, m), 'moyenne');
+  push(lPr, T.c_print(m), '', m);
+  return { code:code, steps:steps, vars:vars };
+}
+var CFG = [
+  { notes:[12, 8, 15, 9] },
+  { notes:[12, 8, 15, 9, 20], mark:'notes' },
+  { notes:[12, 8, 15, 9], set:true },
+  { notes:[12, 8, 15, 9], cond:true },
+  { notes:[12, 8, 15, 9], cond:true, count:true }
+];
+function mkTracer(px, getCfg, startMsg, endMsg){
+  var pos = 0;
+  function draw(){
+    var T = TR[LG()], p = runProg(getCfg(), T), n = p.steps.length;
+    if(pos > n) pos = n;
+    var cur = pos ? p.steps[pos - 1] : null;
+    document.getElementById(px + 'code').innerHTML = p.code.map(function(c, i){
+      return '<div class="cl' + (cur && cur.l === i ? ' cur' : '') + (c.m ? ' mod' : '') + '"><i>' + (i + 1) + '</i><span>' + c.h + '</span></div>';
+    }).join('');
+    document.getElementById(px + 'state').innerHTML = '<tr><th>' + T.vr + '</th><th>' + T.vl + '</th></tr>' + p.vars.map(function(v){
+      var has = cur && cur.st[v] != null;
+      return '<tr><td>' + v + '</td><td class="' + (has ? (cur.chg === v ? 'chg' : '') : 'und') + '">' + (has ? cur.st[v] : T.und) + '</td></tr>';
+    }).join('');
+    var out = null;
+    for(var i = 0; i < pos; i++) if(p.steps[i].out) out = p.steps[i].out;
+    document.getElementById(px + 'out').innerHTML = out ? out : '<span class="ph">' + T.ph + '</span>';
+    document.getElementById(px + 'step').textContent = T.step;
+    document.getElementById(px + 'all').textContent = T.all;
+    document.getElementById(px + 'reset').textContent = T.reset;
+    document.getElementById(px + 'step').classList.toggle('off', pos >= n);
+    document.getElementById(px + 'verd').innerHTML = !pos ? startMsg(T) : (pos < n ? T.pos(pos, n) + cur.c : endMsg(T, n));
+  }
+  document.getElementById(px + 'step').onclick = function(){ pos++; draw(); };
+  document.getElementById(px + 'all').onclick = function(){ pos = 999; draw(); };
+  document.getElementById(px + 'reset').onclick = function(){ pos = 0; draw(); };
+  return { draw:draw, reset:function(){ pos = 0; } };
+}
+var tr5 = mkTracer('s5', function(){ return CFG[0]; },
+  function(T){ return T.s5start; },
+  function(T, n){ return T.pos(n, n) + T.c_print('11.0') + T.s5end; });
+var s6k = 0;
+var tr6 = mkTracer('s6', function(){ return CFG[s6k + 1]; },
+  function(T){ return T.pre[s6k]; },
+  function(T){ return T.post[s6k]; });
+function drawS6(){
+  pickbtns('s6btns', TR[LG()].btn, s6k, function(i){ s6k = i; tr6.reset(); drawS6(); });
+  tr6.draw();
+}
+
+/* =========================================================
+   REDESSIN GLOBAL
+   ========================================================= */
+function redrawAll(){ drawS2(); tr5.draw(); drawS6(); }
+window.redrawAll = redrawAll;
+</script>
+
+<script>
+/* ================= i18n — le FR est dans la page, l'EN ici ================= */
+const MSG = {
+  fr:{ title:`Une instruction après l'autre`, hint:`↔ flèches · espace · clic` },
+  en:{ title:`One instruction after another`, hint:`↔ arrows · space · click` }
+};
+const I18N = { en: {
+  'hud.menu':`Course map`, 'hud.prev':`◀ Back`, 'hud.next':`Next ▶`,
+
+  /* --- 0 · ouverture --- */
+  's0.back':`◂ Previous lesson · What is a piece of data?`,
+  's0.tag':`Question 2 · Lesson 5`,
+  's0.big':`It <em>understands</em><br>nothing.<br>It executes.`,
+  's0.line':`A suggested video, ten search results, an average on a school report: each time, data goes in and other data comes out. In between, a machine applies <strong style="color:#fff">instructions written by people</strong> — one at a time, without ever wondering what they mean.`,
+  's0.kick':`Processing · algorithm · program · variable · state · loop`,
+
+  /* --- 1 · entrée, sortie --- */
+  's1.eye':`Before any instruction at all`,
+  's1.t':`What goes in,<br>what comes out`,
+  's1.lead':`A <b>process</b> turns <b>input data</b> into <b>output data</b>. Putting a problem to a machine always starts there: saying, in plain language, what is supplied and what is expected.`,
+  's1.c1':`
+          <h3>The average</h3>
+          <div class="sub">a school report</div>
+          <p><b>Input</b>: a list of marks.</p>
+          <p><b>Output</b>: one number.</p>
+          <p class="ex">12, 8, 15, 9 → 11</p>
+        `,
+  's1.c2':`
+          <h3>The recommendation</h3>
+          <div class="sub">a video app</div>
+          <p><b>Input</b>: what you watched, and what everyone else watched.</p>
+          <p><b>Output</b>: the next video.</p>
+          <p class="ex">the rule comes in lesson 6</p>
+        `,
+  's1.c3':`
+          <h3>The search</h3>
+          <div class="sub">a search engine</div>
+          <p><b>Input</b>: a few typed words, and billions of pages already indexed.</p>
+          <p><b>Output</b>: an ordered list of links.</p>
+          <p class="ex">ordered by what? lesson 8</p>
+        `,
+  's1.note':`As long as you cannot say what goes in and what comes out, there is <b>nothing to program</b>. And notice what the output never contains: an opinion. A machine does not return &ldquo;a good average&rdquo;: it returns <b>a number</b>.`,
+
+  /* --- 2 · la machine à jetons --- */
+  's2.eye':`Hands on · run it yourself`,
+  's2.t':`Two counters,<br>three moves`,
+  's2.lead':`A very poor machine: two counters of tokens, A and B, and three possible moves — <b>add</b> a token, <b>remove</b> one, <b>test</b> whether a counter is empty. The problem: tokens in A as input; twice as many in B as output.`,
+
+  /* --- 3 · algorithme, programme, instruction --- */
+  's3.eye':`Three words not to mix up`,
+  's3.t':`Algorithm, program,<br>instruction`,
+  's3.lead':`You have just run an <b>algorithm</b>: a finite sequence of instructions which, applied in order, turn the input into the output. There is nothing mysterious about the word — and nothing, in itself, to do with artificial intelligence.`,
+  's3.c1':`
+          <h3>The algorithm</h3>
+          <div class="sub">the method</div>
+          <p>It does not depend on the machine: the token one runs with pebbles, a pencil or a processor. <b>You have known some since primary school</b>: column addition is one.</p>
+          <p class="ex">the word comes from the name of al-Khwarizmi, a 9th-century mathematician</p>
+        `,
+  's3.c2':`
+          <h3>The program</h3>
+          <div class="sub">the method, written for a machine</div>
+          <p>The same algorithm, written in a <b>language</b> the machine can execute. Here it will be Python. The language enforces its spelling: one misplaced comma and nothing runs.</p>
+          <p class="ex">one algorithm, a thousand possible programs</p>
+        `,
+  's3.c3':`
+          <h3>The elementary instruction</h3>
+          <div class="sub">what the machine can already do</div>
+          <p>Add two numbers, compare two, store a value in memory, read it back. <b>Nothing more complicated.</b> Everything else — sorting a feed, computing a route — is a stack of those moves.</p>
+          <p class="ex">an ordinary processor executes billions of them a second</p>
+        `,
+  's3.note':`An algorithm has no opinion, a program &ldquo;wants&rdquo; nothing. When someone says &ldquo;the algorithm decided&rdquo;, read: <b>people wrote instructions, and a machine executed them</b>.`,
+
+  /* --- 4 · variable, affectation, état --- */
+  's4.eye':`The vocabulary of a program`,
+  's4.t':`Variable, assignment,<br>state`,
+  's4.lead':`Counters A and B had a name and a content. In a program that is called a <b>variable</b>. Three ideas are enough to read everything that follows.`,
+  's4.c1':`
+          <h3>Variable</h3>
+          <div class="sub">a name, a value</div>
+          <p>A label stuck on a value stored in memory. <b>total</b> is 0, then 12, then 20: the name stays, the value changes.</p>
+          <p class="ex">total → 20</p>
+        `,
+  's4.c2':`
+          <h3>Assignment</h3>
+          <div class="sub">the = sign is not an equality</div>
+          <p><b>total = total + n</b> reads from right to left: compute <b>total + n</b>, then store the result under the name <b>total</b>. In mathematics that line would be absurd. In Python it is the most common one.</p>
+          <p class="ex">&ldquo;total receives total + n&rdquo;</p>
+        `,
+  's4.c3':`
+          <h3>State</h3>
+          <div class="sub">the snapshot at one instant</div>
+          <p>The values of all the variables, at a given moment. <b>Executing an instruction means going from one state to the next.</b> Following a program means keeping that table up to date — nothing else.</p>
+          <p class="ex">notes · total · n · moyenne</p>
+        `,
+  's4.note':`You already handled variables and assignments in lower secondary school, with blocks. All that changes here is the writing: <b>text instead of blocks</b>.`,
+
+  /* --- 5 · suivre l'état --- */
+  's5.eye':`Hands on · follow the state, line by line`,
+  's5.t':`Six lines,<br>thirteen steps`,
+  's5.lead':`This program computes the average of four marks. <b>Before clicking</b>, predict what it prints. Then run it the way the machine does: one line at a time, watching the state table change.`,
+  's5.st':`State of the program`,
+  's5.out':`Output`,
+
+  /* --- 6 · modifier, prévoir --- */
+  's6.eye':`Hands on · change, predict, check`,
+  's6.t':`One line changes,<br>everything changes`,
+  's6.lead':`Four changes to the same program. For each one: <b>predict the output</b>, then run it. The machine will never point out that a result is silly — that is for you to see.`,
+
+  /* --- 7 · séquence, condition, boucle --- */
+  's7.eye':`Every program is made of this`,
+  's7.t':`Three ways<br>of chaining`,
+  's7.lead':`You met all of them in the two hands-on scenes. They have names, and they are enough: together with assignment, these three constructs let you write any program at all.`,
+  's7.c1':`
+          <h3>Sequence</h3>
+          <div class="sub">one after another</div>
+          <p>Instructions run <b>from top to bottom</b>, in the order they are written. Change the order and you have changed the program.</p>
+          <div class="codebox">total = 0
+total = total + 12
+<span class="k">print</span>(total)</div>
+        `,
+  's7.c2':`
+          <h3>The conditional statement</h3>
+          <div class="sub">if… else…</div>
+          <p>A test decides which instructions are run. <b>The shift to the right</b> says what depends on the test.</p>
+          <div class="codebox"><span class="k">if</span> n &gt;= 10:
+    <span class="k">print</span>("pass")
+<span class="k">else</span>:
+    <span class="k">print</span>("try again")</div>
+        `,
+  's7.c3':`
+          <h3>The loop</h3>
+          <div class="sub">repeating</div>
+          <p><b>for</b>: the number of turns is known in advance, one per mark. <b>while</b>: repeat <b>as long as</b> a condition is true — that was the token machine.</p>
+          <div class="codebox"><span class="k">while</span> a &gt; 0:
+    a = a - 1
+    b = b + 2</div>
+        `,
+  's7.note':`Writing a complete program is not this year's goal. <b>Reading</b> a short program, saying what it prints, <b>changing</b> it and predicting the effect: that is exactly what you have just done, and that is what is expected.`,
+
+  /* --- 8 · exécuter n'est pas interpréter --- */
+  's8.eye':`What to keep from this lesson`,
+  's8.t':`Executing is not<br>interpreting`,
+  's8.lead':`The machine did not find 6.75 odd. It finds nothing odd: it goes from one state to the next. That remark, trivial for an average, becomes <b>decisive</b> when the process chooses what millions of people see.`,
+  's8.c1':`
+          <h3>It does not guess the intent</h3>
+          <div class="sub">what is written, nothing else</div>
+          <p>A vague request is still understandable to a human. To a machine there are only instructions: <b>what is not written is not done</b>, and what is badly written is executed all the same.</p>
+        `,
+  's8.c2':`
+          <h3>It does not stop by itself</h3>
+          <div class="sub">the endless loop</div>
+          <p>Replace <b>a = a - 1</b> with <b>a = a + 1</b> in the <b>while</b> loop: the condition stays true for ever. The machine does not tire, does not doubt: <b>it carries on</b>.</p>
+          <p class="ex">it is up to whoever writes the program to guarantee the end</p>
+        `,
+  's8.c3':`
+          <h3>Somebody wrote the instructions</h3>
+          <div class="sub">the question behind everything that follows</div>
+          <p>If the machine executes without interpreting, then <b>the objective of a process is never its own</b>. It belongs to the people and organisations who designed the instructions — with interests of their own.</p>
+        `,
+  's8.note':`Hence the second half of question 2: <b>who sets the objective?</b> For an average, nothing is at stake. For the ranking of a news feed or of a results page, a great deal is (lessons 7 and 8).`,
+
+  /* --- 9 · charnière --- */
+  's9.eye':`The question that opens the next lesson`,
+  's9.q':`And with a<br><em>billion</em><br>marks?`,
+  's9.a':`Four marks, thirteen steps. Five marks, fifteen. The program did not change: it is the amount of data that decides the <b>number of operations</b>. And the processes that concern you do not run on four marks, but on the activity of hundreds of millions of people. Some algorithms can take it. Others become <b>impractical</b> — and that changes what an app is able to compute for you.`,
+  's9.next':`Next lesson · A rule for recommending`,
+
+  /* --- 10 · activité --- */
+  's10.tag':`Activity for this lesson · unplugged, then on a computer · 40 minutes`,
+  's10.t':`The machine<br>is <em>you</em>`,
+  's10.sub':`In pairs: one reads the instructions aloud, the other executes them — never taking any initiative. One sheet to record the state after every instruction.`,
+  's10.l1':`<b>Doubling.</b> Tokens or paper clips, two areas A and B. Run the algorithm from the hands-on scene for 3 tokens, then for 5. Record the state after <b>every</b> instruction.`,
+  's10.l2':`<b>Counting.</b> How many instructions for 3 tokens? For 5? Predict the number for 100 — without running it.`,
+  's10.l3':`<b>Inventing.</b> With the same three moves, write an algorithm that <b>adds</b> A and B, result in B. Have another pair run it — applying what is written, not what you meant.`,
+  's10.l4':`<b>Predicting.</b> On a computer: you are given the average program. Write down what it will print, run it, compare.`,
+  's10.l5':`<b>Changing.</b> Make it print the lowest mark, then the number of marks of 10 or more. For each change: a written prediction <b>before</b> running.`,
+  's10.l6':`<b>Handing in.</b> The execution trace of the tokens and your two modified programs, each with its prediction and its result. That is this lesson's piece of work.`,
+
+  /* --- 11 · récap --- */
+  'rc.eye':`Lesson 5 · to remember`,
+  'rc.t':`One instruction <span>after another</span>`,
+  'rc.i1':`A <span class="hl">process</span> turns input data into output data. You start by saying what is supplied and what is expected.`,
+  'rc.i2':`An <span class="hl">algorithm</span> is a finite sequence of instructions; a <span class="hl">program</span> is an algorithm written in a language a machine executes.`,
+  'rc.i3':`A <span class="hl">variable</span> is a name given to a value. The <span class="hl">assignment</span> <b>total = total + n</b> computes on the right, then stores on the left.`,
+  'rc.i4':`The <span class="hl">state</span> of a program is the set of values of its variables at one instant. Following a program means keeping that table up to date.`,
+  'rc.i5':`Three constructs: <b>sequence</b>, the <b>conditional statement</b> (if), the <b>loop</b> — <b>for</b> when the number of turns is known, <b>while</b> as long as a condition is true.`,
+  'rc.i6':`The same program runs more steps when it is given more data.`,
+  'rc.i7':`The machine <b>executes without interpreting</b>: an absurd result raises no alarm.`,
+  'rc.i8':`So the objective of a process is never the machine's: it belongs to the people who wrote the instructions.`,
+  'rc.v1':`<b>Process</b>Data goes in, other data comes out.`,
+  'rc.v2':`<b>Algorithm</b>The method, instruction by instruction.`,
+  'rc.v3':`<b>Program</b>The algorithm, written for a machine.`,
+  'rc.v4':`<b>Variable</b>A name for a value.`,
+  'rc.v5':`<b>Assignment</b>Compute, then store under a name.`,
+  'rc.v6':`<b>State</b>All the values, at one instant.`,
+  'rc.key':`Next step: <b>a written rule for recommending — and the number of operations it costs.</b>`
+} };
+
+const frCache = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ frCache[el.dataset.i18n] = el.innerHTML; });
+function applyLang(lang){
+  curLang = (lang === 'en') ? 'en' : 'fr';
+  document.documentElement.setAttribute('lang', curLang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    el.innerHTML = (curLang !== 'fr' && I18N[curLang][k] != null) ? I18N[curLang][k] : frCache[k];
+  });
+  document.querySelectorAll('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang === curLang));
+  document.title = MSG[curLang].title;
+  const h = document.getElementById('hint');
+  if(h) h.textContent = MSG[curLang].hint;
+  try{ localStorage.setItem('snt-ia-lang', curLang); }catch(e){}
+  if(window.redrawAll) window.redrawAll();
+}
+document.querySelectorAll('#langsw button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+let savedLang = 'fr';
+try{ savedLang = localStorage.getItem('snt-ia-lang') || 'fr'; }catch(e){}
+applyLang(savedLang === 'en' ? 'en' : 'fr');
+</script>
+</body>
+</html>

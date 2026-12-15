@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-ordre="programme" data-seance="12">
+<html lang="fr" data-ordre="programme" data-seance="15">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -393,9 +393,9 @@
   <div class="pane dark intro on" id="s0">
     <a class="back" href="se-tester.html" data-i18n="s0.back">◂ Séance précédente · Faire un point</a>
     <div class="rain">0,82 &nbsp; 0,61 &nbsp; −0,04 &nbsp; 0,37</div>
-    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 12</div>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 15</div>
     <h1 class="big" data-i18n="s0.big">Il ne sait rien<br>de <em>notre lycée</em></h1>
-    <p class="line" data-i18n="s0.line">La séance 6 s'est terminée sur une promesse&nbsp;: lui donner une information qu'il n'a <strong style="color:#fff">jamais apprise</strong>, sans toucher à un seul de ses paramètres. C'est tout l'objet de celle-ci — et c'est ce qui sépare un modèle d'un véritable outil.</p>
+    <p class="line" data-i18n="s0.line">La séance 9 s'est terminée sur une promesse&nbsp;: lui donner une information qu'il n'a <strong style="color:#fff">jamais apprise</strong>, sans toucher à un seul de ses paramètres. C'est tout l'objet de celle-ci — et c'est ce qui sépare un modèle d'un véritable outil.</p>
     <div class="kick" data-i18n="s0.kick">Contexte · fenêtre · sens · vecteurs · RAG</div>
   </div>
 
@@ -452,7 +452,7 @@
   <div class="pane dark pad" id="s3">
     <div class="eyebrow" data-i18n="s3.eye">Mais il y a une limite</div>
     <h2 class="stitle" data-i18n="s3.t">La fenêtre<br>de contexte</h2>
-    <p class="lead" data-i18n="s3.lead">Tout ce que le modèle lit d'un coup — votre question, l'historique, les documents joints — doit tenir dans une taille maximale, comptée en <b>tokens</b> (séance&nbsp;9). Cochez ce que vous voulez lui joindre.</p>
+    <p class="lead" data-i18n="s3.lead">Tout ce que le modèle lit d'un coup — votre question, l'historique, les documents joints — doit tenir dans une taille maximale, comptée en <b>tokens</b> (séance&nbsp;12). Cochez ce que vous voulez lui joindre.</p>
 
     <div class="mid">
       <div style="max-width:50.33em;margin:0 auto;width:100%">
@@ -513,7 +513,7 @@
           <div class="maphint" id="s5hint"></div>
         </div>
       </div>
-      <p class="chain-note" style="margin-top:.5rem" data-i18n="s5.note">Ce vecteur de nombres s'appelle un <b>embedding</b> (un «&nbsp;plongement&nbsp;»). Personne n'a placé ces points à la main&nbsp;: les positions ont été <b>apprises</b>, avec la machinerie de la séance 7, sur des milliards de phrases — les mots qui apparaissent dans les mêmes contextes finissent au même endroit.</p>
+      <p class="chain-note" style="margin-top:.5rem" data-i18n="s5.note">Ce vecteur de nombres s'appelle un <b>embedding</b> (un «&nbsp;plongement&nbsp;»). Personne n'a placé ces points à la main&nbsp;: les positions ont été <b>apprises</b>, avec la machinerie de la séance 10, sur des milliards de phrases — les mots qui apparaissent dans les mêmes contextes finissent au même endroit.</p>
     </div>
   </div>
 
@@ -1387,9 +1387,9 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · Taking stock`,
-  's0.tag':`Question 4 · Lesson 12`,
+  's0.tag':`Question 4 · Lesson 15`,
   's0.big':`It knows nothing<br>about <em>our school</em>`,
-  's0.line':`Lesson 6 ended on a promise: giving the model a piece of information it has <strong style="color:#fff">never learnt</strong>, without touching a single one of its parameters. That is the whole point of this lesson — and it is what separates a model from a real tool.`,
+  's0.line':`Lesson 9 ended on a promise: giving the model a piece of information it has <strong style="color:#fff">never learnt</strong>, without touching a single one of its parameters. That is the whole point of this lesson — and it is what separates a model from a real tool.`,
   's0.kick':`Context · window · meaning · vectors · RAG`,
 
   /* --- 1 · trois endroits --- */
@@ -1419,7 +1419,7 @@ const I18N = { en: {
   /* --- 3 · la fenêtre --- */
   's3.eye':`But there is a limit`,
   's3.t':`The context<br>window`,
-  's3.lead':`Everything the model reads at once — your question, the history, the attached documents — must fit in a maximum size, counted in <b>tokens</b> (lesson 9). Tick what to attach.`,
+  's3.lead':`Everything the model reads at once — your question, the history, the attached documents — must fit in a maximum size, counted in <b>tokens</b> (lesson 12). Tick what to attach.`,
   's3.c1':`<h3>What it costs</h3>
           <div class="sub">every single question</div>
           <p>The model <b>re-reads the whole context</b> for every answer. Twice the attached text: twice the computation, a slower and costlier answer.</p>`,
@@ -1446,7 +1446,7 @@ const I18N = { en: {
   's5.eye':`The pivot of the lesson`,
   's5.t':`From words<br>to numbers`,
   's5.lead':`A computer does not compare meanings: it compares numbers. The whole trick is to give every word a <b>position</b> — and to arrange things so that words with close meanings land in close positions. <b>Click a word.</b>`,
-  's5.note':`This vector of numbers is called an <b>embedding</b>. Nobody placed these points by hand: the positions were <b>learnt</b>, with the machinery of lesson 7, over billions of sentences — words that appear in the same contexts end up in the same place.`,
+  's5.note':`This vector of numbers is called an <b>embedding</b>. Nobody placed these points by hand: the positions were <b>learnt</b>, with the machinery of lesson 10, over billions of sentences — words that appear in the same contexts end up in the same place.`,
 
   /* --- 5b · qu'est-ce qu'une distance --- */
   's5b.eye':`A short detour through mathematics — a useful one`,

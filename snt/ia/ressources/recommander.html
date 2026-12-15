@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr" data-ordre="programme" data-seance="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une règle pour recommander</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+    overflow:hidden;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,.05) 0, transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;opacity:.7}
+  .stage{position:relative;flex:1 1 auto;min-height:0;width:100%;z-index:1;overflow:hidden}
+
+  .pane{position:absolute;inset:0;z-index:10;opacity:0;pointer-events:none;
+    transition:opacity .5s ease;display:flex;flex-direction:column;overflow-y:auto}
+  .pane.on{opacity:1;pointer-events:auto}
+  .pane.dark{background:var(--ink);color:var(--paper)}
+  .pane.light{background:var(--paper);color:var(--ink)}
+  .pad{padding:clamp(1rem,3vh,2rem) clamp(1.2rem,4.5vw,3.6rem)}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
+  .pane.light .eyebrow{color:var(--signal-dk)}
+  .stitle{font-family:var(--display);line-height:1;
+    font-size:clamp(1.45rem,4.2vw,2.9rem)}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
+  .pane.light .lead b{color:var(--ink)}
+  .pane.dark .lead b{color:#fff}
+  .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+  /* ouverture */
+  .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
+    font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
+    border-bottom:1px solid rgba(143,156,184,.35)}
+  .intro .back:hover{color:var(--paper)}
+  .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
+  .intro .big{font-family:var(--display);line-height:.88;
+    font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
+    opacity:0;animation:rise .7s ease .35s forwards}
+  .intro .big em{font-style:normal;color:var(--signal);
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
+  .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
+  .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
+    margin-bottom:1rem;opacity:0;animation:rise .7s ease .1s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* cartes */
+  .cards{display:grid;gap:clamp(.8rem,2.2vw,1.6rem);margin:clamp(.9rem,2.6vh,1.5rem) 0}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c2{grid-template-columns:1fr 1fr}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);
+    padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
+  .card.warn{border-top-color:var(--alarm)}
+  .card.good{border-top-color:var(--green)}
+  .card h3{font-family:var(--display);line-height:1.05;
+    font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
+  .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
+  .card p b{color:var(--ink)}
+  .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
+  .card.warn .ex{color:var(--alarm)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
+  .pane.dark .card.warn{border-top-color:var(--alarm)}
+  .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
+  .pane.dark .card.good{border-top-color:var(--green)}
+  .pane.dark .card p{color:#adb8ce}
+  .pane.dark .card p b{color:#fff}
+  .pane.dark .card .ex{color:#7fa0ff}
+  .pane.dark .card .sub{color:#8c98b1}
+
+  /* chaîne */
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
+    margin:clamp(1rem,3vh,1.8rem) 0}
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
+    padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
+  .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
+  .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
+  .cbox.hot{border-color:var(--alarm)}
+  .cbox.hot .v{color:#ff8a72}
+  .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
+  .chain-note b{color:#fff}
+  .pane.light .chain-note{color:#252e41}
+  .pane.light .chain-note b{color:var(--signal-dk)}
+
+  /* tableau */
+  .tbl{border-collapse:collapse;font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.82rem);
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);width:100%}
+  .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
+    border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
+    letter-spacing:.06em;text-transform:uppercase}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
+  .tbl td b{color:var(--ink)}
+  .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
+    white-space:pre;overflow-x:auto}
+  .codebox .k{color:var(--signal-dk);font-weight:bold}
+  .codebox .r{color:var(--alarm);font-weight:bold}
+
+  /* chips */
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
+  .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
+    margin:clamp(.8rem,2.4vh,1.4rem) 0}
+  .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
+  .eq{color:var(--alarm);font-size:1.5rem;font-family:var(--display)}
+
+  /* charnière */
+  .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
+  .hinge .a b{color:#fff}
+  .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#7db0ff}
+
+  /* activité */
+  .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1rem}
+  .act h2{font-family:var(--display);line-height:.98;
+    font-size:clamp(1.5rem,4.8vw,3.3rem)}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
+  .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+    width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
+    font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
+  .act .steps li b{color:var(--paper)}
+
+  /* récap */
+  .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--signal-dk);margin-bottom:.45rem}
+  .rc-title{font-family:var(--display);line-height:1;
+    font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
+  .rc-title span{color:var(--signal)}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
+  .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
+  .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
+    width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
+  .rc-list li b{color:var(--ink)}
+  .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
+  .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
+    font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
+  .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
+    border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
+  .rc-key b{font-style:normal}
+
+  /* HUD */
+  .hud{position:relative;flex:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:center;
+    gap:1rem;padding:.65rem 1.1rem;background:var(--paper-2);border-top:2px solid var(--ink);
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25);transition:.3s;cursor:pointer}
+  .dot.active{background:var(--signal);transform:scale(1.3)}
+  .btn{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .9rem;transition:.2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .homelink{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);border:1px solid rgba(0,0,0,.22);padding:.42rem .7rem;transition:.18s}
+  .homelink:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .homelink b{font-weight:normal;font-size:1.05em;line-height:1}
+  .homelink.fixedleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);z-index:3}
+  @media (max-width:900px){.homelink span{display:none}}
+  .hint{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
+
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media (max-width:900px){
+    .hint{display:none}
+    .c3,.c2,.c4{grid-template-columns:1fr}
+    .homelink.fixedleft{position:static;transform:none}
+    .hud{gap:.6rem;padding:.55rem .6rem}
+    .btn{padding:.45rem .6rem}
+  }
+  .hudleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;gap:.55rem;z-index:3}
+  .langsw{display:flex;gap:.25rem}
+  .langsw button{cursor:pointer;border:1px solid transparent;background:transparent;color:var(--muted);
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;padding:.28rem .42rem;border-radius:4px;transition:.15s}
+  .langsw button:hover{color:var(--ink)}
+  .langsw button.on{background:var(--ink);color:var(--paper)}
+
+  /* ---------- boutons de choix (communs aux manipulations) ---------- */
+  .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
+  .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
+  .qb:hover{border-color:var(--signal)}
+  .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
+  .pane.light .qb:hover{border-color:var(--signal-dk)}
+  .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd b{color:#fff}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd b{color:var(--signal-dk)}
+
+  /* ---------- bouton d'action ---------- */
+  .bigbtn{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .95rem;transition:.18s}
+  .bigbtn:hover{background:var(--signal-dk)}
+  .bigbtn.off{background:transparent;color:var(--signal-dk)}
+  .pane.dark .bigbtn.off{color:#7fa0ff;border-color:#7fa0ff}
+  .btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 .45rem;align-items:center}
+  .plbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:.25rem}
+
+  /* ---------- deux colonnes ---------- */
+  .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(.8rem,2.4vw,1.8rem);align-items:start}
+  @media (max-width:900px){.twoc,.trace{grid-template-columns:1fr}}
+
+  /* ---------- s2 : le nombre d'opérations ---------- */
+  .ops{display:grid;gap:.75rem;max-width:60em;margin:.5rem auto 0;width:100%}
+  .oprow{display:grid;grid-template-columns:14.5em minmax(0,1fr) 15em;gap:.9rem;align-items:center}
+  .oprow .ol{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.04rem);color:#eaf0fa;line-height:1.25}
+  .oprow .ol i{display:block;font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;
+    text-transform:uppercase;color:#8c98b1;margin-top:.15rem}
+  .oprow .ob{height:24px;background:rgba(214,226,248,.08);border:1px solid rgba(214,226,248,.2);border-radius:2px}
+  .oprow .ob i{display:block;height:100%;background:#6c9eff;transition:width .35s}
+  .oprow.sq .ob i{background:#ff6a4d}
+  .oprow .ov{font-family:var(--mono);font-size:clamp(.7rem,1.25vw,.84rem);color:#eaf0fa;line-height:1.4}
+  .oprow .ov b{display:block;color:#ffd166;font-weight:500}
+  #s2 .verd{max-width:60em;margin-left:auto;margin-right:auto;min-height:3.9em}
+
+  /* ---------- s3, s4 : le tableau de goûts ---------- */
+  .gt{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:clamp(.78rem,1.36vw,.96rem);
+    background:#fff;border:1px solid #cdd6e5}
+  .gt th,.gt td{border:1px solid #dbe2ee;padding:.34rem .3rem;text-align:center;height:2.1em}
+  .gt th{font-family:var(--mono);font-size:.74em;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--signal-dk);background:var(--paper-2);font-weight:600}
+  .gt .nm{text-align:left;padding-left:.6rem;font-weight:700;color:var(--ink);white-space:nowrap}
+  .gt td.on{color:var(--alarm);font-size:1.05em}
+  .gt.live td.cell{cursor:pointer}
+  .gt.live td.cell:hover{background:rgba(37,99,240,.1)}
+  .gt tr.me td{background:rgba(37,99,240,.13)}
+  .gt tr.nb td{background:rgba(15,138,75,.13)}
+  .gt tr.nb td.rec{background:rgba(15,138,75,.34);box-shadow:inset 0 0 0 2px var(--green)}
+  .rule{display:grid;gap:.6rem;counter-reset:q}
+  .rule li{list-style:none;position:relative;padding-left:2.3rem;
+    font-size:clamp(.86rem,1.55vw,1.06rem);line-height:1.42;color:#252e41}
+  .rule li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.08em;
+    width:1.55rem;height:1.55rem;border-radius:50%;background:var(--signal-dk);color:#fff;
+    font-family:var(--mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
+  .rule li b{color:var(--ink)}
+  #s3 .chain-note{margin-top:clamp(.8rem,2.4vh,1.3rem);font-size:clamp(.86rem,1.6vw,1.06rem)}
+  .cnt{display:grid;gap:.18rem;margin-top:.15rem}
+  .cnt div{display:grid;grid-template-columns:4.6em 1.6em minmax(0,1fr);gap:.5rem;align-items:baseline;
+    font-family:var(--serif);font-size:clamp(.78rem,1.34vw,.94rem);color:#2d3a53;padding:.16rem .5rem;
+    border:1px solid #dbe2ee;background:#fff;border-radius:3px}
+  .cnt div b{font-family:var(--mono);color:var(--signal-dk);text-align:right}
+  .cnt div i{font-style:normal;color:var(--muted);font-size:.92em}
+  .cnt div.win{border-color:var(--green);background:rgba(15,138,75,.1)}
+  .cnt div.win b{color:var(--green)}
+  #s4 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s4 .verd{font-size:clamp(.8rem,1.42vw,.97rem);line-height:1.38;min-height:4.1em}
+  #s4 .qbtns{margin:.1rem 0 .5rem}
+
+  /* ---------- s5 : la règle en Python ---------- */
+  .trace{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(.8rem,2.2vw,1.6rem);align-items:start}
+  .tcode{font-family:var(--mono);font-size:clamp(.66rem,1.16vw,.78rem);line-height:1.38;background:#fff;
+    border:1px solid #cdd6e5;padding:.4rem 0;border-radius:3px}
+  .tcode .cl{display:grid;grid-template-columns:2rem minmax(0,1fr);white-space:pre;padding:0 .6rem 0 0;color:#2d3a53}
+  .tcode .cl i{font-style:normal;color:#9aa6bd;text-align:right;padding-right:.6rem}
+  .tcode .cl.mod{background:rgba(192,40,26,.09);color:var(--alarm);font-weight:600;box-shadow:inset 3px 0 0 var(--alarm)}
+  .tcode .cl.hl{background:rgba(37,99,240,.12)}
+  .tcode .k{color:var(--signal-dk);font-weight:600}
+  .tcode .cl.mod .k{color:var(--alarm)}
+  .tcode .cm{color:#8492ad}
+  .tout{font-family:var(--mono);font-size:clamp(.8rem,1.4vw,.96rem);background:#050d1f;color:#bff3d4;
+    border:1px solid rgba(190,208,245,.24);padding:.4rem .7rem;min-height:2.1rem;border-radius:3px;line-height:1.4;white-space:pre-line}
+  .tout .ph{color:#6f7f9f}
+  #s5 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s5 .qbtns{margin:.1rem 0 .5rem}
+  #s5 .plbl{color:#9aa9c6}
+  #s5 .verd{font-size:clamp(.78rem,1.36vw,.93rem);line-height:1.38;min-height:6.9em}
+
+  /* ---------- s7 : quatre places à l'écran ---------- */
+  .cands{display:grid;gap:.2rem;max-width:54em;margin:0 auto;width:100%}
+  .cand{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 6rem 5.4rem;gap:.6rem;align-items:center;
+    border:1px solid rgba(190,208,245,.2);background:rgba(255,255,255,.04);padding:.22rem .65rem;border-radius:3px;transition:.25s}
+  .cand .rk{font-family:var(--display);font-size:clamp(.8rem,1.5vw,1rem);color:#8fb1ff;text-align:center}
+  .cand .tx{font-family:var(--serif);font-size:clamp(.78rem,1.36vw,.95rem);color:#eaf0fa;line-height:1.3}
+  .cand .th{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:#9aa9c6}
+  .cand .mn{font-family:var(--mono);font-size:.74rem;color:#ffd166;text-align:right}
+  .cand.sel{border-color:#8fb1ff;background:rgba(37,99,240,.28)}
+  .cand.out{opacity:.5}
+  .candsep{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#8c98b1;
+    margin:.2rem 0 .05rem;display:flex;justify-content:space-between}
+  .candsep b{color:#ffd166;font-weight:500}
+  #s7 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s7 .verd{max-width:54em;margin-left:auto;margin-right:auto;width:100%;min-height:2.9em;
+    font-size:clamp(.8rem,1.42vw,.97rem);line-height:1.38}
+
+  /* ---------- resserrements de projection ---------- */
+  #s11 .rc-list{gap:.3rem}
+  #s11 .rc-list li{font-size:clamp(.78rem,1.4vw,.94rem);line-height:1.34}
+  #s11 .rc-voc{gap:.35rem}
+  #s11 .rc-term{font-size:.74rem;padding:.4rem .55rem}
+
+</style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============ 0 · OUVERTURE ============ -->
+  <div class="pane dark intro on" id="s0">
+    <a class="back" href="algorithme.html" data-i18n="s0.back">◂ Séance précédente · Une instruction après l'autre</a>
+    <div class="tag" data-i18n="s0.tag">Question 2 · Séance 6</div>
+    <h1 class="big" data-i18n="s0.big">Dites-moi<br>qui vous<br><em>ressemble</em>.</h1>
+    <p class="line" data-i18n="s0.line">Recommander une vidéo ne demande ni goût ni intuition. Il suffit d'un tableau, d'<strong style="color:#fff">une règle écrite</strong> — et de beaucoup, beaucoup d'opérations. Aujourd'hui, vous appliquez la règle à la main. Puis vous la modifiez, et vous regardez qui change d'écran.</p>
+    <div class="kick" data-i18n="s0.kick">Nombre d'opérations · tableau de goûts · règle · utilisateurs similaires · contenus proches</div>
+  </div>
+
+  <!-- ============ 1 · COMPTER LES OPÉRATIONS ============ -->
+  <div class="pane light pad" id="s1">
+    <div class="eyebrow" data-i18n="s1.eye">D'abord, une question de quantité</div>
+    <h2 class="stitle" data-i18n="s1.t">Deux fois plus de données,<br>combien de travail&nbsp;?</h2>
+    <p class="lead" data-i18n="s1.lead">À la séance 5, une note de plus coûtait deux étapes de plus. Ce n'est pas toujours aussi doux&nbsp;: tout dépend de <b>l'algorithme</b>. Deux exemples, sur une classe de <b>n</b> élèves.</p>
+
+    <div class="mid">
+      <div class="cards c2">
+        <div class="card" data-i18n="s1.c1">
+          <h3>Trouver la meilleure note</h3>
+          <div class="sub">on parcourt la liste une fois</div>
+          <p>On retient la première note, puis on compare chaque note suivante à celle qu'on a retenue. <b>Une comparaison par élève.</b></p>
+          <p class="ex">30 élèves → 29 comparaisons · 60 élèves → 59</p>
+          <p>Deux fois plus de données&nbsp;: <b>deux fois</b> plus d'opérations.</p>
+        </div>
+        <div class="card warn" data-i18n="s1.c2">
+          <h3>Trouver les deux élèves aux goûts les plus proches</h3>
+          <div class="sub">on compare chacun à chacun</div>
+          <p>Il faut examiner <b>toutes les paires</b> d'élèves, sans en oublier une.</p>
+          <p class="ex">30 élèves → 435 paires · 60 élèves → 1&nbsp;770</p>
+          <p>Deux fois plus de données&nbsp;: <b>quatre fois</b> plus d'opérations.</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s1.note">On ne chronomètre pas, on <b>compte</b>&nbsp;: le nombre d'opérations ne dépend pas de la machine, seulement de l'algorithme et de la quantité de données. Aucune formule à retenir — une seule question&nbsp;: <b>si les données doublent, que devient le travail&nbsp;?</b></p>
+    </div>
+  </div>
+
+  <!-- ============ 2 · DE LA CLASSE À LA PLANÈTE ============ -->
+  <div class="pane dark pad" id="s2">
+    <div class="eyebrow" data-i18n="s2.eye">Manipulation · faites grandir les données</div>
+    <h2 class="stitle" data-i18n="s2.t">De la classe<br>à la planète</h2>
+    <p class="lead" data-i18n="s2.lead">Les deux mêmes algorithmes, sur une machine qui exécute environ <b>un milliard d'opérations simples par seconde</b> — l'ordre de grandeur d'un ordinateur courant. Faites grandir <b>n</b>.</p>
+
+    <div class="mid">
+      <div class="qbtns nostep" id="s2btns" style="justify-content:center"></div>
+      <div class="ops" id="s2ops"></div>
+      <div class="plbl" style="text-align:center;margin-top:.5rem;color:#9aa9c6" data-i18n="s2.scale">Barres en échelle logarithmique, comme à la séance 3 · elles écrasent les écarts : lisez les nombres</div>
+      <p class="verd" id="s2verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 3 · LE TABLEAU ET LA RÈGLE ============ -->
+  <div class="pane light pad" id="s3">
+    <div class="eyebrow" data-i18n="s3.eye">Le matériau, et la règle</div>
+    <h2 class="stitle" data-i18n="s3.t">Un tableau de goûts,<br>trois instructions</h2>
+    <p class="lead" data-i18n="s3.lead">Cinq utilisateurs fictifs, six contenus. Un cœur signifie «&nbsp;a aimé&nbsp;». C'est une <b>table</b>, comme à la séance 4&nbsp;: une ligne par utilisateur, une colonne par contenu — et aucune information sur ce que les contenus racontent.</p>
+
+    <div class="mid">
+      <div class="twoc">
+        <div>
+          <div class="plbl" data-i18n="s3.l1">Le tableau de goûts</div>
+          <div id="s3tab"></div>
+        </div>
+        <div>
+          <div class="plbl" data-i18n="s3.l2">La règle, pour recommander à un utilisateur U</div>
+          <ol class="rule">
+            <li data-i18n="s3.r1"><b>Compter.</b> Pour chaque autre utilisateur, compter les contenus aimés <b>en commun</b> avec U.</li>
+            <li data-i18n="s3.r2"><b>Retenir.</b> Garder l'utilisateur qui en a le plus. À égalité, garder le <b>premier</b> trouvé.</li>
+            <li data-i18n="s3.r3"><b>Proposer.</b> Recommander à U les contenus que cet utilisateur a aimés et que U n'a pas encore aimés.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s3.note">C'est le premier principe de recommandation&nbsp;: <b>proposer ce qu'ont aimé les utilisateurs qui vous ressemblent le plus</b>. Remarquez la deuxième instruction&nbsp;: «&nbsp;à égalité, le premier&nbsp;». Personne n'y pense, et il faut pourtant l'écrire — sinon la machine ne sait pas quoi faire.</p>
+    </div>
+  </div>
+
+  <!-- ============ 4 · APPLIQUER LA RÈGLE ============ -->
+  <div class="pane light pad" id="s4">
+    <div class="eyebrow" data-i18n="s4.eye">Manipulation · appliquez la règle, puis changez les données</div>
+    <h2 class="stitle" data-i18n="s4.t">À la main, case par case</h2>
+    <p class="lead" data-i18n="s4.lead">Choisissez un utilisateur et <b>prévoyez</b> ce que la règle lui propose avant de regarder. Puis cliquez sur une case du tableau pour ajouter ou retirer un cœur&nbsp;: une seule case peut changer l'écran de quelqu'un d'autre.</p>
+
+    <div class="mid">
+      <div class="twoc">
+        <div>
+          <div id="s4tab" class="nostep"></div>
+          <div class="btnrow nostep" style="margin-top:.5rem"><button class="bigbtn off" id="s4reset"></button><span class="plbl" style="margin:0 0 0 .4rem" id="s4leg"></span></div>
+        </div>
+        <div>
+          <div class="plbl" data-i18n="s4.l1">Recommander à…</div>
+          <div class="qbtns nostep" id="s4users" style="margin-top:0"></div>
+          <div class="plbl" data-i18n="s4.l2">En cas d'égalité, garder…</div>
+          <div class="qbtns nostep" id="s4tie" style="margin-top:0"></div>
+          <div class="cnt" id="s4counts"></div>
+        </div>
+      </div>
+      <p class="verd" id="s4verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 5 · LA RÈGLE EN PYTHON ============ -->
+  <div class="pane dark pad" id="s5">
+    <div class="eyebrow" data-i18n="s5.eye">Manipulation · la même règle, écrite pour une machine</div>
+    <h2 class="stitle" data-i18n="s5.t">La règle, en Python</h2>
+    <p class="lead" data-i18n="s5.lead">Rien de nouveau depuis la séance 5&nbsp;: des variables, deux boucles, des tests. <b>aime[u][c]</b> vaut 1 si l'utilisateur numéro <b>u</b> a aimé le contenu numéro <b>c</b>. Modifiez une ligne, <b>prévoyez l'affichage</b>, puis exécutez.</p>
+
+    <div class="mid">
+      <div class="trace">
+        <div class="tcode" id="s5code"></div>
+        <div class="tside">
+          <div class="plbl" data-i18n="s5.l1">Ligne 7 · pour qui recommande-t-on&nbsp;?</div>
+          <div class="qbtns nostep" id="s5who" style="margin-top:0"></div>
+          <div class="plbl" data-i18n="s5.l2">Ligne 16 · le test qui départage</div>
+          <div class="qbtns nostep" id="s5op" style="margin-top:0"></div>
+          <div class="btnrow nostep"><button class="bigbtn" id="s5run"></button></div>
+          <div class="plbl" data-i18n="s5.l3">Affichage</div>
+          <div class="tout" id="s5out"></div>
+          <p class="verd" id="s5verd"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 6 · LE SECOND PRINCIPE ============ -->
+  <div class="pane light pad" id="s6">
+    <div class="eyebrow" data-i18n="s6.eye">Le second principe</div>
+    <h2 class="stitle" data-i18n="s6.t">Proche de ce que<br>vous avez déjà vu</h2>
+    <p class="lead" data-i18n="s6.lead">La première règle ne regarde jamais les contenus eux-mêmes. La seconde fait l'inverse&nbsp;: elle ignore les autres utilisateurs et compare les <b>contenus entre eux</b>, à partir de leurs descripteurs.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s6.c1">
+          <h3>Les utilisateurs similaires</h3>
+          <div class="sub">principe 1 · ce qu'ont aimé ceux qui vous ressemblent</div>
+          <p><b>Sa force</b>&nbsp;: aucun besoin de savoir de quoi parle un contenu.</p>
+          <p><b>Sa limite</b>&nbsp;: un contenu que personne n'a encore aimé ne peut pas être proposé, et un nouvel inscrit n'a aucun voisin.</p>
+        </div>
+        <div class="card" data-i18n="s6.c2">
+          <h3>Les contenus proches</h3>
+          <div class="sub">principe 2 · ce qui ressemble à ce que vous avez consulté</div>
+          <p>Chaque contenu porte des descripteurs&nbsp;: thème, format, durée, langue. On propose celui qui en partage le plus avec vos consultations.</p>
+          <p><b>Sa force</b>&nbsp;: fonctionne dès le premier clic. <b>Sa limite</b>&nbsp;: propose surtout <b>encore la même chose</b>.</p>
+        </div>
+        <div class="card warn" data-i18n="s6.c3">
+          <h3>Ce que les deux ignorent</h3>
+          <div class="sub">et ce qu'elles décident quand même</div>
+          <p>Ni l'une ni l'autre ne sait si un contenu est <b>bon</b>, <b>vrai</b> ou <b>utile</b>&nbsp;: elles comptent des cases.</p>
+          <p>Et toutes deux règlent la <b>visibilité</b>&nbsp;: un contenu jamais proposé n'est presque jamais vu.</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s6.note">Le programme de l'année s'en tient à ces deux principes, sous forme de règles écrites. Les applications réelles les combinent — et surtout, elles <b>ne les écrivent plus à la main</b> (séance 7).</p>
+    </div>
+  </div>
+
+  <!-- ============ 7 · DIVERSITÉ OU TEMPS PASSÉ ============ -->
+  <div class="pane dark pad" id="s7">
+    <div class="eyebrow" data-i18n="s7.eye">Manipulation · une seule ligne de la règle change</div>
+    <h2 class="stitle" data-i18n="s7.t">Temps passé<br>ou diversité&nbsp;?</h2>
+    <p class="lead" data-i18n="s7.lead">Huit contenus candidats pour Lina, qui regarde surtout des vidéos de chats. Pour chacun, on connaît le thème et le <b>temps moyen</b> qu'y passent les utilisateurs qui lui ressemblent. Il y a <b>quatre places</b> à l'écran. Qui les obtient&nbsp;?</p>
+
+    <div class="mid">
+      <div class="qbtns nostep" id="s7btns" style="justify-content:center"></div>
+      <div class="cands" id="s7list"></div>
+      <p class="verd" id="s7verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 8 · CHANGEMENT D'ÉCHELLE ============ -->
+  <div class="pane light pad" id="s8">
+    <div class="eyebrow" data-i18n="s8.eye">Changement d'échelle</div>
+    <h2 class="stitle" data-i18n="s8.t">Cinq utilisateurs,<br>puis un milliard</h2>
+    <p class="lead" data-i18n="s8.lead">Votre règle a demandé 24 tests pour cinq utilisateurs et six contenus. Reprenez le calcul avec les nombres d'une grande plateforme.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s8.c1">
+          <h3>Le compte</h3>
+          <div class="sub">utilisateurs × contenus</div>
+          <p>Pour <b>un seul</b> utilisateur, comparer ses goûts à ceux d'un milliard d'autres sur un million de contenus&nbsp;: de l'ordre d'un <b>million de milliards</b> de tests. Et il faudrait recommencer pour chacun, à chaque ouverture.</p>
+        </div>
+        <div class="card" data-i18n="s8.c2">
+          <h3>Les raccourcis</h3>
+          <div class="sub">ce qu'on fait vraiment</div>
+          <p>On ne compare pas à tout le monde&nbsp;: on <b>prépare à l'avance</b> des groupes d'utilisateurs semblables, on ne retient que <b>quelques centaines de candidats</b>, on classe ceux-là. Chaque raccourci écarte des contenus avant même que la règle s'applique.</p>
+        </div>
+        <div class="card warn" data-i18n="s8.c3">
+          <h3>La règle n'est plus écrite</h3>
+          <div class="sub">la suite du cours</div>
+          <p>À cette échelle, plus personne ne rédige «&nbsp;si… alors…&nbsp;». On fixe un <b>objectif chiffré</b>, et un calcul règle la règle à partir des données. La machine exécute toujours des instructions — <b>ce que des gens ont choisi, c'est l'objectif</b>.</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s8.note">C'est le passage de la question 2 à la question 3&nbsp;: des <b>règles écrites</b> aux <b>paramètres ajustés à partir de données</b>. Entre les deux, une chose ne change pas — quelqu'un décide de ce qu'il faut rendre grand.</p>
+    </div>
+  </div>
+
+  <!-- ============ 9 · CHARNIÈRE ============ -->
+  <div class="pane dark hinge" id="s9">
+    <div class="eyebrow" style="color:var(--signal)" data-i18n="s9.eye">La question qui ouvre la suite</div>
+    <div class="q" data-i18n="s9.q">Qui a choisi<br>la <em>règle</em>&nbsp;?</div>
+    <p class="a" data-i18n="s9.a">Temps passé ou diversité&nbsp;: une ligne suffit à changer l'écran de Lina. Dans la manipulation, c'est vous qui choisissiez. Dans l'application que vous ouvrirez ce soir, le choix est déjà fait — par l'organisation qui l'exploite, et <b>pour un objectif qui est le sien</b>. La séance suivante regarde ce classement de l'intérieur&nbsp;: quels signaux, quel nombre, quelle boucle.</p>
+    <div class="next" data-i18n="s9.next">Séance suivante · Qui choisit ce que je vois&nbsp;?</div>
+  </div>
+
+  <!-- ============ 10 · ACTIVITÉ ============ -->
+  <div class="pane dark act" id="s10">
+    <div class="tag" data-i18n="s10.tag">Activité de la séance · à la main, puis sur machine · 40 minutes</div>
+    <h2 data-i18n="s10.t">Votre règle,<br>leurs <em>écrans</em></h2>
+    <p class="sub" data-i18n="s10.sub">Par groupes de quatre. Un tableau de goûts fictif — sept utilisateurs, huit contenus — vous est distribué. Personne n'y inscrit ses propres goûts&nbsp;: on étudie la règle, pas la classe.</p>
+    <ol class="steps">
+      <li data-i18n="s10.l1"><b>Appliquer.</b> Pour deux utilisateurs du tableau, appliquez la règle des contenus aimés en commun. Notez chaque compte, le voisin retenu, le contenu proposé.</li>
+      <li data-i18n="s10.l2"><b>Prévoir.</b> Changez une seule case, choisie pour que la recommandation de quelqu'un <b>d'autre</b> change. Justifiez avant de vérifier.</li>
+      <li data-i18n="s10.l3"><b>Modifier la règle.</b> À égalité, gardez le dernier au lieu du premier. Qui voit son écran changer&nbsp;?</li>
+      <li data-i18n="s10.l4"><b>Sur machine.</b> Dans le programme fourni, changez <b>moi</b>, puis remplacez <b>&gt;</b> par <b>&gt;=</b>. Comparez avec vos résultats à la main.</li>
+      <li data-i18n="s10.l5"><b>Deux objectifs.</b> Écrivez en une phrase une règle qui favorise le temps passé, et une qui favorise la diversité. Appliquez-les aux mêmes candidats&nbsp;: quels contenus perdent leur place&nbsp;?</li>
+      <li data-i18n="s10.l6"><b>Compter et rendre.</b> Combien de tests pour votre tableau&nbsp;? Pour 1&nbsp;000 utilisateurs et 500 contenus&nbsp;? Rendez les comptes, les prévisions et le programme modifié.</li>
+    </ol>
+  </div>
+
+  <!-- ============ 11 · RÉCAP ============ -->
+  <div class="pane light pad" id="s11">
+    <div class="rc-eye" data-i18n="rc.eye">Séance 6 · à retenir</div>
+    <h2 class="rc-title" data-i18n="rc.t">Une règle <span>pour recommander</span></h2>
+    <ol class="rc-list">
+      <li data-i18n="rc.i1">Le <span class="hl">nombre d'opérations</span> d'un algorithme dépend de la quantité de données&nbsp;: parcourir une liste une fois ou comparer chacun à chacun, ce n'est pas le même travail.</li>
+      <li data-i18n="rc.i2">Quand les données doublent, le premier double, le second <b>quadruple</b>. À l'échelle d'une plateforme, certains algorithmes deviennent impraticables.</li>
+      <li data-i18n="rc.i3">Un <span class="hl">algorithme de recommandation</span> détermine les contenus proposés à un utilisateur à partir de ses activités.</li>
+      <li data-i18n="rc.i4"><b>Premier principe</b>&nbsp;: proposer ce qu'ont aimé les utilisateurs qui ont le plus de contenus aimés <span class="hl">en commun</span> avec vous.</li>
+      <li data-i18n="rc.i5"><b>Second principe</b>&nbsp;: proposer des contenus <span class="hl">proches</span> de ceux déjà consultés.</li>
+      <li data-i18n="rc.i6">Aucune des deux règles ne sait si un contenu est bon, vrai ou utile&nbsp;: elles comptent des cases.</li>
+      <li data-i18n="rc.i7">Modifier une ligne de la règle — une égalité, une limite par thème — change ce que quelqu'un voit&nbsp;: la règle décide de la <span class="hl">visibilité</span> des contenus.</li>
+      <li data-i18n="rc.i8">Temps passé ou diversité&nbsp;: ce choix n'est pas technique. Il est fait par l'organisation qui exploite l'application.</li>
+    </ol>
+    <div class="rc-voc">
+      <div class="rc-term" data-i18n="rc.v1"><b>Nombre d'opérations</b>Le travail, compté et non chronométré.</div>
+      <div class="rc-term" data-i18n="rc.v2"><b>Tableau de goûts</b>Une ligne par utilisateur, une colonne par contenu.</div>
+      <div class="rc-term" data-i18n="rc.v3"><b>Règle de recommandation</b>Des instructions qui choisissent quoi proposer.</div>
+      <div class="rc-term" data-i18n="rc.v4"><b>Utilisateurs similaires</b>Ceux qui ont aimé les mêmes contenus.</div>
+      <div class="rc-term" data-i18n="rc.v5"><b>Contenus proches</b>Ceux qui partagent des descripteurs.</div>
+      <div class="rc-term" data-i18n="rc.v6"><b>Visibilité</b>Ce qui est proposé est vu&nbsp;; le reste, presque jamais.</div>
+    </div>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>le classement d'un vrai fil — ses signaux, son objectif, sa boucle.</b></p>
+  </div>
+
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hudleft">
+    <div class="langsw" id="langsw">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a class="homelink" href="../index.html" title="Retour au parcours IA"><b>☰</b> <span data-i18n="hud.menu">Parcours</span></a>
+  </div>
+  <button class="btn" id="prev" data-i18n="hud.prev">◀ Retour</button>
+  <div class="dots">
+    <div class="dot active" data-i="0"></div><div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div><div class="dot" data-i="3"></div>
+    <div class="dot" data-i="4"></div><div class="dot" data-i="5"></div>
+    <div class="dot" data-i="6"></div><div class="dot" data-i="7"></div>
+    <div class="dot" data-i="8"></div><div class="dot" data-i="9"></div>
+    <div class="dot" data-i="10"></div><div class="dot" data-i="11"></div>
+  </div>
+  <button class="btn" id="next" data-i18n="hud.next">Suite ▶</button>
+  <div class="hint" id="hint">↔ flèches · espace · clic</div>
+</div>
+
+<script>
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+var panes = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11']
+  .map(function(id){ return document.getElementById(id); });
+var dots = [].slice.call(document.querySelectorAll('.dot'));
+var scene = 0, MAX = 11;
+
+function render(){
+  panes.forEach(function(p,i){ p.classList.toggle('on', i===scene); });
+  dots.forEach(function(d,i){ d.classList.toggle('active', i===scene); });
+}
+function go(n){ scene = Math.max(0, Math.min(MAX, n)); render(); }
+
+document.getElementById('next').onclick = function(){ go(scene+1); };
+document.getElementById('prev').onclick = function(){ go(scene-1); };
+dots.forEach(function(d){ d.onclick = function(){ go(+d.dataset.i); }; });
+
+window.addEventListener('keydown', function(e){
+  if(e.target && e.target.matches && e.target.matches('input,select')) return;
+  if(e.target && e.target.closest && e.target.closest('#langsw') && (e.key===' '||e.key==='Enter')) return;
+  if(['ArrowRight',' ','Enter'].indexOf(e.key)>=0){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowDown'){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); go(scene-1); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); go(scene-1); }
+});
+document.querySelector('.stage').addEventListener('click', function(e){
+  if(e.target.closest('a,button,input,select,option,.nostep')) return;
+  go(scene+1);
+});
+
+var curLang = 'fr';
+function LG(){ return curLang === 'en' ? 'en' : 'fr'; }
+function pickbtns(host, labels, cur, cb){
+  var h = document.getElementById(host);
+  h.innerHTML = labels.map(function(l,i){
+    return '<button class="qb nostep' + (i===cur ? ' on' : '') + '" data-i="' + i + '">' + l + '</button>';
+  }).join('');
+  [].slice.call(h.querySelectorAll('button')).forEach(function(b){
+    b.onclick = function(){ cb(+b.dataset.i); };
+  });
+}
+
+/* =========================================================
+   Le tableau de goûts : 5 utilisateurs × 6 contenus.
+   G0 = données d'origine ; G = copie modifiable (scène 4).
+   ========================================================= */
+var NOMS = ['Lina', 'Noé', 'Sacha', 'Inès', 'Tom'];
+var G0 = [
+  [1, 1, 0, 0, 1, 0],
+  [1, 1, 1, 0, 0, 0],
+  [0, 0, 1, 1, 0, 1],
+  [1, 0, 0, 0, 1, 1],
+  [0, 1, 1, 1, 0, 0]
+];
+var TX = {
+  fr:{
+    cont:['Chat', 'Vélo', 'Match', 'Débat', 'Recette', 'Concert'],
+    de:function(n){ return /^[AEIOUYÉÈ]/.test(n) ? 'd’' + n : 'de ' + n; },
+    and:' et ', none:'rien',
+    /* scène 2 */
+    nbtn:['30 · une classe', '1 000 · un lycée', '1 million · une grande ville', '1 milliard · une grande plateforme'],
+    alg:[['Trouver le maximum', 'on parcourt la liste une fois'], ['Trouver la paire la plus proche', 'on compare chacun à chacun']],
+    ops:[['29 comparaisons', '435 comparaisons'], ['999 comparaisons', '499 500 comparaisons'],
+         ['1 million de comparaisons', '500 milliards de comparaisons'], ['1 milliard de comparaisons', '500 millions de milliards']],
+    dur:[['instantané', 'instantané'], ['instantané', 'instantané (un demi-millième de seconde)'],
+         ['un millième de seconde', 'plus de 8 minutes'], ['une seconde', 'près de 16 ans']],
+    v2:[
+      'À l’échelle d’une classe, les deux algorithmes sont <b>indiscernables</b>&nbsp;: tout est instantané. C’est pourquoi on ne voit rien venir sur un petit exemple.',
+      'Mille élèves&nbsp;: près d’un demi-million de paires, et toujours rien de perceptible. Le second algorithme fait déjà <b>cinq cents fois</b> plus d’opérations que le premier, mais la machine l’absorbe.',
+      'Un million&nbsp;: le premier algorithme prend un millième de seconde, le second <b>plus de huit minutes</b>. Personne n’attend huit minutes qu’une page s’affiche.',
+      'Un milliard d’utilisateurs&nbsp;: une seconde d’un côté, <b>près de seize ans</b> de l’autre. Le second algorithme n’est pas lent&nbsp;: il est <b>impraticable</b>. Une plateforme ne peut pas comparer chacun à chacun — elle doit ruser, et chaque ruse est un choix.'
+    ],
+    /* scène 4 */
+    tie:['le premier trouvé', 'le dernier trouvé'],
+    reset:'Remettre le tableau d’origine', leg:'bleu : l’utilisateur · vert : son voisin',
+    v4:function(o){
+      var s = 'Le plus proche ' + TX.fr.de(o.me) + '&nbsp;: <b>' + o.nb + '</b>, ' + o.k + ' contenu' + (o.k > 1 ? 's' : '') + ' en commun. ';
+      s += o.rec ? 'La règle propose&nbsp;: <b>' + o.rec + '</b>. ' : 'Rien à proposer&nbsp;: ' + o.nb + ' n’a rien aimé que ' + o.me + ' n’ait déjà aimé. ';
+      if(o.k === 0) s += 'Aucun contenu en commun avec personne, et la règle désigne quand même quelqu’un&nbsp;: <b>une règle répond toujours</b>, même quand elle n’a aucune raison de répondre.';
+      else if(o.ties) s += 'Égalité avec ' + o.ties + '&nbsp;: la règle garde ' + TX.fr.tie[o.tie] + '. ' +
+        (o.alt === o.rec ? 'Ici, l’autre réglage donnerait le même écran.' : 'Avec l’autre réglage, ' + o.me + ' verrait <b>' + (o.alt || 'rien') + '</b> — sans que personne ait mieux «&nbsp;compris&nbsp;» ses goûts.');
+      return s;
+    },
+    /* scène 5 */
+    who:function(i){ return 'moi = ' + i + ' · ' + NOMS[i]; },
+    op:['communs &gt; record', 'communs &gt;= record'],
+    run:'Exécuter le programme', ph:'(prévoyez, puis exécutez)',
+    v5pre:'Prévoyez d’abord&nbsp;: à la fin de la première boucle, que valent <b>voisin</b> et <b>record</b>&nbsp;? Qu’affiche la dernière boucle&nbsp;?',
+    v5:function(o){
+      return 'État final&nbsp;: <b>voisin = ' + o.v + '</b> (' + o.nb + '), <b>record = ' + o.k + '</b>. Le test de la ligne 14 a été exécuté <b>24 fois</b>&nbsp;: 4 utilisateurs × 6 contenus. ' +
+        (o.op ? 'Avec <b>&gt;=</b>, un utilisateur à égalité <b>remplace</b> le précédent&nbsp;: c’est le dernier trouvé qui l’emporte.' : 'Avec <b>&gt;</b>, un utilisateur à égalité ne remplace pas le précédent&nbsp;: c’est le premier trouvé qui l’emporte.') +
+        (o.changed ? ' Pour ' + o.me + ', ce seul caractère change l’affichage.' : ' Pour ' + o.me + ', cela ne change rien — il n’y avait pas d’égalité.');
+    },
+    cm:'# ',
+    /* scène 7 */
+    rbtn:['Le plus de temps passé', 'Au plus deux par thème', 'Un seul par thème'],
+    cand:[['Chaton contre aspirateur', 'Chats'], ['Les 20 chats les plus drôles', 'Chats'], ['Mon chat fait du skate', 'Chats'], ['Compilation chats, 3ᵉ partie', 'Chats'],
+          ['Réparer une crevaison', 'Vélo'], ['Le résumé du match', 'Sport'], ['Pâte à crêpes en 5 minutes', 'Cuisine'], ['Faut-il noter les élèves ?', 'Débat']],
+    min:' min', shown:'les quatre places à l’écran', hidden:'non proposés',
+    sum:function(m, t){ return m + ' min attendues · ' + t + ' thème' + (t > 1 ? 's' : ''); },
+    v7:[
+      'Quatre places, quatre vidéos de chats&nbsp;: <b>40 minutes attendues</b>, un seul thème. La règle ne «&nbsp;veut&nbsp;» pas enfermer Lina&nbsp;: elle additionne des minutes.',
+      'Au plus deux contenus par thème&nbsp;: <b>36 minutes</b>, trois thèmes. Quatre minutes de moins — c’est le prix, pour l’application, d’un écran un peu plus varié.',
+      'Un contenu par thème&nbsp;: <b>30 minutes</b>, quatre thèmes. Dix minutes de moins qu’avec la première règle. Même tableau, même utilisatrice&nbsp;: la différence tient en <b>une ligne</b> — et quelqu’un a choisi laquelle.'
+    ]
+  },
+  en:{
+    cont:['Cat', 'Bike', 'Match', 'Debate', 'Recipe', 'Concert'],
+    and:' and ', none:'nothing',
+    nbtn:['30 · a class', '1,000 · a school', '1 million · a large city', '1 billion · a large platform'],
+    alg:[['Find the maximum', 'go through the list once'], ['Find the closest pair', 'compare everyone with everyone']],
+    ops:[['29 comparisons', '435 comparisons'], ['999 comparisons', '499,500 comparisons'],
+         ['1 million comparisons', '500 billion comparisons'], ['1 billion comparisons', '500 million billion']],
+    dur:[['instant', 'instant'], ['instant', 'instant (half a thousandth of a second)'],
+         ['a thousandth of a second', 'more than 8 minutes'], ['one second', 'nearly 16 years']],
+    v2:[
+      'At the scale of one class the two algorithms are <b>indistinguishable</b>: everything is instant. That is why nothing shows on a small example.',
+      'A thousand pupils: close to half a million pairs, and still nothing noticeable. The second algorithm already does <b>five hundred times</b> more operations than the first, but the machine absorbs it.',
+      'A million: the first algorithm takes a thousandth of a second, the second <b>more than eight minutes</b>. Nobody waits eight minutes for a page to appear.',
+      'A billion users: one second on one side, <b>nearly sixteen years</b> on the other. The second algorithm is not slow: it is <b>impractical</b>. A platform cannot compare everyone with everyone — it has to take shortcuts, and every shortcut is a choice.'
+    ],
+    tie:['the first one found', 'the last one found'],
+    reset:'Restore the original table', leg:'blue: the user · green: their neighbour',
+    v4:function(o){
+      var s = 'Closest to ' + o.me + ': <b>' + o.nb + '</b>, ' + o.k + ' item' + (o.k !== 1 ? 's' : '') + ' in common. ';
+      s += o.rec ? 'The rule suggests: <b>' + o.rec + '</b>. ' : 'Nothing to suggest: ' + o.nb + ' liked nothing that ' + o.me + ' has not already liked. ';
+      if(o.k === 0) s += 'Nothing in common with anybody, and the rule still names someone: <b>a rule always answers</b>, even when it has no reason to.';
+      else if(o.ties) s += 'A tie with ' + o.ties + ': the rule keeps ' + TX.en.tie[o.tie] + '. ' +
+        (o.alt === o.rec ? 'Here the other setting would give the same screen.' : 'With the other setting, ' + o.me + ' would see <b>' + (o.alt || 'nothing') + '</b> — and nobody would have &ldquo;understood&rdquo; their tastes any better.');
+      return s;
+    },
+    who:function(i){ return 'moi = ' + i + ' · ' + NOMS[i]; },
+    op:['communs &gt; record', 'communs &gt;= record'],
+    run:'Run the program', ph:'(predict, then run)',
+    v5pre:'Predict first: at the end of the first loop, what are <b>voisin</b> and <b>record</b>? What does the last loop print?',
+    v5:function(o){
+      return 'Final state: <b>voisin = ' + o.v + '</b> (' + o.nb + '), <b>record = ' + o.k + '</b>. The test on line 14 was run <b>24 times</b>: 4 users × 6 items. ' +
+        (o.op ? 'With <b>&gt;=</b>, a user who ties <b>replaces</b> the previous one: the last one found wins.' : 'With <b>&gt;</b>, a user who ties does not replace the previous one: the first one found wins.') +
+        (o.changed ? ' For ' + o.me + ', that single character changes the output.' : ' For ' + o.me + ', it changes nothing — there was no tie.');
+    },
+    cm:'# ',
+    rbtn:['Most time spent', 'At most two per topic', 'Only one per topic'],
+    cand:[['Kitten versus vacuum cleaner', 'Cats'], ['The 20 funniest cats', 'Cats'], ['My cat on a skateboard', 'Cats'], ['Cat compilation, part 3', 'Cats'],
+          ['Fixing a puncture', 'Bike'], ['Match highlights', 'Sport'], ['Pancake batter in 5 minutes', 'Cooking'], ['Should pupils be graded?', 'Debate']],
+    min:' min', shown:'the four places on screen', hidden:'not suggested',
+    sum:function(m, t){ return m + ' min expected · ' + t + ' topic' + (t > 1 ? 's' : ''); },
+    v7:[
+      'Four places, four cat videos: <b>40 minutes expected</b>, a single topic. The rule does not &ldquo;want&rdquo; to lock Lina in: it adds up minutes.',
+      'At most two items per topic: <b>36 minutes</b>, three topics. Four minutes less — that is the price, for the app, of a slightly more varied screen.',
+      'One item per topic: <b>30 minutes</b>, four topics. Ten minutes less than with the first rule. Same table, same user: the difference is <b>one line</b> — and somebody chose which.'
+    ]
+  }
+};
+
+/* La règle : voisin = utilisateur ayant le plus de contenus aimés en commun.
+   tie = 0 : à égalité on garde le premier (test >), 1 : le dernier (test >=). */
+function reco(G, me, tie){
+  var best = -1, rec = -1, counts = [], tests = 0;
+  for(var u = 0; u < G.length; u++){
+    if(u === me){ counts.push(null); continue; }
+    var k = 0, com = [];
+    for(var c = 0; c < G[u].length; c++){ tests++; if(G[me][c] === 1 && G[u][c] === 1){ k++; com.push(c); } }
+    counts.push({ k:k, com:com });
+    if(tie ? k >= rec : k > rec){ rec = k; best = u; }
+  }
+  var out = [];
+  for(var c2 = 0; c2 < G[me].length; c2++) if(G[best][c2] === 1 && G[me][c2] === 0) out.push(c2);
+  var ties = [];
+  counts.forEach(function(x, u){ if(x && x.k === rec && u !== best) ties.push(u); });
+  return { nb:best, k:rec, counts:counts, rec:out, ties:ties, tests:tests };
+}
+function joinNames(list, t){ return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + t.and + list[list.length - 1]; }
+function tasteTable(G, t, o){
+  o = o || {};
+  var h = '<table class="gt' + (o.live ? ' live' : '') + '"><tr><th></th>' + t.cont.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr>';
+  G.forEach(function(row, u){
+    h += '<tr class="' + (u === o.me ? 'me' : (u === o.nb ? 'nb' : '')) + '"><td class="nm">' + NOMS[u] + '</td>' + row.map(function(v, c){
+      return '<td class="cell' + (v ? ' on' : '') + (u === o.nb && o.rec && o.rec.indexOf(c) >= 0 ? ' rec' : '') + '" data-u="' + u + '" data-c="' + c + '">' + (v ? '♥' : '') + '</td>';
+    }).join('') + '</tr>';
+  });
+  return h + '</table>';
+}
+
+/* =========================================================
+   SCÈNE 2 — le nombre d'opérations
+   ========================================================= */
+var S2N = [30, 1e3, 1e6, 1e9], s2k = 0;
+function drawS2(){
+  var t = TX[LG()], n = S2N[s2k];
+  pickbtns('s2btns', t.nbtn, s2k, function(i){ s2k = i; drawS2(); });
+  var ops = [n - 1, n * (n - 1) / 2];
+  document.getElementById('s2ops').innerHTML = ops.map(function(v, i){
+    var w = Math.max(2, Math.log(v) / Math.LN10 / 18 * 100);
+    return '<div class="oprow' + (i ? ' sq' : '') + '"><div class="ol">' + t.alg[i][0] + '<i>' + t.alg[i][1] + '</i></div>' +
+      '<div class="ob"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
+      '<div class="ov">' + t.ops[s2k][i] + '<b>' + t.dur[s2k][i] + '</b></div></div>';
+  }).join('');
+  document.getElementById('s2verd').innerHTML = t.v2[s2k];
+}
+
+/* =========================================================
+   SCÈNES 3 et 4 — le tableau, puis la règle appliquée
+   ========================================================= */
+var G = G0.map(function(r){ return r.slice(); }), s4me = 0, s4tie = 0;
+function drawS3(){ document.getElementById('s3tab').innerHTML = tasteTable(G0, TX[LG()]); }
+function drawS4(){
+  var t = TX[LG()], r = reco(G, s4me, s4tie), alt = reco(G, s4me, 1 - s4tie);
+  pickbtns('s4users', NOMS, s4me, function(i){ s4me = i; drawS4(); });
+  pickbtns('s4tie', t.tie, s4tie, function(i){ s4tie = i; drawS4(); });
+  document.getElementById('s4tab').innerHTML = tasteTable(G, t, { live:true, me:s4me, nb:r.nb, rec:r.rec });
+  [].slice.call(document.querySelectorAll('#s4tab td.cell')).forEach(function(td){
+    td.onclick = function(){ var u = +td.dataset.u, c = +td.dataset.c; G[u][c] = 1 - G[u][c]; drawS4(); };
+  });
+  document.getElementById('s4reset').textContent = t.reset;
+  document.getElementById('s4leg').textContent = t.leg;
+  document.getElementById('s4counts').innerHTML = r.counts.map(function(x, u){
+    if(!x) return '';
+    return '<div class="' + (u === r.nb ? 'win' : '') + '"><span>' + NOMS[u] + '</span><b>' + x.k + '</b><i>' +
+      (x.com.length ? x.com.map(function(c){ return t.cont[c]; }).join(', ') : '—') + '</i></div>';
+  }).join('');
+  function names(l){ return joinNames(l.map(function(c){ return t.cont[c]; }), t); }
+  document.getElementById('s4verd').innerHTML = t.v4({
+    me:NOMS[s4me], nb:NOMS[r.nb], k:r.k, rec:names(r.rec), tie:s4tie,
+    ties:r.ties.length ? joinNames(r.ties.map(function(u){ return NOMS[u]; }), t) : '', alt:names(alt.rec)
+  });
+}
+document.getElementById('s4reset').onclick = function(){ G = G0.map(function(r){ return r.slice(); }); drawS4(); };
+
+/* =========================================================
+   SCÈNE 5 — la même règle, en Python (tableau d'origine)
+   ========================================================= */
+var s5me = 0, s5op = 0, s5ran = false;
+function K(w){ return '<span class="k">' + w + '</span>'; }
+function s5lines(t){
+  var L = [];
+  L.push(['contenus = [' + t.cont.map(function(c){ return '"' + c + '"'; }).join(', ') + ']']);
+  G0.forEach(function(r, u){
+    L.push([(u ? '        ' : 'aime = [') + '[' + r.join(', ') + ']' + (u === 4 ? ']' : ',') + '   <span class="cm">' + t.cm + u + ' : ' + NOMS[u] + '</span>']);
+  });
+  L.push(['moi = ' + s5me, s5me !== 0]);
+  L.push(['voisin = -1']);
+  L.push(['record = -1']);
+  L.push([K('for') + ' u ' + K('in') + ' range(5):']);
+  L.push(['    ' + K('if') + ' u != moi:']);
+  L.push(['        communs = 0']);
+  L.push(['        ' + K('for') + ' c ' + K('in') + ' range(6):']);
+  L.push(['            ' + K('if') + ' aime[moi][c] == 1 ' + K('and') + ' aime[u][c] == 1:', false, true]);
+  L.push(['                communs = communs + 1']);
+  L.push(['        ' + K('if') + ' communs ' + (s5op ? '&gt;=' : '&gt;') + ' record:', s5op === 1]);
+  L.push(['            record = communs']);
+  L.push(['            voisin = u']);
+  L.push([K('for') + ' c ' + K('in') + ' range(6):']);
+  L.push(['    ' + K('if') + ' aime[voisin][c] == 1 ' + K('and') + ' aime[moi][c] == 0:']);
+  L.push(['        ' + K('print') + '(contenus[c])']);
+  return L;
+}
+function drawS5(){
+  var t = TX[LG()];
+  pickbtns('s5who', [0, 1, 2, 3, 4].map(t.who), s5me, function(i){ s5me = i; s5ran = false; drawS5(); });
+  pickbtns('s5op', t.op, s5op, function(i){ s5op = i; s5ran = false; drawS5(); });
+  document.getElementById('s5code').innerHTML = s5lines(t).map(function(l, i){
+    return '<div class="cl' + (l[1] ? ' mod' : '') + (l[2] ? ' hl' : '') + '"><i>' + (i + 1) + '</i><span>' + l[0] + '</span></div>';
+  }).join('');
+  document.getElementById('s5run').textContent = t.run;
+  var out = document.getElementById('s5out'), verd = document.getElementById('s5verd');
+  if(!s5ran){ out.innerHTML = '<span class="ph">' + t.ph + '</span>'; verd.innerHTML = t.v5pre; return; }
+  var r = reco(G0, s5me, s5op), o = reco(G0, s5me, 1 - s5op);
+  out.textContent = r.rec.length ? r.rec.map(function(c){ return t.cont[c]; }).join('\n') : '';
+  verd.innerHTML = t.v5({ v:r.nb, nb:NOMS[r.nb], k:r.k, op:s5op, me:NOMS[s5me], changed:r.rec.join() !== o.rec.join() });
+}
+document.getElementById('s5run').onclick = function(){ s5ran = true; drawS5(); };
+
+/* =========================================================
+   SCÈNE 7 — quatre places, trois règles
+   Chaque candidat : thème (indice) et minutes attendues.
+   cap = nombre maximal de contenus par thème.
+   ========================================================= */
+var CAND = [[0, 9], [0, 12], [0, 8], [0, 11], [1, 6], [2, 7], [3, 4], [4, 5]], CAP = [9, 2, 1], s7k = 0;
+function pick4(cap){
+  var order = CAND.map(function(c, i){ return i; }).sort(function(a, b){ return CAND[b][1] - CAND[a][1]; });
+  var per = {}, sel = [];
+  order.forEach(function(i){
+    var th = CAND[i][0];
+    if(sel.length < 4 && (per[th] || 0) < cap){ sel.push(i); per[th] = (per[th] || 0) + 1; }
+  });
+  return { sel:sel, rest:order.filter(function(i){ return sel.indexOf(i) < 0; }) };
+}
+function drawS7(){
+  var t = TX[LG()], r = pick4(CAP[s7k]);
+  pickbtns('s7btns', t.rbtn, s7k, function(i){ s7k = i; drawS7(); });
+  var mins = 0, th = {};
+  r.sel.forEach(function(i){ mins += CAND[i][1]; th[CAND[i][0]] = 1; });
+  function row(i, k){
+    return '<div class="cand ' + (k ? 'sel' : 'out') + '"><div class="rk">' + (k || '') + '</div><div class="tx">' + t.cand[i][0] +
+      '</div><div class="th">' + t.cand[i][1] + '</div><div class="mn">' + CAND[i][1] + t.min + '</div></div>';
+  }
+  document.getElementById('s7list').innerHTML =
+    '<div class="candsep"><span>' + t.shown + '</span><b>' + t.sum(mins, Object.keys(th).length) + '</b></div>' +
+    r.sel.map(function(i, k){ return row(i, k + 1); }).join('') +
+    '<div class="candsep"><span>' + t.hidden + '</span></div>' +
+    r.rest.map(function(i){ return row(i, 0); }).join('');
+  document.getElementById('s7verd').innerHTML = t.v7[s7k];
+}
+
+/* =========================================================
+   REDESSIN GLOBAL
+   ========================================================= */
+function redrawAll(){ drawS2(); drawS3(); drawS4(); drawS5(); drawS7(); }
+window.redrawAll = redrawAll;
+</script>
+
+<script>
+/* ================= i18n — le FR est dans la page, l'EN ici ================= */
+const MSG = {
+  fr:{ title:`Une règle pour recommander`, hint:`↔ flèches · espace · clic` },
+  en:{ title:`A rule for recommending`, hint:`↔ arrows · space · click` }
+};
+const I18N = { en: {
+  'hud.menu':`Course map`, 'hud.prev':`◀ Back`, 'hud.next':`Next ▶`,
+
+  /* --- 0 · ouverture --- */
+  's0.back':`◂ Previous lesson · One instruction after another`,
+  's0.tag':`Question 2 · Lesson 6`,
+  's0.big':`Tell me<br>who is<br><em>like</em> you.`,
+  's0.line':`Recommending a video takes neither taste nor intuition. All it needs is a table, <strong style="color:#fff">a written rule</strong> — and a great many operations. Today you apply the rule by hand. Then you change it, and watch whose screen changes.`,
+  's0.kick':`Number of operations · taste table · rule · similar users · similar items`,
+
+  /* --- 1 · compter les opérations --- */
+  's1.eye':`First, a question of quantity`,
+  's1.t':`Twice as much data:<br>how much more work?`,
+  's1.lead':`In lesson 5, one more mark cost two more steps. It is not always that gentle: it all depends on <b>the algorithm</b>. Two examples, on a class of <b>n</b> pupils.`,
+  's1.c1':`
+          <h3>Finding the best mark</h3>
+          <div class="sub">go through the list once</div>
+          <p>Keep the first mark, then compare each following mark with the one you kept. <b>One comparison per pupil.</b></p>
+          <p class="ex">30 pupils → 29 comparisons · 60 pupils → 59</p>
+          <p>Twice as much data: <b>twice</b> as many operations.</p>
+        `,
+  's1.c2':`
+          <h3>Finding the two pupils with the closest tastes</h3>
+          <div class="sub">compare everyone with everyone</div>
+          <p>You have to examine <b>every pair</b> of pupils, without missing one.</p>
+          <p class="ex">30 pupils → 435 pairs · 60 pupils → 1,770</p>
+          <p>Twice as much data: <b>four times</b> as many operations.</p>
+        `,
+  's1.note':`We do not time it, we <b>count</b>: the number of operations does not depend on the machine, only on the algorithm and on the amount of data. No formula to remember — a single question: <b>if the data doubles, what happens to the work?</b>`,
+
+  /* --- 2 · de la classe à la planète --- */
+  's2.eye':`Hands on · make the data grow`,
+  's2.t':`From the classroom<br>to the planet`,
+  's2.lead':`The same two algorithms, on a machine that executes about <b>a billion simple operations a second</b> — the order of magnitude of an ordinary computer. Make <b>n</b> grow.`,
+  's2.scale':`Bars on a logarithmic scale, as in lesson 3 · they flatten the gaps: read the numbers`,
+
+  /* --- 3 · le tableau et la règle --- */
+  's3.eye':`The material, and the rule`,
+  's3.t':`A taste table,<br>three instructions`,
+  's3.lead':`Five fictional users, six items. A heart means &ldquo;liked&rdquo;. It is a <b>table</b>, as in lesson 4: one row per user, one column per item — and no information at all about what the items are about.`,
+  's3.l1':`The taste table`,
+  's3.l2':`The rule, to recommend to a user U`,
+  's3.r1':`<b>Count.</b> For every other user, count the items liked <b>in common</b> with U.`,
+  's3.r2':`<b>Keep.</b> Keep the user who has the most. In case of a tie, keep the <b>first</b> one found.`,
+  's3.r3':`<b>Suggest.</b> Recommend to U the items that user liked and that U has not liked yet.`,
+  's3.note':`This is the first principle of recommendation: <b>suggest what the users most like you have liked</b>. Look at the second instruction: &ldquo;in case of a tie, the first&rdquo;. Nobody thinks of it, and yet it has to be written — otherwise the machine does not know what to do.`,
+
+  /* --- 4 · appliquer la règle --- */
+  's4.eye':`Hands on · apply the rule, then change the data`,
+  's4.t':`By hand, cell by cell`,
+  's4.lead':`Choose a user and <b>predict</b> what the rule suggests to them before looking. Then click a cell of the table to add or remove a heart: a single cell can change somebody else's screen.`,
+  's4.l1':`Recommend to…`,
+  's4.l2':`In case of a tie, keep…`,
+
+  /* --- 5 · la règle en Python --- */
+  's5.eye':`Hands on · the same rule, written for a machine`,
+  's5.t':`The rule, in Python`,
+  's5.lead':`Nothing new since lesson 5: variables, two loops, tests. <b>aime[u][c]</b> is 1 if user number <b>u</b> liked item number <b>c</b>. Change one line, <b>predict the output</b>, then run it.`,
+  's5.l1':`Line 7 · who are we recommending to?`,
+  's5.l2':`Line 16 · the test that breaks ties`,
+  's5.l3':`Output`,
+
+  /* --- 6 · le second principe --- */
+  's6.eye':`The second principle`,
+  's6.t':`Close to what<br>you have already seen`,
+  's6.lead':`The first rule never looks at the items themselves. The second does the opposite: it ignores the other users and compares the <b>items with one another</b>, using their descriptors.`,
+  's6.c1':`
+          <h3>Similar users</h3>
+          <div class="sub">principle 1 · what people like you have liked</div>
+          <p><b>Its strength</b>: no need to know what an item is about.</p>
+          <p><b>Its limit</b>: an item nobody has liked yet cannot be suggested, and a newcomer has no neighbour at all.</p>
+        `,
+  's6.c2':`
+          <h3>Similar items</h3>
+          <div class="sub">principle 2 · what resembles what you have viewed</div>
+          <p>Every item carries descriptors: topic, format, length, language. The one sharing the most with what you viewed is suggested.</p>
+          <p><b>Its strength</b>: works from the very first click. <b>Its limit</b>: mostly suggests <b>more of the same</b>.</p>
+        `,
+  's6.c3':`
+          <h3>What neither knows</h3>
+          <div class="sub">and what they decide all the same</div>
+          <p>Neither knows whether an item is <b>good</b>, <b>true</b> or <b>useful</b>: they count cells.</p>
+          <p>And both settle <b>visibility</b>: an item that is never suggested is almost never seen.</p>
+        `,
+  's6.note':`This year's curriculum stops at these two principles, as written rules. Real apps combine them — and above all, they <b>no longer write them by hand</b> (lesson 7).`,
+
+  /* --- 7 · diversité ou temps passé --- */
+  's7.eye':`Hands on · a single line of the rule changes`,
+  's7.t':`Time spent<br>or diversity?`,
+  's7.lead':`Eight candidate items for Lina, who mostly watches cat videos. For each we know the topic and the <b>average time</b> spent on it by users like her. There are <b>four places</b> on screen. Who gets them?`,
+
+  /* --- 8 · changement d'échelle --- */
+  's8.eye':`A change of scale`,
+  's8.t':`Five users,<br>then a billion`,
+  's8.lead':`Your rule took 24 tests for five users and six items. Redo the sum with the numbers of a large platform.`,
+  's8.c1':`
+          <h3>The count</h3>
+          <div class="sub">users × items</div>
+          <p>For <b>one single</b> user, comparing their tastes with those of a billion others over a million items: in the order of a <b>million billion</b> tests. And it would have to be redone for everyone, at every launch.</p>
+        `,
+  's8.c2':`
+          <h3>The shortcuts</h3>
+          <div class="sub">what is actually done</div>
+          <p>Nobody compares with everyone: groups of similar users are <b>prepared in advance</b>, only <b>a few hundred candidates</b> are kept, and those are ranked. Every shortcut discards items before the rule is even applied.</p>
+        `,
+  's8.c3':`
+          <h3>The rule is no longer written</h3>
+          <div class="sub">the rest of the course</div>
+          <p>At that scale nobody writes &ldquo;if… then…&rdquo; any more. A <b>numerical objective</b> is set, and a computation tunes the rule from data. The machine still executes instructions — <b>what people chose is the objective</b>.</p>
+        `,
+  's8.note':`This is the step from question 2 to question 3: from <b>written rules</b> to <b>parameters adjusted from data</b>. Between the two, one thing does not change — somebody decides what is to be made large.`,
+
+  /* --- 9 · charnière --- */
+  's9.eye':`The question that opens the next lesson`,
+  's9.q':`Who chose<br>the <em>rule</em>?`,
+  's9.a':`Time spent or diversity: one line is enough to change Lina's screen. In the hands-on scene, you were the one choosing. In the app you will open tonight, the choice has already been made — by the organisation that runs it, and <b>for an objective of its own</b>. The next lesson looks at that ranking from the inside: which signals, which number, which loop.`,
+  's9.next':`Next lesson · Who chooses what I see?`,
+
+  /* --- 10 · activité --- */
+  's10.tag':`Activity for this lesson · by hand, then on a computer · 40 minutes`,
+  's10.t':`Your rule,<br>their <em>screens</em>`,
+  's10.sub':`In groups of four. You are handed a fictional taste table — seven users, eight items. Nobody writes their own tastes in it: we are studying the rule, not the class.`,
+  's10.l1':`<b>Apply.</b> For two users of the table, apply the rule of items liked in common. Record every count, the neighbour kept, the item suggested.`,
+  's10.l2':`<b>Predict.</b> Change a single cell, chosen so that the recommendation of somebody <b>else</b> changes. Justify before checking.`,
+  's10.l3':`<b>Change the rule.</b> In case of a tie, keep the last instead of the first. Whose screen changes?`,
+  's10.l4':`<b>On a computer.</b> In the program provided, change <b>moi</b>, then replace <b>&gt;</b> with <b>&gt;=</b>. Compare with your results by hand.`,
+  's10.l5':`<b>Two objectives.</b> Write in one sentence a rule that favours time spent, and one that favours diversity. Apply both to the same candidates: which items lose their place?`,
+  's10.l6':`<b>Count and hand in.</b> How many tests for your table? For 1,000 users and 500 items? Hand in the counts, the predictions and the modified program.`,
+
+  /* --- 11 · récap --- */
+  'rc.eye':`Lesson 6 · to remember`,
+  'rc.t':`A rule <span>for recommending</span>`,
+  'rc.i1':`The <span class="hl">number of operations</span> of an algorithm depends on the amount of data: going through a list once and comparing everyone with everyone are not the same work.`,
+  'rc.i2':`When the data doubles, the first doubles, the second <b>quadruples</b>. At the scale of a platform, some algorithms become impractical.`,
+  'rc.i3':`A <span class="hl">recommendation algorithm</span> determines the items suggested to a user from that user's activity.`,
+  'rc.i4':`<b>First principle</b>: suggest what was liked by the users with the most liked items <span class="hl">in common</span> with you.`,
+  'rc.i5':`<b>Second principle</b>: suggest items <span class="hl">close</span> to those already viewed.`,
+  'rc.i6':`Neither rule knows whether an item is good, true or useful: they count cells.`,
+  'rc.i7':`Changing one line of the rule — an equality, a limit per topic — changes what somebody sees: the rule decides the <span class="hl">visibility</span> of items.`,
+  'rc.i8':`Time spent or diversity: that choice is not technical. It is made by the organisation that runs the app.`,
+  'rc.v1':`<b>Number of operations</b>The work, counted rather than timed.`,
+  'rc.v2':`<b>Taste table</b>One row per user, one column per item.`,
+  'rc.v3':`<b>Recommendation rule</b>Instructions that choose what to suggest.`,
+  'rc.v4':`<b>Similar users</b>Those who liked the same items.`,
+  'rc.v5':`<b>Similar items</b>Those that share descriptors.`,
+  'rc.v6':`<b>Visibility</b>What is suggested gets seen; the rest, almost never.`,
+  'rc.key':`Next step: <b>the ranking of a real feed — its signals, its objective, its loop.</b>`
+} };
+
+const frCache = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ frCache[el.dataset.i18n] = el.innerHTML; });
+function applyLang(lang){
+  curLang = (lang === 'en') ? 'en' : 'fr';
+  document.documentElement.setAttribute('lang', curLang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    el.innerHTML = (curLang !== 'fr' && I18N[curLang][k] != null) ? I18N[curLang][k] : frCache[k];
+  });
+  document.querySelectorAll('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang === curLang));
+  document.title = MSG[curLang].title;
+  const h = document.getElementById('hint');
+  if(h) h.textContent = MSG[curLang].hint;
+  try{ localStorage.setItem('snt-ia-lang', curLang); }catch(e){}
+  if(window.redrawAll) window.redrawAll();
+}
+document.querySelectorAll('#langsw button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+let savedLang = 'fr';
+try{ savedLang = localStorage.getItem('snt-ia-lang') || 'fr'; }catch(e){}
+applyLang(savedLang === 'en' ? 'en' : 'fr');
+</script>
+</body>
+</html>

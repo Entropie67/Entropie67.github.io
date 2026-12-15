@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr" data-ordre="programme" data-seance="8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui paie, et pour quoi ?</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+    overflow:hidden;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,.05) 0, transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;opacity:.7}
+  .stage{position:relative;flex:1 1 auto;min-height:0;width:100%;z-index:1;overflow:hidden}
+
+  .pane{position:absolute;inset:0;z-index:10;opacity:0;pointer-events:none;
+    transition:opacity .5s ease;display:flex;flex-direction:column;overflow-y:auto}
+  .pane.on{opacity:1;pointer-events:auto}
+  .pane.dark{background:var(--ink);color:var(--paper)}
+  .pane.light{background:var(--paper);color:var(--ink)}
+  .pad{padding:clamp(1rem,3vh,2rem) clamp(1.2rem,4.5vw,3.6rem)}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
+  .pane.light .eyebrow{color:var(--signal-dk)}
+  .stitle{font-family:var(--display);line-height:1;
+    font-size:clamp(1.45rem,4.2vw,2.9rem)}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
+  .pane.light .lead b{color:var(--ink)}
+  .pane.dark .lead b{color:#fff}
+  .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+  /* ouverture */
+  .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
+    font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
+    border-bottom:1px solid rgba(143,156,184,.35)}
+  .intro .back:hover{color:var(--paper)}
+  .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
+  .intro .big{font-family:var(--display);line-height:.88;
+    font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
+    opacity:0;animation:rise .7s ease .35s forwards}
+  .intro .big em{font-style:normal;color:var(--signal);
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
+  .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
+  .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
+    margin-bottom:1rem;opacity:0;animation:rise .7s ease .1s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  /* cartes */
+  .cards{display:grid;gap:clamp(.8rem,2.2vw,1.6rem);margin:clamp(.9rem,2.6vh,1.5rem) 0}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c2{grid-template-columns:1fr 1fr}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);
+    padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
+  .card.warn{border-top-color:var(--alarm)}
+  .card.good{border-top-color:var(--green)}
+  .card h3{font-family:var(--display);line-height:1.05;
+    font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
+  .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
+  .card p b{color:var(--ink)}
+  .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
+  .card.warn .ex{color:var(--alarm)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
+  .pane.dark .card.warn{border-top-color:var(--alarm)}
+  .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
+  .pane.dark .card.good{border-top-color:var(--green)}
+  .pane.dark .card p{color:#adb8ce}
+  .pane.dark .card p b{color:#fff}
+  .pane.dark .card .ex{color:#7fa0ff}
+  .pane.dark .card .sub{color:#8c98b1}
+
+  /* chaîne */
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
+    margin:clamp(1rem,3vh,1.8rem) 0}
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
+    padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
+  .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
+  .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
+  .cbox.hot{border-color:var(--alarm)}
+  .cbox.hot .v{color:#ff8a72}
+  .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
+  .chain-note b{color:#fff}
+  .pane.light .chain-note{color:#252e41}
+  .pane.light .chain-note b{color:var(--signal-dk)}
+
+  /* tableau */
+  .tbl{border-collapse:collapse;font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.82rem);
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);width:100%}
+  .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
+    border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
+    letter-spacing:.06em;text-transform:uppercase}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
+  .tbl td b{color:var(--ink)}
+  .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
+    white-space:pre;overflow-x:auto}
+  .codebox .k{color:var(--signal-dk);font-weight:bold}
+  .codebox .r{color:var(--alarm);font-weight:bold}
+
+  /* chips */
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
+  .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
+    margin:clamp(.8rem,2.4vh,1.4rem) 0}
+  .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
+  .eq{color:var(--alarm);font-size:1.5rem;font-family:var(--display)}
+
+  /* charnière */
+  .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
+  .hinge .a b{color:#fff}
+  .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#7db0ff}
+
+  /* activité */
+  .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
+  .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:1rem}
+  .act h2{font-family:var(--display);line-height:.98;
+    font-size:clamp(1.5rem,4.8vw,3.3rem)}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
+  .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+    width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
+    font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
+  .act .steps li b{color:var(--paper)}
+
+  /* récap */
+  .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--signal-dk);margin-bottom:.45rem}
+  .rc-title{font-family:var(--display);line-height:1;
+    font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
+  .rc-title span{color:var(--signal)}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
+  .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
+  .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
+    width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
+  .rc-list li b{color:var(--ink)}
+  .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
+  .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
+    font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
+  .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
+    border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
+  .rc-key b{font-style:normal}
+
+  /* HUD */
+  .hud{position:relative;flex:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:center;
+    gap:1rem;padding:.65rem 1.1rem;background:var(--paper-2);border-top:2px solid var(--ink);
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25);transition:.3s;cursor:pointer}
+  .dot.active{background:var(--signal);transform:scale(1.3)}
+  .btn{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .9rem;transition:.2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .homelink{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);border:1px solid rgba(0,0,0,.22);padding:.42rem .7rem;transition:.18s}
+  .homelink:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .homelink b{font-weight:normal;font-size:1.05em;line-height:1}
+  .homelink.fixedleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);z-index:3}
+  @media (max-width:900px){.homelink span{display:none}}
+  .hint{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
+
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media (max-width:900px){
+    .hint{display:none}
+    .c3,.c2,.c4{grid-template-columns:1fr}
+    .homelink.fixedleft{position:static;transform:none}
+    .hud{gap:.6rem;padding:.55rem .6rem}
+    .btn{padding:.45rem .6rem}
+  }
+  .hudleft{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;gap:.55rem;z-index:3}
+  .langsw{display:flex;gap:.25rem}
+  .langsw button{cursor:pointer;border:1px solid transparent;background:transparent;color:var(--muted);
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;padding:.28rem .42rem;border-radius:4px;transition:.15s}
+  .langsw button:hover{color:var(--ink)}
+  .langsw button.on{background:var(--ink);color:var(--paper)}
+
+  /* ---------- boutons de choix (communs aux manipulations) ---------- */
+  .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
+  .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
+  .qb:hover{border-color:var(--signal)}
+  .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
+  .pane.light .qb:hover{border-color:var(--signal-dk)}
+  .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd b{color:#fff}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd b{color:var(--signal-dk)}
+
+  /* ---------- bouton d'action ---------- */
+  .bigbtn{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .95rem;transition:.18s}
+  .bigbtn:hover{background:var(--signal-dk)}
+  .bigbtn.off{background:transparent;color:var(--signal-dk)}
+  .pane.dark .bigbtn.off{color:#7fa0ff;border-color:#7fa0ff}
+  .btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 .45rem;align-items:center}
+  .plbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:.25rem}
+
+  /* ---------- deux colonnes ---------- */
+  .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+    gap:clamp(.8rem,2.6vw,2rem);align-items:start}
+  @media (max-width:900px){.twoc{grid-template-columns:1fr}}
+
+  /* ---------- s2 : abonnement ou publicité ---------- */
+  .stepr{display:flex;align-items:center;gap:.7rem;justify-content:center;margin:.2rem 0 .7rem;
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#9aa9c6;flex-wrap:wrap}
+  .stepr input[type=range]{width:clamp(180px,34vw,420px);accent-color:var(--signal)}
+  .stepr b{color:#ffd166;min-width:7.5em;text-align:left;font-size:.86rem;text-transform:none;letter-spacing:0}
+  .rev{display:grid;gap:.75rem;max-width:58em;margin:0 auto;width:100%}
+  .rvrow{display:grid;grid-template-columns:15em minmax(0,1fr) 8em;gap:.9rem;align-items:center}
+  .rvrow .rl{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.04rem);color:#eaf0fa;line-height:1.25}
+  .rvrow .rl i{display:block;font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;
+    text-transform:uppercase;color:#8c98b1;margin-top:.15rem}
+  .rvrow .rb{height:26px;background:rgba(214,226,248,.08);border:1px solid rgba(214,226,248,.2);border-radius:2px}
+  .rvrow .rb i{display:block;height:100%;background:#6c9eff;transition:width .25s}
+  .rvrow.ad .rb i{background:#ff6a4d}
+  .rvrow .rv{font-family:var(--mono);font-size:clamp(.84rem,1.5vw,1.02rem);color:#ffd166;text-align:right}
+  .rvrow .rv i{display:block;font-style:normal;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:#8c98b1}
+  #s2 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s2 .verd{max-width:58em;margin-left:auto;margin-right:auto;width:100%;min-height:3.9em;margin-top:.8rem}
+
+  /* ---------- s5 : l'écran de résiliation ---------- */
+  .mock{background:#fff;border:1px solid #b9c5d9;border-radius:10px;box-shadow:0 6px 18px rgba(11,27,59,.12);
+    padding:0 0 .7rem;overflow:hidden;display:grid;gap:.42rem;justify-items:center;text-align:center}
+  .mk-bar{justify-self:stretch;background:var(--paper-2);border-bottom:1px solid #cdd6e5;font-family:var(--mono);
+    font-size:.6rem;letter-spacing:.08em;color:var(--muted);padding:.34rem .7rem;text-align:left}
+  .mk-h{font-family:var(--display);font-size:clamp(.98rem,1.8vw,1.2rem);color:var(--ink);margin-top:.1rem}
+  .tp{cursor:pointer;font-family:var(--serif);border:2px solid transparent;background:transparent;border-radius:6px;
+    transition:.15s;position:relative;line-height:1.3}
+  .tp:hover{border-color:rgba(37,99,240,.45)}
+  .tp.found{border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(15,138,75,.18)}
+  .tp.found::after{content:attr(data-n);position:absolute;top:-.55rem;right:-.55rem;width:1.25rem;height:1.25rem;
+    border-radius:50%;background:var(--green);color:#fff;font-family:var(--mono);font-size:.68rem;
+    display:flex;align-items:center;justify-content:center}
+  .tp-urg{background:#fff4e0;color:#8a4b00;font-size:clamp(.74rem,1.3vw,.88rem);padding:.3rem .7rem;border-color:#f3d9a4}
+  .tp-urg b{font-family:var(--mono)}
+  .tp-big{background:var(--signal);color:#fff;font-weight:700;font-size:clamp(.92rem,1.7vw,1.12rem);padding:.55rem 1.8rem;
+    box-shadow:0 3px 0 var(--signal-dk)}
+  .tp-link{color:#9aa6bd;font-size:.68rem;text-decoration:underline;padding:.1rem .4rem}
+  .tp-chk{color:#5b6880;font-size:.72rem;padding:.14rem .5rem;display:inline-flex;align-items:center;gap:.4rem}
+  .tp-chk .bx{width:.95rem;height:.95rem;border:1px solid #8492ad;border-radius:2px;background:var(--signal);color:#fff;
+    font-size:.66rem;display:inline-flex;align-items:center;justify-content:center}
+  .tp-foot{color:#a3aec2;font-size:.6rem;padding:.12rem .5rem;max-width:26em}
+  .finds{display:grid;gap:.26rem}
+  .find{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.55rem;align-items:start;border:1px solid #dbe2ee;
+    background:#fff;border-radius:3px;padding:.28rem .55rem;font-size:clamp(.76rem,1.32vw,.92rem);line-height:1.34;color:#2d3a53}
+  .find .fn{font-family:var(--mono);font-size:.72rem;color:#fff;background:#c7d1e0;border-radius:50%;width:1.3rem;height:1.3rem;
+    display:flex;align-items:center;justify-content:center;margin-top:.08rem}
+  .find.ok{border-color:var(--green)}
+  .find.ok .fn{background:var(--green)}
+  .find b{color:var(--ink);display:block}
+  .find.no{color:#a3aec2}
+  #s5 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.42}
+  #s5 .verd{font-size:clamp(.8rem,1.4vw,.95rem);line-height:1.38;min-height:4.2em}
+
+  /* ---------- s6 : la page de résultats ---------- */
+  .serp{display:grid;gap:.18rem;max-width:50em;margin:0 auto;width:100%}
+  .sr{display:grid;grid-template-columns:1.5rem minmax(0,1fr) 7.2rem;gap:.6rem;align-items:center;background:#fff;
+    border:1px solid #dbe2ee;border-radius:3px;padding:.2rem .6rem;transition:.2s}
+  .sr .rk{font-family:var(--display);font-size:.9rem;color:#9aa6bd;text-align:center}
+  .sr .ti{font-family:var(--serif);font-size:clamp(.8rem,1.4vw,.97rem);color:#1740b0;line-height:1.25}
+  .sr .ti i{display:block;font-style:normal;font-family:var(--mono);font-size:.6rem;color:#0f8a4b;letter-spacing:.02em}
+  .sr .tg{font-family:var(--serif);font-size:.62rem;color:#a3aec2;text-align:right}
+  .serp.show .sr.paid{border-color:var(--alarm);background:rgba(192,40,26,.07);box-shadow:inset 4px 0 0 var(--alarm)}
+  .serp.show .sr.paid .tg{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--alarm);
+    letter-spacing:.06em;text-transform:uppercase}
+  .fold{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#8492ad;
+    border-top:2px dashed #b9c5d9;margin-top:.14rem;padding-top:.12rem;text-align:center}
+  #s6 .lead{font-size:clamp(.82rem,1.46vw,.98rem);line-height:1.4}
+  #s6 .verd{max-width:50em;margin-left:auto;margin-right:auto;width:100%;min-height:4em;
+    font-size:clamp(.8rem,1.4vw,.95rem);line-height:1.38}
+  #s6 .qbtns{margin:.1rem 0 .45rem}
+
+  /* ---------- resserrements de projection ---------- */
+  #s11 .rc-list{gap:.3rem}
+  #s11 .rc-list li{font-size:clamp(.78rem,1.4vw,.94rem);line-height:1.34}
+  #s11 .rc-voc{gap:.35rem}
+  #s11 .rc-term{font-size:.74rem;padding:.4rem .55rem}
+
+</style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============ 0 · OUVERTURE ============ -->
+  <div class="pane dark intro on" id="s0">
+    <a class="back" href="fil.html" data-i18n="s0.back">◂ Séance précédente · Qui choisit ce que je vois&nbsp;?</a>
+    <div class="tag" data-i18n="s0.tag">Question 2 · Séance 8</div>
+    <h1 class="big" data-i18n="s0.big">Gratuit.<br>Alors qui<br><em>paie</em>&nbsp;?</h1>
+    <p class="line" data-i18n="s0.line">Une application qui diffuse des milliards de vidéos emploie des milliers de personnes et fait tourner des centres de données entiers. Si vous ne payez rien, <strong style="color:#fff">quelqu'un d'autre paie</strong> — et ce qu'il achète explique le nombre que la séance 7 cherchait à faire grandir.</p>
+    <div class="kick" data-i18n="s0.kick">Modèle économique · économie de l'attention · conception persuasive · interface trompeuse · résultat sponsorisé</div>
+  </div>
+
+  <!-- ============ 1 · TROIS SOURCES DE REVENUS ============ -->
+  <div class="pane light pad" id="s1">
+    <div class="eyebrow" data-i18n="s1.eye">D'où vient l'argent</div>
+    <h2 class="stitle" data-i18n="s1.t">Trois sources<br>de revenus</h2>
+    <p class="lead" data-i18n="s1.lead">Le <b>modèle économique</b> d'une application, c'est la manière dont l'organisation qui l'exploite en tire des revenus. Il y en a essentiellement trois — souvent mélangés.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s1.c1">
+          <h3>L'abonnement</h3>
+          <div class="sub">vous payez</div>
+          <p>Une somme fixe, chaque mois. L'intérêt de l'entreprise&nbsp;: que vous <b>restiez abonné</b>. Que vous passiez une heure ou dix dans l'application ne change pas ce qu'elle encaisse.</p>
+          <p class="ex">ce qu'elle surveille&nbsp;: les résiliations</p>
+        </div>
+        <div class="card" data-i18n="s1.c2">
+          <h3>La publicité</h3>
+          <div class="sub">des annonceurs paient</div>
+          <p>L'application vend des <b>emplacements</b> devant vos yeux. Plus vous restez, plus elle en affiche. Ses clients sont les annonceurs&nbsp;; vous êtes l'audience.</p>
+          <p class="ex">ce qu'elle surveille&nbsp;: le temps passé</p>
+        </div>
+        <div class="card warn" data-i18n="s1.c3">
+          <h3>L'exploitation des données</h3>
+          <div class="sub">ce que vos traces permettent</div>
+          <p>Vos activités servent à <b>cibler</b> les publicités — une annonce ciblée se vend plus cher — ou sont valorisées auprès d'autres entreprises.</p>
+          <p class="ex">ce qu'elle surveille&nbsp;: ce qu'elle sait de vous</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s1.note">Un modèle économique ne dit pas si une application est bonne ou mauvaise. Il dit <b>ce qu'elle a intérêt à faire grandir</b>. Beaucoup combinent les trois&nbsp;: une version gratuite avec publicité, une version payante sans.</p>
+    </div>
+  </div>
+
+  <!-- ============ 2 · CE QUE VAUT UNE HEURE ============ -->
+  <div class="pane dark pad" id="s2">
+    <div class="eyebrow" data-i18n="s2.eye">Manipulation · un calcul sur des chiffres inventés</div>
+    <h2 class="stitle" data-i18n="s2.t">Ce que vaut<br>une heure de vous</h2>
+    <p class="lead" data-i18n="s2.lead">Deux applications fictives. L'une vit d'un abonnement à 8&nbsp;€ par mois. L'autre est gratuite&nbsp;: une publicité toutes les trois minutes, payée un centime par l'annonceur. Les chiffres sont <b>inventés</b>&nbsp;; ce qui compte, c'est la forme du résultat. Déplacez le curseur.</p>
+
+    <div class="mid">
+      <div class="stepr">
+        <span data-i18n="s2.time">Temps passé par jour</span>
+        <input type="range" id="s2r" min="0" max="240" step="10" value="30" class="nostep">
+        <b id="s2v"></b>
+      </div>
+      <div class="rev" id="s2rev"></div>
+      <p class="verd" id="s2verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 3 · L'ÉCONOMIE DE L'ATTENTION ============ -->
+  <div class="pane light pad" id="s3">
+    <div class="eyebrow" data-i18n="s3.eye">Le nom de ce marché</div>
+    <h2 class="stitle" data-i18n="s3.t">L'économie<br>de l'attention</h2>
+    <p class="lead" data-i18n="s3.lead">Votre journée a vingt-quatre heures, et des dizaines d'applications se les disputent. Quand le revenu dépend du temps passé, l'<b>attention</b> devient la ressource rare — celle qu'on capte, qu'on mesure et qu'on revend.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s3.c1">
+          <h3>Une ressource limitée</h3>
+          <div class="sub">on ne la fabrique pas</div>
+          <p>Les contenus existent en quantité illimitée&nbsp;; le temps pour les regarder, non. <b>Ce qui est rare, ce n'est plus l'information&nbsp;: c'est le temps de quelqu'un pour la regarder.</b></p>
+          <p class="ex">l'idée date de 1971&nbsp;: Herbert Simon, économiste</p>
+        </div>
+        <div class="card" data-i18n="s3.c2">
+          <h3>Ce qui se vend</h3>
+          <div class="sub">pas vous&nbsp;: l'accès à vous</div>
+          <p>L'annonceur n'achète ni votre personne ni, le plus souvent, vos données. Il achète <b>la possibilité d'apparaître devant vous</b>, au moment où vous regardez.</p>
+          <p class="ex">plus l'annonce est ciblée, plus la place est chère</p>
+        </div>
+        <div class="card warn" data-i18n="s3.c3">
+          <h3>La phrase qu'on répète</h3>
+          <div class="sub">«&nbsp;si c'est gratuit, c'est vous le produit&nbsp;»</div>
+          <p><b>En partie juste</b>&nbsp;: ce qui est vendu, c'est bien votre attention. <b>En partie trompeuse</b>&nbsp;: des services payants collectent aussi vos données, et des services gratuits vivent de dons ou d'argent public.</p>
+          <p class="ex">la bonne question&nbsp;: d'où vient l'argent&nbsp;?</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s3.note">Le lien avec la séance 7 est direct&nbsp;: le nombre à rendre grand — le temps passé, l'engagement — n'est pas tombé du ciel. <b>C'est le modèle économique, traduit en objectif pour la machine.</b></p>
+    </div>
+  </div>
+
+  <!-- ============ 4 · LA CONCEPTION PERSUASIVE ============ -->
+  <div class="pane dark pad" id="s4">
+    <div class="eyebrow" data-i18n="s4.eye">Quand l'interface travaille pour l'objectif</div>
+    <h2 class="stitle" data-i18n="s4.t">La conception<br>persuasive</h2>
+    <p class="lead" data-i18n="s4.lead">La règle de recommandation choisit <b>quoi</b> montrer. L'interface, elle, décide <b>à quel moment vous pourriez vous arrêter</b> — et s'arrange pour que ce moment n'arrive pas. Trois choix de conception, présents presque partout.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s4.c1">
+          <h3>La lecture automatique</h3>
+          <div class="sub">la vidéo suivante démarre seule</div>
+          <p>Avant, continuer demandait un geste. Maintenant, c'est <b>arrêter</b> qui en demande un. Le choix par défaut a changé de camp.</p>
+          <p class="ex">réglage&nbsp;: désactivable, souvent dans les paramètres de lecture</p>
+        </div>
+        <div class="card" data-i18n="s4.c2">
+          <h3>Le défilement continu</h3>
+          <div class="sub">une page sans bas de page</div>
+          <p>Plus de «&nbsp;page suivante&nbsp;», plus de fin. Les <b>points d'arrêt naturels</b> — ceux où l'on se demande si l'on continue — ont été retirés.</p>
+          <p class="ex">réglage&nbsp;: rarement proposé</p>
+        </div>
+        <div class="card" data-i18n="s4.c3">
+          <h3>Les notifications</h3>
+          <div class="sub">l'application vous rappelle</div>
+          <p>Toutes ne vous informent pas&nbsp;: beaucoup servent à vous faire <b>rouvrir</b> l'application. «&nbsp;Vous avez manqué…&nbsp;», «&nbsp;Untel vient de publier…&nbsp;»</p>
+          <p class="ex">réglage&nbsp;: dans les paramètres du téléphone, application par application</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s4.note">Aucun de ces choix n'est un accident. Les grandes applications <b>comparent deux versions</b> de leur interface sur deux groupes d'utilisateurs, et gardent celle qui fait monter le nombre. Concevoir pour prolonger l'usage&nbsp;: c'est la <b>conception persuasive</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ 5 · L'INTERFACE TROMPEUSE ============ -->
+  <div class="pane light pad" id="s5">
+    <div class="eyebrow" data-i18n="s5.eye">Manipulation · trouvez les cinq pièges</div>
+    <h2 class="stitle" data-i18n="s5.t">Quand l'interface oriente</h2>
+    <p class="lead" data-i18n="s5.lead">L'écran d'une application fictive, au moment où vous voulez résilier. Rien n'y est faux — mais tout est disposé pour orienter votre choix. <b>Cliquez sur ce qui vous paraît conçu pour vous influencer.</b></p>
+
+    <div class="mid">
+      <div class="twoc">
+        <div class="mock nostep">
+          <div class="mk-bar" data-i18n="s5.bar">Mon compte › Résilier mon abonnement</div>
+          <div class="mk-h" data-i18n="s5.mh">Vous nous quittez déjà&nbsp;?</div>
+          <button class="tp tp-urg" data-k="0" data-i18n="s5.m0">⏱ Offre réservée&nbsp;: −50&nbsp;% si vous restez. Expire dans <b>04:59</b></button>
+          <button class="tp tp-big" data-k="1" data-i18n="s5.m1">Garder mon abonnement</button>
+          <button class="tp tp-link" data-k="2" data-i18n="s5.m2">Non merci, je renonce à tous mes avantages</button>
+          <button class="tp tp-chk" data-k="3" data-i18n="s5.m3"><span class="bx">✓</span> Recevoir les offres de nos partenaires</button>
+          <button class="tp tp-foot" data-k="4" data-i18n="s5.m4">Pour finaliser la résiliation, appelez le service client (du lundi au vendredi, de 9&nbsp;h à 17&nbsp;h).</button>
+        </div>
+        <div>
+          <div class="btnrow nostep"><span class="plbl" style="margin:0 .6rem 0 0" id="s5count"></span><button class="bigbtn off" id="s5all"></button><button class="bigbtn off" id="s5reset"></button></div>
+          <div class="finds" id="s5list"></div>
+        </div>
+      </div>
+      <p class="verd" id="s5verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 6 · LE MOTEUR DE RECHERCHE ============ -->
+  <div class="pane light pad" id="s6">
+    <div class="eyebrow" data-i18n="s6.eye">Manipulation · qui a payé sa place&nbsp;?</div>
+    <h2 class="stitle" data-i18n="s6.t">Sept liens, pas sept égaux</h2>
+    <p class="lead" data-i18n="s6.lead">Un <b>moteur de recherche</b> classe des milliards de pages pour n'en montrer qu'une poignée. Ses critères&nbsp;: les mots de la requête, la popularité de la page, sa fraîcheur, votre langue, votre lieu. Et un critère d'une autre nature&nbsp;: <b>certains ont payé</b>. Recherche fictive&nbsp;: «&nbsp;chaussures de course&nbsp;».</p>
+
+    <div class="mid">
+      <div class="qbtns nostep" id="s6btns" style="justify-content:center"></div>
+      <div class="serp" id="s6list"></div>
+      <p class="verd" id="s6verd"></p>
+    </div>
+  </div>
+
+  <!-- ============ 7 · LA MODÉRATION ============ -->
+  <div class="pane dark pad" id="s7">
+    <div class="eyebrow" data-i18n="s7.eye">Un autre traitement, sur les mêmes contenus</div>
+    <h2 class="stitle" data-i18n="s7.t">Retirer, déclasser&nbsp;:<br>la modération</h2>
+    <p class="lead" data-i18n="s7.lead">Recommander, c'est rendre visible. Sur un réseau social, un second traitement fait l'inverse&nbsp;: la <b>modération</b> retire des publications ou les rend moins visibles, selon les <b>règles de la plateforme</b> ou selon la <b>loi</b>.</p>
+
+    <div class="mid">
+      <div class="cards c3">
+        <div class="card" data-i18n="s7.c1">
+          <h3>Retirer</h3>
+          <div class="sub">la publication disparaît</div>
+          <p>Contenus illégaux, ou contraires aux règles que la plateforme s'est données. La décision est en principe <b>notifiée</b> à l'auteur, avec son motif.</p>
+        </div>
+        <div class="card" data-i18n="s7.c2">
+          <h3>Déclasser</h3>
+          <div class="sub">elle reste, mais on ne la voit plus</div>
+          <p>La publication n'est pas supprimée&nbsp;: elle est moins recommandée. Pour l'auteur, c'est souvent <b>invisible</b> — l'audience chute sans explication apparente.</p>
+        </div>
+        <div class="card warn" data-i18n="s7.c3">
+          <h3>En partie automatisée</h3>
+          <div class="sub">des volumes hors de portée d'un humain</div>
+          <p>Des programmes font un premier tri, des personnes examinent une partie des cas. <b>Deux erreurs possibles</b>&nbsp;: retirer ce qui était acceptable, laisser ce qui ne l'était pas. Réduire l'une tend à augmenter l'autre.</p>
+          <p class="ex">la question 3 donnera un nom à ces deux erreurs</p>
+        </div>
+      </div>
+      <p class="chain-note" data-i18n="s7.note">En Europe, une plateforme doit <b>motiver</b> ses décisions de modération et offrir un moyen de les <b>contester</b>. Retenez surtout ceci&nbsp;: recommandation et modération sont deux réglages du même curseur — <b>la visibilité</b>.</p>
+    </div>
+  </div>
+
+  <!-- ============ 8 · TOUT RELIER ============ -->
+  <div class="pane dark pad" id="s8">
+    <div class="eyebrow" data-i18n="s8.eye">Tout relier</div>
+    <h2 class="stitle" data-i18n="s8.t">De l'argent<br>à votre écran</h2>
+    <p class="lead" data-i18n="s8.lead">Quatre maillons, et vous pouvez analyser n'importe quelle application. La chaîne se lit dans les deux sens&nbsp;: de la cause à l'effet, ou de ce que vous voyez à ce qui l'explique.</p>
+
+    <div class="mid">
+      <div class="chain">
+        <div class="cbox" data-i18n="s8.b1"><div class="n">qui paie</div><div class="t">le modèle économique</div><div class="v">abonnement, publicité, exploitation des données</div></div>
+        <div class="carrow">→</div>
+        <div class="cbox" data-i18n="s8.b2"><div class="n">ce qu'il faut faire grandir</div><div class="t">l'objectif</div><div class="v">temps passé, réabonnements, clics sur les annonces</div></div>
+        <div class="carrow">→</div>
+        <div class="cbox hot" data-i18n="s8.b3"><div class="n">comment on y arrive</div><div class="t">les règles et l'interface</div><div class="v">recommandation, lecture automatique, notifications</div></div>
+        <div class="carrow">→</div>
+        <div class="cbox" data-i18n="s8.b4"><div class="n">ce qui en résulte</div><div class="t">la visibilité</div><div class="v">certains contenus partout, d'autres nulle part</div></div>
+      </div>
+      <p class="chain-note" data-i18n="s8.note">À aucun maillon la machine ne décide. Elle exécute des instructions (séance 5), applique une règle (séance 6), fait grandir un nombre (séance 7). <b>L'objectif, lui, vient du premier maillon</b> — et le premier maillon est une décision d'entreprise.</p>
+    </div>
+  </div>
+
+  <!-- ============ 9 · CHARNIÈRE ============ -->
+  <div class="pane dark hinge" id="s9">
+    <div class="eyebrow" style="color:var(--signal)" data-i18n="s9.eye">La question qui ouvre la suite</div>
+    <div class="q" data-i18n="s9.q">Et si personne<br>n'écrivait plus<br>la <em>règle</em>&nbsp;?</div>
+    <p class="a" data-i18n="s9.a">Dans toute la question 2, des personnes écrivaient des instructions et une machine les exécutait. Mais aucune équipe ne peut rédiger à la main la règle qui distingue une photo de chat d'une photo de chien, ou un courriel honnête d'une arnaque. Pour ces traitements-là, on procède autrement&nbsp;: on fournit des <b>exemples</b>, et un calcul règle lui-même les paramètres. Cela s'appelle <b>entraîner</b> un système d'intelligence artificielle — et c'est de là que viennent ses biais.</p>
+    <div class="next" data-i18n="s9.next">Question 3 · Comment une IA apprend</div>
+  </div>
+
+  <!-- ============ 10 · ACTIVITÉ ============ -->
+  <div class="pane dark act" id="s10">
+    <div class="tag" data-i18n="s10.tag">Activité de la séance · enquête en binôme · 45 minutes</div>
+    <h2 data-i18n="s10.t">L'<em>enquête</em><br>sur une application</h2>
+    <p class="sub" data-i18n="s10.sub">Choisissez une application que vous utilisez vraiment. Vous allez la lire comme on lit un bilan&nbsp;: en cherchant d'où vient l'argent. Une fiche d'une page à rendre.</p>
+    <ol class="steps">
+      <li data-i18n="s10.l1"><b>Les revenus.</b> Abonnement, publicité, exploitation des données&nbsp;? Cherchez dans l'application et dans ses conditions d'utilisation. Citez la phrase qui le dit.</li>
+      <li data-i18n="s10.l2"><b>L'objectif.</b> D'après ce modèle économique, quel nombre l'application a-t-elle intérêt à faire grandir&nbsp;?</li>
+      <li data-i18n="s10.l3"><b>La conception persuasive.</b> Lecture automatique, défilement continu, notifications&nbsp;: lesquels sont présents&nbsp;? Lesquels peut-on désactiver, et en combien de gestes&nbsp;?</li>
+      <li data-i18n="s10.l4"><b>Les interfaces trompeuses.</b> Trouvez un écran où deux choix ne sont pas présentés à égalité. Faites-en une capture et nommez le procédé.</li>
+      <li data-i18n="s10.l5"><b>La sortie.</b> Sans aller jusqu'au bout, comptez les étapes pour supprimer son compte. Comparez au nombre d'étapes pour le créer.</li>
+      <li data-i18n="s10.l6"><b>Le lien.</b> En cinq lignes&nbsp;: reliez ce que vous avez observé au modèle économique. Qu'est-ce qui est le plus visible dans cette application, et qui y a intérêt&nbsp;?</li>
+    </ol>
+  </div>
+
+  <!-- ============ 11 · RÉCAP ============ -->
+  <div class="pane light pad" id="s11">
+    <div class="rc-eye" data-i18n="rc.eye">Séance 8 · à retenir</div>
+    <h2 class="rc-title" data-i18n="rc.t">Qui paie, <span>et pour quoi</span></h2>
+    <ol class="rc-list">
+      <li data-i18n="rc.i1">Le <span class="hl">modèle économique</span> d'une application décrit comment l'organisation qui l'exploite en tire des revenus&nbsp;: abonnement, publicité, exploitation des données.</li>
+      <li data-i18n="rc.i2">Il fixe ce que l'application a intérêt à faire grandir. Financée par la publicité, elle peut chercher à <b>prolonger le temps d'utilisation</b>.</li>
+      <li data-i18n="rc.i3">C'est l'<span class="hl">économie de l'attention</span>&nbsp;: le temps des utilisateurs est la ressource rare, captée puis vendue aux annonceurs.</li>
+      <li data-i18n="rc.i4">La <span class="hl">conception persuasive</span> prolonge l'usage par des choix d'interface&nbsp;: lecture automatique, défilement continu, notifications.</li>
+      <li data-i18n="rc.i5">Une <span class="hl">interface trompeuse</span> oriente vos choix&nbsp;: boutons inégaux, case précochée, fausse urgence, culpabilisation, départ compliqué.</li>
+      <li data-i18n="rc.i6">Un <span class="hl">moteur de recherche</span> classe ses résultats selon plusieurs critères, dont des critères commerciaux&nbsp;: les <span class="hl">résultats sponsorisés</span> ont payé leur place.</li>
+      <li data-i18n="rc.i7">La modération, en partie automatisée, retire ou déclasse des publications selon les règles de la plateforme ou la loi.</li>
+      <li data-i18n="rc.i8">Recommandation, interface, modération&nbsp;: tout cela règle la <b>visibilité</b> des contenus — au service d'un objectif fixé par des personnes.</li>
+    </ol>
+    <div class="rc-voc">
+      <div class="rc-term" data-i18n="rc.v1"><b>Modèle économique</b>D'où vient l'argent.</div>
+      <div class="rc-term" data-i18n="rc.v2"><b>Économie de l'attention</b>Le temps des gens, capté et revendu.</div>
+      <div class="rc-term" data-i18n="rc.v3"><b>Conception persuasive</b>Une interface faite pour prolonger l'usage.</div>
+      <div class="rc-term" data-i18n="rc.v4"><b>Interface trompeuse</b>Une interface qui oriente vos choix.</div>
+      <div class="rc-term" data-i18n="rc.v5"><b>Résultat sponsorisé</b>Une place payée, en tête des résultats.</div>
+      <div class="rc-term" data-i18n="rc.v6"><b>Modération</b>Retirer ou déclasser des publications.</div>
+    </div>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape, la question 3&nbsp;: <b>quand la règle n'est plus écrite par personne, mais réglée à partir de données.</b></p>
+  </div>
+
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hudleft">
+    <div class="langsw" id="langsw">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a class="homelink" href="../index.html" title="Retour au parcours IA"><b>☰</b> <span data-i18n="hud.menu">Parcours</span></a>
+  </div>
+  <button class="btn" id="prev" data-i18n="hud.prev">◀ Retour</button>
+  <div class="dots">
+    <div class="dot active" data-i="0"></div><div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div><div class="dot" data-i="3"></div>
+    <div class="dot" data-i="4"></div><div class="dot" data-i="5"></div>
+    <div class="dot" data-i="6"></div><div class="dot" data-i="7"></div>
+    <div class="dot" data-i="8"></div><div class="dot" data-i="9"></div>
+    <div class="dot" data-i="10"></div><div class="dot" data-i="11"></div>
+  </div>
+  <button class="btn" id="next" data-i18n="hud.next">Suite ▶</button>
+  <div class="hint" id="hint">↔ flèches · espace · clic</div>
+</div>
+
+<script>
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+var panes = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11']
+  .map(function(id){ return document.getElementById(id); });
+var dots = [].slice.call(document.querySelectorAll('.dot'));
+var scene = 0, MAX = 11;
+
+function render(){
+  panes.forEach(function(p,i){ p.classList.toggle('on', i===scene); });
+  dots.forEach(function(d,i){ d.classList.toggle('active', i===scene); });
+}
+function go(n){ scene = Math.max(0, Math.min(MAX, n)); render(); }
+
+document.getElementById('next').onclick = function(){ go(scene+1); };
+document.getElementById('prev').onclick = function(){ go(scene-1); };
+dots.forEach(function(d){ d.onclick = function(){ go(+d.dataset.i); }; });
+
+window.addEventListener('keydown', function(e){
+  if(e.target && e.target.matches && e.target.matches('input,select')) return;
+  if(e.target && e.target.closest && e.target.closest('#langsw') && (e.key===' '||e.key==='Enter')) return;
+  if(['ArrowRight',' ','Enter'].indexOf(e.key)>=0){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowDown'){ e.preventDefault(); go(scene+1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); go(scene-1); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); go(scene-1); }
+});
+document.querySelector('.stage').addEventListener('click', function(e){
+  if(e.target.closest('a,button,input,select,option,.nostep')) return;
+  go(scene+1);
+});
+
+var curLang = 'fr';
+function LG(){ return curLang === 'en' ? 'en' : 'fr'; }
+function pickbtns(host, labels, cur, cb){
+  var h = document.getElementById(host);
+  h.innerHTML = labels.map(function(l,i){
+    return '<button class="qb nostep' + (i===cur ? ' on' : '') + '" data-i="' + i + '">' + l + '</button>';
+  }).join('');
+  [].slice.call(h.querySelectorAll('button')).forEach(function(b){
+    b.onclick = function(){ cb(+b.dataset.i); };
+  });
+}
+
+var TX = {
+  fr:{
+    /* scène 2 */
+    rows:[['L’abonnement', '8 € par mois, quel que soit l’usage'], ['La publicité', 'une annonce toutes les 3 min, 1 centime']],
+    peryear:'par an', money:function(v){ return v + ' €'; },
+    hm:function(m){ var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : '') : r + ' min') + ' par jour'; },
+    v2:function(m, ad, hm){
+      if(m === 0) return 'Vous n’ouvrez jamais l’application&nbsp;: l’abonnement rapporte quand même <b>96&nbsp;€ par an</b>, la publicité rien. L’abonné qui oublie son abonnement reste un bon client&nbsp;; l’utilisateur gratuit qui ne vient pas ne vaut rien.';
+      if(ad < 96) return 'À ' + hm + ', l’application gratuite gagne <b>' + ad + '&nbsp;€ par an</b> avec vous — moins que l’abonnement. Elle a un moyen simple de combler l’écart&nbsp;: <b>vous garder plus longtemps</b>.';
+      return 'À ' + hm + ', l’utilisateur «&nbsp;gratuit&nbsp;» rapporte <b>' + ad + '&nbsp;€ par an</b>&nbsp;: plus que l’abonné. Chaque minute de plus vaut de l’argent d’un côté, rien de l’autre&nbsp;: <b>les deux entreprises n’ont pas intérêt à concevoir la même application</b>.';
+    },
+    /* scène 5 */
+    all:'Tout montrer', reset:'Recommencer',
+    cnt:function(k){ return k + ' sur 5'; },
+    finds:[
+      ['Fausse urgence', 'Un compte à rebours pour vous empêcher de réfléchir. L’offre sera encore là demain.'],
+      ['Boutons inégaux', 'Le choix qui arrange l’entreprise est gros et coloré. L’autre est un lien gris.'],
+      ['Culpabilisation', 'Pour refuser, il faut cliquer sur une phrase qui vous donne tort.'],
+      ['Case précochée', 'Le choix est fait à votre place&nbsp;: il faut agir pour refuser.'],
+      ['Parcours d’obstacles', 'S’abonner prenait un clic&nbsp;; partir demande un appel, aux heures de bureau.']
+    ],
+    unk:'à trouver',
+    v5:[
+      'Cinq éléments de cet écran orientent votre décision. Cliquez dessus pour les nommer.',
+      'Cherchez encore&nbsp;: regardez ce qui est gros et ce qui est petit, ce qui est déjà coché, ce qui presse, ce qui complique.',
+      'Cinq sur cinq. Aucun de ces éléments ne vous <b>empêche</b> de partir&nbsp;: chacun rend le départ un peu plus coûteux. C’est une <b>interface trompeuse</b>. En Europe, le règlement sur les services numériques interdit aux plateformes en ligne les interfaces qui trompent ou manipulent&nbsp;; et le RGPD exige qu’un consentement se retire aussi simplement qu’il se donne.'
+    ],
+    /* scène 6 */
+    sbtn:['Comme à l’écran', 'Résultats payés mis en évidence', 'Sans les résultats payés'],
+    res:[
+      ['Chaussures de course −40 % · Livraison offerte', 'boutique-eclair.example'],
+      ['Running : la collection 2027', 'grande-marque.example'],
+      ['Comparez 300 chaussures de course', 'comparo.example'],
+      ['Bien choisir ses chaussures de course : le guide', 'club-des-coureurs.example'],
+      ['Chaussure de course — encyclopédie en ligne', 'encyclopedie.example'],
+      ['Banc d’essai : 12 modèles sur 500 km', 'magazine-sport.example'],
+      ['Magasins de sport près de chez vous', 'annuaire-local.example']
+    ],
+    spons:'Sponsorisé', fold:'▲ ce qu’on voit sans faire défiler',
+    v6:[
+      'Regardez vite, comme on regarde d’habitude. L’étiquette «&nbsp;Sponsorisé&nbsp;» est bien là — en petit, en gris, à droite. Combien de résultats la portent&nbsp;?',
+      'Les trois premières places ont été <b>achetées</b>&nbsp;: le plus souvent, l’annonceur paie le moteur à chaque clic. Ce sont des <b>résultats sponsorisés</b>. Ils sont signalés, comme la loi l’exige — mais ils occupent presque tout ce qu’on voit sans faire défiler.',
+      'Le même classement, sans le critère commercial. Le premier résultat non payé était en <b>quatrième</b> position. Or la plupart des clics vont aux tout premiers liens&nbsp;: <b>la place, c’est la visibilité</b>.'
+    ]
+  },
+  en:{
+    rows:[['Subscription', '€8 a month, whatever the use'], ['Advertising', 'one ad every 3 min, 1 cent each']],
+    peryear:'a year', money:function(v){ return '€' + v; },
+    hm:function(m){ var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : '') : r + ' min') + ' a day'; },
+    v2:function(m, ad, hm){
+      if(m === 0) return 'You never open the app: the subscription still brings in <b>€96 a year</b>, advertising nothing. The subscriber who forgets their subscription is still a good customer; the free user who does not come is worth nothing.';
+      if(ad < 96) return 'At ' + hm + ', the free app earns <b>€' + ad + ' a year</b> from you — less than the subscription. It has a simple way of closing the gap: <b>keeping you longer</b>.';
+      return 'At ' + hm + ', the &ldquo;free&rdquo; user brings in <b>€' + ad + ' a year</b>: more than the subscriber. Every extra minute is worth money on one side, nothing on the other: <b>the two companies have no reason to design the same app</b>.';
+    },
+    all:'Show them all', reset:'Start again',
+    cnt:function(k){ return k + ' of 5'; },
+    finds:[
+      ['False urgency', 'A countdown to stop you thinking. The offer will still be there tomorrow.'],
+      ['Unequal buttons', 'The choice that suits the company is big and coloured. The other is a grey link.'],
+      ['Guilt-tripping', 'To refuse, you have to click a sentence that puts you in the wrong.'],
+      ['Pre-ticked box', 'The choice was made for you: you have to act in order to refuse.'],
+      ['Obstacle course', 'Subscribing took one click; leaving takes a phone call, in office hours.']
+    ],
+    unk:'to be found',
+    v5:[
+      'Five elements of this screen steer your decision. Click them to name them.',
+      'Keep looking: see what is big and what is small, what is already ticked, what hurries you, what complicates things.',
+      'Five out of five. None of these elements <b>prevents</b> you from leaving: each makes leaving a little more costly. That is a <b>deceptive interface</b>. In Europe, the Digital Services Act forbids online platforms from using interfaces that deceive or manipulate; and the GDPR requires that consent be as easy to withdraw as to give.'
+    ],
+    sbtn:['As on screen', 'Paid results highlighted', 'Without the paid results'],
+    res:[
+      ['Running shoes −40% · Free delivery', 'boutique-eclair.example'],
+      ['Running: the 2027 collection', 'grande-marque.example'],
+      ['Compare 300 running shoes', 'comparo.example'],
+      ['Choosing your running shoes: the guide', 'club-des-coureurs.example'],
+      ['Running shoe — online encyclopedia', 'encyclopedie.example'],
+      ['Road test: 12 models over 500 km', 'magazine-sport.example'],
+      ['Sports shops near you', 'annuaire-local.example']
+    ],
+    spons:'Sponsored', fold:'▲ what you see without scrolling',
+    v6:[
+      'Look quickly, the way one usually does. The &ldquo;Sponsored&rdquo; label is there — small, grey, on the right. How many results carry it?',
+      'The first three places were <b>bought</b>: most often the advertiser pays the search engine for every click. These are <b>sponsored results</b>. They are labelled, as the law requires — but they take up almost everything you see without scrolling.',
+      'The same ranking without the commercial criterion. The first unpaid result was in <b>fourth</b> position. And most clicks go to the very first links: <b>position is visibility</b>.'
+    ]
+  }
+};
+
+/* =========================================================
+   SCÈNE 2 — abonnement ou publicité (chiffres inventés)
+   Abonnement : 8 € × 12. Publicité : une annonce toutes les
+   3 minutes, 1 centime, 365 jours.
+   ========================================================= */
+var s2m = 30;
+function adYear(m){ return Math.round(m / 3 * 0.01 * 365); }
+function drawS2(){
+  var t = TX[LG()], ad = adYear(s2m), vals = [96, ad];
+  document.getElementById('s2v').textContent = t.hm(s2m);
+  document.getElementById('s2rev').innerHTML = vals.map(function(v, i){
+    return '<div class="rvrow' + (i ? ' ad' : '') + '"><div class="rl">' + t.rows[i][0] + '<i>' + t.rows[i][1] + '</i></div>' +
+      '<div class="rb"><i style="width:' + (v / 300 * 100).toFixed(1) + '%"></i></div>' +
+      '<div class="rv">' + t.money(v) + '<i>' + t.peryear + '</i></div></div>';
+  }).join('');
+  document.getElementById('s2verd').innerHTML = t.v2(s2m, ad, t.hm(s2m));
+}
+document.getElementById('s2r').oninput = function(){ s2m = +this.value; drawS2(); };
+
+/* =========================================================
+   SCÈNE 5 — cinq pièges dans un écran de résiliation
+   ========================================================= */
+var s5found = [false, false, false, false, false], s5order = [];
+function drawS5(){
+  var t = TX[LG()], k = s5order.length;
+  [].slice.call(document.querySelectorAll('#s5 .tp')).forEach(function(b){
+    var i = +b.dataset.k;
+    b.classList.toggle('found', s5found[i]);
+    if(s5found[i]) b.setAttribute('data-n', s5order.indexOf(i) + 1); else b.removeAttribute('data-n');
+  });
+  document.getElementById('s5count').textContent = t.cnt(k);
+  document.getElementById('s5all').textContent = t.all;
+  document.getElementById('s5reset').textContent = t.reset;
+  var h = s5order.map(function(i, n){
+    return '<div class="find ok"><div class="fn">' + (n + 1) + '</div><div><b>' + t.finds[i][0] + '</b>' + t.finds[i][1] + '</div></div>';
+  }).join('');
+  for(var n = k; n < 5; n++) h += '<div class="find no"><div class="fn">?</div><div>' + t.unk + '</div></div>';
+  document.getElementById('s5list').innerHTML = h;
+  document.getElementById('s5verd').innerHTML = t.v5[k === 0 ? 0 : (k < 5 ? 1 : 2)];
+}
+[].slice.call(document.querySelectorAll('#s5 .tp')).forEach(function(b){
+  b.onclick = function(){ var i = +b.dataset.k; if(!s5found[i]){ s5found[i] = true; s5order.push(i); drawS5(); } };
+});
+document.getElementById('s5all').onclick = function(){
+  for(var i = 0; i < 5; i++) if(!s5found[i]){ s5found[i] = true; s5order.push(i); }
+  drawS5();
+};
+document.getElementById('s5reset').onclick = function(){ s5found = [false, false, false, false, false]; s5order = []; drawS5(); };
+
+/* =========================================================
+   SCÈNE 6 — une page de résultats (les trois premiers ont payé)
+   ========================================================= */
+var PAID = [true, true, true, false, false, false, false], s6k = 0;
+function drawS6(){
+  var t = TX[LG()];
+  pickbtns('s6btns', t.sbtn, s6k, function(i){ s6k = i; drawS6(); });
+  var list = t.res.map(function(r, i){ return i; }).filter(function(i){ return s6k < 2 || !PAID[i]; });
+  var host = document.getElementById('s6list');
+  host.className = 'serp' + (s6k === 1 ? ' show' : '');
+  host.innerHTML = list.map(function(i, n){
+    return '<div class="sr' + (PAID[i] ? ' paid' : '') + '"><div class="rk">' + (n + 1) + '</div><div class="ti">' + t.res[i][0] +
+      '<i>' + t.res[i][1] + '</i></div><div class="tg">' + (PAID[i] ? t.spons : '') + '</div></div>' +
+      (n === 3 ? '<div class="fold">' + t.fold + '</div>' : '');
+  }).join('');
+  document.getElementById('s6verd').innerHTML = t.v6[s6k];
+}
+
+/* =========================================================
+   REDESSIN GLOBAL
+   ========================================================= */
+function redrawAll(){ drawS2(); drawS5(); drawS6(); }
+window.redrawAll = redrawAll;
+</script>
+
+<script>
+/* ================= i18n — le FR est dans la page, l'EN ici ================= */
+const MSG = {
+  fr:{ title:`Qui paie, et pour quoi ?`, hint:`↔ flèches · espace · clic` },
+  en:{ title:`Who pays, and what for?`, hint:`↔ arrows · space · click` }
+};
+const I18N = { en: {
+  'hud.menu':`Course map`, 'hud.prev':`◀ Back`, 'hud.next':`Next ▶`,
+
+  /* --- 0 · ouverture --- */
+  's0.back':`◂ Previous lesson · Who chooses what I see?`,
+  's0.tag':`Question 2 · Lesson 8`,
+  's0.big':`Free.<br>So who<br><em>pays</em>?`,
+  's0.line':`An app that streams billions of videos employs thousands of people and runs entire data centres. If you pay nothing, <strong style="color:#fff">somebody else is paying</strong> — and what they are buying explains the number lesson 7 was trying to make large.`,
+  's0.kick':`Business model · attention economy · persuasive design · deceptive interface · sponsored result`,
+
+  /* --- 1 · trois sources de revenus --- */
+  's1.eye':`Where the money comes from`,
+  's1.t':`Three sources<br>of revenue`,
+  's1.lead':`The <b>business model</b> of an app is the way the organisation running it earns revenue from it. There are essentially three — often mixed.`,
+  's1.c1':`
+          <h3>Subscription</h3>
+          <div class="sub">you pay</div>
+          <p>A fixed sum, every month. The company's interest: that you <b>stay subscribed</b>. Whether you spend one hour or ten in the app does not change what it collects.</p>
+          <p class="ex">what it watches: cancellations</p>
+        `,
+  's1.c2':`
+          <h3>Advertising</h3>
+          <div class="sub">advertisers pay</div>
+          <p>The app sells <b>slots</b> in front of your eyes. The longer you stay, the more it shows. Its customers are the advertisers; you are the audience.</p>
+          <p class="ex">what it watches: time spent</p>
+        `,
+  's1.c3':`
+          <h3>Exploiting data</h3>
+          <div class="sub">what your traces make possible</div>
+          <p>Your activity is used to <b>target</b> advertising — a targeted ad sells for more — or is turned into value with other companies.</p>
+          <p class="ex">what it watches: what it knows about you</p>
+        `,
+  's1.note':`A business model does not say whether an app is good or bad. It says <b>what the app has an interest in making grow</b>. Many combine all three: a free version with advertising, a paid version without.`,
+
+  /* --- 2 · ce que vaut une heure --- */
+  's2.eye':`Hands on · a sum on invented figures`,
+  's2.t':`What an hour of you<br>is worth`,
+  's2.lead':`Two fictional apps. One lives on a subscription at €8 a month. The other is free: one advert every three minutes, paid one cent by the advertiser. The figures are <b>invented</b>; what matters is the shape of the result. Move the slider.`,
+  's2.time':`Time spent per day`,
+
+  /* --- 3 · l'économie de l'attention --- */
+  's3.eye':`The name of this market`,
+  's3.t':`The attention<br>economy`,
+  's3.lead':`Your day has twenty-four hours, and dozens of apps are competing for them. When revenue depends on time spent, <b>attention</b> becomes the scarce resource — the one that is captured, measured and resold.`,
+  's3.c1':`
+          <h3>A limited resource</h3>
+          <div class="sub">it cannot be manufactured</div>
+          <p>Content exists in unlimited quantity; the time to look at it does not. <b>What is scarce is no longer information: it is somebody's time to look at it.</b></p>
+          <p class="ex">the idea dates from 1971: Herbert Simon, economist</p>
+        `,
+  's3.c2':`
+          <h3>What is sold</h3>
+          <div class="sub">not you: access to you</div>
+          <p>The advertiser is buying neither your person nor, most of the time, your data. It is buying <b>the chance to appear in front of you</b>, at the moment you are looking.</p>
+          <p class="ex">the more targeted the ad, the dearer the slot</p>
+        `,
+  's3.c3':`
+          <h3>The sentence everyone repeats</h3>
+          <div class="sub">&ldquo;if it is free, you are the product&rdquo;</div>
+          <p><b>Partly right</b>: what is sold is indeed your attention. <b>Partly misleading</b>: paid services collect your data too, and some free services live on donations or public money.</p>
+          <p class="ex">the right question: where does the money come from?</p>
+        `,
+  's3.note':`The link with lesson 7 is direct: the number to make large — time spent, engagement — did not fall from the sky. <b>It is the business model, translated into an objective for the machine.</b>`,
+
+  /* --- 4 · la conception persuasive --- */
+  's4.eye':`When the interface works for the objective`,
+  's4.t':`Persuasive<br>design`,
+  's4.lead':`The recommendation rule chooses <b>what</b> to show. The interface decides <b>at which moment you might stop</b> — and arranges for that moment not to come. Three design choices, present almost everywhere.`,
+  's4.c1':`
+          <h3>Autoplay</h3>
+          <div class="sub">the next video starts by itself</div>
+          <p>Carrying on used to take a gesture. Now it is <b>stopping</b> that takes one. The default has changed sides.</p>
+          <p class="ex">setting: can be turned off, usually in the playback settings</p>
+        `,
+  's4.c2':`
+          <h3>Infinite scroll</h3>
+          <div class="sub">a page with no bottom</div>
+          <p>No more &ldquo;next page&rdquo;, no more end. The <b>natural stopping points</b> — where you would ask yourself whether to go on — have been removed.</p>
+          <p class="ex">setting: rarely offered</p>
+        `,
+  's4.c3':`
+          <h3>Notifications</h3>
+          <div class="sub">the app calls you back</div>
+          <p>Not all of them inform you: many exist to make you <b>reopen</b> the app. &ldquo;You missed…&rdquo;, &ldquo;So-and-so has just posted…&rdquo;</p>
+          <p class="ex">setting: in the phone's settings, app by app</p>
+        `,
+  's4.note':`None of these choices is an accident. Large apps <b>compare two versions</b> of their interface on two groups of users, and keep the one that pushes the number up. Designing to prolong use: that is <b>persuasive design</b>.`,
+
+  /* --- 5 · l'interface trompeuse --- */
+  's5.eye':`Hands on · find the five traps`,
+  's5.t':`When the interface steers`,
+  's5.lead':`The screen of a fictional app, at the moment you want to cancel. Nothing on it is false — but everything is laid out to steer your choice. <b>Click whatever seems designed to influence you.</b>`,
+  's5.bar':`My account › Cancel my subscription`,
+  's5.mh':`Leaving us already?`,
+  's5.m0':`⏱ Special offer: 50% off if you stay. Expires in <b>04:59</b>`,
+  's5.m1':`Keep my subscription`,
+  's5.m2':`No thanks, I give up all my benefits`,
+  's5.m3':`<span class="bx">✓</span> Receive offers from our partners`,
+  's5.m4':`To complete the cancellation, call customer service (Monday to Friday, 9 am to 5 pm).`,
+
+  /* --- 6 · le moteur de recherche --- */
+  's6.eye':`Hands on · who paid for their place?`,
+  's6.t':`Seven links, not seven equals`,
+  's6.lead':`A <b>search engine</b> ranks billions of pages to show only a handful. Its criteria: the words of the query, the popularity of the page, its freshness, your language, your location. And one criterion of a different kind: <b>some have paid</b>. Fictional search: &ldquo;running shoes&rdquo;.`,
+
+  /* --- 7 · la modération --- */
+  's7.eye':`Another process, on the same content`,
+  's7.t':`Removing, demoting:<br>moderation`,
+  's7.lead':`Recommending means making visible. On a social network a second process does the opposite: <b>moderation</b> removes posts or makes them less visible, according to the <b>platform's rules</b> or to the <b>law</b>.`,
+  's7.c1':`
+          <h3>Removing</h3>
+          <div class="sub">the post disappears</div>
+          <p>Illegal content, or content against the rules the platform has set for itself. The decision is in principle <b>notified</b> to the author, with its reason.</p>
+        `,
+  's7.c2':`
+          <h3>Demoting</h3>
+          <div class="sub">it stays, but nobody sees it</div>
+          <p>The post is not deleted: it is recommended less. For the author this is often <b>invisible</b> — the audience drops with no apparent explanation.</p>
+        `,
+  's7.c3':`
+          <h3>Partly automated</h3>
+          <div class="sub">volumes beyond human reach</div>
+          <p>Programs do a first sort, people examine some of the cases. <b>Two possible errors</b>: removing what was acceptable, leaving what was not. Reducing one tends to increase the other.</p>
+          <p class="ex">question 3 will give these two errors a name</p>
+        `,
+  's7.note':`In Europe a platform must <b>give reasons</b> for its moderation decisions and offer a way to <b>contest</b> them. Above all, remember this: recommendation and moderation are two settings of the same dial — <b>visibility</b>.`,
+
+  /* --- 8 · tout relier --- */
+  's8.eye':`Joining it all up`,
+  's8.t':`From the money<br>to your screen`,
+  's8.lead':`Four links, and you can analyse any app. The chain reads both ways: from cause to effect, or from what you see to what explains it.`,
+  's8.b1':`<div class="n">who pays</div><div class="t">the business model</div><div class="v">subscription, advertising, exploiting data</div>`,
+  's8.b2':`<div class="n">what has to grow</div><div class="t">the objective</div><div class="v">time spent, renewals, clicks on ads</div>`,
+  's8.b3':`<div class="n">how it gets there</div><div class="t">the rules and the interface</div><div class="v">recommendation, autoplay, notifications</div>`,
+  's8.b4':`<div class="n">what comes out</div><div class="t">visibility</div><div class="v">some content everywhere, some nowhere</div>`,
+  's8.note':`At no link does the machine decide. It executes instructions (lesson 5), applies a rule (lesson 6), makes a number grow (lesson 7). <b>The objective comes from the first link</b> — and the first link is a business decision.`,
+
+  /* --- 9 · charnière --- */
+  's9.eye':`The question that opens what follows`,
+  's9.q':`And what if nobody<br>wrote the <em>rule</em><br>any more?`,
+  's9.a':`Throughout question 2, people wrote instructions and a machine executed them. But no team can write by hand the rule that tells a photo of a cat from a photo of a dog, or an honest email from a scam. For those processes one goes about it differently: <b>examples</b> are supplied, and a computation tunes the parameters itself. That is called <b>training</b> an artificial intelligence system — and that is where its biases come from.`,
+  's9.next':`Question 3 · How an AI learns`,
+
+  /* --- 10 · activité --- */
+  's10.tag':`Activity for this lesson · an investigation in pairs · 45 minutes`,
+  's10.t':`An <em>investigation</em><br>into an app`,
+  's10.sub':`Choose an app you really use. You are going to read it the way one reads a balance sheet: looking for where the money comes from. A one-page report to hand in.`,
+  's10.l1':`<b>The revenue.</b> Subscription, advertising, exploiting data? Look in the app and in its terms of use. Quote the sentence that says so.`,
+  's10.l2':`<b>The objective.</b> Given that business model, which number does the app have an interest in making grow?`,
+  's10.l3':`<b>Persuasive design.</b> Autoplay, infinite scroll, notifications: which are present? Which can be turned off, and in how many taps?`,
+  's10.l4':`<b>Deceptive interfaces.</b> Find a screen where two choices are not presented on equal terms. Take a screenshot and name the technique.`,
+  's10.l5':`<b>The way out.</b> Without going all the way, count the steps needed to delete an account. Compare with the number of steps needed to create one.`,
+  's10.l6':`<b>The link.</b> In five lines: connect what you observed to the business model. What is most visible in this app, and who has an interest in that?`,
+
+  /* --- 11 · récap --- */
+  'rc.eye':`Lesson 8 · to remember`,
+  'rc.t':`Who pays, <span>and what for</span>`,
+  'rc.i1':`The <span class="hl">business model</span> of an app describes how the organisation running it earns revenue from it: subscription, advertising, exploiting data.`,
+  'rc.i2':`It sets what the app has an interest in making grow. Funded by advertising, it may seek to <b>prolong the time of use</b>.`,
+  'rc.i3':`That is the <span class="hl">attention economy</span>: users' time is the scarce resource, captured and then sold to advertisers.`,
+  'rc.i4':`<span class="hl">Persuasive design</span> prolongs use through interface choices: autoplay, infinite scroll, notifications.`,
+  'rc.i5':`A <span class="hl">deceptive interface</span> steers your choices: unequal buttons, pre-ticked box, false urgency, guilt-tripping, a complicated exit.`,
+  'rc.i6':`A <span class="hl">search engine</span> ranks its results by several criteria, including commercial ones: <span class="hl">sponsored results</span> have paid for their place.`,
+  'rc.i7':`Moderation, partly automated, removes or demotes posts according to the platform's rules or the law.`,
+  'rc.i8':`Recommendation, interface, moderation: all of it settles the <b>visibility</b> of content — in the service of an objective set by people.`,
+  'rc.v1':`<b>Business model</b>Where the money comes from.`,
+  'rc.v2':`<b>Attention economy</b>People's time, captured and resold.`,
+  'rc.v3':`<b>Persuasive design</b>An interface made to prolong use.`,
+  'rc.v4':`<b>Deceptive interface</b>An interface that steers your choices.`,
+  'rc.v5':`<b>Sponsored result</b>A paid place, at the top of the results.`,
+  'rc.v6':`<b>Moderation</b>Removing or demoting posts.`,
+  'rc.key':`Next step, question 3: <b>when the rule is no longer written by anyone, but tuned from data.</b>`
+} };
+
+const frCache = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ frCache[el.dataset.i18n] = el.innerHTML; });
+function applyLang(lang){
+  curLang = (lang === 'en') ? 'en' : 'fr';
+  document.documentElement.setAttribute('lang', curLang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    el.innerHTML = (curLang !== 'fr' && I18N[curLang][k] != null) ? I18N[curLang][k] : frCache[k];
+  });
+  document.querySelectorAll('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang === curLang));
+  document.title = MSG[curLang].title;
+  const h = document.getElementById('hint');
+  if(h) h.textContent = MSG[curLang].hint;
+  try{ localStorage.setItem('snt-ia-lang', curLang); }catch(e){}
+  if(window.redrawAll) window.redrawAll();
+}
+document.querySelectorAll('#langsw button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+let savedLang = 'fr';
+try{ savedLang = localStorage.getItem('snt-ia-lang') || 'fr'; }catch(e){}
+applyLang(savedLang === 'en' ? 'en' : 'fr');
+</script>
+</body>
+</html>
