@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="12">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chercher avant de répondre</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -232,7 +232,7 @@
   .promptbox{font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.82rem);line-height:1.55;
     background:var(--paper);border:1px solid rgba(0,0,0,.22);padding:.55rem .7rem}
   .promptbox .plbl{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
-  .promptbox .attached{border-left:3px solid var(--signal);background:rgba(31,92,255,.08);
+  .promptbox .attached{border-left:3px solid var(--signal);background:rgba(37,99,240,.08);
     padding:.35rem .5rem;margin-top:.45rem;color:var(--signal-dk)}
   .ansbox{border:1px solid rgba(0,0,0,.18);border-left:5px solid var(--alarm);
     background:var(--paper-2);padding:.5rem .7rem;margin-top:.5rem}
@@ -250,48 +250,48 @@
 
   /* ---------- s3 : la fenêtre de contexte ---------- */
   .winbar{position:relative;height:clamp(1.5rem,4vh,2.1rem);margin:.15rem 0 .35rem;
-    background:rgba(233,228,216,.08);border:1px solid rgba(233,228,216,.28);overflow:hidden}
+    background:rgba(214,226,248,.08);border:1px solid rgba(214,226,248,.28);overflow:hidden}
   .winbar i{position:absolute;left:0;top:0;bottom:0;background:var(--signal);transition:width .3s}
   .winbar.over i{background:var(--alarm)}
   .winbar .cap{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);
-    font-family:var(--mono);font-size:.66rem;color:#cfc8b8}
+    font-family:var(--mono);font-size:.66rem;color:#b3bed4}
   .docs{display:grid;gap:.22rem;margin:.5rem 0 .2rem}
   .docrow{display:grid;grid-template-columns:1.15rem 1fr auto;gap:.6rem;align-items:center;cursor:pointer;
-    font-size:clamp(.76rem,1.35vw,.92rem);color:#c9c2b2;padding:.16rem .3rem;border:1px solid transparent}
-  .docrow:hover{border-color:rgba(233,228,216,.22)}
-  .docrow .box{width:1.05rem;height:1.05rem;border:1.5px solid rgba(233,228,216,.5);
+    font-size:clamp(.76rem,1.35vw,.92rem);color:#adb8ce;padding:.16rem .3rem;border:1px solid transparent}
+  .docrow:hover{border-color:rgba(214,226,248,.22)}
+  .docrow .box{width:1.05rem;height:1.05rem;border:1.5px solid rgba(214,226,248,.5);
     display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#fff;line-height:1}
   .docrow.on .box{background:var(--signal);border-color:var(--signal)}
   .docrow .tk{font-family:var(--mono);font-size:.7rem;color:#7fa0ff}
-  .winverd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.15rem}
+  .winverd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.15rem}
   .winverd b{color:#fff}
   .winverd.bad b{color:#ff8a72}
 
   /* ---------- s5 : la carte des sens ---------- */
   .mapwrap{display:flex;flex-wrap:wrap;gap:clamp(.7rem,2.2vw,1.6rem);align-items:flex-start;justify-content:center}
-  .mapsvg{background:rgba(233,228,216,.04);border:1px solid rgba(233,228,216,.2);
+  .mapsvg{background:rgba(214,226,248,.04);border:1px solid rgba(214,226,248,.2);
     width:min(33rem,90vw);height:auto;display:block}
-  .mapsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#c9c2b2}
+  .mapsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#adb8ce}
   .mapsvg text.on{fill:#fff;font-weight:bold}
-  .mapsvg .ax{stroke:rgba(233,228,216,.3);stroke-width:1}
-  .mapsvg .arc{fill:none;stroke:rgba(233,228,216,.15);stroke-width:1;stroke-dasharray:3 4}
+  .mapsvg .ax{stroke:rgba(214,226,248,.3);stroke-width:1}
+  .mapsvg .arc{fill:none;stroke:rgba(214,226,248,.15);stroke-width:1;stroke-dasharray:3 4}
   .mapsvg .ray{stroke:var(--signal);stroke-width:1.6}
   .mapsvg .nbray{stroke:rgba(127,160,255,.45);stroke-width:1;stroke-dasharray:2 3}
   .mapside{min-width:13rem;max-width:19rem;display:grid;gap:.4rem;align-content:start}
   .mapside .mh{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
   .vecout{font-family:var(--mono);font-size:clamp(.74rem,1.3vw,.88rem);color:#7fa0ff;
-    border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.05);padding:.4rem .55rem;line-height:1.5}
+    border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.05);padding:.4rem .55rem;line-height:1.5}
   .vecout b{color:#fff}
   .nbrow{display:grid;grid-template-columns:1fr auto;gap:.5rem;font-family:var(--mono);font-size:.74rem;
-    color:#c9c2b2;border-bottom:1px dashed rgba(233,228,216,.16);padding:.2rem 0}
+    color:#adb8ce;border-bottom:1px dashed rgba(214,226,248,.16);padding:.2rem 0}
   .nbrow span{color:#7fa0ff}
   .maphint{font-family:var(--mono);font-size:.66rem;color:var(--muted);line-height:1.5}
 
   /* ---------- s6 : deux flèches, un angle ---------- */
   .vecwrap{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2.5vw,1.8rem);align-items:center;justify-content:center}
   .vecsvg{background:var(--paper);border:1px solid rgba(0,0,0,.22);width:min(20rem,78vw);height:auto;display:block}
-  .vecsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#4a4436}
+  .vecsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#2d3a53}
   .vecsvg .ax{stroke:rgba(0,0,0,.25);stroke-width:1}
   .vecsvg .arc{fill:none;stroke:rgba(0,0,0,.14);stroke-width:1;stroke-dasharray:3 4}
   .vecctl{display:grid;gap:.45rem;min-width:min(16rem,88vw)}
@@ -299,33 +299,33 @@
   .vecctl .row b{font-family:var(--mono);font-size:.8rem}
   .vecctl select{font-family:var(--mono);font-size:.84rem;padding:.26rem .35rem;width:100%;
     background:var(--paper);border:1px solid rgba(0,0,0,.3);color:var(--ink)}
-  .simline{font-family:var(--mono);font-size:clamp(.74rem,1.3vw,.88rem);color:#4a4436;margin-top:.2rem}
+  .simline{font-family:var(--mono);font-size:clamp(.74rem,1.3vw,.88rem);color:#2d3a53;margin-top:.2rem}
   .simline b{color:var(--signal-dk);font-size:1.15em}
   .simbar{position:relative;height:.95rem;border:1px solid rgba(0,0,0,.25);background:var(--paper);margin-top:.1rem}
   .simbar i{position:absolute;left:0;top:0;bottom:0;background:var(--signal);transition:width .25s}
-  .simverd{font-size:clamp(.78rem,1.4vw,.94rem);line-height:1.4;color:#4a4436;margin-top:.2rem}
+  .simverd{font-size:clamp(.78rem,1.4vw,.94rem);line-height:1.4;color:#2d3a53;margin-top:.2rem}
   .simverd b{color:var(--ink)}
 
   /* ---------- s7 : mots-clés contre sens ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.88rem);padding:.32rem .58rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.8vw,1.1rem)}
-  .col{border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.04);padding:.5rem .65rem}
-  .col h4{font-family:var(--display);text-transform:uppercase;font-size:clamp(.74rem,1.4vw,.94rem);
+  .col{border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.04);padding:.5rem .65rem}
+  .col h4{font-family:var(--display);font-size:clamp(.74rem,1.4vw,.94rem);
     color:#fff;line-height:1.1}
   .col .how{font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;
     color:var(--muted);margin:.12rem 0 .35rem}
-  .hit{border-top:1px solid rgba(233,228,216,.14);padding:.3rem 0;
-    font-size:clamp(.72rem,1.25vw,.84rem);line-height:1.38;color:#c9c2b2}
+  .hit{border-top:1px solid rgba(214,226,248,.14);padding:.3rem 0;
+    font-size:clamp(.72rem,1.25vw,.84rem);line-height:1.38;color:#adb8ce}
   .hit .sc{font-family:var(--mono);font-size:.68rem;color:#7fa0ff}
   .hit.weak{opacity:.5}
-  .hit mark{background:rgba(31,92,255,.35);color:#fff;padding:0 .1em}
+  .hit mark{background:rgba(37,99,240,.35);color:#fff;padding:0 .1em}
   .none{font-family:var(--mono);font-size:.74rem;color:#ff8a72;padding:.4rem 0;line-height:1.5}
   .srchverd{font-family:var(--serif);font-size:clamp(.84rem,1.55vw,1.02rem);line-height:1.4;
-    color:#cfc8b8;margin-top:.5rem;border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem}
+    color:#b3bed4;margin-top:.5rem;border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem}
   .srchverd b{color:#fff}
 
   @media (max-width:900px){
@@ -354,7 +354,7 @@
     gap:clamp(.7rem,2.2vw,1.5rem);align-items:center;max-width:58rem;margin:0 auto}
   .dsvg{background:var(--paper);border:1px solid rgba(0,0,0,.22);
     width:100%;max-width:14rem;height:auto;display:block;justify-self:end}
-  .dsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#4a4436}
+  .dsvg text{font-family:'Courier New',monospace;font-size:11px;fill:#2d3a53}
   .dsvg .grid{stroke:rgba(0,0,0,.07);stroke-width:1}
   .dsvg .ax{stroke:rgba(0,0,0,.3);stroke-width:1}
   .dsvg .ray{stroke:rgba(0,0,0,.22);stroke-width:1;stroke-dasharray:2 3}
@@ -365,8 +365,8 @@
     background:var(--paper);border:1px solid rgba(0,0,0,.3);color:var(--ink)}
   .drow{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem;align-items:baseline;
     border-top:1px solid rgba(0,0,0,.14);padding:.3rem 0}
-  .drow .dn{font-family:var(--display);text-transform:uppercase;font-size:clamp(.72rem,1.3vw,.86rem)}
-  .drow .df{font-family:var(--mono);font-size:clamp(.66rem,1.18vw,.78rem);color:#4a4436}
+  .drow .dn{font-family:var(--display);font-size:clamp(.72rem,1.3vw,.86rem)}
+  .drow .df{font-family:var(--mono);font-size:clamp(.66rem,1.18vw,.78rem);color:#2d3a53}
   .drow .dv{font-family:var(--mono);font-size:clamp(.78rem,1.4vw,.95rem);font-weight:bold}
   .drow.man .dn,.drow.man .dv{color:var(--alarm)}
   .drow.euc .dn,.drow.euc .dv{color:var(--signal-dk)}
@@ -382,6 +382,8 @@
   #s13 .rc-list li{font-size:clamp(.77rem,1.38vw,.96rem);line-height:1.32}
   @media (max-width:900px){.dwrap{grid-template-columns:1fr}.dsvg{justify-self:center;max-width:17rem}}
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -389,11 +391,11 @@
 
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
-    <a class="back" href="se-tester-2.html" data-i18n="s0.back">◂ Séance précédente · Faire un point</a>
+    <a class="back" href="se-tester.html" data-i18n="s0.back">◂ Séance précédente · Faire un point</a>
     <div class="rain">0,82 &nbsp; 0,61 &nbsp; −0,04 &nbsp; 0,37</div>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 12</div>
     <h1 class="big" data-i18n="s0.big">Il ne sait rien<br>de <em>notre lycée</em></h1>
-    <p class="line" data-i18n="s0.line">La séance dernière s'est terminée sur une promesse&nbsp;: lui donner une information qu'il n'a <strong style="color:#fff">jamais apprise</strong>, sans toucher à un seul de ses paramètres. C'est tout l'objet de celle-ci — et c'est ce qui sépare un modèle d'un véritable outil.</p>
+    <p class="line" data-i18n="s0.line">La séance 6 s'est terminée sur une promesse&nbsp;: lui donner une information qu'il n'a <strong style="color:#fff">jamais apprise</strong>, sans toucher à un seul de ses paramètres. C'est tout l'objet de celle-ci — et c'est ce qui sépare un modèle d'un véritable outil.</p>
     <div class="kick" data-i18n="s0.kick">Contexte · fenêtre · sens · vecteurs · RAG</div>
   </div>
 
@@ -438,7 +440,7 @@
       <div style="display:flex;justify-content:center;margin:.3rem 0 .5rem">
         <button class="bigbtn" id="s2btn"></button>
       </div>
-      <div style="max-width:84ch;margin:0 auto;width:100%">
+      <div style="max-width:51.56em;margin:0 auto;width:100%">
         <div class="promptbox" id="s2prompt"></div>
         <div class="ansbox" id="s2ans"></div>
       </div>
@@ -450,15 +452,15 @@
   <div class="pane dark pad" id="s3">
     <div class="eyebrow" data-i18n="s3.eye">Mais il y a une limite</div>
     <h2 class="stitle" data-i18n="s3.t">La fenêtre<br>de contexte</h2>
-    <p class="lead" data-i18n="s3.lead">Tout ce que le modèle lit d'un coup — votre question, l'historique, les documents joints — doit tenir dans une taille maximale, comptée en <b>tokens</b> (séance&nbsp;3). Cochez ce que vous voulez lui joindre.</p>
+    <p class="lead" data-i18n="s3.lead">Tout ce que le modèle lit d'un coup — votre question, l'historique, les documents joints — doit tenir dans une taille maximale, comptée en <b>tokens</b> (séance&nbsp;9). Cochez ce que vous voulez lui joindre.</p>
 
     <div class="mid">
-      <div style="max-width:82ch;margin:0 auto;width:100%">
+      <div style="max-width:50.33em;margin:0 auto;width:100%">
         <div class="winbar" id="s3bar"><i style="width:0"></i><div class="cap" id="s3cap"></div></div>
         <div class="docs" id="s3docs"></div>
         <div class="winverd" id="s3verd"></div>
       </div>
-      <div class="cards c2" style="max-width:82ch;margin:.45rem auto 0">
+      <div class="cards c2" style="max-width:50.33em;margin:.45rem auto 0">
         <div class="card warn" data-i18n="s3.c1">
           <h3>Ce que ça coûte</h3>
           <div class="sub">à chaque question</div>
@@ -481,7 +483,7 @@
     <p class="lead" data-i18n="s4.lead">Chercher un mot exact dans 2&nbsp;000 pages, c'est facile&nbsp;: un ordinateur le fait depuis cinquante ans. Le problème, c'est que la question d'un élève n'emploie presque jamais <b>les mots du document</b>.</p>
 
     <div class="mid">
-      <table class="tbl" style="max-width:92ch;margin:0 auto" data-i18n="s4.tbl">
+      <table class="tbl" style="max-width:56.47em;margin:0 auto" data-i18n="s4.tbl">
         <thead><tr><th>La question de l'élève</th><th>Mot cherché</th><th>Ce que dit le règlement</th><th>Trouvé&nbsp;?</th></tr></thead>
         <tbody>
           <tr><td>«&nbsp;j'ai cassé mon <b>badge</b> de <b>self</b>&nbsp;»</td><td>badge, self</td><td>«&nbsp;la perte de la <b>carte d'accès</b> au <b>restaurant scolaire</b>…&nbsp;»</td><td style="color:var(--alarm)"><b>non</b></td></tr>
@@ -511,7 +513,7 @@
           <div class="maphint" id="s5hint"></div>
         </div>
       </div>
-      <p class="chain-note" style="margin-top:.5rem" data-i18n="s5.note">Ce vecteur de nombres s'appelle un <b>embedding</b> (un «&nbsp;plongement&nbsp;»). Personne n'a placé ces points à la main&nbsp;: les positions ont été <b>apprises</b>, avec la machinerie de la séance dernière, sur des milliards de phrases — les mots qui apparaissent dans les mêmes contextes finissent au même endroit.</p>
+      <p class="chain-note" style="margin-top:.5rem" data-i18n="s5.note">Ce vecteur de nombres s'appelle un <b>embedding</b> (un «&nbsp;plongement&nbsp;»). Personne n'a placé ces points à la main&nbsp;: les positions ont été <b>apprises</b>, avec la machinerie de la séance 7, sur des milliards de phrases — les mots qui apparaissent dans les mêmes contextes finissent au même endroit.</p>
     </div>
   </div>
 
@@ -533,7 +535,7 @@
           <div class="dnote" id="s5bnote"></div>
         </div>
       </div>
-      <div class="cards c3" style="max-width:94ch;margin:.45rem auto 0">
+      <div class="cards c3" style="max-width:57.7em;margin:.45rem auto 0">
         <div class="card warn" data-i18n="s5b.c1">
           <h3>Manhattan</h3>
           <div class="sub">en taxi</div>
@@ -574,7 +576,7 @@
           <div class="simverd" id="s6verd"></div>
         </div>
       </div>
-      <div class="cards c2" style="max-width:88ch;margin:.6rem auto 0">
+      <div class="cards c2" style="max-width:54.01em;margin:.6rem auto 0">
         <div class="card" data-i18n="s6.c1">
           <h3>Pourquoi l'angle</h3>
           <div class="sub">et pas la longueur</div>
@@ -650,19 +652,19 @@
           <div class="v">≈ 1 200 tokens joints</div>
         </div>
       </div>
-      <p class="lead" style="text-align:center;margin:0 auto;max-width:86ch" data-i18n="s8.split">Les étapes <b>①</b> et <b>②</b> se font <b>une fois pour toutes</b>, à l'avance&nbsp;: c'est l'<b>indexation</b>. Les étapes <b>③</b> et <b>④</b> se refont <b>à chaque question</b>, en quelques dixièmes de seconde.</p>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:52.79em" data-i18n="s8.split">Les étapes <b>①</b> et <b>②</b> se font <b>une fois pour toutes</b>, à l'avance&nbsp;: c'est l'<b>indexation</b>. Les étapes <b>③</b> et <b>④</b> se refont <b>à chaque question</b>, en quelques dixièmes de seconde.</p>
       <p class="chain-note" style="margin-top:.6rem" data-i18n="s8.note">Regardez où atterrit le résultat de l'étape&nbsp;③&nbsp;: <b>dans le contexte</b>, exactement comme à la scène&nbsp;3. Le RAG n'ajoute <b>pas un gramme de savoir</b> au modèle — il lui met le bon document sous les yeux, au bon moment.</p>
     </div>
   </div>
 
   <!-- ============ 9 · RAG OU FINE-TUNING ============ -->
   <div class="pane light pad" id="s9">
-    <div class="eyebrow" data-i18n="s9.eye">Ne pas confondre · rappel du bloc 3</div>
+    <div class="eyebrow" data-i18n="s9.eye">Ne pas confondre · rappel de la question 3</div>
     <h2 class="stitle" data-i18n="s9.t">Lui apprendre,<br>ou lui montrer</h2>
     <p class="lead" data-i18n="s9.lead">La séance «&nbsp;comment une IA apprend&nbsp;» présentait le <b>fine-tuning</b>&nbsp;: réentraîner un modèle sur des données choisies. Le RAG, lui, ne touche à <b>aucun</b> paramètre. Les deux ne servent pas à la même chose.</p>
 
     <div class="mid">
-      <table class="tbl" style="max-width:90ch;margin:0 auto" data-i18n="s9.tbl">
+      <table class="tbl" style="max-width:55.24em;margin:0 auto" data-i18n="s9.tbl">
         <thead><tr><th></th><th>Fine-tuning</th><th>RAG</th></tr></thead>
         <tbody>
           <tr><td><b>ce qu'on modifie</b></td><td>les paramètres du modèle</td><td>le contexte, à chaque question</td></tr>
@@ -1219,21 +1221,21 @@ function drawS5b(){
   if(hi - lo > 0.5){
     s += '<path d="M ' + (D.ox + Math.cos(lo*Math.PI/180)*ra).toFixed(1) + ' ' + (D.oy - Math.sin(lo*Math.PI/180)*ra).toFixed(1) +
          ' A ' + ra + ' ' + ra + ' 0 0 0 ' + (D.ox + Math.cos(hi*Math.PI/180)*ra).toFixed(1) + ' ' + (D.oy - Math.sin(hi*Math.PI/180)*ra).toFixed(1) +
-         '" fill="none" stroke="#12924f" stroke-width="2"/>';
+         '" fill="none" stroke="#0f8a4b" stroke-width="2"/>';
   }
   /* Manhattan : l'escalier */
   s += '<polyline points="' + pa.x.toFixed(1) + ',' + pa.y.toFixed(1) + ' ' +
        pb.x.toFixed(1) + ',' + pa.y.toFixed(1) + ' ' + pb.x.toFixed(1) + ',' + pb.y.toFixed(1) +
-       '" fill="none" stroke="#b5301f" stroke-width="2.4" stroke-dasharray="5 3"/>';
+       '" fill="none" stroke="#c0281a" stroke-width="2.4" stroke-dasharray="5 3"/>';
   /* Euclide : la ligne droite */
   s += '<line x1="' + pa.x.toFixed(1) + '" y1="' + pa.y.toFixed(1) + '" x2="' + pb.x.toFixed(1) + '" y2="' + pb.y.toFixed(1) +
-       '" stroke="#123bab" stroke-width="2.4"/>';
-  s += '<circle cx="' + pa.x.toFixed(1) + '" cy="' + pa.y.toFixed(1) + '" r="5" fill="#123bab"/>';
-  s += '<circle cx="' + pb.x.toFixed(1) + '" cy="' + pb.y.toFixed(1) + '" r="5" fill="#b5301f"/>';
+       '" stroke="#1740b0" stroke-width="2.4"/>';
+  s += '<circle cx="' + pa.x.toFixed(1) + '" cy="' + pa.y.toFixed(1) + '" r="5" fill="#1740b0"/>';
+  s += '<circle cx="' + pb.x.toFixed(1) + '" cy="' + pb.y.toFixed(1) + '" r="5" fill="#c0281a"/>';
   var la = 'A · ' + A[L], lb = 'B · ' + B[L];
   var ya = placeLabel(pa.x, pa.y, la, true), yb = placeLabel(pb.x, pb.y, lb, true);
-  s += '<text x="' + (pa.x + 8).toFixed(1) + '" y="' + ya.toFixed(1) + '" style="fill:#123bab;font-weight:bold">' + la + '</text>';
-  s += '<text x="' + (pb.x + 8).toFixed(1) + '" y="' + yb.toFixed(1) + '" style="fill:#b5301f;font-weight:bold">' + lb + '</text>';
+  s += '<text x="' + (pa.x + 8).toFixed(1) + '" y="' + ya.toFixed(1) + '" style="fill:#1740b0;font-weight:bold">' + la + '</text>';
+  s += '<text x="' + (pb.x + 8).toFixed(1) + '" y="' + yb.toFixed(1) + '" style="fill:#c0281a;font-weight:bold">' + lb + '</text>';
   document.getElementById('s5bsvg').innerHTML = s;
   deconflict(document.getElementById('s5bsvg'));
 
@@ -1280,11 +1282,11 @@ function drawS6(){
   var ra = 54, lo = Math.min(A.a, B.a), hi = Math.max(A.a, B.a);
   s += '<path d="M ' + (V.ox + Math.cos(lo*Math.PI/180)*ra).toFixed(1) + ' ' + (V.oy - Math.sin(lo*Math.PI/180)*ra).toFixed(1) +
        ' A ' + ra + ' ' + ra + ' 0 0 0 ' + (V.ox + Math.cos(hi*Math.PI/180)*ra).toFixed(1) + ' ' + (V.oy - Math.sin(hi*Math.PI/180)*ra).toFixed(1) +
-       '" fill="none" stroke="#6c6355" stroke-width="1.4"/>';
-  s += arrow(pa, '#123bab') + arrow(pb, '#b5301f');
+       '" fill="none" stroke="#5b6880" stroke-width="1.4"/>';
+  s += arrow(pa, '#1740b0') + arrow(pb, '#c0281a');
   var ya6 = placeLabel(pa.x, pa.y, A[L], true), yb6 = placeLabel(pb.x, pb.y, B[L], false);
-  s += '<text x="' + (pa.x + 7).toFixed(1) + '" y="' + ya6.toFixed(1) + '" text-anchor="start" style="fill:#123bab;font-weight:bold">' + A[L] + '</text>';
-  s += '<text x="' + (pb.x - 7).toFixed(1) + '" y="' + yb6.toFixed(1) + '" text-anchor="end" style="fill:#b5301f;font-weight:bold">' + B[L] + '</text>';
+  s += '<text x="' + (pa.x + 7).toFixed(1) + '" y="' + ya6.toFixed(1) + '" text-anchor="start" style="fill:#1740b0;font-weight:bold">' + A[L] + '</text>';
+  s += '<text x="' + (pb.x - 7).toFixed(1) + '" y="' + yb6.toFixed(1) + '" text-anchor="end" style="fill:#c0281a;font-weight:bold">' + B[L] + '</text>';
   document.getElementById('s6svg').innerHTML = s;
   deconflict(document.getElementById('s6svg'));
 
@@ -1385,9 +1387,9 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · Taking stock`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Question 4 · Lesson 12`,
   's0.big':`It knows nothing<br>about <em>our school</em>`,
-  's0.line':`Last lesson ended on a promise: giving the model a piece of information it has <strong style="color:#fff">never learnt</strong>, without touching a single one of its parameters. That is the whole point of this lesson — and it is what separates a model from a real tool.`,
+  's0.line':`Lesson 6 ended on a promise: giving the model a piece of information it has <strong style="color:#fff">never learnt</strong>, without touching a single one of its parameters. That is the whole point of this lesson — and it is what separates a model from a real tool.`,
   's0.kick':`Context · window · meaning · vectors · RAG`,
 
   /* --- 1 · trois endroits --- */
@@ -1417,7 +1419,7 @@ const I18N = { en: {
   /* --- 3 · la fenêtre --- */
   's3.eye':`But there is a limit`,
   's3.t':`The context<br>window`,
-  's3.lead':`Everything the model reads at once — your question, the history, the attached documents — must fit in a maximum size, counted in <b>tokens</b> (lesson 3). Tick what to attach.`,
+  's3.lead':`Everything the model reads at once — your question, the history, the attached documents — must fit in a maximum size, counted in <b>tokens</b> (lesson 9). Tick what to attach.`,
   's3.c1':`<h3>What it costs</h3>
           <div class="sub">every single question</div>
           <p>The model <b>re-reads the whole context</b> for every answer. Twice the attached text: twice the computation, a slower and costlier answer.</p>`,
@@ -1444,7 +1446,7 @@ const I18N = { en: {
   's5.eye':`The pivot of the lesson`,
   's5.t':`From words<br>to numbers`,
   's5.lead':`A computer does not compare meanings: it compares numbers. The whole trick is to give every word a <b>position</b> — and to arrange things so that words with close meanings land in close positions. <b>Click a word.</b>`,
-  's5.note':`This vector of numbers is called an <b>embedding</b>. Nobody placed these points by hand: the positions were <b>learnt</b>, with the machinery of the previous lesson, over billions of sentences — words that appear in the same contexts end up in the same place.`,
+  's5.note':`This vector of numbers is called an <b>embedding</b>. Nobody placed these points by hand: the positions were <b>learnt</b>, with the machinery of lesson 7, over billions of sentences — words that appear in the same contexts end up in the same place.`,
 
   /* --- 5b · qu'est-ce qu'une distance --- */
   's5b.eye':`A short detour through mathematics — a useful one`,
@@ -1505,7 +1507,7 @@ const I18N = { en: {
   's8.note':`Look where the result of step ③ lands: <b>in the context</b>, exactly as in scene 3. RAG adds <b>not one gram of knowledge</b> to the model — it puts the right document in front of it, at the right moment.`,
 
   /* --- 9 · RAG ou fine-tuning --- */
-  's9.eye':`Do not confuse them · recall from block 3`,
+  's9.eye':`Do not confuse them · recall from question 3`,
   's9.t':`Teaching it,<br>or showing it`,
   's9.lead':`The lesson “how does an AI learn?” introduced <b>fine-tuning</b>: retraining a model on chosen data. RAG touches <b>no</b> parameter at all. The two do not serve the same purpose.`,
   's9.tbl':`<thead><tr><th></th><th>Fine-tuning</th><th>RAG</th></tr></thead>

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="10">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Générer une image, générer un son</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -256,33 +256,33 @@
   .cvbox{display:flex;flex-direction:column;align-items:center;gap:.3rem}
   .cvbox canvas{display:block;border:1px solid rgba(0,0,0,.25);background:#111;
     width:clamp(150px,21vw,232px);height:clamp(150px,21vw,232px)}
-  .pane.dark .cvbox canvas{border-color:rgba(233,228,216,.25)}
+  .pane.dark .cvbox canvas{border-color:rgba(214,226,248,.25)}
   .cvbox .cl{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--muted);text-align:center;max-width:24ch;line-height:1.3}
-  .pane.dark .cvbox .cl{color:#a9a294}
+    color:var(--muted);text-align:center;max-width:14.4em;line-height:1.3}
+  .pane.dark .cvbox .cl{color:#8c98b1}
   .wide canvas{width:clamp(280px,62vw,680px);height:clamp(90px,15vw,150px)}
 
   /* ---------- curseur d'étape ---------- */
   .stepr{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:.55rem 0 .25rem;
     font-family:var(--mono);font-size:.68rem;color:var(--muted);flex-wrap:wrap}
-  .pane.dark .stepr{color:#a9a294}
+  .pane.dark .stepr{color:#8c98b1}
   .stepr input[type=range]{width:clamp(150px,34vw,360px);accent-color:var(--signal)}
-  .stepr b{color:var(--signal-dk);min-width:8ch;text-align:left}
+  .stepr b{color:var(--signal-dk);min-width:4.91em;text-align:left}
   .pane.dark .stepr b{color:#7fa0ff}
 
   /* ---------- jetons audio ---------- */
   .codes{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center;margin:.4rem 0 .2rem}
   .code{font-family:var(--mono);font-size:clamp(.62rem,1.1vw,.74rem);padding:.2rem .42rem;
-    border:1px solid rgba(0,0,0,.22);background:var(--paper-2);color:#4a4436}
-  .pane.dark .code{border-color:rgba(233,228,216,.25);background:rgba(233,228,216,.06);color:#c9c2b2}
+    border:1px solid rgba(0,0,0,.22);background:var(--paper-2);color:#2d3a53}
+  .pane.dark .code{border-color:rgba(214,226,248,.25);background:rgba(214,226,248,.06);color:#adb8ce}
   .code.nextc{border-color:var(--alarm);color:var(--alarm);border-style:dashed}
   .code.hot{background:var(--signal);border-color:var(--signal);color:#fff}
 
   /* ---------- lignes d'orientation (s4) ---------- */
-  .steer{display:grid;gap:.3rem;max-width:40ch}
-  .strow{display:grid;grid-template-columns:11ch minmax(0,1fr);gap:.5rem;align-items:center}
-  .strow .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:#a9a294}
-  .strow .bb{height:11px;background:rgba(233,228,216,.08);border:1px solid rgba(233,228,216,.2)}
+  .steer{display:grid;gap:.3rem;max-width:24.55em}
+  .strow{display:grid;grid-template-columns:6.75em minmax(0,1fr);gap:.5rem;align-items:center}
+  .strow .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:#8c98b1}
+  .strow .bb{height:11px;background:rgba(214,226,248,.08);border:1px solid rgba(214,226,248,.2)}
   .strow .bb i{display:block;height:100%;background:#6c9eff;transition:width .3s}
 
   /* ---------- resserrements de projection ---------- */
@@ -292,6 +292,8 @@
   #s11 .rc-term{font-size:.72rem;padding:.4rem .55rem}
 
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -300,7 +302,7 @@
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
     <a class="back" href="token.html" data-i18n="s0.back">◂ Séance précédente · Le prochain mot</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 10</div>
     <h1 class="big" data-i18n="s0.big">On sait écrire.<br>Et <em>dessiner</em>&nbsp;?<br>Et <em>chanter</em>&nbsp;?</h1>
     <p class="line" data-i18n="s0.line">La séance précédente a tout expliqué du texte&nbsp;: un mot après l'autre, le plus probable. Mais une image n'a pas de «&nbsp;pixel suivant&nbsp;», et une chanson ne se lit pas de gauche à droite. <strong style="color:#fff">Il a donc fallu inventer autre chose.</strong> Une idée, et une seule, tient toute la génération d'images.</p>
     <div class="kick" data-i18n="s0.kick">Bruit · diffusion · guidage par le texte · jetons sonores</div>
@@ -381,7 +383,7 @@
   <div class="pane dark pad" id="s4">
     <div class="eyebrow" data-i18n="s4.eye">Manipulation · trois demandes, le même bruit de départ</div>
     <h2 class="stitle" data-i18n="s4.t">Le texte ne décrit pas<br>des pixels : il oriente</h2>
-    <p class="lead" data-i18n="s4.lead">La phrase que vous tapez n'est jamais traduite en coordonnées. Elle devient des <b>nombres</b> (la séance 3 appelait ça des points dans un espace), et ces nombres <b>penchent</b> le débruitage dans une direction à chaque pas.</p>
+    <p class="lead" data-i18n="s4.lead">La phrase que vous tapez n'est jamais traduite en coordonnées. Elle devient des <b>nombres</b> (la séance 9 appelait ça des points dans un espace), et ces nombres <b>penchent</b> le débruitage dans une direction à chaque pas.</p>
 
     <div class="mid">
       <div class="qbtns nostep" id="s4btns"></div>
@@ -515,7 +517,7 @@
 
   <!-- ============ 11 · RÉCAP ============ -->
   <div class="pane light pad" id="s11">
-    <div class="rc-eye" data-i18n="rc.eye">Séance 4 · à retenir</div>
+    <div class="rc-eye" data-i18n="rc.eye">Séance 10 · à retenir</div>
     <h2 class="rc-title" data-i18n="rc.t">Générer une image, <span>générer un son</span></h2>
     <ol class="rc-list">
       <li data-i18n="rc.i1">La méthode du texte — prédire ce qui suit — <b>ne marche pas pour une image</b>&nbsp;: il n'y a pas d'ordre, il y a trop de pixels, et le global vient avant le local.</li>
@@ -535,7 +537,7 @@
       <div class="rc-term" data-i18n="rc.v5"><b>Corpus image-texte</b>Des images avec leur légende.</div>
       <div class="rc-term" data-i18n="rc.v6"><b>Style</b>Imité sans qu'une œuvre soit copiée.</div>
     </div>
-    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>un point d'étape — puis la vraie question, celle qu'on repousse depuis trois séances : comment tout cela s'apprend-il ?</b></p>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>un point d'étape — puis une limite : il ignore tout ce qu'il n'a pas appris. Comment lui donner une information nouvelle ?</b></p>
   </div>
 
 </div>
@@ -617,8 +619,8 @@ function lighthouse(ctx, W, H, v){
   var sea = H*0.74;
 
   if(v === 2){                                   /* dessin au trait */
-    ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle = '#14110d'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
+    ctx.fillStyle = '#e6ebf6'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = '#0b1b3b'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(0,sea); ctx.lineTo(W,sea); ctx.stroke();
     for(var i=0;i<5;i++){
       var y = sea + 8 + i*((H-sea)/6);
@@ -682,11 +684,11 @@ function lighthouse(ctx, W, H, v){
   ctx.beginPath();
   ctx.moveTo(rx-bw, bot); ctx.lineTo(rx-tw, top);
   ctx.lineTo(rx+tw, top); ctx.lineTo(rx+bw, bot); ctx.closePath();
-  if(v === 2){ ctx.strokeStyle = '#14110d'; ctx.lineWidth = 1.8; ctx.stroke(); }
+  if(v === 2){ ctx.strokeStyle = '#0b1b3b'; ctx.lineWidth = 1.8; ctx.stroke(); }
   else {
-    ctx.fillStyle = '#efe9dc'; ctx.fill();
+    ctx.fillStyle = '#dbe2f0'; ctx.fill();
     ctx.save(); ctx.clip();
-    ctx.fillStyle = '#b5301f';
+    ctx.fillStyle = '#c0281a';
     for(var k=0;k<3;k++) ctx.fillRect(rx-bw, top + (bot-top)*(0.18+k*0.26), bw*2, (bot-top)*0.11);
     ctx.restore();
   }
@@ -863,9 +865,9 @@ function drawS6(){
   if(D){
     var x = D.getContext('2d'), W = D.width, H = D.height, M = 10;
     x.setTransform(1,0,0,1,0,0);
-    x.fillStyle = '#efe9dc'; x.fillRect(0,0,W,H);
+    x.fillStyle = '#dbe2f0'; x.fillRect(0,0,W,H);
     if(s6i >= 1){
-      x.fillStyle = 'rgba(31,92,255,.06)';
+      x.fillStyle = 'rgba(37,99,240,.06)';
       for(var s=0;s<16;s+=2) x.fillRect(M + s*(W-2*M)/16, 0, (W-2*M)/16, H);
       x.strokeStyle = 'rgba(0,0,0,.28)'; x.lineWidth = 1;
       for(var s2=1;s2<16;s2++){
@@ -873,7 +875,7 @@ function drawS6(){
         x.beginPath(); x.moveTo(px, 4); x.lineTo(px, H-4); x.stroke();
       }
     }
-    x.strokeStyle = '#123bab'; x.lineWidth = 2;
+    x.strokeStyle = '#1740b0'; x.lineWidth = 2;
     x.beginPath();
     for(var i=0;i<=W-2*M;i++){
       var u = i/(W-2*M), y = H/2 - S6WAVE(u*6.0)*(H/2-M);
@@ -914,7 +916,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · The next word`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Question 4 · Lesson 10`,
   's0.big':`We can write.<br>And <em>draw</em>?<br>And <em>sing</em>?`,
   's0.line':`The previous lesson explained all of text: one word after another, the most likely one. But an image has no &ldquo;next pixel&rdquo;, and a song is not read left to right. <strong style="color:#fff">So something else had to be invented.</strong> One idea, and one alone, holds up the whole of image generation.`,
   's0.kick':`Noise · diffusion · guidance by text · sound tokens`,
@@ -962,7 +964,7 @@ const I18N = { en: {
   /* --- 4 · le texte oriente --- */
   's4.eye':`Hands on · three requests, the same starting noise`,
   's4.t':`Text does not describe<br>pixels: it steers`,
-  's4.lead':`The sentence you type is never translated into coordinates. It becomes <b>numbers</b> (lesson 3 called them points in a space), and those numbers <b>tilt</b> the denoising in one direction at every step.`,
+  's4.lead':`The sentence you type is never translated into coordinates. It becomes <b>numbers</b> (lesson 9 called them points in a space), and those numbers <b>tilt</b> the denoising in one direction at every step.`,
   's4.lbl':`What the text pushes, at each step`,
 
   /* --- 5 · les mains --- */
@@ -1045,7 +1047,7 @@ const I18N = { en: {
   's10.l6':`<b>The discussion.</b> An image generated &ldquo;in the style of&rdquo; a living illustrator: legal, probably. And fair? Two arguments for, two against, written down before anyone speaks.`,
 
   /* --- 11 · récap --- */
-  'rc.eye':`Lesson 4 · to remember`,
+  'rc.eye':`Lesson 10 · to remember`,
   'rc.t':`Generating an image, <span>generating a sound</span>`,
   'rc.i1':`The text method — predict what comes next — <b>does not work for an image</b>: there is no order, there are too many pixels, and the global comes before the local.`,
   'rc.i2':`<span class="hl">Diffusion</span> starts from an image of <b>pure noise</b> and corrects it <b>whole</b>, step after step, until an image emerges.`,
@@ -1061,7 +1063,7 @@ const I18N = { en: {
   'rc.v4':`<b>Sound token</b>A slice of sound turned into a number.`,
   'rc.v5':`<b>Image-text corpus</b>Images together with their captions.`,
   'rc.v6':`<b>Style</b>Imitated without any work being copied.`,
-  'rc.key':`Next step: <b>a checkpoint — then the real question, the one we have been putting off for three lessons: how does any of this get learnt?</b>`
+  'rc.key':`Next step: <b>a checkpoint — then a limit: it knows nothing it has not learnt. How do you give it a new piece of information?</b>`
 } };
 
 const frCache = {};

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Introduction à l'IA — SNT</title>
+  <title>Intelligence artificielle et informatique (ex-SNT) — Seconde</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../logo.png">
@@ -13,7 +13,7 @@
   <header>
     <nav>
       <a href="../../index.html" class="nav-home">Sciences</a>
-      <a href="../../snt/index.html" class="active-snt">SNT</a>
+      <a href="../../snt/index.html" class="active-snt">IA &amp; informatique</a>
       <span class="nav-sep">|</span>
       <a href="../../nsi/index.html">NSI</a>
       <span class="nav-sep">|</span>
@@ -25,20 +25,21 @@
 
   <main>
     <div class="section-header">
-      <h1>Introduction à l'IA <span class="badge badge-snt">SNT · Transversal</span></h1>
-      <p class="subtitle">Un parcours dédié à l'intelligence artificielle — comprendre ce qu'elle est, comment elle apprend, où on la rencontre, et quels enjeux elle soulève. Ce module sert de fil rouge à travers les sept thèmes du programme.</p>
+      <h1>Intelligence artificielle et informatique <span class="badge badge-snt">ex-SNT · Seconde</span></h1>
+      <p class="subtitle">Vingt séances, rangées selon les cinq questions du projet de programme qui doit succéder à SNT en classe de seconde. Le fil conducteur est celui du programme : les données.</p>
     </div>
 
     <div class="note" style="border-left-color: var(--accent-snt);">
-      <strong style="color: var(--text);">📐 L'architecture du cours</strong> — les sept blocs, les fils rouges et le niveau visé par notion : <a href="plan.html" style="color: var(--accent-snt); font-weight:600;">voir le plan du parcours →</a>
+      <strong style="color: var(--text);">Un projet de programme, pas encore un texte en vigueur</strong> — le Conseil supérieur des programmes l'a publié le 11 décembre 2026 (<a href="https://www.education.gouv.fr/le-conseil-superieur-des-programmes/revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-seconde-505738" style="color: var(--accent-snt);">la page du ministère</a>). L'organisation ci-dessous le suit question par question ; ce qui reste à écrire est indiqué sous chaque question. Le détail — correspondance des notions, ancien et nouveau numéro de chaque séance, vocabulaire officiel — est dans <a href="plan.html" style="color: var(--accent-snt); font-weight:600;">le plan du parcours →</a>
     </div>
 
     <div class="note">
-      <strong style="color: var(--text);">À qui s'adresse ce parcours ?</strong> Aux élèves de Seconde, sans prérequis spécifique. L'objectif n'est pas de former des spécialistes, mais de donner des repères solides pour comprendre, utiliser et questionner l'IA dans la vie quotidienne et scolaire.
+      <strong style="color: var(--text);">À qui s'adresse ce parcours ?</strong> Aux élèves de seconde, sans prérequis. L'objectif n'est pas de former des spécialistes, mais de donner des repères solides pour comprendre, utiliser et questionner ces systèmes. Chaque séance est un diaporama à projeter, avec des manipulations à faire en classe.
     </div>
 
     <div class="level-group">
-      <h2>Séances disponibles <span class="badge badge-snt">Diaporamas</span></h2>
+      <h2>Ouverture — Où en est l'IA, et de quoi parle-t-on ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem">Deux séances d'accroche, avant d'entrer dans le programme : l'actualité de l'IA, puis son histoire et sa famille (IA, apprentissage automatique, apprentissage profond, génératif).</p>
       <ul class="topics">
         <li>
           <a href="ressources/intro.html" class="topic" style="border-left:3px solid var(--accent-snt)">
@@ -60,39 +61,16 @@
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
         </li>
-        <li>
-          <a href="ressources/token.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">3</span>
-            <div class="topic-info">
-              <div class="topic-title">Le prochain mot — tokens &amp; prédiction</div>
-              <div class="topic-desc">Ce qu'est un token, la prédiction du prochain token, une démo interactive (le défi dinosaure), pourquoi ce n'est pas si trivial, ce que change la langue du prompt, et une fiche « à retenir »</div>
-            </div>
-            <span class="tag tag-ia">▶ Diaporama</span>
-          </a>
-        </li>
-        <li>
-          <a href="ressources/generer.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">4</span>
-            <div class="topic-info">
-              <div class="topic-title">Générer une image, générer un son</div>
-              <div class="topic-desc">Pourquoi la méthode du texte ne marche pas pour une image, et l'idée qui la remplace : la <strong>diffusion</strong> — partir du bruit et le retirer pas à pas, avec un curseur pour le voir. L'entraînement à l'envers (on abime une image, le modèle retrouve le bruit), le texte qui <strong>oriente</strong> au lieu de décrire, pourquoi les mains ont eu six doigts, et le son qui revient au <strong>prochain jeton</strong> — plus la question des images d'entraînement</div>
-            </div>
-            <span class="tag tag-ia">▶ Diaporama</span>
-          </a>
-        </li>
-        <li>
-          <a href="ressources/se-tester.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">5</span>
-            <div class="topic-info">
-              <div class="topic-title">Faire un point — se tester</div>
-              <div class="topic-desc">36 questions sur les trois premiers chapitres, en trois séries&nbsp;: <strong>questions de cours</strong> (benchmarks et modèles frontière, la famille des IA et les trois apprentissages, tokens et prédiction), <strong>vrai ou faux</strong> — les 14 idées reçues à démonter (elle cherche sur Internet, elle a été programmée, elle est nulle en maths…) — et des questions à <strong>plusieurs bonnes réponses</strong>. Correction expliquée à chaque fois, score par chapitre et « ce qu'il faut revoir »</div>
-            </div>
-            <span class="tag tag-ia">▶ Quiz</span>
-          </a>
-        </li>
+      </ul>
+    </div>
+
+    <div class="level-group">
+      <h2>Question 1 — Comment le monde devient-il des données et que révèlent-elles de nous ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem"><strong style="color:var(--text)">Déjà traité</strong> — bit et octet, unités (ko, Mo, Go, To), codage des caractères, image (pixel, couleur), son (échantillonnage, quantification), compression, formats et métadonnées, donnée personnelle, RGPD.</p>
+      <ul class="topics">
         <li>
           <a href="ressources/codage.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">6</span>
+            <span class="topic-num snt-num">3</span>
             <div class="topic-info">
               <div class="topic-title">Coder l'information&nbsp;: bits et octets</div>
               <div class="topic-desc">Le bit et ses supports physiques, l'octet et le comptage binaire, ko/Mo/Go et le piège bit/octet, texte (ASCII, UTF-8), image (pixels, RVB), son (échantillonnage, quantification), compression et ordres de grandeur</div>
@@ -102,17 +80,43 @@
         </li>
         <li>
           <a href="ressources/la-donnee.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">7</span>
+            <span class="topic-num snt-num">4</span>
             <div class="topic-info">
               <div class="topic-title">Qu'est-ce qu'une donnée&nbsp;?</div>
-              <div class="topic-desc">Les points du programme SNT&nbsp;: donnée / information / connaissance, donnée personnelle et RGPD, le croisement qui ré-identifie, formats et stockage, structurée · semi-structurée · non structurée, métadonnées</div>
+              <div class="topic-desc">Les points du programme&nbsp;: donnée / information / connaissance, donnée personnelle et RGPD, le croisement qui ré-identifie, formats et stockage, structurée · semi-structurée · non structurée, métadonnées</div>
             </div>
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
         </li>
+      </ul>
+      <p class="topic-desc" style="margin:.7rem 0 0"><strong style="color:var(--text)">Reste à écrire</strong> — les données en table (enregistrement, descripteur, filtrer, trier), seulement effleurées ; les traces déclarées, enregistrées et déduites.</p>
+    </div>
+
+    <div class="level-group">
+      <h2>Question 2 — Comment une machine exécute-t-elle un traitement, et qui en fixe l'objectif ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem"><strong style="color:var(--text)">Déjà traité</strong> — l'algorithme de recommandation, l'objectif fixé par des personnes et non par la machine, l'économie de l'attention.</p>
+      <ul class="topics">
+        <li>
+          <a href="ressources/fil.html" class="topic" style="border-left:3px solid var(--accent-snt)">
+            <span class="topic-num snt-num">5</span>
+            <div class="topic-info">
+              <div class="topic-title">Qui choisit ce que je vois ?</div>
+              <div class="topic-desc">L'autre IA, celle qu'on croise tous les jours sans la nommer : le <strong>classement</strong>. Huit publications et quatre objectifs, pour voir l'ordre changer ; les <strong>signaux</strong> (et pourquoi le temps d'arrêt compte plus que le « j'aime ») ; l'engagement comme fonction de coût ; la <strong>boucle de rétroaction</strong> simulée sur trente tours ; ce que dit vraiment la recherche sur la « bulle de filtre » ; et les six réglages, classés par efficacité réelle</div>
+            </div>
+            <span class="tag tag-ia">▶ Diaporama</span>
+          </a>
+        </li>
+      </ul>
+      <p class="topic-desc" style="margin:.7rem 0 0"><strong style="color:var(--text)">Reste à écrire</strong> — algorithme, programme, instruction ; variable et affectation ; séquence, conditionnelle, boucles (lire et modifier un programme Python court) ; le nombre d'opérations selon la taille des données ; le moteur de recherche et le résultat sponsorisé ; la conception persuasive et l'interface trompeuse. C'est la question la moins couverte.</p>
+    </div>
+
+    <div class="level-group">
+      <h2>Question 3 — Comment un système d'IA est-il entraîné à partir de données et d'où viennent ses biais ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem"><strong style="color:var(--text)">Déjà traité</strong> — modèle, paramètres, apprentissage, le neurone artificiel (somme pondérée comparée à un seuil), le réseau de neurones, la représentativité des données et les biais.</p>
+      <ul class="topics">
         <li>
           <a href="ressources/donnees.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">8</span>
+            <span class="topic-num snt-num">6</span>
             <div class="topic-info">
               <div class="topic-title">Comment une IA apprend&nbsp;?</div>
               <div class="topic-desc">Collecte et tri des données, l'entraînement et les paramètres, entraîner ≠ utiliser, sur-apprentissage, d'où viennent les biais, fine-tuning, et l'<strong>alignement</strong> qui fait d'un modèle un assistant (dialogues, préférences humaines, règles) avec ses limites</div>
@@ -122,7 +126,7 @@
         </li>
         <li>
           <a href="ressources/neurone.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">9</span>
+            <span class="topic-num snt-num">7</span>
             <div class="topic-info">
               <div class="topic-title">Le neurone et son réglage</div>
               <div class="topic-desc">Le neurone comme fonction, poids et biais, fonctions d'activation, le perceptron qui se corrige, fonction de coût, descente de gradient et taux d'apprentissage, rétropropagation, couches et «&nbsp;profond&nbsp;» — quatre animations et une activité calculatoire</div>
@@ -132,27 +136,65 @@
         </li>
         <li>
           <a href="ressources/se-tester-2.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">10</span>
+            <span class="topic-num snt-num">8</span>
             <div class="topic-info">
               <div class="topic-title">Faire un point — comment une IA apprend</div>
-              <div class="topic-desc">38 questions sur le bloc 3, en trois séries&nbsp;: <strong>questions de cours</strong> (bits et octets, la donnée, les quatre étapes de l'apprentissage, l'alignement, le neurone), <strong>vrai ou faux</strong> sur les idées reçues, et questions à <strong>plusieurs réponses</strong> — dont les photos à choisir pour qu'un détecteur reconnaisse vraiment un loup</div>
+              <div class="topic-desc">38 questions sur les questions 1 et 3 (séances 3, 4, 6 et 7), en trois séries&nbsp;: <strong>questions de cours</strong> (bits et octets, la donnée, les quatre étapes de l'apprentissage, l'alignement, le neurone), <strong>vrai ou faux</strong> sur les idées reçues, et questions à <strong>plusieurs réponses</strong> — dont les photos à choisir pour qu'un détecteur reconnaisse vraiment un loup</div>
+            </div>
+            <span class="tag tag-ia">▶ Quiz</span>
+          </a>
+        </li>
+      </ul>
+      <p class="topic-desc" style="margin:.7rem 0 0"><strong style="color:var(--text)">Reste à écrire</strong> — l'IA prédictive et le classifieur ; jeu d'entraînement et jeu de test ; l'arbre de décision ; le taux de réussite et le tableau croisé des erreurs (faux positifs, faux négatifs) ; la date de coupure ; le « système qui agit ».</p>
+    </div>
+
+    <div class="level-group">
+      <h2>Question 4 — Comment un système d'IA générative produit-il un texte et peut-on lui faire confiance ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem"><strong style="color:var(--text)">Déjà traité</strong> — le jeton, la génération jeton par jeton, la vraisemblance, le contexte, les instructions cachées, l'ajustement, l'hypertrucage, fiabilité et crédibilité, l'ouverture sur les agents.</p>
+      <ul class="topics">
+        <li>
+          <a href="ressources/token.html" class="topic" style="border-left:3px solid var(--accent-snt)">
+            <span class="topic-num snt-num">9</span>
+            <div class="topic-info">
+              <div class="topic-title">Le prochain mot — tokens &amp; prédiction</div>
+              <div class="topic-desc">Ce qu'est un token, la prédiction du prochain token, une démo interactive (le défi dinosaure), pourquoi ce n'est pas si trivial, ce que change la langue du prompt, et une fiche « à retenir »</div>
+            </div>
+            <span class="tag tag-ia">▶ Diaporama</span>
+          </a>
+        </li>
+        <li>
+          <a href="ressources/generer.html" class="topic" style="border-left:3px solid var(--accent-snt)">
+            <span class="topic-num snt-num">10</span>
+            <div class="topic-info">
+              <div class="topic-title">Générer une image, générer un son</div>
+              <div class="topic-desc">Pourquoi la méthode du texte ne marche pas pour une image, et l'idée qui la remplace : la <strong>diffusion</strong> — partir du bruit et le retirer pas à pas, avec un curseur pour le voir. L'entraînement à l'envers (on abime une image, le modèle retrouve le bruit), le texte qui <strong>oriente</strong> au lieu de décrire, pourquoi les mains ont eu six doigts, et le son qui revient au <strong>prochain jeton</strong> — plus la question des images d'entraînement</div>
+            </div>
+            <span class="tag tag-ia">▶ Diaporama</span>
+          </a>
+        </li>
+        <li>
+          <a href="ressources/se-tester.html" class="topic" style="border-left:3px solid var(--accent-snt)">
+            <span class="topic-num snt-num">11</span>
+            <div class="topic-info">
+              <div class="topic-title">Faire un point — se tester</div>
+              <div class="topic-desc">40 questions sur l'ouverture et le prochain mot (séances 1, 2 et 9), en trois séries&nbsp;: <strong>questions de cours</strong> (benchmarks et modèles frontière, la famille des IA et les trois apprentissages, tokens et prédiction), <strong>vrai ou faux</strong> — les 14 idées reçues à démonter (elle cherche sur Internet, elle a été programmée, elle est nulle en maths…) — et des questions à <strong>plusieurs bonnes réponses</strong>. Correction expliquée à chaque fois, score par chapitre et « ce qu'il faut revoir »</div>
             </div>
             <span class="tag tag-ia">▶ Quiz</span>
           </a>
         </li>
         <li>
           <a href="ressources/chercher.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">11</span>
+            <span class="topic-num snt-num">12</span>
             <div class="topic-info">
               <div class="topic-title">Chercher avant de répondre</div>
-              <div class="topic-desc">Ouverture du bloc «&nbsp;connecter l'IA au monde&nbsp;». Les trois endroits où vit une information, le contexte et sa fenêtre, pourquoi les mots-clés échouent, les embeddings, la notion de <strong>distance</strong> (Manhattan, euclidienne, cosinus), le RAG en quatre temps, RAG ≠ fine-tuning et ce qu'il ne règle pas — six manipulations (joindre un document, remplir la fenêtre, la carte des sens, trois façons de mesurer un écart, l'angle entre deux mots, mots-clés contre sens)</div>
+              <div class="topic-desc">Connecter le modèle au monde. Les trois endroits où vit une information, le contexte et sa fenêtre, pourquoi les mots-clés échouent, les embeddings, la notion de <strong>distance</strong> (Manhattan, euclidienne, cosinus), le RAG en quatre temps, RAG ≠ fine-tuning et ce qu'il ne règle pas — six manipulations (joindre un document, remplir la fenêtre, la carte des sens, trois façons de mesurer un écart, l'angle entre deux mots, mots-clés contre sens)</div>
             </div>
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
         </li>
         <li>
           <a href="ressources/internet.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">12</span>
+            <span class="topic-num snt-num">13</span>
             <div class="topic-info">
               <div class="topic-title">Internet, le Web et les API</div>
               <div class="topic-desc">Internet n'est pas le Web, l'anatomie d'une URL et le trajet d'une requête, les trois générations du Web (URL → mots-clés → intention), ce qu'est une <strong>API</strong> et pourquoi le JSON, l'API d'un modèle qui ne retient rien, et les trois façons d'interroger une IA : <strong>site web, API, sur sa machine</strong> — avec le poids d'un modèle en octets, la quantification et les trois degrés d'«&nbsp;ouvert&nbsp;» — six manipulations</div>
@@ -162,7 +204,7 @@
         </li>
         <li>
           <a href="ressources/assistant.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">13</span>
+            <span class="topic-num snt-num">14</span>
             <div class="topic-info">
               <div class="topic-title">Anatomie d'un assistant</div>
               <div class="topic-desc">La révision de tout le cours, en démontant un objet du quotidien : un assistant n'est pas un modèle, c'est un modèle plus <strong>cinq couches</strong> — interface, mémoire, outils, contexte, instructions système. Le cadre invisible, ce que le modèle lit vraiment à chaque tour, pourquoi il <strong>n'exécute rien</strong>, la boucle d'un <strong>agent</strong>, le multimodal, les trois mémoires — et quatre façons de se tromper, dont l'<strong>injection d'instructions</strong> — six manipulations</div>
@@ -172,7 +214,7 @@
         </li>
         <li>
           <a href="ressources/travailler.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">14</span>
+            <span class="topic-num snt-num">15</span>
             <div class="topic-info">
               <div class="topic-title">Formuler, itérer, vérifier</div>
               <div class="topic-desc">La méthode, pas les astuces&nbsp;: pourquoi une demande vague donne une réponse moyenne, les <strong>cinq pièces</strong> d'une demande (tâche, contexte, public, format, matière), montrer plutôt que décrire (<strong>few-shot</strong>), les deux façons d'itérer, le poids d'un long fil, la vérification à trois niveaux, les <strong>sources inventées</strong>, ce qu'on ne colle jamais — et les trois conduites&nbsp;: faire à ma place, travailler avec moi, <strong>me faire travailler</strong> — six manipulations</div>
@@ -182,20 +224,10 @@
         </li>
         <li>
           <a href="ressources/effort.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">15</span>
+            <span class="topic-num snt-num">16</span>
             <div class="topic-info">
               <div class="topic-title">L'effort qu'on évite</div>
               <div class="topic-desc">La question la plus difficile de l'année&nbsp;: <strong>quand ne pas l'utiliser&nbsp;?</strong> L'<strong>effet test</strong> (une expérience de 2006&nbsp;: relire quatre fois contre se tester trois fois), la <strong>fluence trompeuse</strong>, les <strong>difficultés désirables</strong> de Bjork, les quatre moments où l'on ferme l'onglet, un <strong>arbre de décision</strong> en trois questions, ce que la recherche sait et ce qu'elle ignore encore, quatre usages qui <em>ajoutent</em> de la difficulté — et six situations à trancher soi-même</div>
-            </div>
-            <span class="tag tag-ia">▶ Diaporama</span>
-          </a>
-        </li>
-        <li>
-          <a href="ressources/fil.html" class="topic" style="border-left:3px solid var(--accent-snt)">
-            <span class="topic-num snt-num">16</span>
-            <div class="topic-info">
-              <div class="topic-title">Qui choisit ce que je vois ?</div>
-              <div class="topic-desc">L'autre IA, celle qu'on croise tous les jours sans la nommer : le <strong>classement</strong>. Huit publications et quatre objectifs, pour voir l'ordre changer ; les <strong>signaux</strong> (et pourquoi le temps d'arrêt compte plus que le « j'aime ») ; l'engagement comme fonction de coût ; la <strong>boucle de rétroaction</strong> simulée sur trente tours ; ce que dit vraiment la recherche sur la « bulle de filtre » ; et les six réglages, classés par efficacité réelle</div>
             </div>
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
@@ -210,6 +242,14 @@
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
         </li>
+      </ul>
+      <p class="topic-desc" style="margin:.7rem 0 0"><strong style="color:var(--text)">Reste à écrire</strong> — le modèle bigramme fait à la main ; la déclaration d'usage de l'IA ; l'attachement aux agents compagnons ; fournisseur et déployeur ; le vocabulaire officiel à reprendre dans les diaporamas (voir le plan).</p>
+    </div>
+
+    <div class="level-group">
+      <h2>Question 5 — Que faut-il pour traiter, transmettre et stocker de grands volumes de données, et quels en sont les impacts environnementaux ?</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem"><strong style="color:var(--text)">Déjà traité</strong> — centres de données, électricité, eau, matériaux, incertitude des chiffres ; Internet, le Web, l'URL et le serveur sont traités à la séance 13 (scènes 1 à 4).</p>
+      <ul class="topics">
         <li>
           <a href="ressources/cout.html" class="topic" style="border-left:3px solid var(--accent-snt)">
             <span class="topic-num snt-num">18</span>
@@ -220,6 +260,14 @@
             <span class="tag tag-ia">▶ Diaporama</span>
           </a>
         </li>
+      </ul>
+      <p class="topic-desc" style="margin:.7rem 0 0"><strong style="color:var(--text)">Reste à écrire</strong> — le cycle de vie d'une donnée ; Internet comme réseau de réseaux, le routeur ; les copies (transit, réplication, sauvegarde) ; la souveraineté numérique ; la cybersécurité (chiffrement, authentification à deux facteurs, hameçonnage) ; l'obsolescence, l'effet rebond, l'empreinte carbone ; efficacité et sobriété.</p>
+    </div>
+
+    <div class="level-group">
+      <h2>Conclusion — Le cadre et vos choix</h2>
+      <p class="topic-desc" style="margin:-.35rem 0 .8rem">Le droit (règlement européen sur l'IA, données personnelles, droit à l'image) prolonge les questions 1 et 4 ; la dernière séance est la révision de l'année.</p>
+      <ul class="topics">
         <li>
           <a href="ressources/droit.html" class="topic" style="border-left:3px solid var(--accent-snt)">
             <span class="topic-num snt-num">19</span>
@@ -244,115 +292,7 @@
     </div>
 
     <div class="note" style="margin-top:0.5rem;">
-      <strong style="color: var(--text);">Séance miroir (grands écrans)</strong> — <a href="ressources/seance-speciale.html">le même diaporama deux fois côte à côte</a>, français d'un côté, 中文 ou English de l'autre, navigation synchronisée. Les <b>vingt séances</b> sont disponibles ; le chinois n'existe que pour les trois premières.
-    </div>
-
-    <div class="note" style="margin-top:0.5rem;">
-      <strong style="color: var(--text);">Le programme complet ci-dessous</strong> — les huit thèmes du parcours. Les liens s'activeront à mesure que les séances sont prêtes.
-    </div>
-
-    <div class="level-group">
-      <h2>Fondations — qu'est-ce que l'IA ?</h2>
-      <ul class="topics">
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">1</span>
-            <div class="topic-info">
-              <div class="topic-title">Qu'est-ce que l'intelligence artificielle ?</div>
-              <div class="topic-desc">Définitions, distinction IA / informatique / automatisation, idées reçues, ce que l'IA fait et ne fait pas</div>
-            </div>
-            <span class="tag">Concepts</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">2</span>
-            <div class="topic-info">
-              <div class="topic-title">Une brève histoire de l'IA</div>
-              <div class="topic-desc">Des automates aux systèmes experts, du machine learning au deep learning, jusqu'aux modèles génératifs contemporains</div>
-            </div>
-            <span class="tag">Histoire</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="level-group">
-      <h2>Comment ça marche ?</h2>
-      <ul class="topics">
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">3</span>
-            <div class="topic-info">
-              <div class="topic-title">Apprentissage automatique — les principes</div>
-              <div class="topic-desc">Données, modèle, entraînement, prédiction. Différence entre programmation classique (règles) et apprentissage (exemples)</div>
-            </div>
-            <span class="tag">ML</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">4</span>
-            <div class="topic-info">
-              <div class="topic-title">Données : la matière première</div>
-              <div class="topic-desc">Jeux d'apprentissage / test / validation, qualité, représentativité, biais. Pourquoi les données conditionnent ce que le modèle apprend</div>
-            </div>
-            <span class="tag">Données</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">5</span>
-            <div class="topic-info">
-              <div class="topic-title">L'IA générative — texte, image, son</div>
-              <div class="topic-desc">Principes intuitifs des grands modèles de langage et des modèles de diffusion. Ce qu'ils savent faire, leurs limites, leurs hallucinations</div>
-            </div>
-            <span class="tag">Génératif</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="level-group">
-      <h2>Usages et pratique</h2>
-      <ul class="topics">
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">6</span>
-            <div class="topic-info">
-              <div class="topic-title">Où rencontre-t-on l'IA ?</div>
-              <div class="topic-desc">Recommandations, traduction, reconnaissance vocale, vision, navigation, santé, industrie. Panorama des usages quotidiens et professionnels</div>
-            </div>
-            <span class="tag">Usages</span>
-          </a>
-        </li>
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">7</span>
-            <div class="topic-info">
-              <div class="topic-title">Bien utiliser l'IA — méthode et prompt</div>
-              <div class="topic-desc">Formuler une requête efficace, vérifier les sources, croiser les informations, utiliser l'IA comme outil sans s'y substituer intellectuellement</div>
-            </div>
-            <span class="tag">Pratique</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="level-group">
-      <h2>Esprit critique</h2>
-      <ul class="topics">
-        <li>
-          <a href="#" class="topic">
-            <span class="topic-num snt-num">8</span>
-            <div class="topic-info">
-              <div class="topic-title">Enjeux éthiques, juridiques et environnementaux</div>
-              <div class="topic-desc">Biais et discrimination, droit d'auteur, vie privée, deepfakes et désinformation, coût énergétique, RGPD, cadre d'usage scolaire</div>
-            </div>
-            <span class="tag">Enjeux</span>
-          </a>
-        </li>
-      </ul>
+      <strong style="color: var(--text);">Séance miroir (grands écrans)</strong> — <a href="ressources/seance-speciale.html">le même diaporama deux fois côte à côte</a>, français d'un côté, 中文 ou English de l'autre, navigation synchronisée. Les <b>vingt séances</b> sont disponibles en français et en anglais ; le chinois n'existe que pour les trois premières écrites (séances 1, 2 et 9).
     </div>
   </main>
 

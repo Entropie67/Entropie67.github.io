@@ -6,9 +6,9 @@
 <title>Séance spéciale · miroir FR / 中文</title>
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5; --signal:#1f5cff; --muted:#6c6355; --alarm:#ff6a4d;
-    --mono:'Courier New',ui-monospace,'Menlo',monospace;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6; --signal:#2563f0; --muted:#5b6880; --alarm:#ff6a4d;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,'Menlo',monospace;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
     --bar:44px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +21,7 @@
     transition:margin-top .3s ease}
   body.hidebar .bar{margin-top:calc(-1 * var(--bar) + 6px)}
   body.hidebar .bar:hover{margin-top:0}
-  .bar .title{font-family:var(--display);text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;white-space:nowrap}
+  .bar .title{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;white-space:nowrap}
   .bar .title em{font-style:normal;color:var(--signal)}
   .grp{display:flex;align-items:center;gap:.3rem;white-space:nowrap}
   .grp .lbl{color:var(--muted);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;margin-right:.2rem}
@@ -33,7 +33,7 @@
   .seg button.on{background:var(--ink);color:var(--paper)}
   .sel{cursor:pointer;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);
     font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;padding:.3rem 1.4rem .3rem .45rem;
-    max-width:21ch;appearance:none;
+    max-width:12.6em;appearance:none;
     background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
     background-position:calc(100% - 13px) calc(50% + 1px),calc(100% - 8px) calc(50% + 1px);
     background-size:5px 5px,5px 5px;background-repeat:no-repeat}
@@ -54,12 +54,13 @@
   .side iframe{width:100%;height:100%;border:0;display:block;background:var(--ink)}
   .side .flag{position:absolute;top:.55rem;right:.7rem;z-index:5;pointer-events:none;
     font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#8f9cb8;
-    background:rgba(20,17,13,.55);padding:.2rem .5rem;border:1px solid rgba(143,156,184,.35);border-radius:3px}
-  .divider{background:var(--signal);box-shadow:0 0 18px rgba(31,92,255,.6)}
+    background:rgba(11,27,59,.55);padding:.2rem .5rem;border:1px solid rgba(143,156,184,.35);border-radius:3px}
+  .divider{background:var(--signal);box-shadow:0 0 18px rgba(37,99,240,.6)}
   .side.loading::after{content:"…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     color:var(--muted);font-size:2rem;background:var(--ink);z-index:4}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<!-- deck.css : charte reprise ici sans mise a l'echelle -->
 </head>
 <body>
 
@@ -71,20 +72,20 @@
     <select class="sel" id="deckSel" title="Choisir la séance">
       <option value="intro">1 · Accroche 2026</option>
       <option value="famille">2 · La famille des IA</option>
-      <option value="token">3 · Le prochain mot</option>
-      <option value="generer">4 · Générer image et son</option>
-      <option value="test">5 · Faire un point</option>
-      <option value="codage">6 · Bits et octets</option>
-      <option value="donnee">7 · Qu’est-ce qu’une donnée ?</option>
-      <option value="apprendre">8 · Comment une IA apprend</option>
-      <option value="neurone">9 · Le neurone et son réglage</option>
-      <option value="test2">10 · Faire un point</option>
-      <option value="chercher">11 · Chercher avant de répondre</option>
-      <option value="internet">12 · Internet, le Web, les API</option>
-      <option value="assistant">13 · Anatomie d’un assistant</option>
-      <option value="travailler">14 · Formuler, itérer, vérifier</option>
-      <option value="effort">15 · L’effort qu’on évite</option>
-      <option value="fil">16 · Qui choisit ce que je vois ?</option>
+      <option value="codage">3 · Bits et octets</option>
+      <option value="donnee">4 · Qu’est-ce qu’une donnée ?</option>
+      <option value="fil">5 · Qui choisit ce que je vois ?</option>
+      <option value="apprendre">6 · Comment une IA apprend</option>
+      <option value="neurone">7 · Le neurone et son réglage</option>
+      <option value="test2">8 · Faire un point</option>
+      <option value="token">9 · Le prochain mot</option>
+      <option value="generer">10 · Générer image et son</option>
+      <option value="test">11 · Faire un point</option>
+      <option value="chercher">12 · Chercher avant de répondre</option>
+      <option value="internet">13 · Internet, le Web, les API</option>
+      <option value="assistant">14 · Anatomie d’un assistant</option>
+      <option value="travailler">15 · Formuler, itérer, vérifier</option>
+      <option value="effort">16 · L’effort qu’on évite</option>
       <option value="synthetique">17 · Ce qui n’a jamais eu lieu</option>
       <option value="cout">18 · Ce que ça coûte vraiment</option>
       <option value="droit">19 · Ce que dit la loi</option>

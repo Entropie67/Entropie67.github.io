@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,12 +9,12 @@
      PALETTE & TOKENS — série SNT IA
      ========================================================= */
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -44,18 +44,18 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.5rem,4.4vw,3rem)}
-  .lead{max-width:86ch;margin-top:.55rem;font-size:clamp(.88rem,1.65vw,1.1rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:52.79em;margin-top:.55rem;font-size:clamp(.88rem,1.65vw,1.1rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ---- 0 · ouverture ---- */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
@@ -63,13 +63,13 @@
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;
     text-transform:uppercase;color:var(--signal);margin-bottom:1.2rem;
     opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2.2rem,9vw,7rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.5rem;max-width:60ch;font-size:clamp(1rem,2vw,1.28rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.5rem;max-width:36.83em;font-size:clamp(1rem,2vw,1.28rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -77,16 +77,16 @@
   /* ---- chaîne d'étapes (scène 1) ---- */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;
     gap:.55rem;margin:clamp(1.2rem,3.5vh,2.2rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:8.5rem;max-width:13rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.85rem,1.6vw,1.05rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.86rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.85rem,1.6vw,1.05rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.86rem);line-height:1.35;color:#8c98b1}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:80ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.95rem,1.9vw,1.25rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:49.1em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.95rem,1.9vw,1.25rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
 
   /* ---- cartes génériques ---- */
@@ -97,43 +97,43 @@
     padding:clamp(.9rem,2.2vw,1.4rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.95rem,2vw,1.35rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
-  .card p{font-size:clamp(.82rem,1.45vw,1rem);line-height:1.5;color:#4a4436;margin-bottom:.5rem}
+  .card p{font-size:clamp(.82rem,1.45vw,1rem);line-height:1.5;color:#2d3a53;margin-bottom:.5rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
   /* variante sombre */
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
 
   /* ---- boucle d'entraînement (scène 4) ---- */
   .loop{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .lstep{background:rgba(31,92,255,.10);border:1px solid rgba(31,92,255,.45);
+  .lstep{background:rgba(37,99,240,.10);border:1px solid rgba(37,99,240,.45);
     padding:.85rem 1rem;min-width:9rem;max-width:14rem}
   .lstep .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
     color:#7fa0ff;margin-bottom:.3rem}
-  .lstep .t{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.35;color:#e9e4d8}
+  .lstep .t{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.35;color:#eaf0fa}
   .lstep .t b{color:#fff}
   .loop-back{text-align:center;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;
     color:#7db0ff;margin-top:.2rem}
-  .param{margin:clamp(1rem,3vh,1.6rem) auto 0;max-width:74ch;text-align:center;
-    border-top:1px solid rgba(233,228,216,.15);padding-top:clamp(.8rem,2.2vh,1.2rem)}
-  .param .k{font-family:var(--display);text-transform:uppercase;color:var(--signal);
+  .param{margin:clamp(1rem,3vh,1.6rem) auto 0;max-width:45.42em;text-align:center;
+    border-top:1px solid rgba(214,226,248,.15);padding-top:clamp(.8rem,2.2vh,1.2rem)}
+  .param .k{font-family:var(--display);color:var(--signal);
     font-size:clamp(1.1rem,2.8vw,1.9rem);line-height:1;margin-bottom:.5rem;
-    text-shadow:0 0 26px rgba(31,92,255,.45)}
-  .param p{font-size:clamp(.86rem,1.6vw,1.05rem);line-height:1.5;color:#cfc8b8}
+    text-shadow:0 0 26px rgba(37,99,240,.45)}
+  .param p{font-size:clamp(.86rem,1.6vw,1.05rem);line-height:1.5;color:#b3bed4}
   .param p b{color:#fff}
 
   /* ---- chiffres ---- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;
     margin:clamp(.9rem,2.5vh,1.4rem) 0;max-width:900px}
-  .stat{border:1px solid rgba(233,228,216,.16);padding:.6rem .7rem}
+  .stat{border:1px solid rgba(214,226,248,.16);padding:.6rem .7rem}
   .pane.light .stat{border-color:rgba(0,0,0,.16);background:var(--paper-2)}
   .stat b{display:block;font-family:var(--display);color:var(--signal);line-height:1;
     font-size:clamp(1rem,2.4vw,1.55rem);margin-bottom:.25rem}
@@ -143,19 +143,19 @@
   /* ---- balance entraînement / inférence (scène 5) ---- */
   .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(.8rem,2.5vw,2rem);
     align-items:stretch;margin:clamp(1rem,3vh,1.8rem) 0}
-  .vs-mid{align-self:center;font-family:var(--display);text-transform:uppercase;
+  .vs-mid{align-self:center;font-family:var(--display);
     color:var(--muted);font-size:clamp(.8rem,1.6vw,1.05rem)}
 
   /* ---- simulation « entraîne ton détecteur » ---- */
   .simchips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0 .7rem}
   .simchip{font-family:var(--mono);font-size:clamp(.72rem,1.35vw,.88rem);
-    padding:.4rem .75rem;border:1px solid rgba(233,228,216,.3);background:transparent;
-    color:#cfc8b8;cursor:pointer;transition:.15s;text-align:left;line-height:1.35}
+    padding:.4rem .75rem;border:1px solid rgba(214,226,248,.3);background:transparent;
+    color:#b3bed4;cursor:pointer;transition:.15s;text-align:left;line-height:1.35}
   .simchip:hover{border-color:#9fb8ff;color:#fff}
   .simchip.on{background:var(--signal);border-color:var(--signal);color:#fff}
   .simchip small{display:block;opacity:.75;font-size:.85em}
   .simgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2.2vw,1.5rem);align-items:start}
-  .simbox{border:1px solid rgba(233,228,216,.2);padding:clamp(.6rem,1.5vw,.9rem)}
+  .simbox{border:1px solid rgba(214,226,248,.2);padding:clamp(.6rem,1.5vw,.9rem)}
   .simbox h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
     color:#7fa0ff;margin-bottom:.6rem}
   .g8{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
@@ -163,66 +163,66 @@
     font-size:clamp(1rem,2.4vw,1.6rem);border-radius:5px;border:1px solid rgba(0,0,0,.18)}
   .bg-snow{background:linear-gradient(160deg,#eef5fc,#c8dcf0)}
   .bg-grass{background:linear-gradient(160deg,#e2f1cf,#aed489)}
-  .simrule{margin-top:.55rem;font-family:var(--display);text-transform:uppercase;
+  .simrule{margin-top:.55rem;font-family:var(--display);
     font-size:clamp(.85rem,1.8vw,1.15rem);line-height:1.15}
   .simrule.bad{color:#ff6a4d}
   .simrule.good{color:#7fe0ac}
   .simrule small{display:block;font-family:var(--serif);text-transform:none;font-weight:normal;
-    font-size:clamp(.76rem,1.35vw,.9rem);color:#a9a294;margin-top:.3rem;line-height:1.4}
+    font-size:clamp(.76rem,1.35vw,.9rem);color:#8c98b1;margin-top:.3rem;line-height:1.4}
   .simtests{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
-  .simtest{text-align:center;font-family:var(--mono);font-size:.66rem;color:#a9a294;width:4.6rem}
+  .simtest{text-align:center;font-family:var(--mono);font-size:.66rem;color:#8c98b1;width:4.6rem}
   .simtest .exc{width:100%;margin-bottom:.2rem}
   .simtest .v{font-weight:bold}
   .simtest .v.ok{color:#7fe0ac}
   .simtest .v.ko{color:#ff6a4d}
   .simscore{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}
-  .sc{flex:1 1 8rem;border:1px solid rgba(233,228,216,.18);padding:.5rem .6rem}
+  .sc{flex:1 1 8rem;border:1px solid rgba(214,226,248,.18);padding:.5rem .6rem}
   .sc b{display:block;font-family:var(--display);font-size:clamp(1rem,2.2vw,1.5rem);line-height:1}
   .sc span{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .sc.hi b{color:#7fe0ac} .sc.lo b{color:#ff6a4d}
   .simverdict{margin-top:.6rem;font-family:var(--serif);font-size:clamp(.86rem,1.6vw,1.05rem);
-    line-height:1.4;color:#cfc8b8;border-top:1px solid rgba(233,228,216,.15);padding-top:.55rem}
+    line-height:1.4;color:#b3bed4;border-top:1px solid rgba(214,226,248,.15);padding-top:.55rem}
   .simverdict b{color:#fff}
 
   /* ---- définition du biais ---- */
-  .biasdef{margin:0 auto clamp(.4rem,1.2vh,.75rem);max-width:80ch;text-align:center;
-    border-bottom:1px solid rgba(233,228,216,.15);padding-bottom:clamp(.4rem,1.1vh,.65rem)}
-  .biasdef .k{font-family:var(--display);text-transform:uppercase;color:var(--signal);
+  .biasdef{margin:0 auto clamp(.4rem,1.2vh,.75rem);max-width:49.1em;text-align:center;
+    border-bottom:1px solid rgba(214,226,248,.15);padding-bottom:clamp(.4rem,1.1vh,.65rem)}
+  .biasdef .k{font-family:var(--display);color:var(--signal);
     font-size:clamp(1rem,2.5vw,1.7rem);line-height:1.05;margin-bottom:.45rem;
-    text-shadow:0 0 26px rgba(31,92,255,.45)}
-  .biasdef p{font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.45;color:#cfc8b8}
+    text-shadow:0 0 26px rgba(37,99,240,.45)}
+  .biasdef p{font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.45;color:#b3bed4}
   .biasdef p b{color:#fff}
 
   /* ---- exemples de biais ---- */
   .bias-ex{border-left:4px solid var(--alarm);padding-left:.9rem;margin-top:.4rem}
-  .bias-ex .q{font-family:var(--mono);font-size:clamp(.78rem,1.4vw,.92rem);color:#4a4436;line-height:1.5}
+  .bias-ex .q{font-family:var(--mono);font-size:clamp(.78rem,1.4vw,.92rem);color:#2d3a53;line-height:1.5}
   .bias-ex .q b{color:var(--alarm)}
 
   /* ---- charnière (scène 9) ---- */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.4rem,4.4vw,3rem);max-width:22ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.4rem,4.4vw,3rem);max-width:14.67em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.4rem;font-family:var(--serif);font-size:clamp(1rem,2.1vw,1.4rem);
-    line-height:1.5;color:#cfc8b8;max-width:60ch}
+    line-height:1.5;color:#b3bed4;max-width:36.83em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.5rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* ---- activité ---- */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.6rem,5.2vw,3.6rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:1rem;max-width:66ch;font-size:clamp(.92rem,1.85vw,1.18rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.3rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.45rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:1rem;max-width:40.51em;font-size:clamp(.92rem,1.85vw,1.18rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.3rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.45rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.84rem,1.55vw,1rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.84rem,1.55vw,1rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -237,25 +237,26 @@
   /* ---- récap ---- */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.5rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.5rem,4.6vw,3.2rem);margin-bottom:clamp(.8rem,2.6vh,1.4rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.45rem,1.5vh,.75rem);max-width:94ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.45rem,1.5vh,.75rem);max-width:57.7em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.3rem;
-    font-size:clamp(.88rem,1.7vw,1.14rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.88rem,1.7vw,1.14rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.55rem;height:1.55rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:94ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:57.7em}
+  #s11 .rc-voc{max-width:none}  /* quatre termes : deux rangées, pas trois */
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.5rem .8rem;
-    border-left:4px solid var(--signal);font-size:clamp(.78rem,1.4vw,.95rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.78rem,1.4vw,.95rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.1rem}
   .rc-key{margin-top:clamp(.8rem,2.4vh,1.3rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.6rem,1.8vh,.9rem);
-    font-size:clamp(.95rem,1.9vw,1.3rem);color:var(--signal-dk);max-width:84ch}
+    font-size:clamp(.95rem,1.9vw,1.3rem);color:var(--signal-dk);max-width:51.56em}
   .rc-key b{font-style:normal}
 
   /* =========================================================
@@ -290,7 +291,7 @@
 
   /* ---- alignement : avant / après, étapes, limites ---- */
   .al-q{font-family:var(--mono);font-size:clamp(.7rem,1.25vw,.8rem);color:var(--muted);margin-bottom:.4rem}
-  .al-a{font-size:clamp(.82rem,1.45vw,1rem);line-height:1.45;color:#4a4436;
+  .al-a{font-size:clamp(.82rem,1.45vw,1rem);line-height:1.45;color:#2d3a53;
     background:rgba(0,0,0,.05);border-left:3px solid var(--muted);padding:.5rem .7rem;margin-bottom:.45rem}
   .card.warn .al-a{border-left-color:var(--alarm)}
   .card.good .al-a{border-left-color:var(--green)}
@@ -309,17 +310,19 @@
     .vs-mid{display:none}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
 
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
-    <a class="back" href="la-donnee.html" data-i18n="s0.back">◂ Séance précédente · Qu'est-ce qu'une donnée&nbsp;?</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <a class="back" href="fil.html" data-i18n="s0.back">◂ Séance précédente · Qui choisit ce que je vois&nbsp;?</a>
+    <div class="tag" data-i18n="s0.tag">Question 3 · Séance 6</div>
     <h1 class="big" data-i18n="s0.big">D'où vient<br>ce qu'elle <em>sait</em>&nbsp;?</h1>
-    <p class="line" data-i18n="s0.line">On sait maintenant <strong style="color:#fff">ce qu'elle fait</strong>&nbsp;: prédire le prochain token. Mais personne ne lui a appris le français, ni la capitale de la France, ni les maths. Alors&nbsp;: <strong style="color:#fff">comment a-t-elle appris&nbsp;?</strong></p>
+    <p class="line" data-i18n="s0.line">Une IA comme ChatGPT <strong style="color:#fff">écrit</strong>, traduit, calcule. Pourtant personne ne lui a appris le français, ni la capitale de la France, ni les maths. Alors&nbsp;: <strong style="color:#fff">comment a-t-elle appris&nbsp;?</strong></p>
     <div class="kick" data-i18n="s0.kick">Données · entraînement · paramètres · biais · alignement</div>
   </div>
 
@@ -393,12 +396,12 @@
         </div>
         <div class="card" data-i18n="s3.c3">
           <h3>Découper</h3>
-          <div class="sub">rappel de la séance précédente</div>
+          <div class="sub">détaillé à la séance 9</div>
           <p>Le texte est transformé en <b>tokens</b> — l'unité que le modèle lit et produit.</p>
           <div class="ex">▸ « Le chat mange » → 3 tokens</div>
         </div>
       </div>
-      <p class="lead" style="text-align:center;margin:0 auto;max-width:80ch" data-i18n="s3.note"><b>Chaque décision de tri est une décision humaine</b> — et elle laissera une trace dans le modèle final.</p>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:49.1em" data-i18n="s3.note"><b>Chaque décision de tri est une décision humaine</b> — et elle laissera une trace dans le modèle final.</p>
     </div>
   </div>
 
@@ -449,7 +452,7 @@
           <p>Le modèle applique ce qu'il a appris, il n'apprend rien de neuf.</p>
         </div>
       </div>
-      <p class="lead" style="text-align:center;margin:0 auto;max-width:82ch" data-i18n="s5.note">Conséquence directe&nbsp;: <b>votre conversation ne « rentre » pas dans le modèle</b>. Il paraît se souvenir de ce que vous avez dit plus haut simplement parce qu'on lui <b>renvoie tout l'historique</b> à chaque message — c'est le <b>contexte</b>, pas de la mémoire.</p>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:50.33em" data-i18n="s5.note">Conséquence directe&nbsp;: <b>votre conversation ne « rentre » pas dans le modèle</b>. Il paraît se souvenir de ce que vous avez dit plus haut simplement parce qu'on lui <b>renvoie tout l'historique</b> à chaque message — c'est le <b>contexte</b>, pas de la mémoire.</p>
     </div>
   </div>
 
@@ -556,12 +559,12 @@
         </div>
         <div class="card good" data-i18n="s8.c2">
           <h3>L'alignement</h3>
-          <div class="sub">la couche promise la dernière fois</div>
+          <div class="sub">la dernière couche</div>
           <p>Un fine-tuning un peu particulier, guidé par des humains, pour faire d'un modèle qui <b>continue du texte</b> un assistant qui <b>répond</b>, aide et sait refuser.</p>
           <p>C'est ce qui sépare un <b>moteur brut</b> du <b>ChatGPT</b> que vous utilisez. On le détaille juste après.</p>
         </div>
       </div>
-      <p class="lead" style="text-align:center;margin:0 auto;max-width:82ch" data-i18n="s8.note">Dans les deux cas, on <b>touche aux paramètres</b>. Retenez-le&nbsp;: la prochaine méthode qu'on verra, elle, n'y touchera pas du tout.</p>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:50.33em" data-i18n="s8.note">Dans les deux cas, on <b>touche aux paramètres</b>. Retenez-le&nbsp;: la prochaine méthode qu'on verra, elle, n'y touchera pas du tout.</p>
     </div>
   </div>
 
@@ -606,7 +609,7 @@
           <p>Refuser d'aider à nuire, rester honnête, dire quand il ne sait pas. L'entreprise les écrit, puis le modèle les apprend avec les mêmes méthodes.</p>
         </div>
       </div>
-      <p class="lead" style="text-align:center;margin:0 auto;max-width:82ch" data-i18n="al1.note">L'alignement, c'est encore de l'entraînement&nbsp;: <b>les paramètres changent</b>, guidés par des choix humains.</p>
+      <p class="lead" style="text-align:center;margin:0 auto;max-width:50.33em" data-i18n="al1.note">L'alignement, c'est encore de l'entraînement&nbsp;: <b>les paramètres changent</b>, guidés par des choix humains.</p>
     </div>
   </div>
 
@@ -652,7 +655,7 @@
     <div class="eyebrow" style="color:var(--signal)" data-i18n="s9.eye">La question qui ouvre la suite</div>
     <div class="q" data-i18n="s9.q">Et si je veux qu'il connaisse<br>les infos de <em>mon lycée</em>&nbsp;?</div>
     <p class="a" data-i18n="s9.a">Le menu de la cantine, les dates du bac blanc, le règlement intérieur… Rien de tout ça n'était sur le Web au moment de l'entraînement.<br><br>Faut-il <b>réentraîner le modèle</b> à chaque changement de menu&nbsp;?</p>
-    <div class="next" data-i18n="s9.next">Réponse à la séance suivante : il faut aller les chercher →</div>
+    <div class="next" data-i18n="s9.next">Réponse à la séance 12 : il faut aller les chercher →</div>
   </div>
 
   <!-- ============ 10 · ACTIVITÉ ============ -->
@@ -861,10 +864,10 @@
     'hud.menu':`Course map`, 'hud.prev':`\u25c0 Back`, 'hud.next':`Next \u25b6`,
 
     /* --- 0 \u00b7 ouverture --- */
-    's0.back':`\u25c2 Previous lesson \u00b7 What is a piece of data?`,
-    's0.tag':`SNT \u00b7 AI Course`,
+    's0.back':`◂ Previous lesson · Who chooses what I see?`,
+    's0.tag':`Question 3 · Lesson 6`,
     's0.big':`Where does what<br>it <em>knows</em> come from?`,
-    's0.line':`We now know <strong style="color:#fff">what it does</strong>: predict the next token. But nobody taught it French, or the capital of France, or maths. So: <strong style="color:#fff">how did it learn?</strong>`,
+    's0.line':`An AI like ChatGPT <strong style="color:#fff">writes</strong>, translates, calculates. Yet nobody taught it French, or the capital of France, or maths. So: <strong style="color:#fff">how did it learn?</strong>`,
     's0.kick':`Data \u00b7 training \u00b7 parameters \u00b7 bias \u00b7 alignment`,
 
     /* --- 1 \u00b7 la cha\u00eene --- */
@@ -894,7 +897,7 @@
     's3.lead':`Between the hoovering and the training comes a great deal of sorting. And <b>sorting is already choosing</b>.`,
     's3.c1':`<h3>Clean</h3><div class="sub">take out the noise</div><p>Site menus, adverts, empty pages, unreadable text, content duplicated thousands of times over.</p>`,
     's3.c2':`<h3>Filter</h3><div class="sub">take out what we do not want</div><p>Spam, violent or illegal content, personal data. Somebody decides where the line falls.</p>`,
-    's3.c3':`<h3>Split up</h3><div class="sub">a reminder from the previous lesson</div><p>The text is turned into <b>tokens</b> \u2014 the unit the model reads and produces.</p><div class="ex">\u25b8 \u201cThe cat eats\u201d \u2192 3 tokens</div>`,
+    's3.c3':`<h3>Split up</h3><div class="sub">covered in detail in lesson 9</div><p>The text is turned into <b>tokens</b> \u2014 the unit the model reads and produces.</p><div class="ex">\u25b8 \u201cThe cat eats\u201d \u2192 3 tokens</div>`,
     's3.note':`<b>Every sorting decision is a human decision</b> \u2014 and it will leave its mark in the final model.`,
 
     /* --- 4 \u00b7 l'entra\u00eenement --- */
@@ -946,7 +949,7 @@
     's8.t':`Specialise<br>without starting over`,
     's8.lead':`Retraining a model from scratch costs millions. Happily, you can <b>start from an existing model</b> and carry on its training on a small, targeted corpus.`,
     's8.c1':`<h3>Fine-tuning</h3><div class="sub">\u201cfine adjustment\u201d</div><p>You take the general model's parameters and <b>adjust them a little further</b>, with examples from the field you are aiming at (legal, medical, a writing style\u2026).</p><p><b>The parameters change</b> \u2014 this really is training, just smaller.</p>`,
-    's8.c2':`<h3>Alignment</h3><div class="sub">the layer promised last time</div><p>A special kind of fine-tuning, guided by humans, that turns a model which <b>continues text</b> into an assistant that <b>answers</b>, helps and knows how to say no.</p><p>That is what separates a <b>raw engine</b> from the <b>ChatGPT</b> you use. Details right after.</p>`,
+    's8.c2':`<h3>Alignment</h3><div class="sub">the final layer</div><p>A special kind of fine-tuning, guided by humans, that turns a model which <b>continues text</b> into an assistant that <b>answers</b>, helps and knows how to say no.</p><p>That is what separates a <b>raw engine</b> from the <b>ChatGPT</b> you use. Details right after.</p>`,
     's8.note':`In both cases we <b>touch the parameters</b>. Remember that: the next method we will see does not touch them at all.`,
 
     /* --- 8 bis \u00b7 alignement --- */
@@ -974,7 +977,7 @@
     's9.eye':`The question that opens what comes next`,
     's9.q':`And if I want it to know<br>what goes on at <em>my school</em>?`,
     's9.a':`The canteen menu, the mock exam dates, the school rules\u2026 None of that was on the Web at training time.<br><br>Do we have to <b>retrain the model</b> every time the menu changes?`,
-    's9.next':`Answered in the next lesson: we have to go and fetch them \u2192`,
+    's9.next':`Answered in lesson 12: we have to go and fetch them \u2192`,
 
     /* --- 10 \u00b7 activit\u00e9 --- */
     's10.tag':`Activity for this lesson`,

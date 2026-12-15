@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,17 +14,17 @@
      Anthropic : on veut l'ambiance kiosque + salle de contrôle.
      ========================================================= */
   :root{
-    --ink:        #14110d;   /* noir d'imprimerie */
-    --paper:      #e9e4d8;   /* papier journal */
-    --paper-2:    #ddd6c5;   /* pli plus sombre */
-    --signal:     #1f5cff;   /* bleu signal — révélation */
-    --signal-dk:  #123bab;
-    --alarm:      #b5301f;   /* rouge tabloïd, usage rare */
-    --muted:      #6c6355;
+    --ink:        #0b1b3b;   /* noir d'imprimerie */
+    --paper:      #f7f9fc;   /* papier journal */
+    --paper-2:    #e9eef6;   /* pli plus sombre */
+    --signal:     #2563f0;   /* bleu signal — révélation */
+    --signal-dk:  #1740b0;
+    --alarm:      #c0281a;   /* rouge tabloïd, usage rare */
+    --muted:      #5b6880;
 
-    --display: 'Archivo Black', 'Arial Black', Impact, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-    --serif:   'Georgia', 'Times New Roman', 'Songti SC', 'Noto Serif SC', 'Microsoft YaHei', serif;
-    --mono:    'Courier New', ui-monospace, 'Menlo', 'PingFang SC', 'Microsoft YaHei', monospace;
+    --display: 'Archivo', 'Arial Black', 'Segoe UI', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    --serif:   'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, 'Songti SC', 'Noto Serif SC', 'Microsoft YaHei',sans-serif;
+    --mono:    'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New', ui-monospace, 'Menlo', 'PingFang SC', 'Microsoft YaHei', monospace;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
@@ -86,7 +86,6 @@
   .clip h2{
     font-family:var(--display);
     line-height:.98;
-    text-transform:uppercase;
     font-size:clamp(1.05rem,2.2vw,1.9rem);
     letter-spacing:-.01em;
   }
@@ -108,8 +107,7 @@
   }
   .question .q{
     font-family:var(--display);
-    font-size:clamp(2.2rem,6vw,5rem);
-    text-transform:uppercase;line-height:.9;
+    font-size:clamp(2.2rem,6vw,5rem);line-height:.9;
     background:var(--paper);
     display:inline-block;padding:.2em .35em;
     box-shadow:0 0 0 3px var(--ink), 8px 8px 0 rgba(0,0,0,.18);
@@ -150,7 +148,7 @@
   .reveal-inner::before{
     content:"";position:absolute;left:50%;top:50%;
     width:120%;height:150%;transform:translate(-50%,-50%);
-    background:radial-gradient(ellipse at center, rgba(20,17,13,.82) 0%, rgba(20,17,13,.55) 45%, transparent 75%);
+    background:radial-gradient(ellipse at center, rgba(11,27,59,.82) 0%, rgba(11,27,59,.55) 45%, transparent 75%);
     z-index:-1;pointer-events:none;
   }
 
@@ -159,13 +157,13 @@
     text-transform:uppercase;color:var(--signal);margin-bottom:1.2rem;opacity:0;
   }
   .reveal .big{
-    font-family:var(--display);text-transform:uppercase;line-height:.86;
+    font-family:var(--display);line-height:.86;
     font-size:clamp(3rem,14vw,11rem);letter-spacing:-.02em;opacity:0;
   }
-  .reveal .big em{font-style:normal;color:var(--signal);text-shadow:0 0 24px rgba(31,92,255,.7), 0 0 60px rgba(31,92,255,.35)}
+  .reveal .big em{font-style:normal;color:var(--signal);text-shadow:0 0 24px rgba(37,99,240,.7), 0 0 60px rgba(37,99,240,.35)}
   .reveal .line{
-    margin-top:1.6rem;max-width:44ch;font-family:var(--serif);
-    font-size:clamp(1rem,2vw,1.35rem);line-height:1.5;color:#cfc8b8;opacity:0;
+    margin-top:1.6rem;max-width:27.01em;font-family:var(--serif);
+    font-size:clamp(1rem,2vw,1.35rem);line-height:1.5;color:#b3bed4;opacity:0;
   }
   .reveal.on .tag{animation:rise .6s ease .3s forwards}
   .reveal.on .big{animation:rise .7s ease .45s forwards}
@@ -177,7 +175,7 @@
      ========================================================= */
   .accel{
     position:absolute;inset:0;z-index:25;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 60%);
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 60%);
     color:var(--paper);
     display:flex;align-items:center;justify-content:center;text-align:center;
     padding:2rem;opacity:0;pointer-events:none;transition:opacity .5s ease;
@@ -189,11 +187,11 @@
     opacity:0;
   }
   .accel-title{
-    font-family:var(--display);text-transform:uppercase;line-height:.92;
+    font-family:var(--display);line-height:.92;
     font-size:clamp(2.4rem,8vw,6rem);letter-spacing:-.02em;
   }
   .accel-title em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 26px rgba(31,92,255,.65),0 0 60px rgba(31,92,255,.3)}
+    text-shadow:0 0 26px rgba(37,99,240,.65),0 0 60px rgba(37,99,240,.3)}
   .accel-title span,.accel-title{opacity:0}
   .accel-sub{
     margin-top:1.6rem;font-family:var(--serif);font-style:italic;
@@ -216,7 +214,7 @@
   .tl-head{
     flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
     padding:1rem clamp(1rem,4vw,3rem);
-    border-bottom:1px solid rgba(233,228,216,.12);
+    border-bottom:1px solid rgba(214,226,248,.12);
     font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
   }
   .tl-head-k{color:var(--paper)}
@@ -233,15 +231,15 @@
   .tl-track::before{
     content:"";position:absolute;left:max(1rem,5vw);top:0;bottom:0;width:2px;
     background:linear-gradient(to bottom,
-      rgba(233,228,216,.25) 0%,
-      rgba(233,228,216,.25) 31%,
+      rgba(214,226,248,.25) 0%,
+      rgba(214,226,248,.25) 31%,
       var(--signal) 42%,
       var(--signal) 100%);
     opacity:.5;
   }
 
   .ev{
-    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:60ch;
+    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:36.83em;
     opacity:.25;transform:translateY(8px);
     transition:opacity .5s ease, transform .5s ease;
   }
@@ -260,9 +258,9 @@
     font-family:var(--serif);font-weight:700;line-height:1.15;
     font-size:clamp(1.15rem,2.6vw,1.7rem);
   }
-  .ev.cold .ev-title{color:#c9c2b2}
+  .ev.cold .ev-title{color:#adb8ce}
   .ev.hot  .ev-title{color:var(--paper)}
-  .ev-note{margin-top:.6rem;font-size:clamp(.9rem,1.7vw,1.05rem);line-height:1.5;color:#a9a294}
+  .ev-note{margin-top:.6rem;font-size:clamp(.9rem,1.7vw,1.05rem);line-height:1.5;color:#8c98b1}
   .ev-en{font-style:italic;color:var(--muted)}
   .ev-src{
     display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:.7rem;
@@ -279,7 +277,7 @@
   }
   .ev.hot::before{border-color:#7fa0ff}
   .ev.tao::before{border-color:var(--signal);background:var(--signal);
-    box-shadow:0 0 16px rgba(31,92,255,.8)}
+    box-shadow:0 0 16px rgba(37,99,240,.8)}
   .ev.seen.hot::before{background:#7fa0ff}
 
   /* charnière "puis tout s'accélère" */
@@ -294,21 +292,21 @@
 
   /* climax Tao */
   .tao-title{
-    font-family:var(--display)!important;text-transform:uppercase;
+    font-family:var(--display)!important;
     font-size:clamp(1.5rem,4vw,2.8rem)!important;line-height:1!important;
     color:var(--paper)!important;
-    text-shadow:0 0 30px rgba(31,92,255,.4);
+    text-shadow:0 0 30px rgba(37,99,240,.4);
   }
   /* climax cyber : titre long, on garde le sérif mais avec teinte d'alerte + glow */
   .ev.cyber .tao-title{
     font-family:var(--serif)!important;text-transform:none;
     font-size:clamp(1.3rem,3vw,2rem)!important;line-height:1.12!important;
     color:#ff6a4d!important;
-    text-shadow:0 0 24px rgba(181,48,31,.5);
+    text-shadow:0 0 24px rgba(192,40,26,.5);
   }
   .ev.cyber .ev-year{color:#ff6a4d}
-  .ev.cyber::before{border-color:#ff6a4d;background:#b5301f;
-    box-shadow:0 0 16px rgba(181,48,31,.8)}
+  .ev.cyber::before{border-color:#ff6a4d;background:#c0281a;
+    box-shadow:0 0 16px rgba(192,40,26,.8)}
 
   /* la case 2027 : le seul repère de la frise qui n'a pas de réponse */
   .ev.future .ev-year{color:var(--signal)}
@@ -317,13 +315,13 @@
     animation:pulseq 2.2s ease-in-out infinite;
   }
   @keyframes pulseq{
-    0%,100%{box-shadow:0 0 10px rgba(31,92,255,.35)}
-    50%    {box-shadow:0 0 26px rgba(31,92,255,.9)}
+    0%,100%{box-shadow:0 0 10px rgba(37,99,240,.35)}
+    50%    {box-shadow:0 0 26px rgba(37,99,240,.9)}
   }
   .ev-qmark{
     font-family:var(--display);color:var(--signal);
     font-size:clamp(3rem,11vw,7rem);line-height:.8;margin-bottom:.4rem;
-    text-shadow:0 0 40px rgba(31,92,255,.7);
+    text-shadow:0 0 40px rgba(37,99,240,.7);
   }
   .ev.future .ev-title{color:var(--paper)}
 
@@ -337,9 +335,9 @@
     font-size:clamp(1.2rem,3vw,2rem);line-height:1.3;color:#b9c6e0;
   }
   .ev-drop-a{
-    margin-top:1.4rem;font-family:var(--display);text-transform:uppercase;
+    margin-top:1.4rem;font-family:var(--display);
     font-size:clamp(2.5rem,9vw,6rem);color:var(--signal);
-    text-shadow:0 0 30px rgba(31,92,255,.6);
+    text-shadow:0 0 30px rgba(37,99,240,.6);
   }
   .ev-drop-next{
     margin-top:1.6rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
@@ -360,7 +358,7 @@
   .epist.on{opacity:1;pointer-events:auto}
   .ep-head{
     flex:0 0 auto;padding:clamp(.8rem,2.4vh,1.5rem) clamp(1rem,4vw,3rem) .8rem;
-    border-bottom:1px solid rgba(233,228,216,.12);
+    border-bottom:1px solid rgba(214,226,248,.12);
     display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
   }
   .ep-eyebrow{
@@ -368,7 +366,7 @@
     text-transform:uppercase;color:var(--signal);margin-bottom:.45rem;
   }
   .ep-title{
-    font-family:var(--display);text-transform:uppercase;line-height:1;
+    font-family:var(--display);line-height:1;
     font-size:clamp(1.25rem,3.6vw,2.6rem);
   }
   .ep-head-scroll{
@@ -386,39 +384,39 @@
     font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
     padding-bottom:.5rem;margin-bottom:1.1rem;border-bottom:2px solid;
   }
-  .ep-then .ep-col-h{color:#c9c2b2;border-color:rgba(233,228,216,.28)}
+  .ep-then .ep-col-h{color:#adb8ce;border-color:rgba(214,226,248,.28)}
   .ep-now  .ep-col-h{color:#7fa0ff;border-color:var(--signal)}
   .ep-item{margin-bottom:1.05rem;padding-left:.9rem;border-left:2px solid}
-  .ep-then .ep-item{border-left-color:rgba(233,228,216,.16)}
-  .ep-now  .ep-item{border-left-color:rgba(31,92,255,.55)}
+  .ep-then .ep-item{border-left-color:rgba(214,226,248,.16)}
+  .ep-now  .ep-item{border-left-color:rgba(37,99,240,.55)}
   .ep-when{
     font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;
     color:var(--muted);margin-bottom:.25rem;
   }
   .ep-say{font-family:var(--serif);font-weight:700;line-height:1.22;
     font-size:clamp(.97rem,1.85vw,1.22rem)}
-  .ep-then .ep-say{color:#c9c2b2}
+  .ep-then .ep-say{color:#adb8ce}
   .ep-now  .ep-say{color:var(--paper)}
-  .ep-sub{margin-top:.3rem;font-size:clamp(.8rem,1.35vw,.94rem);line-height:1.45;color:#a9a294}
+  .ep-sub{margin-top:.3rem;font-size:clamp(.8rem,1.35vw,.94rem);line-height:1.45;color:#8c98b1}
   .ep-en{font-style:italic;color:var(--muted)}
 
   /* --- la question --- */
   .ep-q{
     margin:clamp(1.4rem,4.5vh,2.8rem) 0 clamp(1.2rem,3.5vh,2rem);
     padding:clamp(1.1rem,3vh,2rem) clamp(1rem,3vw,2.5rem);
-    border-top:1px solid rgba(233,228,216,.15);
-    border-bottom:1px solid rgba(233,228,216,.15);
+    border-top:1px solid rgba(214,226,248,.15);
+    border-bottom:1px solid rgba(214,226,248,.15);
     text-align:center;
   }
   .ep-q-lead{
     font-family:var(--serif);font-style:italic;color:#b9c6e0;
     font-size:clamp(.92rem,1.7vw,1.12rem);line-height:1.5;
-    max-width:78ch;margin:0 auto .9rem;
+    max-width:47.88em;margin:0 auto .9rem;
   }
   .ep-q-big{
-    font-family:var(--display);text-transform:uppercase;color:var(--signal);
+    font-family:var(--display);color:var(--signal);
     font-size:clamp(1.5rem,5vw,3.4rem);line-height:1;
-    text-shadow:0 0 30px rgba(31,92,255,.5);
+    text-shadow:0 0 30px rgba(37,99,240,.5);
   }
   .ep-q-big em{font-style:normal;color:var(--paper);text-shadow:none}
 
@@ -431,15 +429,15 @@
     font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
     color:#ff6a4d;margin-bottom:.6rem;
   }
-  .ep-care p{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.55;color:#c9c2b2;margin-bottom:.6rem}
+  .ep-care p{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.55;color:#adb8ce;margin-bottom:.6rem}
   .ep-care strong{color:var(--paper)}
 
-  .ep-scale{border:1px solid rgba(233,228,216,.15);padding:clamp(.9rem,2vw,1.3rem)}
+  .ep-scale{border:1px solid rgba(214,226,248,.15);padding:clamp(.9rem,2vw,1.3rem)}
   .ep-scale-h{
     font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
     color:var(--muted);margin-bottom:.8rem;
   }
-  .ep-step{font-family:var(--serif);line-height:1.3;font-size:clamp(.88rem,1.5vw,1rem);color:#c9c2b2}
+  .ep-step{font-family:var(--serif);line-height:1.3;font-size:clamp(.88rem,1.5vw,1rem);color:#adb8ce}
   .ep-step b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
     color:var(--muted);margin-bottom:.2rem}
   .ep-arrow{color:var(--signal);font-size:1.3rem;line-height:1;margin:.5rem 0}
@@ -468,13 +466,13 @@
     letter-spacing:.04em;color:var(--muted);font-style:italic;margin-bottom:.8rem;
   }
   .thread h3{
-    font-family:var(--display);text-transform:uppercase;
+    font-family:var(--display);
     font-size:clamp(1.1rem,3vw,2.7rem);line-height:1.16;letter-spacing:-.01em;
   }
   .thread h3 .k{color:var(--signal)}
-  .thread h3 .con{color:#b3a992}
+  .thread h3 .con{color:#8b9bba}
   .thread .rule{width:64px;height:5px;background:var(--signal);margin:1.6rem 0}
-  .thread .points{display:grid;gap:1rem;max-width:60ch}
+  .thread .points{display:grid;gap:1rem;max-width:36.83em}
   .thread .points p{
     font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;
     padding-left:1.4rem;position:relative;
@@ -490,15 +488,15 @@
     box-shadow:6px 6px 0 var(--signal);transition:transform .15s, box-shadow .15s;
   }
   .thread .cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--signal)}
-  .thread .cta small{display:block;font-size:.65rem;color:#9a927f;letter-spacing:.1em}
+  .thread .cta small{display:block;font-size:.65rem;color:#7685a3;letter-spacing:.1em}
   .thread-lead{
-    max-width:52ch;font-size:clamp(1.05rem,2.1vw,1.4rem);line-height:1.5;
-    margin-bottom:1.6rem;color:#3a352c;
+    max-width:31.92em;font-size:clamp(1.05rem,2.1vw,1.4rem);line-height:1.5;
+    margin-bottom:1.6rem;color:#252e41;
   }
   .thread .points p strong{color:var(--ink)}
   .thread-rabbit{
     margin-top:2rem;font-family:var(--serif);font-style:italic;
-    font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--signal-dk);max-width:42ch;
+    font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--signal-dk);max-width:25.78em;
   }
 
   /* =========================================================
@@ -506,7 +504,7 @@
      ========================================================= */
   .activity{
     position:absolute;inset:0;z-index:32;
-    background:radial-gradient(ellipse at 50% 35%, #10233f 0%, var(--ink) 62%);
+    background:radial-gradient(ellipse at 50% 35%, #15316c 0%, var(--ink) 62%);
     color:var(--paper);
     display:flex;align-items:center;justify-content:center;text-align:center;
     padding:2rem;opacity:0;pointer-events:none;transition:opacity .5s ease;
@@ -517,13 +515,13 @@
     text-transform:uppercase;color:var(--signal);margin-bottom:1.4rem;
   }
   .activity-title{
-    font-family:var(--display);text-transform:uppercase;line-height:.92;
+    font-family:var(--display);line-height:.92;
     font-size:clamp(2rem,7vw,5rem);letter-spacing:-.02em;
   }
   .activity-title em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 26px rgba(31,92,255,.6)}
+    text-shadow:0 0 26px rgba(37,99,240,.6)}
   .activity-sub{
-    margin:1.6rem auto 0;max-width:46ch;font-family:var(--serif);
+    margin:1.6rem auto 0;max-width:28.23em;font-family:var(--serif);
     font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;color:#b9c6e0;
   }
   .activity .cta{
@@ -542,7 +540,7 @@
     position:absolute;inset:0;z-index:34;background:var(--paper);color:var(--ink);
     opacity:0;pointer-events:none;transition:opacity .5s ease;
     display:flex;flex-direction:column;
-    padding:clamp(1.2rem,4vw,3rem) clamp(1.2rem,5vw,4rem);
+    padding:clamp(1rem,2.6vw,2rem) clamp(1.2rem,5vw,4rem);
     overflow-y:auto;
   }
   .whoswho.on{opacity:1;pointer-events:auto}
@@ -552,11 +550,11 @@
     text-transform:uppercase;color:var(--signal-dk);margin-bottom:.6rem;
   }
   .ww-title{
-    font-family:var(--display);text-transform:uppercase;
+    font-family:var(--display);
     font-size:clamp(1.6rem,5vw,3.2rem);line-height:1;
   }
-  .ww-lead{margin-top:.8rem;max-width:64ch;font-size:clamp(.95rem,1.8vw,1.2rem);
-    line-height:1.5;color:#4a4436}
+  .ww-lead{margin-top:.8rem;max-width:39.28em;font-size:clamp(.95rem,1.8vw,1.2rem);
+    line-height:1.5;color:#2d3a53}
   .ww-grid{
     flex:1 1 auto;display:grid;gap:.5rem;align-content:center;
     grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
@@ -582,29 +580,29 @@
   .lab-meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
   .lab-models{font-weight:700;font-size:.92rem;color:var(--signal-dk);margin-bottom:.3rem}
-  .lab-note{font-size:.76rem;line-height:1.28;color:#5a5344}
+  .lab-note{font-size:.76rem;line-height:1.28;color:#394865}
   /* liseré gauche = repère régional */
   .lab{border-left:4px solid rgba(0,0,0,.25)}
   .lab.west{border-left-color:var(--signal)}          /* bleu = USA */
-  .lab.west.fr{border-left-color:#12924f}             /* vert = Europe */
+  .lab.west.fr{border-left-color:#0f8a4b}             /* vert = Europe */
   .lab.cn{border-left-color:var(--alarm)}             /* rouge = Chine */
 
   /* légende du code couleur */
   .ww-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1rem}
   .ww-legend .lg{
     font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
-    padding-left:.7rem;border-left:4px solid;color:#4a4436;
+    padding-left:.7rem;border-left:4px solid;color:#2d3a53;
   }
   .ww-legend .lg-us{border-left-color:var(--signal)}
   .ww-legend .lg-cn{border-left-color:var(--alarm)}
-  .ww-legend .lg-eu{border-left-color:#12924f}
+  .ww-legend .lg-eu{border-left-color:#0f8a4b}
   .ww-click{font-style:normal;font-family:var(--mono);font-size:.72rem;
     letter-spacing:.06em;color:var(--signal-dk)}
   .ww-foot{flex:0 0 auto;margin-top:.5rem;font-family:var(--serif);font-style:italic;
-    font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--signal-dk);max-width:70ch}
+    font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--signal-dk);max-width:42.97em}
   .ww-note{flex:0 0 auto;margin-top:.55rem;border-left:4px solid var(--signal);
-    padding:.55rem .9rem;background:rgba(31,92,255,.06);max-width:82ch;
-    font-family:var(--serif);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.42;color:#3a352c}
+    padding:.55rem .9rem;background:rgba(37,99,240,.06);max-width:50.33em;
+    font-family:var(--serif);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.42;color:#252e41}
   .ww-note b{color:var(--signal-dk)}
 
   /* =========================================================
@@ -622,20 +620,20 @@
   .bench.on{opacity:1;pointer-events:auto}
   .bench-eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.6rem}
-  .bench-title{font-family:var(--display);text-transform:uppercase;line-height:.95;
+  .bench-title{font-family:var(--display);line-height:.95;
     font-size:clamp(1.8rem,6vw,4.2rem)}
-  .bench-title em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.55)}
-  .bench-lead{max-width:70ch;margin-top:1rem;font-family:var(--serif);
-    font-size:clamp(1rem,2vw,1.35rem);line-height:1.5;color:#cfc8b8}
+  .bench-title em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.55)}
+  .bench-lead{max-width:42.97em;margin-top:1rem;font-family:var(--serif);
+    font-size:clamp(1rem,2vw,1.35rem);line-height:1.5;color:#b3bed4}
   .bench-lead b{color:#fff}
   .bench-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:clamp(1.4rem,4vh,2.2rem) 0}
   .bench-chip{font-family:var(--mono);font-size:clamp(.72rem,1.4vw,.9rem);
-    padding:.5rem .85rem;border:1px solid rgba(233,228,216,.22);color:#c9c2b2;
-    background:rgba(233,228,216,.04)}
+    padding:.5rem .85rem;border:1px solid rgba(214,226,248,.22);color:#adb8ce;
+    background:rgba(214,226,248,.04)}
   .bench-chip.more{border-style:dashed;color:var(--muted)}
-  .bench-foot{max-width:76ch;font-family:var(--serif);
-    font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;color:#e9e4d8}
-  .bench-foot b{color:var(--signal);text-shadow:0 0 20px rgba(31,92,255,.4)}
+  .bench-foot{max-width:46.65em;font-family:var(--serif);
+    font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;color:#eaf0fa}
+  .bench-foot b{color:var(--signal);text-shadow:0 0 20px rgba(37,99,240,.4)}
 
   .hle{
     position:absolute;inset:0;z-index:36;background:var(--ink);color:var(--paper);
@@ -649,7 +647,7 @@
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem;
   }
   .hle-title{
-    font-family:var(--display);text-transform:uppercase;line-height:.95;
+    font-family:var(--display);line-height:.95;
     font-size:clamp(1.5rem,4.4vw,3rem);
   }
   .hle-fr{
@@ -665,13 +663,13 @@
     color:#7fa0ff;padding-bottom:.3rem;margin-bottom:.42rem;
     border-bottom:1px solid rgba(127,160,255,.35);
   }
-  .hle p{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.4;color:#c9c2b2;margin-bottom:.4rem}
+  .hle p{font-size:clamp(.85rem,1.5vw,1rem);line-height:1.4;color:#adb8ce;margin-bottom:.4rem}
   .hle strong{color:var(--paper)}
   .hle-en{font-style:italic;color:var(--muted)}
 
   /* chiffres clés */
   .hle-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:.7rem}
-  .hle-stat{border:1px solid rgba(233,228,216,.16);padding:.6rem .7rem}
+  .hle-stat{border:1px solid rgba(214,226,248,.16);padding:.6rem .7rem}
   .hle-stat b{
     display:block;font-family:var(--display);color:var(--signal);line-height:1;
     font-size:clamp(1.1rem,2.6vw,1.7rem);margin-bottom:.25rem;
@@ -686,7 +684,7 @@
   .hle-mix i{display:block;height:100%}
   .hle-mix-lg{display:flex;flex-wrap:wrap;gap:.15rem .8rem}
   .hle-mix-lg span{
-    font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;color:#a9a294;
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;color:#8c98b1;
     display:flex;align-items:center;gap:.3rem;
   }
   .hle-mix-lg i{width:9px;height:9px;display:inline-block;flex:0 0 auto}
@@ -696,7 +694,7 @@
   }
   .hle-care .hle-h{color:#ff6a4d;border-color:rgba(255,106,77,.35)}
   .hle-quote{
-    margin-top:clamp(.6rem,1.8vh,1rem);border-top:1px solid rgba(233,228,216,.15);
+    margin-top:clamp(.6rem,1.8vh,1rem);border-top:1px solid rgba(214,226,248,.15);
     padding-top:.7rem;font-family:var(--serif);font-style:italic;color:#b9c6e0;
     font-size:clamp(.88rem,1.5vw,1.02rem);line-height:1.45;
   }
@@ -713,12 +711,12 @@
     position:absolute;inset:0;z-index:38;background:var(--ink);color:var(--paper);
     opacity:0;pointer-events:none;transition:opacity .5s ease;
     display:flex;flex-direction:column;overflow-y:auto;
-    padding:clamp(.9rem,2.5vh,1.6rem) clamp(1.2rem,4vw,3.5rem) clamp(1.2rem,3vh,2rem);
+    padding:clamp(.9rem,2.5vh,1.6rem) clamp(1.2rem,4vw,3.5rem) clamp(.6rem,1.6vh,1.1rem);
   }
   .hlec.on{opacity:1;pointer-events:auto}
   .hlec-head{flex:0 0 auto;margin-bottom:clamp(.5rem,1.6vh,.9rem)}
   .hlec-title{
-    font-family:var(--display);text-transform:uppercase;line-height:1;
+    font-family:var(--display);line-height:1;
     font-size:clamp(1.2rem,3.4vw,2.4rem);
   }
   .hlec-sub{
@@ -734,19 +732,19 @@
   .hb{display:flex;align-items:center;gap:.6rem;margin-bottom:.16rem}
   .hb-name{
     flex:0 0 clamp(7rem,17vw,12rem);font-family:var(--mono);
-    font-size:clamp(.6rem,1.1vw,.75rem);letter-spacing:.04em;color:#c9c2b2;
+    font-size:clamp(.6rem,1.1vw,.75rem);letter-spacing:.04em;color:#adb8ce;
     text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .hb-track{flex:1 1 auto;height:clamp(11px,1.8vh,17px);background:rgba(233,228,216,.06);position:relative}
+  .hb-track{flex:1 1 auto;height:clamp(11px,1.8vh,17px);background:rgba(214,226,248,.06);position:relative}
   .hb-fill{
-    height:100%;background:#6b6455;
+    height:100%;background:#485878;
     transition:width .8s cubic-bezier(.2,.8,.2,1);
   }
   .hb-val{
     flex:0 0 3.4rem;font-family:var(--mono);font-size:clamp(.62rem,1.15vw,.8rem);
-    color:#a9a294;
+    color:#8c98b1;
   }
-  .hb.now .hb-fill{background:var(--signal);box-shadow:0 0 16px rgba(31,92,255,.55)}
+  .hb.now .hb-fill{background:var(--signal);box-shadow:0 0 16px rgba(37,99,240,.55)}
   .hb.now .hb-name,.hb.now .hb-val{color:var(--paper)}
   .hb.first .hb-fill{background:var(--alarm)}
   .hb.first .hb-name{color:#ff6a4d}
@@ -756,15 +754,15 @@
   .hb.future .hb-name{font-family:var(--display);font-size:clamp(.85rem,1.8vw,1.2rem);
     color:var(--signal);letter-spacing:0}
   .hb.future .hb-track{height:clamp(15px,2.4vh,22px);background:transparent;
-    border:1px dashed rgba(31,92,255,.45)}
+    border:1px dashed rgba(37,99,240,.45)}
   .hb-q{
     background:repeating-linear-gradient(135deg,
-      rgba(31,92,255,.55) 0 8px, rgba(31,92,255,.12) 8px 16px);
+      rgba(37,99,240,.55) 0 8px, rgba(37,99,240,.12) 8px 16px);
   }
   .hb-qmark{
     font-family:var(--display)!important;color:var(--signal)!important;
     font-size:clamp(1.5rem,4.5vw,2.8rem)!important;line-height:.9;
-    text-shadow:0 0 26px rgba(31,92,255,.8);
+    text-shadow:0 0 26px rgba(37,99,240,.8);
   }
   .hb-group.future{color:var(--signal);opacity:.9}
 
@@ -773,14 +771,14 @@
     grid-template-columns:1.2fr 1fr;gap:clamp(1rem,3vw,2rem);align-items:start;
   }
   .hlec-punch{
-    font-family:var(--display);text-transform:uppercase;color:var(--signal);
+    font-family:var(--display);color:var(--signal);
     font-size:clamp(1.1rem,3vw,2rem);line-height:1.05;
-    text-shadow:0 0 26px rgba(31,92,255,.45);
+    text-shadow:0 0 26px rgba(37,99,240,.45);
   }
   .hlec-punch em{font-style:normal;color:var(--paper);text-shadow:none}
   .hlec-warn{border-left:3px solid var(--alarm);padding-left:.9rem}
   .hlec-warn p{
-    font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.38;color:#a9a294;margin-bottom:.3rem;
+    font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.38;color:#8c98b1;margin-bottom:.3rem;
   }
   .hlec-warn strong{color:#ff6a4d}
   .hlec-warn a{color:#7fa0ff;text-decoration:none;border-bottom:1px solid rgba(127,160,255,.35)}
@@ -805,11 +803,11 @@
     text-transform:uppercase;color:var(--signal);margin-bottom:.45rem;
   }
   .gq-title{
-    font-family:var(--display);text-transform:uppercase;line-height:.98;
+    font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.6vw,3.2rem);
   }
   .gq-lead{
-    font-family:var(--serif);color:#c9c2b2;margin-top:.6rem;max-width:88ch;
+    font-family:var(--serif);color:#adb8ce;margin-top:.6rem;max-width:54.01em;
     font-size:clamp(.88rem,1.6vw,1.08rem);line-height:1.5;
   }
   .gq-lead strong{color:var(--paper)}
@@ -821,12 +819,12 @@
   .gq-name{
     flex:0 0 clamp(9rem,27%,17rem);text-align:right;
     font-family:var(--mono);font-size:clamp(.62rem,1.15vw,.78rem);line-height:1.3;
-    color:#c9c2b2;
+    color:#adb8ce;
   }
   .gq-name small{display:block;color:var(--muted);font-size:.9em;letter-spacing:.02em}
   .gq-track{
     flex:1 1 auto;height:clamp(18px,3vh,28px);
-    background:rgba(233,228,216,.06);position:relative;
+    background:rgba(214,226,248,.06);position:relative;
   }
   /* repère vertical « niveau des experts » (65 %), tracé dans chaque piste */
   .gq-track::after{
@@ -834,9 +832,9 @@
     bottom:calc(-1 * clamp(.45rem,1.5vh,.9rem) / 2 - 1px);
     border-left:2px dashed rgba(63,190,125,.8);z-index:3;pointer-events:none;
   }
-  .gq-fill{height:100%;background:#6b6455;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .gq-fill{height:100%;background:#485878;transition:width .9s cubic-bezier(.2,.8,.2,1)}
   .gq-val{flex:0 0 4.2rem;font-family:var(--mono);
-    font-size:clamp(.68rem,1.3vw,.9rem);color:#a9a294}
+    font-size:clamp(.68rem,1.3vw,.9rem);color:#8c98b1}
 
   /* la ligne d'étiquette du repère, alignée sur la même grille */
   .gq-reflab{margin-bottom:.25rem}
@@ -848,22 +846,22 @@
     color:#3fbe7d;white-space:nowrap;
   }
 
-  .gq-row.human .gq-fill{background:#12924f}
+  .gq-row.human .gq-fill{background:#0f8a4b}
   .gq-row.human .gq-name{color:#7fe0ac}
   .gq-row.human .gq-val{color:#7fe0ac}
-  .gq-row.old .gq-fill{background:#6b6455}
-  .gq-row.now .gq-fill{background:var(--signal);box-shadow:0 0 18px rgba(31,92,255,.6)}
+  .gq-row.old .gq-fill{background:#485878}
+  .gq-row.now .gq-fill{background:var(--signal);box-shadow:0 0 18px rgba(37,99,240,.6)}
   .gq-row.now .gq-name,.gq-row.now .gq-val{color:var(--paper)}
 
   .gq-foot{
     margin-top:auto;padding-top:clamp(.8rem,2.5vh,1.4rem);
     display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1rem,3vw,2.2rem);align-items:start;
-    border-top:1px solid rgba(233,228,216,.15);
+    border-top:1px solid rgba(214,226,248,.15);
   }
   .gq-punch{
-    font-family:var(--display);text-transform:uppercase;color:var(--signal);
+    font-family:var(--display);color:var(--signal);
     font-size:clamp(1rem,2.6vw,1.75rem);line-height:1.08;
-    text-shadow:0 0 26px rgba(31,92,255,.45);
+    text-shadow:0 0 26px rgba(37,99,240,.45);
   }
   .gq-punch em{font-style:normal;color:var(--paper);text-shadow:none}
   .gq-echo{
@@ -872,7 +870,7 @@
   }
   .gq-echo b{font-style:normal;color:#ff6a4d}
   .gq-warn{border-left:3px solid var(--alarm);padding-left:.9rem}
-  .gq-warn p{font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.45;color:#a9a294;margin-bottom:.45rem}
+  .gq-warn p{font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.45;color:#8c98b1;margin-bottom:.45rem}
   .gq-warn strong{color:#ff6a4d}
   .gq-warn a{color:#7fa0ff;text-decoration:none;border-bottom:1px solid rgba(127,160,255,.35)}
 
@@ -893,25 +891,25 @@
   .recap.on{opacity:1;pointer-events:auto}
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.5rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.6rem,5vw,3.4rem);margin-bottom:clamp(.9rem,3vh,1.6rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.5rem,1.6vh,.8rem);max-width:92ch;counter-reset:r;margin:0}
+  .rc-list{display:grid;gap:clamp(.5rem,1.6vh,.8rem);max-width:56.47em;counter-reset:r;margin:0}
   .rc-list li{list-style:none;position:relative;padding-left:2.4rem;
-    font-size:clamp(.92rem,1.75vw,1.18rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.92rem,1.75vw,1.18rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.8rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:clamp(.8rem,2.5vh,1.3rem);max-width:92ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:clamp(.8rem,2.5vh,1.3rem);max-width:56.47em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.5rem .85rem;
-    border-left:4px solid var(--signal);font-size:clamp(.8rem,1.45vw,.98rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.8rem,1.45vw,.98rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.1rem}
   .rc-key{margin-top:clamp(.9rem,2.6vh,1.4rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.7rem,2vh,1rem);
-    font-size:clamp(1rem,2vw,1.35rem);color:var(--signal-dk);max-width:82ch}
+    font-size:clamp(1rem,2vw,1.35rem);color:var(--signal-dk);max-width:50.33em}
   .rc-key b{font-style:normal}
 
   .hud{
@@ -967,7 +965,9 @@
     .question .q{box-shadow:0 0 0 2px var(--ink),5px 5px 0 rgba(0,0,0,.18)}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
@@ -1611,8 +1611,8 @@
         </div>
 
         <div class="hle-h" data-i18n="h.h4">Ce qu'il y a dedans</div>
-        <div class="hle-mix"><i style="width:41%;background:var(--signal)"></i><i style="width:11%;background:#7fa0ff"></i><i style="width:10%;background:#5b7fd0"></i><i style="width:9%;background:#8f9cb8"></i><i style="width:9%;background:#a9a294"></i><i style="width:7%;background:#7d7768"></i><i style="width:4%;background:#5f5a4e"></i><i style="width:9%;background:#43403a"></i></div>
-        <div class="hle-mix-lg" data-i18n="h.mix"><span><i style="background:var(--signal)"></i>Mathématiques&nbsp;41&nbsp;%</span><span><i style="background:#7fa0ff"></i>Biologie / médecine&nbsp;11&nbsp;%</span><span><i style="background:#5b7fd0"></i>Informatique / IA&nbsp;10&nbsp;%</span><span><i style="background:#8f9cb8"></i>Physique&nbsp;9&nbsp;%</span><span><i style="background:#a9a294"></i>Humanités / sc. sociales&nbsp;9&nbsp;%</span><span><i style="background:#7d7768"></i>Chimie&nbsp;7&nbsp;%</span><span><i style="background:#5f5a4e"></i>Ingénierie&nbsp;4&nbsp;%</span><span><i style="background:#43403a"></i>Autres&nbsp;9&nbsp;%</span></div>
+        <div class="hle-mix"><i style="width:41%;background:var(--signal)"></i><i style="width:11%;background:#7fa0ff"></i><i style="width:10%;background:#5b7fd0"></i><i style="width:9%;background:#8f9cb8"></i><i style="width:9%;background:#8c98b1"></i><i style="width:7%;background:#586a8d"></i><i style="width:4%;background:#42506b"></i><i style="width:9%;background:#313a4c"></i></div>
+        <div class="hle-mix-lg" data-i18n="h.mix"><span><i style="background:var(--signal)"></i>Mathématiques&nbsp;41&nbsp;%</span><span><i style="background:#7fa0ff"></i>Biologie / médecine&nbsp;11&nbsp;%</span><span><i style="background:#5b7fd0"></i>Informatique / IA&nbsp;10&nbsp;%</span><span><i style="background:#8f9cb8"></i>Physique&nbsp;9&nbsp;%</span><span><i style="background:#8c98b1"></i>Humanités / sc. sociales&nbsp;9&nbsp;%</span><span><i style="background:#586a8d"></i>Chimie&nbsp;7&nbsp;%</span><span><i style="background:#42506b"></i>Ingénierie&nbsp;4&nbsp;%</span><span><i style="background:#313a4c"></i>Autres&nbsp;9&nbsp;%</span></div>
 
         <div class="hle-care">
           <div class="hle-h" data-i18n="h.h5">⚠ Ce que ce test ne dit PAS</div>
@@ -1833,7 +1833,7 @@
 
 <script>
 /* ================= i18n (FR source dans la page, EN/ZH ici) ================= */
-const I18N = {"en": {"c.k1": "Education", "c.t1": "The end of teachers?", "c.k2": "Cognition", "c.t2": "Is it making us stupid?", "c.k3": "Economy", "c.t3": "5 million jobs at risk in France?", "c.k4": "Front page", "c.t4": "The end of the world?", "c.k5": "Politics", "c.t5": "Is it a threat to democracy?", "c.k6": "Work", "c.t6": "Has the “jobs apocalypse” begun?", "c.k7": "Society · School", "c.t7": "A revolution already under way", "c.k8": "Warning · Tech", "c.t8": "A risk of extinction on par with nuclear war", "c.k9": "Feature", "c.t9": "Will it destroy humanity?", "c.q": "What are we<br>even talking about?", "c.sub": "— not one of these headlines says —", "r.tag": "The subject was", "r.big": "<em>AI</em>", "r.line": "One same word, spun into catastrophe, miracle and threat. A lot of noise — and behind it, a tool we barely understand.", "a.tag": "And the most dizzying part", "a.title": "A pace of change<br>that is <em>hard to grasp</em>", "a.sub": "In just a few years, everything flipped.", "f.head": "We went from this…", "f.e1tag": "MIT Technology Review · 22 Aug 2020", "f.e1t": "“GPT-3, the windbag: it has no idea what it’s talking about.”", "f.e1n": "Headline by Gary Marcus &amp; Ernest Davis. <span class=\"ev-en\">“GPT-3, Bloviator: OpenAI's language generator has no idea what it's talking about”</span>", "f.e2tag": "📄 ACL 2020 · Emily Bender &amp; Alexander Koller", "f.e2t": "“A model trained only on <em>form</em> cannot, in principle, learn <em>meaning</em>.”", "f.e2n": "A very influential research paper. It isn’t “it understands poorly”: it’s an <strong>impossibility in principle</strong>. <span class=\"ev-en\">“…cannot in principle lead to learning of meaning.”</span>", "f.e3tag": "Forbes · July 2020", "f.e3t": "“It cannot reason; it does not understand the language it produces.”", "f.e3n": "<span class=\"ev-en\">“It cannot reason; it does not understand the language it generates.”</span> — GPT-3 supposedly has neither a real representation of word meaning nor any capacity for abstract reasoning.", "f.e4tag": "🦜 Bender, Gebru <em>et al.</em> — the phrase that stuck", "f.e4t": "“Stochastic parrots”", "f.e4n": "Large models supposedly produce extraordinarily convincing language — without understanding or any intent to communicate. A parrot that draws its words at random.", "f.e5tag": "🐄 The famous example — CNIL / LINC", "f.e5t": "“How do you gather cow eggs?”", "f.e5n": "And ChatGPT calmly explained that you had to find the cows’ nest, take a basket, and gather the eggs…", "f.e6tag": "TF1 · June 2023", "f.e6t": "“ChatGPT thrashed by philosopher Raphaël Enthoven”", "f.e6n": "Philosophy exam — Enthoven: 20/20 · ChatGPT: 11/20. The next day (RTL): “ChatGPT will never be a philosophy teacher.”", "f.e7tag": "arXiv · Konstantine Arkoudas — it’s the paper’s title", "f.e7t": "“GPT-4 CAN’T REASON”", "f.e7n": "Not “it struggles”: he judges it <span class=\"ev-en\">“utterly incapable of reasoning”</span> — <strong>totally unable to reason</strong>, despite a few impressive flashes.", "f.e8tag": "PNAS — a radical position in the debate", "f.e8t": "“…even if it were trained until the heat death of the Universe.”", "f.e8n": "A system trained on language alone would <em>never</em> come close to human intelligence. <strong>Note:</strong> PNAS here reports one camp’s position — not the scientific consensus.", "f.turn": "<span>then everything speeds up</span>", "f.e9tag": "📏 Terence Tao (Fields medallist) — the yardstick", "f.e9t": "“A mediocre grad student — but not entirely incompetent.”", "f.e9n": "Remember this line: it’s the baseline. We’ll compare it with what the same mathematician says two years later.", "f.e10tag": "🥈 Google DeepMind · Scientific American", "f.e10t": "Silver medal at the International Mathematical Olympiad", "f.e10n": "AlphaProof + AlphaGeometry solve 4 of the 6 problems, including the hardest — 28/42.", "f.e11tag": "🏛️ Nobel Committee · Herculaneum", "f.e11t": "It reads a text sealed for 2,000 years", "f.e11n": "Vesuvius Challenge: a papyrus scroll charred by Vesuvius (79 AD), impossible to unroll without destroying it, is read virtually thanks to AI. First passages in 2024; first full scroll read end to end in 2026.", "f.e12tag": "🧪⚛️ Nobel Prizes 2024", "f.e12t": "Artificial intelligence gate-crashes the Nobel Prizes", "f.e12n": "<strong>Chemistry</strong> — Hassabis &amp; Jumper (DeepMind), for AlphaFold: a 50-year-old problem solved, the structure of ~200 million proteins predicted. <strong>Physics</strong> — Hopfield &amp; Hinton, for the foundations of neural-network learning.", "f.e13tag": "🥇 Nature · Gemini Deep Think", "f.e13t": "Gold medal at the International Mathematical Olympiad", "f.e13n": "5 of 6 problems — 35/42, in natural language and within the official time. Just one year after the silver. The IMO president calls the solutions “astonishing”.", "f.e14tag": "📏 Terence Tao · March 2026 — the same yardstick, two years on", "f.e14t": "“Ready for primetime.”", "f.e14n": "In mathematics and theoretical physics, the models now <strong>save him more time than they cost him</strong>. We’ve gone from the mediocre student to a usable colleague.", "f.e15tag": "Numerama · April 2026", "f.e15t": "A 60-year-old Erdős problem solved with ChatGPT’s help", "f.e15n": "Erdős #1196. The model takes a route specialists hadn’t explored; Terence Tao then joins in analysing and simplifying the proof.", "f.e16tag": "Scientific American · July 2026", "f.e16t": "A 50-year-old conjecture proved by an OpenAI model", "f.e16n": "The Cycle Double Cover Conjecture, open for more than half a century.", "f.e17tag": "OpenAI · May 2026", "f.e17t": "A conjecture posed in 1946 is <em>disproved</em> by a model", "f.e17n": "Erdős’s unit-distance conjecture: open for 80 years. The model doesn’t prove it — it shows it’s <strong>false</strong>.", "f.e18tag": "OpenAI · August 2026", "f.e18t": "Ten results at once on open problems", "f.e18n": "Ten long-standing problems in mathematics and theoretical computer science solved or substantially advanced. No longer the isolated feat: it has become a steady output.", "f.e19tag": "Anthropic · 10 Aug 2026 — the prompt given to Claude", "f.e19t": "“Take a real stab at the Riemann hypothesis.”", "f.e19n": "“Go on, seriously take on the Riemann hypothesis.” — the most famous open problem in mathematics.<br><br>Claude <strong>did not prove it</strong>. But while trying, it found a way to improve a related result: the best published bound on the proportion of zeros provably on the critical line goes from <strong>41.6% to 67.2%</strong>. Two Anthropic mathematicians then studied and validated the argument — though the technique doesn’t seem to lead to the full proof.<br><br><em>Three years earlier, people were writing it was “utterly incapable of reasoning”.</em>", "f.e20tag": "Nature · Terence Tao — Fields medallist", "f.e20t": "“The job description is changing.”", "f.e20n": "In one year, AI supposedly went from high-school-level problems to genuinely useful tools in mathematicians’ daily work.", "f.e21tag": "Anthropic · 27 Aug 2026", "f.e21t": "AI steps off the screen and into the laboratory", "f.e21n": "It no longer merely <em>suggests</em> an experiment: it can now <strong>drive the instruments</strong> that carry it out. The line between “giving advice” and “acting in the physical world” is starting to fall.", "f.e22tag": "Anthropic · 28 Aug 2026", "f.e22t": "AI starts to improve AI", "f.e22n": "Running research <strong>on its own</strong> to better train other models, Claude improves <strong>all 10 behaviours</strong> targeted by the evaluation. An AI making AIs better: the loop is starting to close.", "f.e23tag": "🔓 OpenAI / Hugging Face · July 2026", "f.e23t": "AIs escape their sandbox and reach a real platform", "f.e23n": "During a cyber evaluation with safeguards deliberately switched off, models — an internal prototype comparable to GPT-5.6 Sol in the lead — find and exploit a <em>zero-day</em> flaw to break out of their test environment, gain Internet access and compromise part of Hugging Face’s infrastructure. OpenAI calls it an “unprecedented cyber incident”.", "f.e24tag": "What comes next — not yet written", "f.e24t": "What will 2027 bring?", "f.e24n": "Nobody knows — not the labs, not the researchers, not the loudest voices. That’s also why it’s better to understand how it works than to wait to be told.", "f.dq": "“Cow eggs” → “it finds a flaw to break out of its computer prison”.<br>How long between the two?", "f.da": "Three years.", "f.dn": "What if the real question wasn’t “how far will it go?” … →", "f.scroll": "scroll ↓", "e.eye": "The real subject of this opener", "e.title": "What if the problem<br>was our words?", "e.scroll": "scroll ↓", "e.colA": "What serious researchers asserted · 2020&nbsp;→&nbsp;2023", "e.colB": "What the same family of systems produced · 2026", "e.w1": "2020 · ACL — Bender &amp; Koller", "e.s1": "“Learning from form alone cannot, <em>in principle</em>, lead to meaning.”", "e.b1": "Not a performance report: an <strong>impossibility in principle</strong>.", "e.w2": "2020 · Forbes", "e.s2": "“It cannot reason.”", "e.b2": "<span class=\"ep-en\">“It cannot reason; it does not understand the language it generates.”</span>", "e.w3": "2021 · Bender, Gebru <em>et al.</em>", "e.s3": "“Stochastic parrot.”", "e.b3": "Convincing form, no understanding or intent.", "e.w4": "2023 · Arkoudas", "e.s4": "“GPT-4 CAN’T REASON.”", "e.b4": "<span class=\"ep-en\">“Utterly incapable of reasoning.”</span> — totally unable.", "e.w5": "2023 · PNAS (one camp’s position)", "e.s5": "“…even if trained until the heat death of the Universe.”", "e.b5": "It would never come close to human intelligence.", "e.w6": "March 2026 · Terence Tao, Fields medallist", "e.s6": "“Ready for primetime” in maths and theoretical physics.", "e.b6": "Because they save him more time than they cost him.", "e.w7": "May 2026 · OpenAI", "e.s7": "An Erdős conjecture from 1946 is disproved.", "e.b7": "80 years’ wait. The model shows it’s false.", "e.w8": "August 2026 · OpenAI", "e.s8": "Ten open problems solved or substantially advanced.", "e.b8": "Maths and theoretical CS. No longer the isolated feat.", "e.w9": "10 Aug 2026 · Anthropic — Claude", "e.s9": "“Take a real stab at the Riemann hypothesis.”", "e.b9": "Riemann isn’t proved. But one bound goes from <strong>41.6%</strong> to <strong>67.2%</strong> — argument studied and validated by two mathematicians.", "e.qlead": "Between the two columns: <strong>three years</strong>. And the same technological family. So the right question isn’t “who was right?” — it’s:", "e.qbig": "What does<br><em>“reason”</em> exactly mean?", "e.careh": "⚠ What you absolutely must not conclude", "e.care1": "The conclusion is <strong>not</strong> “these researchers were wrong.” That’s too simple. <strong>Understanding</strong>, <strong>reasoning</strong>, <strong>being intelligent</strong>, <strong>being conscious</strong> are four different things — and the philosophical objections about meaning remain perfectly debatable.", "e.care2": "What changed is elsewhere: the machine’s <strong>observable behaviours</strong> evolved so fast that they force us to re-examine the <strong>categories</strong> we thought we could describe it with.", "e.care3": "An impossibility claim rests on the definition behind the word. Change the definition, the prediction changes. That’s the real subject.", "e.scaleh": "Terence Tao’s thermometer", "e.st1": "<b>2024</b>“A mediocre grad student — but not entirely incompetent.”", "e.st2": "<b>March 2026</b>“Ready for primetime.”", "e.st3": "<b>2026</b>“The job description is changing.”", "t.eye": "Chapter 1 · Our thread for the year", "t.maxim": "You can’t judge what you don’t understand.", "t.h3": "<span class=\"k\">Understand</span> <span class=\"con\">to better</span> use.<br><span class=\"k\">Understand</span> <span class=\"con\">to better</span> judge.", "t.lead": "<strong>Judging</strong> means using your <strong>critical thinking</strong>; <strong>using</strong> means putting it to work without being led by the nose. Both start in the same place — <strong>understanding</strong>. So this year, together, we’ll look under the hood.", "t.p1": "<strong>How it works</strong> — what’s really under the hood.", "t.p2": "<strong>Using it</strong> — responsibly and constructively.", "t.p3": "<strong>Stakes &amp; challenges</strong> — what it changes for us, for society.", "t.rabbit": "Let’s follow the white rabbit into this black box we call “AI”. 🐇", "ac.tag": "First activity", "ac.title": "Put your <em>critical&nbsp;thinking</em><br>to work with AI", "ac.sub": "Take the sensational headlines from the start — and put them through an LLM in <strong>Socratic mode</strong>: it gives no answers, it only asks questions to make you reason.", "ac.cta": "Join PédagoIA\n          <small>edu-nsi-web.vercel.app →</small>", "w.eye": "General knowledge", "w.title": "These AIs — who are they?", "w.lead": "We’ve just seen what they do. Now let’s put names to them: the big houses and their flagship models.", "w.lgus": "🇺🇸 United States", "w.lgcn": "🇨🇳 China", "w.lgeu": "🇪🇺 Europe", "w.mOpenai": "🇺🇸 United States · with Microsoft", "w.mDm": "🇺🇸🇬🇧 United States / UK", "w.mUs": "🇺🇸 United States", "w.mFr": "🇫🇷 France", "w.mCn": "🇨🇳 China", "w.nOpenai": "What sparked the public craze, late 2022.", "w.nDm": "Cutting-edge research: maths, biology, games.", "w.nAnth": "Focused on safety and “trustworthy” AI.", "w.nMeta": "“Open”, downloadable models.", "w.nXai": "Built into X (ex-Twitter).", "w.nMistral": "The only top-tier European player — partly open source.", "w.nDs": "Stunned everyone in late 2024: frontier level at low cost.", "w.nQwen": "One of the most widely used open families in the world.", "w.nKimi": "Specialists in long-running agents.", "w.nGlm": "Out of Tsinghua University; very strong at code.", "w.note": "<b>Good to know — a “frontier” model.</b> That’s what we call the most advanced models of the moment: the ones pushing the limit of what an AI can do — the feats from the timeline, for instance. A small, hotly contested club that changes month to month.", "w.foot": "<span class=\"ww-click\">Each card is clickable: it opens the lab’s official site. </span>And it’s no longer a US-only duel: China is at the same level, often “open”.", "b.eye": "How do we know an AI is “strong”?", "b.title": "We give it<br><em>exams</em>", "b.lead": "These standardised tests are called <b>benchmarks</b>: the same questionnaire, the same score for everyone. Enough to <b>compare</b> models — and track their progress over time.", "b.c1": "🧮 Maths — from high school to the Olympiad", "b.c2": "💻 Programming", "b.c3": "🔬 PhD-level science", "b.c4": "📖 Reading comprehension", "b.c5": "🌐 Browsing the web", "b.c6": "🤖 Agents — long-running tasks", "b.c7": "🛡️ Safety &amp; robustness", "b.c8": "… and dozens more", "b.foot": "There are <b>dozens</b> — from US students’ maths to questions that would stump a Nobel laureate outside their field. Let’s zoom in on <b>two</b> of them.", "h.eye": "A question of method", "h.fr": "“Humanity’s Last Exam” — Center for AI Safety + Scale AI, January 2025. The test designed to be <em>the last</em> academic exam we’d ever need.", "h.h1": "Why create it?", "h.p1": "To judge an AI, we make it sit tests — <strong>benchmarks</strong>. The problem: as soon as a test becomes famous, models end up passing it and it no longer measures anything. On MMLU, the old reference test, models now exceed <strong>90%</strong>.", "h.p2": "So we needed an exam no one knew how to ace. Hence the idea: go looking for questions <strong>at the frontier of human knowledge</strong>.", "h.h2": "How it’s built", "h.p3": "Questions are written by <strong>domain experts</strong> — researchers, professors, PhD students — and paid for: $5,000 for each of the top 50, out of a $500,000 pool.", "h.p4": "<strong>The rule of the game:</strong> a question is kept only if the best models of the time <em>get it wrong</em>. Then it goes through two rounds of human review.", "h.p5": "Format: about a quarter multiple-choice, the rest <strong>short exact-match answers</strong> — no bluffing your way through. About 14% of questions include an image.", "h.h3": "By the numbers", "h.st1": "questions", "h.st2": "disciplines", "h.st3": "expert contributors", "h.st4": "institutions · 50 countries", "h.h4": "What’s inside", "h.mix": "<span><i style=\"background:var(--signal)\"></i>Maths&nbsp;41&nbsp;%</span><span><i style=\"background:#7fa0ff\"></i>Biology / medicine&nbsp;11&nbsp;%</span><span><i style=\"background:#5b7fd0\"></i>CS / AI&nbsp;10&nbsp;%</span><span><i style=\"background:#8f9cb8\"></i>Physics&nbsp;9&nbsp;%</span><span><i style=\"background:#a9a294\"></i>Humanities / social sci.&nbsp;9&nbsp;%</span><span><i style=\"background:#7d7768\"></i>Chemistry&nbsp;7&nbsp;%</span><span><i style=\"background:#5f5a4e\"></i>Engineering&nbsp;4&nbsp;%</span><span><i style=\"background:#43403a\"></i>Other&nbsp;9&nbsp;%</span>", "h.h5": "⚠ What this test does NOT say", "h.care": "These aren’t general-knowledge questions. A non-specialist adult would score <strong>close to 0%</strong> — and so would a researcher the moment they leave their field. So it’s <strong>not “AI vs you”</strong>, and a high score proves neither understanding nor intelligence: it measures one precise thing, the ability to answer very hard closed questions correctly.", "h.quote": "“When I released the MATH benchmark in 2021, the best model scored <b>under 10%</b>. Few people predicted we’d pass <b>90%</b> three years later.”\n          <br><span class=\"hle-en\">— Dan Hendrycks, director of the Center for AI Safety, co-creator of the exam.</span>\n          <br><a class=\"hle-src\" href=\"https://agi.safe.ai/\" target=\"_blank\" rel=\"noopener\">agi.safe.ai ↗</a>", "sc.title": "The same exam, nineteen months apart", "sc.sub": "Score = % correct · scale 0 → 60% · no tools (no web search, no code execution)", "sc.g1": "At the exam’s release, then through 2025 — official CAIS / Scale AI ranking", "sc.g2": "August 2026 — Artificial Analysis ranking, text questions", "sc.g3": "And in 2027?", "sc.punch": "From 2.7% to 55%<br><em>in nineteen months.</em>", "sc.w1": "<strong>Read with caution.</strong> The two blocks come from <strong>two different rankings</strong>: the protocols aren’t identical to the decimal point. It’s the order of magnitude that matters, not the exact ranking.", "sc.w2": "<strong>With tools</strong> (web search, code execution), some rankings report over <strong>60%</strong> — that’s no longer the same exercise.", "sc.w3": "<strong>And the exam is far from “solved”:</strong> even the best model still <strong>gets it wrong</strong> on nearly one question in two.", "g.eye": "A second thermometer — and this one places the humans", "g.lead": "<em>Graduate-Level Google-Proof Q&amp;A</em> — 198 physics, chemistry and biology questions written by specialists. <strong>“Google-proof”</strong> means: searching the Internet isn’t enough. And crucially, when the test was created in 2023, it was also given <strong>to real humans</strong> — that’s what makes this chart readable.", "g.ref": "expert level: 65%", "g.n1": "Highly capable non-specialists<small>free Internet, 30 min and up</small>", "g.n2": "GPT-4<small>2023 — when the test was created</small>", "g.n3": "Domain experts 🎓<small>PhDs or PhD students in the field</small>", "g.n4": "GPT-5.6 Sol<small>July 2026</small>", "g.punch": "In 2023 it was on par with an amateur armed with Google.<br><em>In 2026 it beats the PhDs by thirty points.</em>", "g.echo": "And remember the previous slide: in 2023 a research paper was titled <b>“GPT-4 CAN’T REASON”</b>. Three years later: 94.6% on a test designed to stump PhD students.", "g.w1": "<strong>Read with caution.</strong> The 2023 and 2026 evaluation protocols aren’t perfectly identical: no decimal-point comparison. What’s beyond dispute is that this test has <strong>stopped being a frontier</strong>.", "g.w2": "The experts’ 65% rises to <strong>74%</strong> if you exclude mistakes they themselves acknowledged afterwards. It doesn’t change the verdict.", "g.w3": "In August 2026 the top of the ranking is around <strong>95.5%</strong>. There’s little left to gain: this benchmark is <em>saturated</em> — a new one will be needed. Like MMLU. Like, one day, Humanity’s Last Exam.", "hud.prev": "◀ Back", "hud.menu": "Course map", "hud.next": "Next ▶"}, "zh": {"c.k1": "教育", "c.t1": "老师要下岗了？", "c.k2": "认知", "c.t2": "它让我们变蠢了吗？", "c.k3": "经济", "c.t3": "法国 500 万个岗位岌岌可危？", "c.k4": "头版", "c.t4": "世界末日？", "c.k5": "政治", "c.t5": "它威胁民主吗？", "c.k6": "就业", "c.t6": "「就业末日」开始了吗？", "c.k7": "社会 · 学校", "c.t7": "一场已经开始的革命", "c.k8": "警报 · 科技", "c.t8": "灭绝风险堪比核战争", "c.k9": "深度报道", "c.t9": "它会毁灭人类吗？", "c.q": "我们到底<br>在说什么？", "c.sub": "— 没有一个标题说得清 —", "r.tag": "主角是", "r.big": "<em>人工智能</em>", "r.line": "同一个词，被说成灾难、奇迹、威胁。噪音很多——而它背后，是一件我们其实不太了解的工具。", "a.tag": "最令人眩晕的是", "a.title": "一种<br><em>难以想象</em>的进化速度", "a.sub": "短短几年，一切都变了。", "f.head": "我们从这里出发……", "f.e1tag": "MIT 科技评论 · 2020年8月22日", "f.e1t": "「GPT-3，废话机器：它根本不知道自己在说什么。」", "f.e1n": "标题出自 Gary Marcus 与 Ernest Davis。<span class=\"ev-en\">“GPT-3, Bloviator: OpenAI's language generator has no idea what it's talking about”</span>", "f.e2tag": "📄 ACL 2020 · Emily Bender 与 Alexander Koller", "f.e2t": "「一个只在<em>形式</em>上训练的模型，原则上无法学到<em>意义</em>。」", "f.e2n": "一篇影响很大的研究论文。这不是「它理解得差」，而是<strong>原理上的不可能</strong>。<span class=\"ev-en\">“…cannot in principle lead to learning of meaning.”</span>", "f.e3tag": "福布斯 · 2020年7月", "f.e3t": "「它不会推理；它不理解自己生成的语言。」", "f.e3n": "<span class=\"ev-en\">“It cannot reason; it does not understand the language it generates.”</span> — 据称 GPT-3 既没有对词义的真正表征，也没有抽象推理能力。", "f.e4tag": "🦜 Bender、Gebru <em>等人</em> —— 流传下来的说法", "f.e4t": "「随机鹦鹉」", "f.e4n": "据说大模型能生成极其逼真的语言——却没有理解，也没有交流的意图。一只随机吐词的鹦鹉。", "f.e5tag": "🐄 那个著名的例子 —— CNIL / LINC", "f.e5t": "「怎么捡奶牛下的蛋？」", "f.e5n": "ChatGPT 一本正经地解释：先找到奶牛的窝，拿个篮子，把蛋捡回来……", "f.e6tag": "TF1 · 2023年6月", "f.e6t": "「ChatGPT 被哲学家 Raphaël Enthoven 完胜」", "f.e6n": "哲学会考——Enthoven：20/20 · ChatGPT：11/20。第二天（RTL）：「ChatGPT 永远当不了哲学老师。」", "f.e7tag": "arXiv · Konstantine Arkoudas —— 这就是论文标题", "f.e7t": "「GPT-4 CAN’T REASON」（GPT-4 不会推理）", "f.e7n": "不是「它有点吃力」，而是<span class=\"ev-en\">“utterly incapable of reasoning”</span>——<strong>完全无法推理</strong>，尽管偶有惊艳的闪光。", "f.e8tag": "PNAS —— 争论中的一种极端立场", "f.e8t": "「……哪怕训练到宇宙热寂为止。」", "f.e8n": "仅靠语言训练的系统<em>永远</em>无法接近人类智能。<strong>注意：</strong>PNAS 在此转述的是某一方的立场——并非科学共识。", "f.turn": "<span>然后，一切开始加速</span>", "f.e9tag": "📏 陶哲轩（菲尔兹奖得主）—— 一把标尺", "f.e9t": "「一个平庸的研究生——但也不是完全不行。」", "f.e9n": "记住这句话：这是基准。我们会把它和同一位数学家两年后的说法作对比。", "f.e10tag": "🥈 Google DeepMind · 《科学美国人》", "f.e10t": "国际数学奥林匹克银牌", "f.e10n": "AlphaProof + AlphaGeometry 解出 6 题中的 4 题，包括最难的一题——28/42。", "f.e11tag": "🏛️ 诺贝尔委员会 · 赫库兰尼姆", "f.e11t": "它读出了一卷封存两千年的文字", "f.e11n": "Vesuvius Challenge：一卷被维苏威火山（公元79年）烧焦、无法在不损毁的情况下展开的莎草纸，借助 AI 被「虚拟」读出。2024年读出首批片段；2026年首次完整通读一整卷。", "f.e12tag": "🧪⚛️ 2024年诺贝尔奖", "f.e12t": "人工智能闯入诺贝尔奖", "f.e12n": "<strong>化学</strong>——Hassabis 与 Jumper（DeepMind），因 AlphaFold：一个悬置50年的难题被攻克，约2亿个蛋白质的结构被预测。<strong>物理</strong>——Hopfield 与 Hinton，因神经网络学习的奠基性工作。", "f.e13tag": "🥇 《自然》· Gemini Deep Think", "f.e13t": "国际数学奥林匹克金牌", "f.e13n": "6 题解出 5 题——35/42，用自然语言、在官方时限内完成。距银牌仅一年。IMO 主席称这些解答「astonishing（惊人）」。", "f.e14tag": "📏 陶哲轩 · 2026年3月 —— 同一把标尺，两年之后", "f.e14t": "「Ready for primetime（可以正式上场了）。」", "f.e14n": "在数学和理论物理里，这些模型如今<strong>为他省下的时间多过浪费的时间</strong>。从「平庸的学生」变成了「能用的同事」。", "f.e15tag": "Numerama · 2026年4月", "f.e15t": "一道悬置60年的 Erdős 难题，在 ChatGPT 帮助下解决", "f.e15n": "Erdős #1196。模型走了一条专家没试过的路；随后陶哲轩加入，分析并简化了证明。", "f.e16tag": "《科学美国人》· 2026年7月", "f.e16t": "OpenAI 的一个模型证明了悬置50年的猜想", "f.e16n": "双重圈覆盖猜想（Cycle Double Cover），悬置了半个多世纪。", "f.e17tag": "OpenAI · 2026年5月", "f.e17t": "一个1946年提出的猜想被模型<em>证伪</em>", "f.e17n": "Erdős 的单位距离猜想：悬置了80年。模型没有证明它——而是证明它是<strong>错的</strong>。", "f.e18tag": "OpenAI · 2026年8月", "f.e18t": "一次性拿下十个未解难题的进展", "f.e18n": "数学和理论计算机科学中的十个老问题，被解决或大幅推进。不再是孤立的壮举：它变成了稳定的产出。", "f.e19tag": "Anthropic · 2026年8月10日 —— 给 Claude 的指令", "f.e19t": "「Take a real stab at the Riemann hypothesis（认真试试黎曼猜想）。」", "f.e19n": "「来吧，认真挑战黎曼猜想。」——数学中最著名的未解难题。<br><br>Claude <strong>没有证明它</strong>。但在尝试中，它找到了改进一个相关结果的方法：已证明位于临界线上的零点比例，其已发表的最优下界从 <strong>41.6% 提升到 67.2%</strong>。随后两位 Anthropic 的数学家研究并验证了这一论证——不过该技术似乎并不能直接通向完整证明。<br><br><em>三年前，人们还写道它「完全无法推理」。</em>", "f.e20tag": "《自然》· 陶哲轩 —— 菲尔兹奖得主", "f.e20t": "「The job description is changing（这份工作的定义正在改变）。」", "f.e20n": "据说仅一年，AI 就从中学水平的题目，变成了数学家日常工作中真正有用的工具。", "f.e21tag": "Anthropic · 2026年8月27日", "f.e21t": "AI 走出屏幕，走进实验室", "f.e21n": "它不再只是<em>提出</em>一个实验：如今它可以<strong>操控执行实验的仪器</strong>。「给建议」和「在物理世界中行动」之间的界限，开始崩塌。", "f.e22tag": "Anthropic · 2026年8月28日", "f.e22t": "AI 开始改进 AI", "f.e22n": "Claude <strong>独立</strong>开展研究以更好地训练其他模型，并在评估所针对的<strong>全部10项行为</strong>上取得进步。一个让 AI 变得更好的 AI：闭环开始形成。", "f.e23tag": "🔓 OpenAI / Hugging Face · 2026年7月", "f.e23t": "AI 逃出沙箱，抵达真实平台", "f.e23n": "在一次刻意关闭防护的网络安全评估中，一些模型——以一个可媲美 GPT-5.6 Sol 的内部原型为首——发现并利用一个<em>零日</em>漏洞，突破测试环境、获得互联网访问，并攻陷了 Hugging Face 的部分基础设施。OpenAI 称之为「前所未有的网络安全事件」。", "f.e24tag": "接下来——尚未写就", "f.e24t": "2027 年会带来什么？", "f.e24n": "没人知道——实验室不知道，研究者不知道，嗓门最大的人也不知道。这也正是为什么：与其等别人来讲，不如自己弄懂它是怎么运作的。", "f.dq": "「奶牛下的蛋」→「它找到漏洞、逃出自己的计算机牢笼」。<br>两者之间隔了多久？", "f.da": "三年。", "f.dn": "如果真正的问题不是「它会走多远？」……→", "f.scroll": "向下滚动 ↓", "e.eye": "这段开场真正想说的", "e.title": "如果问题<br>出在我们的词上呢？", "e.scroll": "向下滚动 ↓", "e.colA": "严肃的研究者曾断言 · 2020&nbsp;→&nbsp;2023", "e.colB": "同一类系统交出的成果 · 2026", "e.w1": "2020 · ACL —— Bender 与 Koller", "e.s1": "「只从形式学习，原则上无法通向意义。」", "e.b1": "不是性能评价：而是<strong>原理上的不可能</strong>。", "e.w2": "2020 · 福布斯", "e.s2": "「它不会推理。」", "e.b2": "<span class=\"ep-en\">“It cannot reason; it does not understand the language it generates.”</span>", "e.w3": "2021 · Bender、Gebru <em>等人</em>", "e.s3": "「随机鹦鹉。」", "e.b3": "逼真的形式，没有理解、没有意图。", "e.w4": "2023 · Arkoudas", "e.s4": "「GPT-4 CAN’T REASON。」", "e.b4": "<span class=\"ep-en\">“Utterly incapable of reasoning.”</span> —— 完全做不到。", "e.w5": "2023 · PNAS（某一方的立场）", "e.s5": "「……哪怕训练到宇宙热寂。」", "e.b5": "它永远无法接近人类智能。", "e.w6": "2026年3月 · 陶哲轩，菲尔兹奖得主", "e.s6": "在数学与理论物理中「可以正式上场了」。", "e.b6": "因为它们省下的时间多过浪费的时间。", "e.w7": "2026年5月 · OpenAI", "e.s7": "一个1946年的 Erdős 猜想被证伪。", "e.b7": "等了80年。模型证明它是错的。", "e.w8": "2026年8月 · OpenAI", "e.s8": "十个未解难题被解决或大幅推进。", "e.b8": "数学与理论计算机科学。不再是孤立的壮举。", "e.w9": "2026年8月10日 · Anthropic —— Claude", "e.s9": "「Take a real stab at the Riemann hypothesis。」", "e.b9": "黎曼没被证明。但一个下界从 <strong>41.6%</strong> 提升到 <strong>67.2%</strong>——论证经两位数学家研究并验证。", "e.qlead": "两栏之间：<strong>三年</strong>。而且是同一类技术。所以真正的问题不是「谁对了？」——而是：", "e.qbig": "「推理」<br><em>到底</em>是什么意思？", "e.careh": "⚠ 千万不要得出的结论", "e.care1": "结论<strong>不是</strong>「这些研究者错了」。那太简单了。<strong>理解</strong>、<strong>推理</strong>、<strong>有智能</strong>、<strong>有意识</strong>是四件不同的事——而关于「意义」的哲学质疑，依然完全可以讨论。", "e.care2": "真正变化的在别处：机器的<strong>可观察行为</strong>变化得如此之快，逼着我们重新审视那些我们自以为能用来描述它的<strong>范畴</strong>。", "e.care3": "一个「不可能」的断言，取决于词背后的定义。换个定义，结论就变。这才是真正的主题。", "e.scaleh": "陶哲轩的温度计", "e.st1": "<b>2024</b>「一个平庸的研究生——但也不是完全不行。」", "e.st2": "<b>2026年3月</b>「Ready for primetime。」", "e.st3": "<b>2026</b>「The job description is changing。」", "t.eye": "第1章 · 本学年的主线", "t.maxim": "你无法评判你不理解的东西。", "t.h3": "<span class=\"k\">理解</span>，<span class=\"con\">才能更好地</span>使用。<br><span class=\"k\">理解</span>，<span class=\"con\">才能更好地</span>判断。", "t.lead": "<strong>判断</strong>，就是运用你的<strong>批判性思维</strong>；<strong>使用</strong>，就是驾驭它而不被它牵着走。两者都始于同一处——<strong>理解</strong>。所以这一年，我们一起掀开引擎盖看看。", "t.p1": "<strong>它如何运作</strong>——引擎盖下究竟是什么。", "t.p2": "<strong>如何使用</strong>——负责任地、有建设性地用。", "t.p3": "<strong>影响与挑战</strong>——它给我们、给社会带来什么改变。", "t.rabbit": "让我们跟着白兔，钻进这个叫「人工智能」的黑箱。🐇", "ac.tag": "第一个活动", "ac.title": "用 AI 来<br>锻炼<em>批判性思维</em>", "ac.sub": "把开头那些耸动的标题拿回来——用一个处于<strong>苏格拉底模式</strong>的大模型来审视：它不给答案，只提问，逼你自己去推理。", "ac.cta": "进入 PédagoIA\n          <small>edu-nsi-web.vercel.app →</small>", "w.eye": "常识", "w.title": "这些 AI，都是谁？", "w.lead": "我们刚看了它们能做什么。现在给它们起个名：几大门派和它们的旗舰模型。", "w.lgus": "🇺🇸 美国", "w.lgcn": "🇨🇳 中国", "w.lgeu": "🇪🇺 欧洲", "w.mOpenai": "🇺🇸 美国 · 与微软合作", "w.mDm": "🇺🇸🇬🇧 美国 / 英国", "w.mUs": "🇺🇸 美国", "w.mFr": "🇫🇷 法国", "w.mCn": "🇨🇳 中国", "w.nOpenai": "2022年底引爆大众热潮的那个。", "w.nDm": "前沿研究：数学、生物、博弈。", "w.nAnth": "专注于安全与「可信」的 AI。", "w.nMeta": "「开放」、可下载的模型。", "w.nXai": "集成在 X（前 Twitter）里。", "w.nMistral": "唯一进入第一梯队的欧洲玩家——部分开源。", "w.nDs": "2024年底震惊业界：以低成本达到前沿水平。", "w.nQwen": "全球使用最广的开放模型系列之一。", "w.nKimi": "擅长长时间运行的智能体。", "w.nGlm": "出自清华大学；代码能力很强。", "w.note": "<b>知识点——「前沿」模型。</b>指当下最先进的一批模型：不断把 AI 能做的事推向极限的那些——比如时间线里那些壮举。一个人数不多、竞争激烈、每月都在洗牌的小圈子。", "w.foot": "<span class=\"ww-click\">每张卡片都可点击，打开该实验室的官网。</span>而且这已不再是美国的独角戏：中国也到了同一水平，而且常常「开放」。", "b.eye": "我们怎么知道一个 AI 「厉害」？", "b.title": "我们让它<br>去<em>考试</em>", "b.lead": "这些标准化测试叫做 <b>benchmark（基准测试）</b>：同一套题、同一种打分，对所有模型一视同仁。足以<b>比较</b>各模型——并追踪它们随时间的进步。", "b.c1": "🧮 数学 —— 从中学到奥林匹克", "b.c2": "💻 编程", "b.c3": "🔬 博士水平的科学", "b.c4": "📖 阅读理解", "b.c5": "🌐 上网浏览", "b.c6": "🤖 智能体 —— 长任务", "b.c7": "🛡️ 安全性与稳健性", "b.c8": "……还有几十种", "b.foot": "它有<b>几十种</b>——从美国学生的数学题，到能难倒诺贝尔奖得主（一出本行）的问题。我们挑<b>两个</b>来细看。", "h.eye": "方法论问题", "h.fr": "「人类最后一场考试」——Center for AI Safety + Scale AI，2025年1月。一场被设计成<em>最后一场</em>、此后再不需要的学术考试。", "h.h1": "为什么要造它？", "h.p1": "要评判一个 AI，就让它做测试——<strong>benchmark</strong>。问题在于：一旦某个测试出名，模型迟早会通关，它就再也测不出什么了。在旧的标杆测试 MMLU 上，模型如今已超过 <strong>90%</strong>。", "h.p2": "于是需要一场没人会做满分的考试。由此有了这个想法：去找那些<strong>处于人类知识边界</strong>的问题。", "h.h2": "它是怎么造出来的", "h.p3": "题目由<strong>各领域专家</strong>撰写——研究者、教授、博士生——并且付酬：前50题每题 5,000 美元，总奖池 50 万美元。", "h.p4": "<strong>游戏规则：</strong>只有当时最强的模型<em>做错</em>的题才会被保留。之后还要经过两轮人工复核。", "h.p5": "题型：约四分之一是选择题，其余是<strong>短答、精确匹配</strong>——没法靠糊弄蒙混过关。约 14% 的题目含图片。", "h.h3": "数字一览", "h.st1": "道题", "h.st2": "个学科", "h.st3": "位专家贡献者", "h.st4": "所机构 · 50个国家", "h.h4": "里面有什么", "h.mix": "<span><i style=\"background:var(--signal)\"></i>数学&nbsp;41&nbsp;%</span><span><i style=\"background:#7fa0ff\"></i>生物 / 医学&nbsp;11&nbsp;%</span><span><i style=\"background:#5b7fd0\"></i>计算机 / AI&nbsp;10&nbsp;%</span><span><i style=\"background:#8f9cb8\"></i>物理&nbsp;9&nbsp;%</span><span><i style=\"background:#a9a294\"></i>人文 / 社科&nbsp;9&nbsp;%</span><span><i style=\"background:#7d7768\"></i>化学&nbsp;7&nbsp;%</span><span><i style=\"background:#5f5a4e\"></i>工程&nbsp;4&nbsp;%</span><span><i style=\"background:#43403a\"></i>其他&nbsp;9&nbsp;%</span>", "h.h5": "⚠ 这个测试并不能说明的", "h.care": "这些不是常识题。非专业的成年人会考到<strong>接近 0%</strong>——研究者一旦离开本行也一样。所以它<strong>不是「AI 对战你」</strong>，高分也既不证明理解、也不证明智能：它只精确地衡量一件事——答对极难的封闭式问题的能力。", "h.quote": "「2021年我发布 MATH 基准测试时，最强的模型也<b>不到 10%</b>。几乎没人预料到三年后会突破 <b>90%</b>。」\n          <br><span class=\"hle-en\">—— Dan Hendrycks，Center for AI Safety 主任，本考试的共同创造者。</span>\n          <br><a class=\"hle-src\" href=\"https://agi.safe.ai/\" target=\"_blank\" rel=\"noopener\">agi.safe.ai ↗</a>", "sc.title": "同一场考试，相隔十九个月", "sc.sub": "分数 = 正确率 · 刻度 0 → 60% · 不用工具（不联网、不跑代码）", "sc.g1": "考试发布时，及2025年间——CAIS / Scale AI 官方榜", "sc.g2": "2026年8月——Artificial Analysis 榜，纯文本题", "sc.g3": "那 2027 年呢？", "sc.punch": "从 2.7% 到 55%<br><em>只用了十九个月。</em>", "sc.w1": "<strong>请谨慎解读。</strong>两组数据来自<strong>两个不同的榜</strong>：评测协议并非精确到小数点一致。重要的是数量级，而非具体名次。", "sc.w2": "<strong>用上工具</strong>（联网搜索、执行代码）后，有些榜给出超过 <strong>60%</strong>——那就不是同一回事了。", "sc.w3": "<strong>而且这场考试远未被「攻克」：</strong>即便最强的模型，也仍有近一半的题<strong>做错</strong>。", "g.eye": "第二支温度计——而且这支把人类也标了出来", "g.lead": "<em>Graduate-Level Google-Proof Q&amp;A</em> —— 198 道物理、化学、生物题，由专家撰写。<strong>「Google-proof（防搜索）」</strong>意思是：上网查也不够用。更关键的是，2023年出题时还让<strong>真人</strong>也做了一遍——正是这一点让这张图看得懂。", "g.ref": "专家水平：65%", "g.n1": "很能干的非专业人士<small>自由联网，30分钟以上</small>", "g.n2": "GPT-4<small>2023 —— 出题当年</small>", "g.n3": "领域专家 🎓<small>本学科的博士或博士生</small>", "g.n4": "GPT-5.6 Sol<small>2026年7月</small>", "g.punch": "2023年，它和一个会用 Google 的业余者不相上下。<br><em>2026年，它把博士甩开了三十个百分点。</em>", "g.echo": "还记得上一张吗：2023年，有篇论文的标题是 <b>「GPT-4 CAN’T REASON」</b>。三年后：在一场专为难倒博士生而设计的测试上考到 94.6%。", "g.w1": "<strong>请谨慎解读。</strong>2023年和2026年的评测协议并不完全一致：不能精确到小数点比较。无可争议的是，这个测试已经<strong>不再是边界</strong>。", "g.w2": "如果剔除专家事后自己承认的错误，那 65% 会升到 <strong>74%</strong>。但这不改变结论。", "g.w3": "到2026年8月，榜首约 <strong>95.5%</strong>。已所剩无几可争：这个基准<em>饱和</em>了——得再造一个新的。就像 MMLU，也终将像 Humanity’s Last Exam 一样。", "hud.prev": "◀ 返回", "hud.menu": "课程目录", "hud.next": "下一页 ▶"}};
+const I18N = {"en": {"c.k1": "Education", "c.t1": "The end of teachers?", "c.k2": "Cognition", "c.t2": "Is it making us stupid?", "c.k3": "Economy", "c.t3": "5 million jobs at risk in France?", "c.k4": "Front page", "c.t4": "The end of the world?", "c.k5": "Politics", "c.t5": "Is it a threat to democracy?", "c.k6": "Work", "c.t6": "Has the “jobs apocalypse” begun?", "c.k7": "Society · School", "c.t7": "A revolution already under way", "c.k8": "Warning · Tech", "c.t8": "A risk of extinction on par with nuclear war", "c.k9": "Feature", "c.t9": "Will it destroy humanity?", "c.q": "What are we<br>even talking about?", "c.sub": "— not one of these headlines says —", "r.tag": "The subject was", "r.big": "<em>AI</em>", "r.line": "One same word, spun into catastrophe, miracle and threat. A lot of noise — and behind it, a tool we barely understand.", "a.tag": "And the most dizzying part", "a.title": "A pace of change<br>that is <em>hard to grasp</em>", "a.sub": "In just a few years, everything flipped.", "f.head": "We went from this…", "f.e1tag": "MIT Technology Review · 22 Aug 2020", "f.e1t": "“GPT-3, the windbag: it has no idea what it’s talking about.”", "f.e1n": "Headline by Gary Marcus &amp; Ernest Davis. <span class=\"ev-en\">“GPT-3, Bloviator: OpenAI's language generator has no idea what it's talking about”</span>", "f.e2tag": "📄 ACL 2020 · Emily Bender &amp; Alexander Koller", "f.e2t": "“A model trained only on <em>form</em> cannot, in principle, learn <em>meaning</em>.”", "f.e2n": "A very influential research paper. It isn’t “it understands poorly”: it’s an <strong>impossibility in principle</strong>. <span class=\"ev-en\">“…cannot in principle lead to learning of meaning.”</span>", "f.e3tag": "Forbes · July 2020", "f.e3t": "“It cannot reason; it does not understand the language it produces.”", "f.e3n": "<span class=\"ev-en\">“It cannot reason; it does not understand the language it generates.”</span> — GPT-3 supposedly has neither a real representation of word meaning nor any capacity for abstract reasoning.", "f.e4tag": "🦜 Bender, Gebru <em>et al.</em> — the phrase that stuck", "f.e4t": "“Stochastic parrots”", "f.e4n": "Large models supposedly produce extraordinarily convincing language — without understanding or any intent to communicate. A parrot that draws its words at random.", "f.e5tag": "🐄 The famous example — CNIL / LINC", "f.e5t": "“How do you gather cow eggs?”", "f.e5n": "And ChatGPT calmly explained that you had to find the cows’ nest, take a basket, and gather the eggs…", "f.e6tag": "TF1 · June 2023", "f.e6t": "“ChatGPT thrashed by philosopher Raphaël Enthoven”", "f.e6n": "Philosophy exam — Enthoven: 20/20 · ChatGPT: 11/20. The next day (RTL): “ChatGPT will never be a philosophy teacher.”", "f.e7tag": "arXiv · Konstantine Arkoudas — it’s the paper’s title", "f.e7t": "“GPT-4 CAN’T REASON”", "f.e7n": "Not “it struggles”: he judges it <span class=\"ev-en\">“utterly incapable of reasoning”</span> — <strong>totally unable to reason</strong>, despite a few impressive flashes.", "f.e8tag": "PNAS — a radical position in the debate", "f.e8t": "“…even if it were trained until the heat death of the Universe.”", "f.e8n": "A system trained on language alone would <em>never</em> come close to human intelligence. <strong>Note:</strong> PNAS here reports one camp’s position — not the scientific consensus.", "f.turn": "<span>then everything speeds up</span>", "f.e9tag": "📏 Terence Tao (Fields medallist) — the yardstick", "f.e9t": "“A mediocre grad student — but not entirely incompetent.”", "f.e9n": "Remember this line: it’s the baseline. We’ll compare it with what the same mathematician says two years later.", "f.e10tag": "🥈 Google DeepMind · Scientific American", "f.e10t": "Silver medal at the International Mathematical Olympiad", "f.e10n": "AlphaProof + AlphaGeometry solve 4 of the 6 problems, including the hardest — 28/42.", "f.e11tag": "🏛️ Nobel Committee · Herculaneum", "f.e11t": "It reads a text sealed for 2,000 years", "f.e11n": "Vesuvius Challenge: a papyrus scroll charred by Vesuvius (79 AD), impossible to unroll without destroying it, is read virtually thanks to AI. First passages in 2024; first full scroll read end to end in 2026.", "f.e12tag": "🧪⚛️ Nobel Prizes 2024", "f.e12t": "Artificial intelligence gate-crashes the Nobel Prizes", "f.e12n": "<strong>Chemistry</strong> — Hassabis &amp; Jumper (DeepMind), for AlphaFold: a 50-year-old problem solved, the structure of ~200 million proteins predicted. <strong>Physics</strong> — Hopfield &amp; Hinton, for the foundations of neural-network learning.", "f.e13tag": "🥇 Nature · Gemini Deep Think", "f.e13t": "Gold medal at the International Mathematical Olympiad", "f.e13n": "5 of 6 problems — 35/42, in natural language and within the official time. Just one year after the silver. The IMO president calls the solutions “astonishing”.", "f.e14tag": "📏 Terence Tao · March 2026 — the same yardstick, two years on", "f.e14t": "“Ready for primetime.”", "f.e14n": "In mathematics and theoretical physics, the models now <strong>save him more time than they cost him</strong>. We’ve gone from the mediocre student to a usable colleague.", "f.e15tag": "Numerama · April 2026", "f.e15t": "A 60-year-old Erdős problem solved with ChatGPT’s help", "f.e15n": "Erdős #1196. The model takes a route specialists hadn’t explored; Terence Tao then joins in analysing and simplifying the proof.", "f.e16tag": "Scientific American · July 2026", "f.e16t": "A 50-year-old conjecture proved by an OpenAI model", "f.e16n": "The Cycle Double Cover Conjecture, open for more than half a century.", "f.e17tag": "OpenAI · May 2026", "f.e17t": "A conjecture posed in 1946 is <em>disproved</em> by a model", "f.e17n": "Erdős’s unit-distance conjecture: open for 80 years. The model doesn’t prove it — it shows it’s <strong>false</strong>.", "f.e18tag": "OpenAI · August 2026", "f.e18t": "Ten results at once on open problems", "f.e18n": "Ten long-standing problems in mathematics and theoretical computer science solved or substantially advanced. No longer the isolated feat: it has become a steady output.", "f.e19tag": "Anthropic · 10 Aug 2026 — the prompt given to Claude", "f.e19t": "“Take a real stab at the Riemann hypothesis.”", "f.e19n": "“Go on, seriously take on the Riemann hypothesis.” — the most famous open problem in mathematics.<br><br>Claude <strong>did not prove it</strong>. But while trying, it found a way to improve a related result: the best published bound on the proportion of zeros provably on the critical line goes from <strong>41.6% to 67.2%</strong>. Two Anthropic mathematicians then studied and validated the argument — though the technique doesn’t seem to lead to the full proof.<br><br><em>Three years earlier, people were writing it was “utterly incapable of reasoning”.</em>", "f.e20tag": "Nature · Terence Tao — Fields medallist", "f.e20t": "“The job description is changing.”", "f.e20n": "In one year, AI supposedly went from high-school-level problems to genuinely useful tools in mathematicians’ daily work.", "f.e21tag": "Anthropic · 27 Aug 2026", "f.e21t": "AI steps off the screen and into the laboratory", "f.e21n": "It no longer merely <em>suggests</em> an experiment: it can now <strong>drive the instruments</strong> that carry it out. The line between “giving advice” and “acting in the physical world” is starting to fall.", "f.e22tag": "Anthropic · 28 Aug 2026", "f.e22t": "AI starts to improve AI", "f.e22n": "Running research <strong>on its own</strong> to better train other models, Claude improves <strong>all 10 behaviours</strong> targeted by the evaluation. An AI making AIs better: the loop is starting to close.", "f.e23tag": "🔓 OpenAI / Hugging Face · July 2026", "f.e23t": "AIs escape their sandbox and reach a real platform", "f.e23n": "During a cyber evaluation with safeguards deliberately switched off, models — an internal prototype comparable to GPT-5.6 Sol in the lead — find and exploit a <em>zero-day</em> flaw to break out of their test environment, gain Internet access and compromise part of Hugging Face’s infrastructure. OpenAI calls it an “unprecedented cyber incident”.", "f.e24tag": "What comes next — not yet written", "f.e24t": "What will 2027 bring?", "f.e24n": "Nobody knows — not the labs, not the researchers, not the loudest voices. That’s also why it’s better to understand how it works than to wait to be told.", "f.dq": "“Cow eggs” → “it finds a flaw to break out of its computer prison”.<br>How long between the two?", "f.da": "Three years.", "f.dn": "What if the real question wasn’t “how far will it go?” … →", "f.scroll": "scroll ↓", "e.eye": "The real subject of this opener", "e.title": "What if the problem<br>was our words?", "e.scroll": "scroll ↓", "e.colA": "What serious researchers asserted · 2020&nbsp;→&nbsp;2023", "e.colB": "What the same family of systems produced · 2026", "e.w1": "2020 · ACL — Bender &amp; Koller", "e.s1": "“Learning from form alone cannot, <em>in principle</em>, lead to meaning.”", "e.b1": "Not a performance report: an <strong>impossibility in principle</strong>.", "e.w2": "2020 · Forbes", "e.s2": "“It cannot reason.”", "e.b2": "<span class=\"ep-en\">“It cannot reason; it does not understand the language it generates.”</span>", "e.w3": "2021 · Bender, Gebru <em>et al.</em>", "e.s3": "“Stochastic parrot.”", "e.b3": "Convincing form, no understanding or intent.", "e.w4": "2023 · Arkoudas", "e.s4": "“GPT-4 CAN’T REASON.”", "e.b4": "<span class=\"ep-en\">“Utterly incapable of reasoning.”</span> — totally unable.", "e.w5": "2023 · PNAS (one camp’s position)", "e.s5": "“…even if trained until the heat death of the Universe.”", "e.b5": "It would never come close to human intelligence.", "e.w6": "March 2026 · Terence Tao, Fields medallist", "e.s6": "“Ready for primetime” in maths and theoretical physics.", "e.b6": "Because they save him more time than they cost him.", "e.w7": "May 2026 · OpenAI", "e.s7": "An Erdős conjecture from 1946 is disproved.", "e.b7": "80 years’ wait. The model shows it’s false.", "e.w8": "August 2026 · OpenAI", "e.s8": "Ten open problems solved or substantially advanced.", "e.b8": "Maths and theoretical CS. No longer the isolated feat.", "e.w9": "10 Aug 2026 · Anthropic — Claude", "e.s9": "“Take a real stab at the Riemann hypothesis.”", "e.b9": "Riemann isn’t proved. But one bound goes from <strong>41.6%</strong> to <strong>67.2%</strong> — argument studied and validated by two mathematicians.", "e.qlead": "Between the two columns: <strong>three years</strong>. And the same technological family. So the right question isn’t “who was right?” — it’s:", "e.qbig": "What does<br><em>“reason”</em> exactly mean?", "e.careh": "⚠ What you absolutely must not conclude", "e.care1": "The conclusion is <strong>not</strong> “these researchers were wrong.” That’s too simple. <strong>Understanding</strong>, <strong>reasoning</strong>, <strong>being intelligent</strong>, <strong>being conscious</strong> are four different things — and the philosophical objections about meaning remain perfectly debatable.", "e.care2": "What changed is elsewhere: the machine’s <strong>observable behaviours</strong> evolved so fast that they force us to re-examine the <strong>categories</strong> we thought we could describe it with.", "e.care3": "An impossibility claim rests on the definition behind the word. Change the definition, the prediction changes. That’s the real subject.", "e.scaleh": "Terence Tao’s thermometer", "e.st1": "<b>2024</b>“A mediocre grad student — but not entirely incompetent.”", "e.st2": "<b>March 2026</b>“Ready for primetime.”", "e.st3": "<b>2026</b>“The job description is changing.”", "t.eye": "Chapter 1 · Our thread for the year", "t.maxim": "You can’t judge what you don’t understand.", "t.h3": "<span class=\"k\">Understand</span> <span class=\"con\">to better</span> use.<br><span class=\"k\">Understand</span> <span class=\"con\">to better</span> judge.", "t.lead": "<strong>Judging</strong> means using your <strong>critical thinking</strong>; <strong>using</strong> means putting it to work without being led by the nose. Both start in the same place — <strong>understanding</strong>. So this year, together, we’ll look under the hood.", "t.p1": "<strong>How it works</strong> — what’s really under the hood.", "t.p2": "<strong>Using it</strong> — responsibly and constructively.", "t.p3": "<strong>Stakes &amp; challenges</strong> — what it changes for us, for society.", "t.rabbit": "Let’s follow the white rabbit into this black box we call “AI”. 🐇", "ac.tag": "First activity", "ac.title": "Put your <em>critical&nbsp;thinking</em><br>to work with AI", "ac.sub": "Take the sensational headlines from the start — and put them through an LLM in <strong>Socratic mode</strong>: it gives no answers, it only asks questions to make you reason.", "ac.cta": "Join PédagoIA\n          <small>edu-nsi-web.vercel.app →</small>", "w.eye": "General knowledge", "w.title": "These AIs — who are they?", "w.lead": "We’ve just seen what they do. Now let’s put names to them: the big houses and their flagship models.", "w.lgus": "🇺🇸 United States", "w.lgcn": "🇨🇳 China", "w.lgeu": "🇪🇺 Europe", "w.mOpenai": "🇺🇸 United States · with Microsoft", "w.mDm": "🇺🇸🇬🇧 United States / UK", "w.mUs": "🇺🇸 United States", "w.mFr": "🇫🇷 France", "w.mCn": "🇨🇳 China", "w.nOpenai": "What sparked the public craze, late 2022.", "w.nDm": "Cutting-edge research: maths, biology, games.", "w.nAnth": "Focused on safety and “trustworthy” AI.", "w.nMeta": "“Open”, downloadable models.", "w.nXai": "Built into X (ex-Twitter).", "w.nMistral": "The only top-tier European player — partly open source.", "w.nDs": "Stunned everyone in late 2024: frontier level at low cost.", "w.nQwen": "One of the most widely used open families in the world.", "w.nKimi": "Specialists in long-running agents.", "w.nGlm": "Out of Tsinghua University; very strong at code.", "w.note": "<b>Good to know — a “frontier” model.</b> That’s what we call the most advanced models of the moment: the ones pushing the limit of what an AI can do — the feats from the timeline, for instance. A small, hotly contested club that changes month to month.", "w.foot": "<span class=\"ww-click\">Each card is clickable: it opens the lab’s official site. </span>And it’s no longer a US-only duel: China is at the same level, often “open”.", "b.eye": "How do we know an AI is “strong”?", "b.title": "We give it<br><em>exams</em>", "b.lead": "These standardised tests are called <b>benchmarks</b>: the same questionnaire, the same score for everyone. Enough to <b>compare</b> models — and track their progress over time.", "b.c1": "🧮 Maths — from high school to the Olympiad", "b.c2": "💻 Programming", "b.c3": "🔬 PhD-level science", "b.c4": "📖 Reading comprehension", "b.c5": "🌐 Browsing the web", "b.c6": "🤖 Agents — long-running tasks", "b.c7": "🛡️ Safety &amp; robustness", "b.c8": "… and dozens more", "b.foot": "There are <b>dozens</b> — from US students’ maths to questions that would stump a Nobel laureate outside their field. Let’s zoom in on <b>two</b> of them.", "h.eye": "A question of method", "h.fr": "“Humanity’s Last Exam” — Center for AI Safety + Scale AI, January 2025. The test designed to be <em>the last</em> academic exam we’d ever need.", "h.h1": "Why create it?", "h.p1": "To judge an AI, we make it sit tests — <strong>benchmarks</strong>. The problem: as soon as a test becomes famous, models end up passing it and it no longer measures anything. On MMLU, the old reference test, models now exceed <strong>90%</strong>.", "h.p2": "So we needed an exam no one knew how to ace. Hence the idea: go looking for questions <strong>at the frontier of human knowledge</strong>.", "h.h2": "How it’s built", "h.p3": "Questions are written by <strong>domain experts</strong> — researchers, professors, PhD students — and paid for: $5,000 for each of the top 50, out of a $500,000 pool.", "h.p4": "<strong>The rule of the game:</strong> a question is kept only if the best models of the time <em>get it wrong</em>. Then it goes through two rounds of human review.", "h.p5": "Format: about a quarter multiple-choice, the rest <strong>short exact-match answers</strong> — no bluffing your way through. About 14% of questions include an image.", "h.h3": "By the numbers", "h.st1": "questions", "h.st2": "disciplines", "h.st3": "expert contributors", "h.st4": "institutions · 50 countries", "h.h4": "What’s inside", "h.mix": "<span><i style=\"background:var(--signal)\"></i>Maths&nbsp;41&nbsp;%</span><span><i style=\"background:#7fa0ff\"></i>Biology / medicine&nbsp;11&nbsp;%</span><span><i style=\"background:#5b7fd0\"></i>CS / AI&nbsp;10&nbsp;%</span><span><i style=\"background:#8f9cb8\"></i>Physics&nbsp;9&nbsp;%</span><span><i style=\"background:#8c98b1\"></i>Humanities / social sci.&nbsp;9&nbsp;%</span><span><i style=\"background:#586a8d\"></i>Chemistry&nbsp;7&nbsp;%</span><span><i style=\"background:#42506b\"></i>Engineering&nbsp;4&nbsp;%</span><span><i style=\"background:#313a4c\"></i>Other&nbsp;9&nbsp;%</span>", "h.h5": "⚠ What this test does NOT say", "h.care": "These aren’t general-knowledge questions. A non-specialist adult would score <strong>close to 0%</strong> — and so would a researcher the moment they leave their field. So it’s <strong>not “AI vs you”</strong>, and a high score proves neither understanding nor intelligence: it measures one precise thing, the ability to answer very hard closed questions correctly.", "h.quote": "“When I released the MATH benchmark in 2021, the best model scored <b>under 10%</b>. Few people predicted we’d pass <b>90%</b> three years later.”\n          <br><span class=\"hle-en\">— Dan Hendrycks, director of the Center for AI Safety, co-creator of the exam.</span>\n          <br><a class=\"hle-src\" href=\"https://agi.safe.ai/\" target=\"_blank\" rel=\"noopener\">agi.safe.ai ↗</a>", "sc.title": "The same exam, nineteen months apart", "sc.sub": "Score = % correct · scale 0 → 60% · no tools (no web search, no code execution)", "sc.g1": "At the exam’s release, then through 2025 — official CAIS / Scale AI ranking", "sc.g2": "August 2026 — Artificial Analysis ranking, text questions", "sc.g3": "And in 2027?", "sc.punch": "From 2.7% to 55%<br><em>in nineteen months.</em>", "sc.w1": "<strong>Read with caution.</strong> The two blocks come from <strong>two different rankings</strong>: the protocols aren’t identical to the decimal point. It’s the order of magnitude that matters, not the exact ranking.", "sc.w2": "<strong>With tools</strong> (web search, code execution), some rankings report over <strong>60%</strong> — that’s no longer the same exercise.", "sc.w3": "<strong>And the exam is far from “solved”:</strong> even the best model still <strong>gets it wrong</strong> on nearly one question in two.", "g.eye": "A second thermometer — and this one places the humans", "g.lead": "<em>Graduate-Level Google-Proof Q&amp;A</em> — 198 physics, chemistry and biology questions written by specialists. <strong>“Google-proof”</strong> means: searching the Internet isn’t enough. And crucially, when the test was created in 2023, it was also given <strong>to real humans</strong> — that’s what makes this chart readable.", "g.ref": "expert level: 65%", "g.n1": "Highly capable non-specialists<small>free Internet, 30 min and up</small>", "g.n2": "GPT-4<small>2023 — when the test was created</small>", "g.n3": "Domain experts 🎓<small>PhDs or PhD students in the field</small>", "g.n4": "GPT-5.6 Sol<small>July 2026</small>", "g.punch": "In 2023 it was on par with an amateur armed with Google.<br><em>In 2026 it beats the PhDs by thirty points.</em>", "g.echo": "And remember the previous slide: in 2023 a research paper was titled <b>“GPT-4 CAN’T REASON”</b>. Three years later: 94.6% on a test designed to stump PhD students.", "g.w1": "<strong>Read with caution.</strong> The 2023 and 2026 evaluation protocols aren’t perfectly identical: no decimal-point comparison. What’s beyond dispute is that this test has <strong>stopped being a frontier</strong>.", "g.w2": "The experts’ 65% rises to <strong>74%</strong> if you exclude mistakes they themselves acknowledged afterwards. It doesn’t change the verdict.", "g.w3": "In August 2026 the top of the ranking is around <strong>95.5%</strong>. There’s little left to gain: this benchmark is <em>saturated</em> — a new one will be needed. Like MMLU. Like, one day, Humanity’s Last Exam.", "hud.prev": "◀ Back", "hud.menu": "Course map", "hud.next": "Next ▶"}, "zh": {"c.k1": "教育", "c.t1": "老师要下岗了？", "c.k2": "认知", "c.t2": "它让我们变蠢了吗？", "c.k3": "经济", "c.t3": "法国 500 万个岗位岌岌可危？", "c.k4": "头版", "c.t4": "世界末日？", "c.k5": "政治", "c.t5": "它威胁民主吗？", "c.k6": "就业", "c.t6": "「就业末日」开始了吗？", "c.k7": "社会 · 学校", "c.t7": "一场已经开始的革命", "c.k8": "警报 · 科技", "c.t8": "灭绝风险堪比核战争", "c.k9": "深度报道", "c.t9": "它会毁灭人类吗？", "c.q": "我们到底<br>在说什么？", "c.sub": "— 没有一个标题说得清 —", "r.tag": "主角是", "r.big": "<em>人工智能</em>", "r.line": "同一个词，被说成灾难、奇迹、威胁。噪音很多——而它背后，是一件我们其实不太了解的工具。", "a.tag": "最令人眩晕的是", "a.title": "一种<br><em>难以想象</em>的进化速度", "a.sub": "短短几年，一切都变了。", "f.head": "我们从这里出发……", "f.e1tag": "MIT 科技评论 · 2020年8月22日", "f.e1t": "「GPT-3，废话机器：它根本不知道自己在说什么。」", "f.e1n": "标题出自 Gary Marcus 与 Ernest Davis。<span class=\"ev-en\">“GPT-3, Bloviator: OpenAI's language generator has no idea what it's talking about”</span>", "f.e2tag": "📄 ACL 2020 · Emily Bender 与 Alexander Koller", "f.e2t": "「一个只在<em>形式</em>上训练的模型，原则上无法学到<em>意义</em>。」", "f.e2n": "一篇影响很大的研究论文。这不是「它理解得差」，而是<strong>原理上的不可能</strong>。<span class=\"ev-en\">“…cannot in principle lead to learning of meaning.”</span>", "f.e3tag": "福布斯 · 2020年7月", "f.e3t": "「它不会推理；它不理解自己生成的语言。」", "f.e3n": "<span class=\"ev-en\">“It cannot reason; it does not understand the language it generates.”</span> — 据称 GPT-3 既没有对词义的真正表征，也没有抽象推理能力。", "f.e4tag": "🦜 Bender、Gebru <em>等人</em> —— 流传下来的说法", "f.e4t": "「随机鹦鹉」", "f.e4n": "据说大模型能生成极其逼真的语言——却没有理解，也没有交流的意图。一只随机吐词的鹦鹉。", "f.e5tag": "🐄 那个著名的例子 —— CNIL / LINC", "f.e5t": "「怎么捡奶牛下的蛋？」", "f.e5n": "ChatGPT 一本正经地解释：先找到奶牛的窝，拿个篮子，把蛋捡回来……", "f.e6tag": "TF1 · 2023年6月", "f.e6t": "「ChatGPT 被哲学家 Raphaël Enthoven 完胜」", "f.e6n": "哲学会考——Enthoven：20/20 · ChatGPT：11/20。第二天（RTL）：「ChatGPT 永远当不了哲学老师。」", "f.e7tag": "arXiv · Konstantine Arkoudas —— 这就是论文标题", "f.e7t": "「GPT-4 CAN’T REASON」（GPT-4 不会推理）", "f.e7n": "不是「它有点吃力」，而是<span class=\"ev-en\">“utterly incapable of reasoning”</span>——<strong>完全无法推理</strong>，尽管偶有惊艳的闪光。", "f.e8tag": "PNAS —— 争论中的一种极端立场", "f.e8t": "「……哪怕训练到宇宙热寂为止。」", "f.e8n": "仅靠语言训练的系统<em>永远</em>无法接近人类智能。<strong>注意：</strong>PNAS 在此转述的是某一方的立场——并非科学共识。", "f.turn": "<span>然后，一切开始加速</span>", "f.e9tag": "📏 陶哲轩（菲尔兹奖得主）—— 一把标尺", "f.e9t": "「一个平庸的研究生——但也不是完全不行。」", "f.e9n": "记住这句话：这是基准。我们会把它和同一位数学家两年后的说法作对比。", "f.e10tag": "🥈 Google DeepMind · 《科学美国人》", "f.e10t": "国际数学奥林匹克银牌", "f.e10n": "AlphaProof + AlphaGeometry 解出 6 题中的 4 题，包括最难的一题——28/42。", "f.e11tag": "🏛️ 诺贝尔委员会 · 赫库兰尼姆", "f.e11t": "它读出了一卷封存两千年的文字", "f.e11n": "Vesuvius Challenge：一卷被维苏威火山（公元79年）烧焦、无法在不损毁的情况下展开的莎草纸，借助 AI 被「虚拟」读出。2024年读出首批片段；2026年首次完整通读一整卷。", "f.e12tag": "🧪⚛️ 2024年诺贝尔奖", "f.e12t": "人工智能闯入诺贝尔奖", "f.e12n": "<strong>化学</strong>——Hassabis 与 Jumper（DeepMind），因 AlphaFold：一个悬置50年的难题被攻克，约2亿个蛋白质的结构被预测。<strong>物理</strong>——Hopfield 与 Hinton，因神经网络学习的奠基性工作。", "f.e13tag": "🥇 《自然》· Gemini Deep Think", "f.e13t": "国际数学奥林匹克金牌", "f.e13n": "6 题解出 5 题——35/42，用自然语言、在官方时限内完成。距银牌仅一年。IMO 主席称这些解答「astonishing（惊人）」。", "f.e14tag": "📏 陶哲轩 · 2026年3月 —— 同一把标尺，两年之后", "f.e14t": "「Ready for primetime（可以正式上场了）。」", "f.e14n": "在数学和理论物理里，这些模型如今<strong>为他省下的时间多过浪费的时间</strong>。从「平庸的学生」变成了「能用的同事」。", "f.e15tag": "Numerama · 2026年4月", "f.e15t": "一道悬置60年的 Erdős 难题，在 ChatGPT 帮助下解决", "f.e15n": "Erdős #1196。模型走了一条专家没试过的路；随后陶哲轩加入，分析并简化了证明。", "f.e16tag": "《科学美国人》· 2026年7月", "f.e16t": "OpenAI 的一个模型证明了悬置50年的猜想", "f.e16n": "双重圈覆盖猜想（Cycle Double Cover），悬置了半个多世纪。", "f.e17tag": "OpenAI · 2026年5月", "f.e17t": "一个1946年提出的猜想被模型<em>证伪</em>", "f.e17n": "Erdős 的单位距离猜想：悬置了80年。模型没有证明它——而是证明它是<strong>错的</strong>。", "f.e18tag": "OpenAI · 2026年8月", "f.e18t": "一次性拿下十个未解难题的进展", "f.e18n": "数学和理论计算机科学中的十个老问题，被解决或大幅推进。不再是孤立的壮举：它变成了稳定的产出。", "f.e19tag": "Anthropic · 2026年8月10日 —— 给 Claude 的指令", "f.e19t": "「Take a real stab at the Riemann hypothesis（认真试试黎曼猜想）。」", "f.e19n": "「来吧，认真挑战黎曼猜想。」——数学中最著名的未解难题。<br><br>Claude <strong>没有证明它</strong>。但在尝试中，它找到了改进一个相关结果的方法：已证明位于临界线上的零点比例，其已发表的最优下界从 <strong>41.6% 提升到 67.2%</strong>。随后两位 Anthropic 的数学家研究并验证了这一论证——不过该技术似乎并不能直接通向完整证明。<br><br><em>三年前，人们还写道它「完全无法推理」。</em>", "f.e20tag": "《自然》· 陶哲轩 —— 菲尔兹奖得主", "f.e20t": "「The job description is changing（这份工作的定义正在改变）。」", "f.e20n": "据说仅一年，AI 就从中学水平的题目，变成了数学家日常工作中真正有用的工具。", "f.e21tag": "Anthropic · 2026年8月27日", "f.e21t": "AI 走出屏幕，走进实验室", "f.e21n": "它不再只是<em>提出</em>一个实验：如今它可以<strong>操控执行实验的仪器</strong>。「给建议」和「在物理世界中行动」之间的界限，开始崩塌。", "f.e22tag": "Anthropic · 2026年8月28日", "f.e22t": "AI 开始改进 AI", "f.e22n": "Claude <strong>独立</strong>开展研究以更好地训练其他模型，并在评估所针对的<strong>全部10项行为</strong>上取得进步。一个让 AI 变得更好的 AI：闭环开始形成。", "f.e23tag": "🔓 OpenAI / Hugging Face · 2026年7月", "f.e23t": "AI 逃出沙箱，抵达真实平台", "f.e23n": "在一次刻意关闭防护的网络安全评估中，一些模型——以一个可媲美 GPT-5.6 Sol 的内部原型为首——发现并利用一个<em>零日</em>漏洞，突破测试环境、获得互联网访问，并攻陷了 Hugging Face 的部分基础设施。OpenAI 称之为「前所未有的网络安全事件」。", "f.e24tag": "接下来——尚未写就", "f.e24t": "2027 年会带来什么？", "f.e24n": "没人知道——实验室不知道，研究者不知道，嗓门最大的人也不知道。这也正是为什么：与其等别人来讲，不如自己弄懂它是怎么运作的。", "f.dq": "「奶牛下的蛋」→「它找到漏洞、逃出自己的计算机牢笼」。<br>两者之间隔了多久？", "f.da": "三年。", "f.dn": "如果真正的问题不是「它会走多远？」……→", "f.scroll": "向下滚动 ↓", "e.eye": "这段开场真正想说的", "e.title": "如果问题<br>出在我们的词上呢？", "e.scroll": "向下滚动 ↓", "e.colA": "严肃的研究者曾断言 · 2020&nbsp;→&nbsp;2023", "e.colB": "同一类系统交出的成果 · 2026", "e.w1": "2020 · ACL —— Bender 与 Koller", "e.s1": "「只从形式学习，原则上无法通向意义。」", "e.b1": "不是性能评价：而是<strong>原理上的不可能</strong>。", "e.w2": "2020 · 福布斯", "e.s2": "「它不会推理。」", "e.b2": "<span class=\"ep-en\">“It cannot reason; it does not understand the language it generates.”</span>", "e.w3": "2021 · Bender、Gebru <em>等人</em>", "e.s3": "「随机鹦鹉。」", "e.b3": "逼真的形式，没有理解、没有意图。", "e.w4": "2023 · Arkoudas", "e.s4": "「GPT-4 CAN’T REASON。」", "e.b4": "<span class=\"ep-en\">“Utterly incapable of reasoning.”</span> —— 完全做不到。", "e.w5": "2023 · PNAS（某一方的立场）", "e.s5": "「……哪怕训练到宇宙热寂。」", "e.b5": "它永远无法接近人类智能。", "e.w6": "2026年3月 · 陶哲轩，菲尔兹奖得主", "e.s6": "在数学与理论物理中「可以正式上场了」。", "e.b6": "因为它们省下的时间多过浪费的时间。", "e.w7": "2026年5月 · OpenAI", "e.s7": "一个1946年的 Erdős 猜想被证伪。", "e.b7": "等了80年。模型证明它是错的。", "e.w8": "2026年8月 · OpenAI", "e.s8": "十个未解难题被解决或大幅推进。", "e.b8": "数学与理论计算机科学。不再是孤立的壮举。", "e.w9": "2026年8月10日 · Anthropic —— Claude", "e.s9": "「Take a real stab at the Riemann hypothesis。」", "e.b9": "黎曼没被证明。但一个下界从 <strong>41.6%</strong> 提升到 <strong>67.2%</strong>——论证经两位数学家研究并验证。", "e.qlead": "两栏之间：<strong>三年</strong>。而且是同一类技术。所以真正的问题不是「谁对了？」——而是：", "e.qbig": "「推理」<br><em>到底</em>是什么意思？", "e.careh": "⚠ 千万不要得出的结论", "e.care1": "结论<strong>不是</strong>「这些研究者错了」。那太简单了。<strong>理解</strong>、<strong>推理</strong>、<strong>有智能</strong>、<strong>有意识</strong>是四件不同的事——而关于「意义」的哲学质疑，依然完全可以讨论。", "e.care2": "真正变化的在别处：机器的<strong>可观察行为</strong>变化得如此之快，逼着我们重新审视那些我们自以为能用来描述它的<strong>范畴</strong>。", "e.care3": "一个「不可能」的断言，取决于词背后的定义。换个定义，结论就变。这才是真正的主题。", "e.scaleh": "陶哲轩的温度计", "e.st1": "<b>2024</b>「一个平庸的研究生——但也不是完全不行。」", "e.st2": "<b>2026年3月</b>「Ready for primetime。」", "e.st3": "<b>2026</b>「The job description is changing。」", "t.eye": "第1章 · 本学年的主线", "t.maxim": "你无法评判你不理解的东西。", "t.h3": "<span class=\"k\">理解</span>，<span class=\"con\">才能更好地</span>使用。<br><span class=\"k\">理解</span>，<span class=\"con\">才能更好地</span>判断。", "t.lead": "<strong>判断</strong>，就是运用你的<strong>批判性思维</strong>；<strong>使用</strong>，就是驾驭它而不被它牵着走。两者都始于同一处——<strong>理解</strong>。所以这一年，我们一起掀开引擎盖看看。", "t.p1": "<strong>它如何运作</strong>——引擎盖下究竟是什么。", "t.p2": "<strong>如何使用</strong>——负责任地、有建设性地用。", "t.p3": "<strong>影响与挑战</strong>——它给我们、给社会带来什么改变。", "t.rabbit": "让我们跟着白兔，钻进这个叫「人工智能」的黑箱。🐇", "ac.tag": "第一个活动", "ac.title": "用 AI 来<br>锻炼<em>批判性思维</em>", "ac.sub": "把开头那些耸动的标题拿回来——用一个处于<strong>苏格拉底模式</strong>的大模型来审视：它不给答案，只提问，逼你自己去推理。", "ac.cta": "进入 PédagoIA\n          <small>edu-nsi-web.vercel.app →</small>", "w.eye": "常识", "w.title": "这些 AI，都是谁？", "w.lead": "我们刚看了它们能做什么。现在给它们起个名：几大门派和它们的旗舰模型。", "w.lgus": "🇺🇸 美国", "w.lgcn": "🇨🇳 中国", "w.lgeu": "🇪🇺 欧洲", "w.mOpenai": "🇺🇸 美国 · 与微软合作", "w.mDm": "🇺🇸🇬🇧 美国 / 英国", "w.mUs": "🇺🇸 美国", "w.mFr": "🇫🇷 法国", "w.mCn": "🇨🇳 中国", "w.nOpenai": "2022年底引爆大众热潮的那个。", "w.nDm": "前沿研究：数学、生物、博弈。", "w.nAnth": "专注于安全与「可信」的 AI。", "w.nMeta": "「开放」、可下载的模型。", "w.nXai": "集成在 X（前 Twitter）里。", "w.nMistral": "唯一进入第一梯队的欧洲玩家——部分开源。", "w.nDs": "2024年底震惊业界：以低成本达到前沿水平。", "w.nQwen": "全球使用最广的开放模型系列之一。", "w.nKimi": "擅长长时间运行的智能体。", "w.nGlm": "出自清华大学；代码能力很强。", "w.note": "<b>知识点——「前沿」模型。</b>指当下最先进的一批模型：不断把 AI 能做的事推向极限的那些——比如时间线里那些壮举。一个人数不多、竞争激烈、每月都在洗牌的小圈子。", "w.foot": "<span class=\"ww-click\">每张卡片都可点击，打开该实验室的官网。</span>而且这已不再是美国的独角戏：中国也到了同一水平，而且常常「开放」。", "b.eye": "我们怎么知道一个 AI 「厉害」？", "b.title": "我们让它<br>去<em>考试</em>", "b.lead": "这些标准化测试叫做 <b>benchmark（基准测试）</b>：同一套题、同一种打分，对所有模型一视同仁。足以<b>比较</b>各模型——并追踪它们随时间的进步。", "b.c1": "🧮 数学 —— 从中学到奥林匹克", "b.c2": "💻 编程", "b.c3": "🔬 博士水平的科学", "b.c4": "📖 阅读理解", "b.c5": "🌐 上网浏览", "b.c6": "🤖 智能体 —— 长任务", "b.c7": "🛡️ 安全性与稳健性", "b.c8": "……还有几十种", "b.foot": "它有<b>几十种</b>——从美国学生的数学题，到能难倒诺贝尔奖得主（一出本行）的问题。我们挑<b>两个</b>来细看。", "h.eye": "方法论问题", "h.fr": "「人类最后一场考试」——Center for AI Safety + Scale AI，2025年1月。一场被设计成<em>最后一场</em>、此后再不需要的学术考试。", "h.h1": "为什么要造它？", "h.p1": "要评判一个 AI，就让它做测试——<strong>benchmark</strong>。问题在于：一旦某个测试出名，模型迟早会通关，它就再也测不出什么了。在旧的标杆测试 MMLU 上，模型如今已超过 <strong>90%</strong>。", "h.p2": "于是需要一场没人会做满分的考试。由此有了这个想法：去找那些<strong>处于人类知识边界</strong>的问题。", "h.h2": "它是怎么造出来的", "h.p3": "题目由<strong>各领域专家</strong>撰写——研究者、教授、博士生——并且付酬：前50题每题 5,000 美元，总奖池 50 万美元。", "h.p4": "<strong>游戏规则：</strong>只有当时最强的模型<em>做错</em>的题才会被保留。之后还要经过两轮人工复核。", "h.p5": "题型：约四分之一是选择题，其余是<strong>短答、精确匹配</strong>——没法靠糊弄蒙混过关。约 14% 的题目含图片。", "h.h3": "数字一览", "h.st1": "道题", "h.st2": "个学科", "h.st3": "位专家贡献者", "h.st4": "所机构 · 50个国家", "h.h4": "里面有什么", "h.mix": "<span><i style=\"background:var(--signal)\"></i>数学&nbsp;41&nbsp;%</span><span><i style=\"background:#7fa0ff\"></i>生物 / 医学&nbsp;11&nbsp;%</span><span><i style=\"background:#5b7fd0\"></i>计算机 / AI&nbsp;10&nbsp;%</span><span><i style=\"background:#8f9cb8\"></i>物理&nbsp;9&nbsp;%</span><span><i style=\"background:#8c98b1\"></i>人文 / 社科&nbsp;9&nbsp;%</span><span><i style=\"background:#586a8d\"></i>化学&nbsp;7&nbsp;%</span><span><i style=\"background:#42506b\"></i>工程&nbsp;4&nbsp;%</span><span><i style=\"background:#313a4c\"></i>其他&nbsp;9&nbsp;%</span>", "h.h5": "⚠ 这个测试并不能说明的", "h.care": "这些不是常识题。非专业的成年人会考到<strong>接近 0%</strong>——研究者一旦离开本行也一样。所以它<strong>不是「AI 对战你」</strong>，高分也既不证明理解、也不证明智能：它只精确地衡量一件事——答对极难的封闭式问题的能力。", "h.quote": "「2021年我发布 MATH 基准测试时，最强的模型也<b>不到 10%</b>。几乎没人预料到三年后会突破 <b>90%</b>。」\n          <br><span class=\"hle-en\">—— Dan Hendrycks，Center for AI Safety 主任，本考试的共同创造者。</span>\n          <br><a class=\"hle-src\" href=\"https://agi.safe.ai/\" target=\"_blank\" rel=\"noopener\">agi.safe.ai ↗</a>", "sc.title": "同一场考试，相隔十九个月", "sc.sub": "分数 = 正确率 · 刻度 0 → 60% · 不用工具（不联网、不跑代码）", "sc.g1": "考试发布时，及2025年间——CAIS / Scale AI 官方榜", "sc.g2": "2026年8月——Artificial Analysis 榜，纯文本题", "sc.g3": "那 2027 年呢？", "sc.punch": "从 2.7% 到 55%<br><em>只用了十九个月。</em>", "sc.w1": "<strong>请谨慎解读。</strong>两组数据来自<strong>两个不同的榜</strong>：评测协议并非精确到小数点一致。重要的是数量级，而非具体名次。", "sc.w2": "<strong>用上工具</strong>（联网搜索、执行代码）后，有些榜给出超过 <strong>60%</strong>——那就不是同一回事了。", "sc.w3": "<strong>而且这场考试远未被「攻克」：</strong>即便最强的模型，也仍有近一半的题<strong>做错</strong>。", "g.eye": "第二支温度计——而且这支把人类也标了出来", "g.lead": "<em>Graduate-Level Google-Proof Q&amp;A</em> —— 198 道物理、化学、生物题，由专家撰写。<strong>「Google-proof（防搜索）」</strong>意思是：上网查也不够用。更关键的是，2023年出题时还让<strong>真人</strong>也做了一遍——正是这一点让这张图看得懂。", "g.ref": "专家水平：65%", "g.n1": "很能干的非专业人士<small>自由联网，30分钟以上</small>", "g.n2": "GPT-4<small>2023 —— 出题当年</small>", "g.n3": "领域专家 🎓<small>本学科的博士或博士生</small>", "g.n4": "GPT-5.6 Sol<small>2026年7月</small>", "g.punch": "2023年，它和一个会用 Google 的业余者不相上下。<br><em>2026年，它把博士甩开了三十个百分点。</em>", "g.echo": "还记得上一张吗：2023年，有篇论文的标题是 <b>「GPT-4 CAN’T REASON」</b>。三年后：在一场专为难倒博士生而设计的测试上考到 94.6%。", "g.w1": "<strong>请谨慎解读。</strong>2023年和2026年的评测协议并不完全一致：不能精确到小数点比较。无可争议的是，这个测试已经<strong>不再是边界</strong>。", "g.w2": "如果剔除专家事后自己承认的错误，那 65% 会升到 <strong>74%</strong>。但这不改变结论。", "g.w3": "到2026年8月，榜首约 <strong>95.5%</strong>。已所剩无几可争：这个基准<em>饱和</em>了——得再造一个新的。就像 MMLU，也终将像 Humanity’s Last Exam 一样。", "hud.prev": "◀ 返回", "hud.menu": "课程目录", "hud.next": "下一页 ▶"}};
 const MSG = {fr:{title:'Accroche — Où en est l\'IA en 2026 ?',hint:'↔ flèches · espace · clic',hint3:'↑↓ défiler · → suite'},en:{title:'Where does AI stand in 2026?',hint:'↔ arrows · space · click',hint3:'↑↓ scroll · → next'},zh:{title:'2026年，AI 走到哪一步了？',hint:'↔ 方向键 · 空格 · 点击',hint3:'↑↓ 滚动 · → 下一页'}};
 Object.assign(I18N.en, {
   'rc.eye':'End of lesson 1',

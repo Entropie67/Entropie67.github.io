@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="7">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,12 +9,12 @@
      PALETTE & TOKENS — série SNT IA
      ========================================================= */
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -44,18 +44,18 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.45rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.3rem,3.9vw,2.6rem)}
-  .lead{max-width:88ch;margin-top:.5rem;font-size:clamp(.84rem,1.55vw,1.05rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.5rem;font-size:clamp(.84rem,1.55vw,1.05rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
 
   /* ---- 0 · ouverture ---- */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
@@ -63,32 +63,31 @@
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;
     text-transform:uppercase;color:var(--signal);margin-bottom:1.2rem;
     opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8vw,6rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.95rem,1.9vw,1.22rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.95rem,1.9vw,1.22rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
   /* ---- rappel de la séance précédente ---- */
-  .quote{max-width:78ch;margin:0 auto;border-left:4px solid var(--signal);
+  .quote{max-width:47.88em;margin:0 auto;border-left:4px solid var(--signal);
     padding:clamp(.7rem,2vh,1.1rem) clamp(.9rem,2.2vw,1.5rem);
-    background:rgba(31,92,255,.07)}
+    background:rgba(37,99,240,.07)}
   .quote .src{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7fa0ff;margin-bottom:.5rem}
-  .quote p{font-size:clamp(.95rem,2vw,1.3rem);line-height:1.5;color:#e9e4d8;font-style:italic}
+  .quote p{font-size:clamp(.95rem,2vw,1.3rem);line-height:1.5;color:#eaf0fa;font-style:italic}
   .quote p mark{background:transparent;color:#ffd166;font-style:normal;font-weight:bold}
-  .bigq{text-align:center;margin-top:clamp(1rem,3vh,1.8rem);font-family:var(--display);
-    text-transform:uppercase;line-height:1.08;font-size:clamp(1.2rem,3.6vw,2.4rem);max-width:26ch;
+  .bigq{text-align:center;margin-top:clamp(1rem,3vh,1.8rem);font-family:var(--display);line-height:1.08;font-size:clamp(1.2rem,3.6vw,2.4rem);max-width:17.34em;
     margin-left:auto;margin-right:auto}
-  .bigq em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+  .bigq em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .bigq small{display:block;font-family:var(--serif);text-transform:none;font-weight:normal;
-    font-size:clamp(.85rem,1.6vw,1.05rem);color:#a9a294;margin-top:.8rem;line-height:1.45;
-    max-width:60ch;margin-left:auto;margin-right:auto}
+    font-size:clamp(.85rem,1.6vw,1.05rem);color:#8c98b1;margin-top:.8rem;line-height:1.45;
+    max-width:36.83em;margin-left:auto;margin-right:auto}
 
   /* ---- cartes génériques ---- */
   .cards{display:grid;gap:clamp(.6rem,1.8vw,1.2rem);margin:clamp(.6rem,2vh,1.1rem) 0}
@@ -98,16 +97,16 @@
     padding:clamp(.75rem,1.9vw,1.2rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.88rem,1.8vw,1.2rem);margin-bottom:.25rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
-  .card p{font-size:clamp(.78rem,1.4vw,.96rem);line-height:1.5;color:#4a4436;margin-bottom:.4rem}
+  .card p{font-size:clamp(.78rem,1.4vw,.96rem);line-height:1.5;color:#2d3a53;margin-bottom:.4rem}
   .card p:last-child{margin-bottom:0}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
 
@@ -118,17 +117,17 @@
     padding:.38rem .55rem;display:flex;flex-direction:column;gap:.12rem}
   .fb .n{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--signal-dk)}
-  .fb .t{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.3;color:#4a4436}
+  .fb .t{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.3;color:#2d3a53}
   .fb .t b{color:var(--ink)}
-  .pane.dark .fb{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .fb{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .fb .n{color:#7fa0ff}
-  .pane.dark .fb .t{color:#c9c2b2} .pane.dark .fb .t b{color:#fff}
+  .pane.dark .fb .t{color:#adb8ce} .pane.dark .fb .t b{color:#fff}
 
   /* ---- ce que les couches apprennent ---- */
   .abstr{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.5rem;
     font-family:var(--mono);font-size:clamp(.66rem,1.15vw,.78rem);color:var(--muted);
     justify-content:center}
-  .abstr span{border:1px solid rgba(0,0,0,.2);padding:.25rem .5rem;background:var(--paper-2);color:#4a4436}
+  .abstr span{border:1px solid rgba(0,0,0,.2);padding:.25rem .5rem;background:var(--paper-2);color:#2d3a53}
   .abstr span b{color:var(--signal-dk)}
   .abstr i{font-style:normal;color:var(--signal)}
 
@@ -140,29 +139,29 @@
   .eq .r{font-weight:bold}
   .pane.dark .eq .w{color:#7fa0ff} .pane.dark .eq .x{color:#ff8e73} .pane.dark .eq .b{color:#ffd166}
   .eqbox{border:1px dashed rgba(0,0,0,.3);padding:clamp(.6rem,1.6vw,1rem);background:rgba(0,0,0,.03)}
-  .pane.dark .eqbox{border-color:rgba(233,228,216,.3);background:rgba(233,228,216,.04)}
+  .pane.dark .eqbox{border-color:rgba(214,226,248,.3);background:rgba(214,226,248,.04)}
 
   /* ---- bloc « attention, homonyme » ---- */
-  .warnbox{border-left:4px solid var(--alarm);background:rgba(181,48,31,.07);
+  .warnbox{border-left:4px solid var(--alarm);background:rgba(192,40,26,.07);
     padding:clamp(.6rem,1.6vw,.95rem) clamp(.7rem,1.9vw,1.1rem);margin-top:.7rem}
-  .warnbox .t{font-family:var(--display);text-transform:uppercase;color:var(--alarm);
+  .warnbox .t{font-family:var(--display);color:var(--alarm);
     font-size:clamp(.78rem,1.5vw,.98rem);margin-bottom:.3rem;line-height:1.1}
-  .warnbox p{font-size:clamp(.76rem,1.35vw,.93rem);line-height:1.5;color:#4a4436}
+  .warnbox p{font-size:clamp(.76rem,1.35vw,.93rem);line-height:1.5;color:#2d3a53}
   .warnbox p b{color:var(--ink)}
-  .pane.dark .warnbox p{color:#c9c2b2} .pane.dark .warnbox p b{color:#fff}
+  .pane.dark .warnbox p{color:#adb8ce} .pane.dark .warnbox p b{color:#fff}
 
   /* ---- ateliers interactifs ---- */
   .lab{display:grid;gap:clamp(.7rem,2vw,1.3rem);align-items:start}
   .lab.l12{grid-template-columns:1.15fr 1fr}
   .lab.l21{grid-template-columns:1fr .85fr}
   .labbox{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:clamp(.6rem,1.5vw,.95rem)}
-  .pane.dark .labbox{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .labbox{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .labbox h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.55rem}
   .pane.dark .labbox h4{color:#7fa0ff}
   .cvwrap{position:relative;width:100%;height:clamp(170px,32vh,320px);
-    border:1px solid rgba(0,0,0,.2);background:#f3efe5}
-  .pane.dark .cvwrap{border-color:rgba(233,228,216,.2);background:#0d1726}
+    border:1px solid rgba(0,0,0,.2);background:#e4e9f4}
+  .pane.dark .cvwrap{border-color:rgba(214,226,248,.2);background:#0d1726}
   .cvwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
   .ctrls{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
@@ -173,7 +172,7 @@
   .bb.gh{color:var(--muted)}
   .bb.gh:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .pane.dark .bb{color:#7fa0ff}
-  .pane.dark .bb.gh{color:#a9a294}
+  .pane.dark .bb.gh{color:#8c98b1}
 
   .sl{display:grid;grid-template-columns:4.6rem 1fr 3.2rem;align-items:center;
     gap:.5rem;margin-bottom:.35rem;font-family:var(--mono);font-size:.74rem}
@@ -186,29 +185,29 @@
     font-family:var(--mono);font-size:.72rem;padding:.4rem .65rem;color:var(--ink);transition:.15s;text-align:left}
   .tg small{display:block;opacity:.7;font-size:.86em}
   .tg.on{background:var(--alarm);border-color:var(--alarm);color:#fff}
-  .pane.dark .tg{border-color:rgba(233,228,216,.3);color:#cfc8b8}
+  .pane.dark .tg{border-color:rgba(214,226,248,.3);color:#b3bed4}
 
   .read{font-family:var(--mono);font-size:clamp(.72rem,1.3vw,.86rem);line-height:1.6;
-    margin-top:.5rem;border-top:1px solid rgba(0,0,0,.15);padding-top:.45rem;color:#4a4436}
-  .pane.dark .read{border-color:rgba(233,228,216,.15);color:#a9a294}
+    margin-top:.5rem;border-top:1px solid rgba(0,0,0,.15);padding-top:.45rem;color:#2d3a53}
+  .pane.dark .read{border-color:rgba(214,226,248,.15);color:#8c98b1}
   .read b{color:var(--signal-dk)} .pane.dark .read b{color:#7fa0ff}
   .read .ko{color:var(--alarm);font-weight:bold}
   .read .ok{color:var(--green);font-weight:bold}
   .pane.dark .read .ko{color:#ff8e73} .pane.dark .read .ok{color:#7fe0ac}
   .verdict{font-family:var(--serif);font-size:clamp(.8rem,1.45vw,.98rem);line-height:1.45;
-    margin-top:.5rem;color:#4a4436}
+    margin-top:.5rem;color:#2d3a53}
   .verdict b{color:var(--ink)}
-  .pane.dark .verdict{color:#c9c2b2} .pane.dark .verdict b{color:#fff}
+  .pane.dark .verdict{color:#adb8ce} .pane.dark .verdict b{color:#fff}
 
   /* ---- fonctions d'activation ---- */
   .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.8vw,1.1rem)}
   .actc{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.6rem}
-  .actc .nm{font-family:var(--display);text-transform:uppercase;font-size:clamp(.78rem,1.5vw,1rem);
+  .actc .nm{font-family:var(--display);font-size:clamp(.78rem,1.5vw,1rem);
     line-height:1.1;margin-bottom:.15rem}
   .actc .fm{font-family:var(--mono);font-size:.7rem;color:var(--signal-dk);margin-bottom:.4rem}
-  .actc .cv{position:relative;height:clamp(68px,11vh,100px);border:1px solid rgba(0,0,0,.12);background:#f3efe5}
+  .actc .cv{position:relative;height:clamp(68px,11vh,100px);border:1px solid rgba(0,0,0,.12);background:#e4e9f4}
   .actc .cv canvas{position:absolute;inset:0;width:100%;height:100%}
-  .actc p{font-size:clamp(.72rem,1.3vw,.86rem);line-height:1.45;color:#4a4436;margin-top:.4rem}
+  .actc p{font-size:clamp(.72rem,1.3vw,.86rem);line-height:1.45;color:#2d3a53;margin-top:.4rem}
   .actc p b{color:var(--ink)}
 
   /* ---- réseau SVG ---- */
@@ -217,7 +216,7 @@
   .nd{fill:var(--paper-2);stroke:var(--ink);stroke-width:1.4}
   .pane.dark .nd{fill:#1c2740;stroke:#7fa0ff}
   .ne{stroke:rgba(0,0,0,.22);stroke-width:1.1;fill:none}
-  .pane.dark .ne{stroke:rgba(233,228,216,.25)}
+  .pane.dark .ne{stroke:rgba(214,226,248,.25)}
   .nl{font-family:var(--mono);font-size:9px;fill:var(--muted);text-anchor:middle}
   .bp{stroke:var(--alarm);stroke-width:2.4;fill:none;stroke-dasharray:7 120;
     stroke-linecap:round;animation:bpflow 2.6s linear infinite}
@@ -229,7 +228,7 @@
     margin:clamp(.7rem,2.2vh,1.2rem) 0;max-width:920px}
   .stats.s6{grid-template-columns:repeat(6,1fr);max-width:none}
   .stats.s6 .stat b{font-size:clamp(.85rem,1.75vw,1.25rem)}
-  .stat{border:1px solid rgba(233,228,216,.16);padding:.55rem .65rem}
+  .stat{border:1px solid rgba(214,226,248,.16);padding:.55rem .65rem}
   .pane.light .stat{border-color:rgba(0,0,0,.16);background:var(--paper-2)}
   .stat b{display:block;font-family:var(--display);color:var(--signal);line-height:1;
     font-size:clamp(.95rem,2.2vw,1.5rem);margin-bottom:.22rem}
@@ -247,26 +246,26 @@
   .rung.warn .sz{color:var(--alarm)}
   .bar span{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);white-space:nowrap;
     font-size:clamp(.7rem,1.25vw,.88rem);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-  .bar span.outside{color:#3a352c;text-shadow:none}
+  .bar span.outside{color:#252e41;text-shadow:none}
   .scale-note{font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:.06em}
 
   /* ---- activité ---- */
   .act{align-items:center;justify-content:center;text-align:center;padding:clamp(.6rem,2vh,1.2rem);
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.5rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.2rem,3.4vw,2.1rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.5rem;max-width:72ch;font-size:clamp(.82rem,1.55vw,1rem);
-    line-height:1.45;color:#cfc8b8}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.5rem;max-width:44.19em;font-size:clamp(.82rem,1.55vw,1rem);
+    line-height:1.45;color:#b3bed4}
   .exos{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.5rem,1.4vw,.9rem);
     margin:clamp(.5rem,1.6vh,.9rem) auto 0;max-width:940px;text-align:left}
-  .exo{border:1px solid rgba(233,228,216,.22);background:rgba(233,228,216,.05);padding:.5rem .7rem}
+  .exo{border:1px solid rgba(214,226,248,.22);background:rgba(214,226,248,.05);padding:.5rem .7rem}
   .exo .n{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.3rem}
-  .exo .q{font-family:var(--mono);font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.5;color:#e9e4d8}
-  .exo .q i{color:#a9a294;font-style:normal}
+  .exo .q{font-family:var(--mono);font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.5;color:#eaf0fa}
+  .exo .q i{color:#8c98b1;font-style:normal}
   .exo .sol{display:none;font-family:var(--mono);font-size:clamp(.72rem,1.25vw,.84rem);
     line-height:1.5;color:#7fe0ac}
   .exos.show .q{display:none}
@@ -275,26 +274,26 @@
   /* ---- récap ---- */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.2rem,3.4vw,2.3rem);margin-bottom:clamp(.5rem,1.6vh,1rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.35rem,1.2vh,.6rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.35rem,1.2vh,.6rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.82rem,1.55vw,1.05rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.82rem,1.55vw,1.05rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.5rem,1.8vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.5rem,1.8vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .7rem;
-    border-left:4px solid var(--signal);font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#4a4436;
+    border-left:4px solid var(--signal);font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#2d3a53;
     flex:1 1 15rem}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.92em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.6rem,2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.5rem,1.6vh,.8rem);
-    font-size:clamp(.9rem,1.8vw,1.22rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.9rem,1.8vw,1.22rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* =========================================================
@@ -335,7 +334,9 @@
     .five{display:grid;grid-template-columns:1fr 1fr}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
@@ -343,7 +344,7 @@
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
     <a class="back" data-i18n="s0.back" href="donnees.html">◂ Séance précédente · Comment une IA apprend</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Question 3 · Séance 7</div>
     <h1 class="big" data-i18n="s0.big">Dans le bon<br>sens&nbsp;— mais<br><em>lequel</em>&nbsp;?</h1>
     <p class="line" data-i18n="s0.line">La dernière fois, on a dit que l'entraînement tourne des milliards de boutons «&nbsp;d'un cheveu dans le bon sens&nbsp;». On a laissé passer quelque chose&nbsp;: <strong style="color:#fff">comment la machine sait-elle de quel côté tourner&nbsp;?</strong></p>
     <div class="kick" data-i18n="s0.kick">Neurone · poids · pente · rétropropagation</div>
@@ -430,7 +431,7 @@
           <p data-i18n="s3.ap3">Plus simple encore&nbsp;: négatif → 0, positif → inchangé. Pente nulle à gauche, pente 1 à droite. <b>C'est celle qu'on utilise presque partout aujourd'hui</b>, parce qu'elle coûte une comparaison.</p>
         </div>
       </div>
-      <p class="lead" data-i18n="s3.lead2" style="margin:0 auto;text-align:center;max-width:88ch">Sans elle, empiler cent couches ne servirait à rien&nbsp;: une somme de sommes pondérées reste une somme pondérée, et tout reviendrait à une seule grande équation linéaire. C'est elle qui introduit la <b>non-linéarité</b> — <b>et donc la capacité du réseau à faire autre chose qu'une droite.</b></p>
+      <p class="lead" data-i18n="s3.lead2" style="margin:0 auto;text-align:center;max-width:54.01em">Sans elle, empiler cent couches ne servirait à rien&nbsp;: une somme de sommes pondérées reste une somme pondérée, et tout reviendrait à une seule grande équation linéaire. C'est elle qui introduit la <b>non-linéarité</b> — <b>et donc la capacité du réseau à faire autre chose qu'une droite.</b></p>
     </div>
   </div>
 
@@ -493,7 +494,7 @@
           <p>C'est une question de maths parfaitement classique&nbsp;: <b>chercher le minimum d'une fonction</b>. Vous en faites déjà, avec une variable. Ici il y en a mille milliards.</p>
         </div>
       </div>
-      <p class="lead" data-i18n="s5.lead2" style="margin:0 auto;text-align:center;max-width:84ch">Aucune formule ne donne la réponse d'un coup — avec mille milliards d'inconnues, personne ne sait résoudre. <b>Alors on y va à tâtons.</b></p>
+      <p class="lead" data-i18n="s5.lead2" style="margin:0 auto;text-align:center;max-width:51.56em">Aucune formule ne donne la réponse d'un coup — avec mille milliards d'inconnues, personne ne sait résoudre. <b>Alors on y va à tâtons.</b></p>
     </div>
   </div>
 
@@ -559,7 +560,7 @@
             <circle cx="220" cy="110" r="11"/><circle cx="220" cy="150" r="11"/>
             <circle cx="380" cy="30" r="11"/><circle cx="380" cy="70" r="11"/>
             <circle cx="380" cy="110" r="11"/><circle cx="380" cy="150" r="11"/>
-            <circle cx="530" cy="85" r="13" style="fill:#b5301f;stroke:#b5301f"/>
+            <circle cx="530" cy="85" r="13" style="fill:#c0281a;stroke:#c0281a"/>
           </g>
           <g class="nl" data-i18n="s7.nl1">
             <text x="80" y="158">entrée</text><text x="220" y="168">couche cachée 1</text>
@@ -648,7 +649,7 @@
               </g>
             </svg>
           </div>
-          <p class="verdict" data-i18n="s9.vd1" style="text-align:center;max-width:62ch;margin:0 auto">Chaque couche cachée apprend <b>un niveau d'abstraction de plus</b>. Pour reconnaître un chat sur une photo&nbsp;:</p>
+          <p class="verdict" data-i18n="s9.vd1" style="text-align:center;max-width:38.06em;margin:0 auto">Chaque couche cachée apprend <b>un niveau d'abstraction de plus</b>. Pour reconnaître un chat sur une photo&nbsp;:</p>
           <div class="abstr" data-i18n="s9.abstr">
             <span>les pixels</span><i>→</i>
             <span>des <b>bords</b>, des taches</span><i>→</i>
@@ -656,7 +657,7 @@
             <span>«&nbsp;<b>tête de chat</b>&nbsp;»</span><i>→</i>
             <span>chat <b>(0,94)</b></span>
           </div>
-          <p class="verdict" data-i18n="s9.vd2" style="text-align:center;max-width:68ch;margin:.4rem auto 0"><b>Personne n'a décidé de regarder les oreilles.</b> Le réseau trouve tout seul ce qui marche, à force d'exemples — et c'est bien la descente de gradient qui l'y a conduit.</p>
+          <p class="verdict" data-i18n="s9.vd2" style="text-align:center;max-width:41.74em;margin:.4rem auto 0"><b>Personne n'a décidé de regarder les oreilles.</b> Le réseau trouve tout seul ce qui marche, à force d'exemples — et c'est bien la descente de gradient qui l'y a conduit.</p>
         </div>
         <div class="labbox">
           <h4 data-i18n="s9.h41">Compter les paramètres</h4>
@@ -668,7 +669,7 @@
               total&nbsp;: <span class="r">46 paramètres</span></div>
           </div>
           <p class="verdict" data-i18n="s9.vd3" style="margin-top:.6rem">Quarante-six boutons, pour ce petit schéma. Chacun reçoit sa pente par rétropropagation, à chaque exemple.</p>
-          <div class="warnbox" data-i18n="s9.wb1" style="border-left-color:var(--signal);background:rgba(31,92,255,.07)">
+          <div class="warnbox" data-i18n="s9.wb1" style="border-left-color:var(--signal);background:rgba(37,99,240,.07)">
             <div class="t" style="color:var(--signal-dk)">Le mot « profond » est enfin expliqué</div>
             <p>Beaucoup de couches empilées = un réseau <b>profond</b>. Apprentissage profond, <i>deep learning</i>&nbsp;: le mot croisé à la séance 2 ne dit rien de plus que <b>ça</b>. Pas une profondeur de pensée — un nombre de couches.</p>
           </div>
@@ -715,7 +716,7 @@
 
     <div class="mid">
       <div class="ladder" id="llmbars"></div>
-      <p class="lead" data-i18n="s10b.lead2" style="margin:.35rem auto .25rem;text-align:center;max-width:86ch">Un fichier <b>douze fois plus léger que Wikipédia en anglais</b>… entraîné sur des textes qui pèsent <b>des centaines de fois Wikipédia</b>.</p>
+      <p class="lead" data-i18n="s10b.lead2" style="margin:.35rem auto .25rem;text-align:center;max-width:52.79em">Un fichier <b>douze fois plus léger que Wikipédia en anglais</b>… entraîné sur des textes qui pèsent <b>des centaines de fois Wikipédia</b>.</p>
       <p class="scale-note" data-i18n="s10b.sn1" style="text-align:center">Échelle linéaire, en Go. Wikipédia&nbsp;: texte de tous les articles, compressé sans perte (dumps.wikimedia.org). Modèles&nbsp;: fichiers publiés sur Hugging Face. Gemma 3&nbsp;: rapport technique Google, 2025.</p>
 
       <div class="cards c3" style="margin-top:.6rem">
@@ -838,7 +839,7 @@
       <div class="rc-term" data-i18n="rc.v5"><b>Rétropropagation</b>Remonter l'erreur de la sortie vers l'entrée pour donner sa pente à chaque paramètre.</div>
       <div class="rc-term" data-i18n="rc.v6"><b>Couche cachée</b>Les neurones entre l'entrée et la sortie. Beaucoup de couches = réseau profond.</div>
     </div>
-    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>lui donner des informations qu'il n'a jamais apprises — sans toucher à un seul de ces boutons.</b></p>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>un point d'étape — puis le moteur lui-même : comment un modèle écrit-il, un mot après l'autre ?</b></p>
   </div>
 
 </div>
@@ -1093,7 +1094,7 @@ function drawAct(id, f, kink){
   ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(X(0), y0); ctx.lineTo(X(0), y1); ctx.stroke();
-  ctx.strokeStyle = '#1f5cff'; ctx.lineWidth = 2.4; ctx.beginPath();
+  ctx.strokeStyle = '#2563f0'; ctx.lineWidth = 2.4; ctx.beginPath();
   var started = false;
   for(var i=0;i<=240;i++){
     var s = -4 + 8*i/240, v = f(s);
@@ -1168,16 +1169,16 @@ var PC = (function(){
       for(var gy=0; gy<h; gy+=6){
         var ux = (gx-m)/(w-2*m), uy = (h-m-gy)/(h-2*m);
         var side = (W.w1*ux + W.w2*uy + W.b) > 0;
-        ctx.fillStyle = side ? 'rgba(181,48,31,.13)' : 'rgba(31,92,255,.10)';
+        ctx.fillStyle = side ? 'rgba(192,40,26,.13)' : 'rgba(37,99,240,.10)';
         ctx.fillRect(gx,gy,6,6);
       }
     }
     ctx.restore();
 
     /* cadre + axes */
-    ctx.strokeStyle = 'rgba(233,228,216,.25)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(214,226,248,.25)'; ctx.lineWidth = 1;
     ctx.strokeRect(m,m,w-2*m,h-2*m);
-    ctx.fillStyle = 'rgba(233,228,216,.55)'; ctx.font = '10px "Courier New",monospace';
+    ctx.fillStyle = 'rgba(214,226,248,.55)'; ctx.font = '10px "Courier New",monospace';
     ctx.fillText(TX[LG()].pcAxX, w-m-58, h-m-5);
     ctx.save(); ctx.translate(m+12, m+54); ctx.rotate(-Math.PI/2);
     ctx.fillText(TX[LG()].pcAxY, 0, 0); ctx.restore();
@@ -1204,7 +1205,7 @@ var PC = (function(){
       ctx.fillStyle = p.t ? '#ff6a4d' : '#6c9eff';
       ctx.fill();
       ctx.lineWidth = 1.4;
-      ctx.strokeStyle = ok ? 'rgba(233,228,216,.5)' : '#fff';
+      ctx.strokeStyle = ok ? 'rgba(214,226,248,.5)' : '#fff';
       ctx.stroke();
       if(!ok){
         ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 8.5, 0, 7);
@@ -1277,9 +1278,9 @@ var GD = (function(){
     var X = function(v){ return m + (v-WMIN)/(WMAX-WMIN)*(cw-2*m); };
     var Y = function(v){ return ch-m - (v/CMAX)*(ch-2*m); };
 
-    ctx.strokeStyle = 'rgba(233,228,216,.18)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(214,226,248,.18)'; ctx.lineWidth = 1;
     ctx.strokeRect(m,m,cw-2*m,ch-2*m);
-    ctx.fillStyle = 'rgba(233,228,216,.5)'; ctx.font = '10px "Courier New",monospace';
+    ctx.fillStyle = 'rgba(214,226,248,.5)'; ctx.font = '10px "Courier New",monospace';
     ctx.fillText(TX[LG()].gdAxY, m+6, m+14);
     ctx.fillText(TX[LG()].gdAxX, cw-m-108, ch-m-6);
 
@@ -1294,7 +1295,7 @@ var GD = (function(){
       }
       ctx.stroke();
     }
-    curve(WMIN, WMAX, fog ? 'rgba(233,228,216,.09)' : 'rgba(127,160,255,.85)', fog ? 1.5 : 2.6);
+    curve(WMIN, WMAX, fog ? 'rgba(214,226,248,.09)' : 'rgba(127,160,255,.85)', fog ? 1.5 : 2.6);
     if(fog){
       var a = Math.max(WMIN, w-0.8), b = Math.min(WMAX, w+0.8);
       if(b > a) curve(a, b, 'rgba(127,160,255,.9)', 2.8);
@@ -1313,8 +1314,8 @@ var GD = (function(){
 
     /* la bille */
     ctx.beginPath(); ctx.arc(X(wc), Y(Math.min(CMAX, C(wc))), 7, 0, 7);
-    ctx.fillStyle = diverged ? '#ff6a4d' : '#e9e4d8'; ctx.fill();
-    ctx.strokeStyle = '#14110d'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = diverged ? '#ff6a4d' : '#eaf0fa'; ctx.fill();
+    ctx.strokeStyle = '#0b1b3b'; ctx.lineWidth = 1.5; ctx.stroke();
 
     /* flèche du prochain pas */
     if(!diverged){
@@ -1411,7 +1412,7 @@ var HX = (function(){
     var S = Math.min(w,h)/2 - m, cx = w/2, cy = h/2;
     var X = function(v){ return cx + v*S; }, Y = function(v){ return cy - v*S; };
 
-    ctx.strokeStyle = 'rgba(233,228,216,.18)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(214,226,248,.18)'; ctx.lineWidth = 1;
     ctx.strokeRect(m,m,w-2*m,h-2*m);
 
     /* régions */
@@ -1421,7 +1422,7 @@ var HX = (function(){
       for(var gy=m; gy<h-m; gy+=5){
         var ux = (gx+2.5-cx)/S, uy = (cy-gy-2.5)/S;
         var inside = predict({x:ux, y:uy}) === 1;
-        ctx.fillStyle = inside ? 'rgba(181,48,31,.13)' : 'rgba(31,92,255,.09)';
+        ctx.fillStyle = inside ? 'rgba(192,40,26,.13)' : 'rgba(37,99,240,.09)';
         ctx.fillRect(gx,gy,5,5);
       }
     }
@@ -1461,7 +1462,7 @@ var HX = (function(){
       var ok = predict(p) === p.t;
       ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 5, 0, 7);
       ctx.fillStyle = p.t ? '#ff6a4d' : '#6c9eff'; ctx.fill();
-      ctx.lineWidth = 1.4; ctx.strokeStyle = ok ? 'rgba(233,228,216,.5)' : '#fff'; ctx.stroke();
+      ctx.lineWidth = 1.4; ctx.strokeStyle = ok ? 'rgba(214,226,248,.5)' : '#fff'; ctx.stroke();
       if(!ok){
         ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 8.2, 0, 7);
         ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1; ctx.stroke();
@@ -1558,7 +1559,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · How an AI learns`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Question 3 · Lesson 7`,
   's0.big':`The right<br>way — but<br><em>which</em>?`,
   's0.line':`Last time we said that training turns billions of knobs &ldquo;a hair's breadth the right way&rdquo;. We let something slip past: <strong style="color:#fff">how does the machine know which way to turn?</strong>`,
   's0.kick':`Neuron · weights · slope · backpropagation`,
@@ -1858,7 +1859,7 @@ const I18N = { en: {
   'rc.v4':`<b>Gradient descent</b>Moving against the slope, one step η long, over and over again.`,
   'rc.v5':`<b>Backpropagation</b>Working the error back from the output to the input, to give every parameter its slope.`,
   'rc.v6':`<b>Hidden layer</b>The neurons between the input and the output. Many layers = a deep network.`,
-  'rc.key':`Next step: <b>giving it information it has never learnt — without touching a single one of these knobs.</b>`
+  'rc.key':`Next step: <b>a checkpoint — then the engine itself: how does a model write, one word after another?</b>`
 } };
 
 const frCache = {};

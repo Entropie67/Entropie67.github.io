@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faire un point · comment une IA apprend</title>
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -34,24 +34,24 @@
 
   /* ---- ouverture ---- */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.1rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.9;
+  .intro .big{font-family:var(--display);line-height:.9;
     font-size:clamp(2.2rem,9vw,6.6rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.3rem;max-width:58ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.3rem;max-width:35.6em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .chapters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.3rem;
     opacity:0;animation:rise .7s ease .8s forwards}
-  .chapter{border:1px solid rgba(233,228,216,.25);padding:.45rem .8rem;font-family:var(--mono);
-    font-size:.74rem;color:#cfc8b8}
+  .chapter{border:1px solid rgba(214,226,248,.25);padding:.45rem .8rem;font-family:var(--mono);
+    font-size:.74rem;color:#b3bed4}
   .chapter b{color:var(--signal)}
   .intro .go{margin-top:1.6rem;opacity:0;animation:rise .7s ease 1s forwards}
   .gobtn small{display:block;font-size:.62em;letter-spacing:.04em;opacity:.8;margin-top:.2rem}
@@ -59,7 +59,7 @@
     margin-top:1.1rem;opacity:0;animation:rise .7s ease 1.15s forwards}
   .series .slbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
     text-transform:uppercase;color:#8f9cb8}
-  .serie{cursor:pointer;border:1px solid rgba(233,228,216,.28);background:transparent;color:#cfc8b8;
+  .serie{cursor:pointer;border:1px solid rgba(214,226,248,.28);background:transparent;color:#b3bed4;
     font-family:var(--mono);font-size:.72rem;padding:.45rem .8rem;transition:.15s}
   .serie:hover{border-color:#9fb8ff;color:#fff}
   .serie b{color:var(--signal)}
@@ -71,7 +71,7 @@
 
   /* ---- quiz ---- */
   .qtop{flex:0 0 auto;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.5rem}
-  .qcount{font-family:var(--display);text-transform:uppercase;font-size:clamp(.85rem,1.8vw,1.15rem);
+  .qcount{font-family:var(--display);font-size:clamp(.85rem,1.8vw,1.15rem);
     color:var(--signal-dk)}
   .qcat{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
     padding:.25rem .6rem;background:var(--paper-2);border:1px solid rgba(0,0,0,.16);color:var(--muted)}
@@ -81,35 +81,35 @@
   .qbar i{display:block;height:100%;background:var(--signal);transition:width .35s ease}
 
   .qmid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
-  .qtext{font-family:var(--display);text-transform:uppercase;line-height:1.08;
-    font-size:clamp(1.05rem,2.7vw,1.9rem);max-width:30ch;margin-bottom:clamp(.8rem,2.4vh,1.2rem)}
-  .qchoices{display:grid;gap:.45rem;max-width:74ch}
-  .qchoices.two{grid-template-columns:1fr 1fr;max-width:86ch;gap:.4rem .55rem}
+  .qtext{font-family:var(--display);line-height:1.08;
+    font-size:clamp(1.05rem,2.7vw,1.9rem);max-width:20.01em;margin-bottom:clamp(.8rem,2.4vh,1.2rem)}
+  .qchoices{display:grid;gap:.45rem;max-width:45.42em}
+  .qchoices.two{grid-template-columns:1fr 1fr;max-width:52.79em;gap:.4rem .55rem}
   .qc{text-align:left;cursor:pointer;font-family:var(--serif);
     font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.35;
     padding:.6rem .85rem;border:1px solid rgba(0,0,0,.2);background:var(--paper-2);color:var(--ink);
     display:flex;gap:.7rem;align-items:flex-start;transition:.12s}
-  .qc:hover:not(.done){border-color:var(--signal);background:#e6e0d0}
+  .qc:hover:not(.done){border-color:var(--signal);background:#cdd6e9}
   .qc .ltr{font-family:var(--mono);font-weight:bold;color:var(--signal-dk);flex:0 0 auto}
-  .qc.ok{border-color:var(--green);background:rgba(18,146,79,.14)}
+  .qc.ok{border-color:var(--green);background:rgba(15,138,75,.14)}
   .qc.ok .ltr{color:var(--green)}
-  .qc.ko{border-color:var(--alarm);background:rgba(181,48,31,.12);opacity:.85}
+  .qc.ko{border-color:var(--alarm);background:rgba(192,40,26,.12);opacity:.85}
   .qc.ko .ltr{color:var(--alarm)}
   .qc.done{cursor:default}
   .qc.sel{border-color:var(--signal);background:#dde5f8}
   .qc .box{flex:0 0 auto;width:1em;height:1em;margin-top:.22em;border:2px solid var(--signal-dk);border-radius:3px}
   .qc.sel .box{background:var(--signal);box-shadow:inset 0 0 0 2px var(--paper-2)}
-  .qc.miss{border-color:var(--green);border-style:dashed;background:rgba(18,146,79,.07)}
+  .qc.miss{border-color:var(--green);border-style:dashed;background:rgba(15,138,75,.07)}
   .qc.miss .box{border-color:var(--green)}
   .qclaim{font-family:var(--serif);text-transform:none;letter-spacing:0;font-weight:normal;
-    font-size:.7em;line-height:1.3;display:block;margin-top:.45rem;color:#4a4437}
+    font-size:.7em;line-height:1.3;display:block;margin-top:.45rem;color:#2e3a53}
   .qvalid{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
     font-family:var(--mono);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;
     padding:.6rem 1.2rem;margin-right:auto;transition:.15s}
   .qvalid:hover:not([disabled]){background:var(--signal-dk)}
   .qvalid[disabled]{opacity:.35;cursor:default}
-  .qwhy{margin-top:.8rem;max-width:80ch;border-left:4px solid var(--signal);padding:.6rem .9rem;
-    background:rgba(31,92,255,.07);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.45;color:#3a352c;
+  .qwhy{margin-top:.8rem;max-width:49.1em;border-left:4px solid var(--signal);padding:.6rem .9rem;
+    background:rgba(37,99,240,.07);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.45;color:#252e41;
     display:none}
   .qwhy.show{display:block}
   .qwhy b{color:var(--signal-dk)}
@@ -122,16 +122,16 @@
 
   /* ---- bilan ---- */
   .bil{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 35%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 35%, #15316c 0%, var(--ink) 62%)}
   .bil .tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.8rem}
   .bscore{font-family:var(--display);line-height:.92;font-size:clamp(3rem,13vw,8rem);color:var(--signal);
-    text-shadow:0 0 34px rgba(31,92,255,.55)}
-  .bscore small{font-size:.38em;color:#cfc8b8;text-shadow:none}
-  .bmsg{margin-top:.8rem;max-width:56ch;font-size:clamp(.98rem,1.95vw,1.3rem);line-height:1.5;color:#cfc8b8}
+    text-shadow:0 0 34px rgba(37,99,240,.55)}
+  .bscore small{font-size:.38em;color:#b3bed4;text-shadow:none}
+  .bmsg{margin-top:.8rem;max-width:34.37em;font-size:clamp(.98rem,1.95vw,1.3rem);line-height:1.5;color:#b3bed4}
   .bmsg b{color:#fff}
   .bcats{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
-  .bcat{border:1px solid rgba(233,228,216,.22);padding:.6rem .9rem;min-width:12rem;text-align:left}
+  .bcat{border:1px solid rgba(214,226,248,.22);padding:.6rem .9rem;min-width:12rem;text-align:left}
   .bcat .n{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);margin-bottom:.2rem}
   .bcat .s{font-family:var(--display);font-size:clamp(1rem,2.2vw,1.4rem);line-height:1}
@@ -171,7 +171,9 @@
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   @media (max-width:900px){ .hint{display:none} .qscore{margin-left:0;width:100%} }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
@@ -179,14 +181,14 @@
   <!-- 0 · OUVERTURE -->
   <div class="pane dark intro on" id="s0">
     <a class="back" href="neurone.html" data-i18n="s0.back">◂ Séance précédente · Le neurone et son réglage</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA · Faire un point</div>
+    <div class="tag" data-i18n="s0.tag">Question 3 · Faire un point</div>
     <h1 class="big" data-i18n="s0.title">Se <em>tester</em></h1>
-    <p class="line" data-i18n="s0.line">Tout le bloc «&nbsp;Comment une IA apprend-elle&nbsp;?&nbsp;»&nbsp;: des questions de cours, les <strong style="color:#fff">idées reçues</strong> à démonter, et des questions à <strong style="color:#fff">plusieurs bonnes réponses</strong>. Pas de piège&nbsp;— et à chaque fois, <strong style="color:#fff">on explique pourquoi</strong>.</p>
+    <p class="line" data-i18n="s0.line">Les questions 1 et 3&nbsp;: des questions de cours, les <strong style="color:#fff">idées reçues</strong> à démonter, et des questions à <strong style="color:#fff">plusieurs bonnes réponses</strong>. Pas de piège&nbsp;— et à chaque fois, <strong style="color:#fff">on explique pourquoi</strong>.</p>
     <div class="chapters">
-      <div class="chapter" data-i18n="s0.ch1"><b>6</b> · Coder l'information</div>
-      <div class="chapter" data-i18n="s0.ch2"><b>7</b> · Qu'est-ce qu'une donnée</div>
-      <div class="chapter" data-i18n="s0.ch3"><b>8</b> · Comment une IA apprend</div>
-      <div class="chapter" data-i18n="s0.ch4"><b>9</b> · Le neurone</div>
+      <div class="chapter" data-i18n="s0.ch1"><b>3</b> · Coder l'information</div>
+      <div class="chapter" data-i18n="s0.ch2"><b>4</b> · Qu'est-ce qu'une donnée</div>
+      <div class="chapter" data-i18n="s0.ch3"><b>6</b> · Comment une IA apprend</div>
+      <div class="chapter" data-i18n="s0.ch4"><b>7</b> · Le neurone</div>
       <div class="chapter" data-i18n="s0.ch5"><b>+</b> · Idées reçues</div>
     </div>
     <div class="go"><button class="gobtn" id="start"><span data-i18n="s0.start">Commencer ▶</span><small id="startn"></small></button></div>
@@ -514,10 +516,10 @@
   /* ================= langue : textes fixes (data-i18n) et textes du moteur ================= */
   const I18N = { en: {
     's0.back':`◂ Previous lesson · The neuron and its tuning`,
-    's0.tag':`SNT · AI Course · Taking stock`,
+    's0.tag':`Question 3 · Taking stock`,
     's0.title':`Test <em>yourself</em>`,
-    's0.line':`The whole block “How does an AI learn?”: course questions, <strong style="color:#fff">misconceptions</strong> to debunk, and questions with <strong style="color:#fff">several right answers</strong>. No tricks — and every time, <strong style="color:#fff">we explain why</strong>.`,
-    's0.ch1':`<b>6</b> · Encoding information`, 's0.ch2':`<b>7</b> · What is data?`, 's0.ch3':`<b>8</b> · How an AI learns`, 's0.ch4':`<b>9</b> · The neuron`, 's0.ch5':`<b>+</b> · Misconceptions`,
+    's0.line':`Questions 1 and 3: course questions, <strong style="color:#fff">misconceptions</strong> to debunk, and questions with <strong style="color:#fff">several right answers</strong>. No tricks — and every time, <strong style="color:#fff">we explain why</strong>.`,
+    's0.ch1':`<b>3</b> · Encoding information`, 's0.ch2':`<b>4</b> · What is data?`, 's0.ch3':`<b>6</b> · How an AI learns`, 's0.ch4':`<b>7</b> · The neuron`, 's0.ch5':`<b>+</b> · Misconceptions`,
     's0.start':`Start ▶`,
     's1.valid':`Validate my selection`,
     's2.tag':`Results`, 's2.again':`Choose another series ↺`,

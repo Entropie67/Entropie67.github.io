@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="17">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ce qui n’a jamais eu lieu</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -256,11 +256,11 @@
   .mdrow{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:.45rem .7rem}
   .mdrow .h{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.15rem}
-  .mdrow p{font-family:var(--serif);font-size:clamp(.78rem,1.32vw,.94rem);color:#4a4436;line-height:1.38}
+  .mdrow p{font-family:var(--serif);font-size:clamp(.78rem,1.32vw,.94rem);color:#2d3a53;line-height:1.38}
   .mdrow b{color:var(--ink)}
-  .pane.dark .mdrow{border-color:rgba(233,228,216,.2);background:rgba(233,228,216,.04)}
+  .pane.dark .mdrow{border-color:rgba(214,226,248,.2);background:rgba(214,226,248,.04)}
   .pane.dark .mdrow .h{color:var(--signal)}
-  .pane.dark .mdrow p{color:#cfc8b8}
+  .pane.dark .mdrow p{color:#b3bed4}
   .pane.dark .mdrow b{color:#fff}
   .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     gap:clamp(.6rem,2vw,1.3rem);align-items:start}
@@ -268,8 +268,8 @@
   /* ---------- s4 : les indices, et leur verdict ---------- */
   .ctrl{display:grid;gap:.26rem}
   .crow{display:grid;grid-template-columns:minmax(0,1fr) 10rem;gap:.6rem;align-items:center;
-    border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.04);padding:.36rem .6rem}
-  .crow p{font-family:var(--serif);font-size:clamp(.75rem,1.28vw,.9rem);color:#cfc8b8;line-height:1.32}
+    border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.04);padding:.36rem .6rem}
+  .crow p{font-family:var(--serif);font-size:clamp(.75rem,1.28vw,.9rem);color:#b3bed4;line-height:1.32}
   .crow p b{color:#fff}
   .crow .ef{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;
     text-align:center;padding:.22rem .3rem;border:1px solid currentColor;line-height:1.2}
@@ -281,14 +281,14 @@
   .casebox{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.6rem .8rem;margin-bottom:.45rem}
   .casebox .ct{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.2rem}
-  .casebox p{font-family:var(--serif);font-size:clamp(.82rem,1.48vw,1rem);color:#3a352c;line-height:1.4}
+  .casebox p{font-family:var(--serif);font-size:clamp(.82rem,1.48vw,1rem);color:#252e41;line-height:1.4}
   .ansrow{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem}
   .ans{cursor:pointer;font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;
     padding:.42rem .7rem;border:1px solid rgba(0,0,0,.28);background:var(--paper);
-    color:#4a4436;transition:.15s}
+    color:#2d3a53;transition:.15s}
   .ans:hover{border-color:var(--signal-dk)}
-  .ans.ok{background:rgba(18,146,79,.18);border-color:var(--green);color:#0d6b3a}
-  .ans.no{background:rgba(181,48,31,.14);border-color:var(--alarm);color:var(--alarm)}
+  .ans.ok{background:rgba(15,138,75,.18);border-color:var(--green);color:#0d6b3a}
+  .ans.no{background:rgba(192,40,26,.14);border-color:var(--alarm);color:var(--alarm)}
 
   /* ---------- s1 : les trois chiffres ---------- */
   .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.7rem,3vw,2.2rem);margin:.4rem 0 .5rem}
@@ -296,7 +296,7 @@
   .stat b{display:block;font-family:var(--display);font-size:clamp(1.5rem,4.2vw,2.6rem);
     line-height:1;color:var(--signal)}
   .stat span{display:block;margin-top:.3rem;font-family:var(--mono);font-size:.64rem;
-    letter-spacing:.08em;color:#a9a294;line-height:1.35;max-width:18ch;margin-left:auto;margin-right:auto}
+    letter-spacing:.08em;color:#8c98b1;line-height:1.35;max-width:10.8em;margin-left:auto;margin-right:auto}
 
   /* ---------- resserrements de projection ---------- */
   #s12 .rc-list{gap:.26rem}
@@ -305,6 +305,8 @@
   #s12 .rc-term{font-size:.71rem;padding:.38rem .52rem}
 
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -312,10 +314,10 @@
 
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
-    <a class="back" href="fil.html" data-i18n="s0.back">◂ Séance précédente · Qui choisit ce que je vois ?</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <a class="back" href="effort.html" data-i18n="s0.back">◂ Séance précédente · L'effort qu'on évite</a>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 17</div>
     <h1 class="big" data-i18n="s0.big">Et si ça<br>n'avait jamais<br><em>eu lieu</em>&nbsp;?</h1>
-    <p class="line" data-i18n="s0.line">La séance précédente a montré comment une machine <strong style="color:#fff">range</strong> ce qui retient l'attention. Celle-ci ajoute l'autre moitié&nbsp;: une machine qui <strong style="color:#fff">fabrique</strong> ce qui retient l'attention, en quantité illimitée. Ce qui change n'est pas la possibilité du faux — elle est très ancienne. C'est son <strong style="color:#fff">prix</strong>.</p>
+    <p class="line" data-i18n="s0.line">La séance 5 a montré comment une machine <strong style="color:#fff">range</strong> ce qui retient l'attention. Celle-ci ajoute l'autre moitié&nbsp;: une machine qui <strong style="color:#fff">fabrique</strong> ce qui retient l'attention, en quantité illimitée. Ce qui change n'est pas la possibilité du faux — elle est très ancienne. C'est son <strong style="color:#fff">prix</strong>.</p>
     <div class="kick" data-i18n="s0.kick">Contenus synthétiques · bots · deepfakes · provenance · réflexes</div>
   </div>
 
@@ -344,7 +346,7 @@
         </div>
         <div class="card" data-i18n="s1.c3">
           <h3>Et la cible a changé</h3>
-          <div class="sub">conséquence de la séance 16</div>
+          <div class="sub">conséquence de la séance 5</div>
           <p>Ce débit arrive dans un système qui classe par <b>attention retenue</b>. Les deux machines se rencontrent — et aucune des deux n'a d'avis sur la vérité.</p>
         </div>
       </div>
@@ -384,7 +386,7 @@
         </div>
         <div class="card warn" data-i18n="s3.c2">
           <h3>La vitesse</h3>
-          <div class="sub">séance 16</div>
+          <div class="sub">séance 5</div>
           <p>Le partage prend une seconde, la vérification dix minutes. Dans un fil classé par réaction, <b>le faux circule avant que le vrai soit vérifié</b>.</p>
         </div>
         <div class="card warn" data-i18n="s3.c3">
@@ -484,7 +486,7 @@
     <p class="lead" data-i18n="s7.lead">Voici le dommage le plus profond, et il ne demande <b>aucun faux</b>. À partir du moment où tout <i>pourrait</i> être fabriqué, il suffit d'affirmer qu'une preuve gênante l'a été. Les chercheurs appellent ça le <b>dividende du menteur</b>.</p>
 
     <div class="mid">
-      <div class="cards c2" style="max-width:96ch;margin-left:auto;margin-right:auto">
+      <div class="cards c2" style="max-width:58.92em;margin-left:auto;margin-right:auto">
         <div class="card warn" data-i18n="s7.c1">
           <h3>Avant</h3>
           <div class="sub">une asymétrie confortable</div>
@@ -544,10 +546,10 @@
 
   <!-- ============ 10 · CHARNIÈRE ============ -->
   <div class="pane dark hinge" id="s10">
-    <div class="eyebrow" style="color:var(--signal)" data-i18n="s10.eye">La question qui ouvre le dernier bloc</div>
+    <div class="eyebrow" style="color:var(--signal)" data-i18n="s10.eye">La question qui ouvre la fin du parcours</div>
     <div class="q" data-i18n="s10.q">Vous savez<br>comment ça marche.<br>Et <em>maintenant</em>&nbsp;?</div>
     <p class="a" data-i18n="s10.a">Seize séances pour démonter l'objet&nbsp;: les jetons, le bruit, les données, le neurone, les couches, les outils, le classement, le faux. Vous savez désormais répondre à presque toutes les phrases qu'on entend sur l'IA — et dire, pour chacune, <b>si elle a été mesurée</b>. Reste la seule chose qu'aucun modèle ne décidera à votre place&nbsp;: <b>ce qu'on en fait, collectivement.</b> Le travail, l'école, l'énergie, la loi, et ce qu'on accepte d'automatiser.</p>
-    <div class="next" data-i18n="s10.next">Bloc suivant · Quels choix face à l'IA&nbsp;?</div>
+    <div class="next" data-i18n="s10.next">Séance suivante · Ce que ça coûte vraiment</div>
   </div>
 
   <!-- ============ 11 · ACTIVITÉ ============ -->
@@ -806,10 +808,10 @@ const I18N = { en: {
   'hud.menu':`Course map`, 'hud.prev':`◀ Back`, 'hud.next':`Next ▶`,
 
   /* --- 0 · ouverture --- */
-  's0.back':`◂ Previous lesson · Who chooses what I see?`,
-  's0.tag':`SNT · AI Course`,
+  's0.back':`◂ Previous lesson · The effort we dodge`,
+  's0.tag':`Question 4 · Lesson 17`,
   's0.big':`And what if it<br>never <em>happened</em><br>at all?`,
-  's0.line':`The previous lesson showed how a machine <strong style="color:#fff">arranges</strong> whatever holds attention. This one adds the other half: a machine that <strong style="color:#fff">manufactures</strong> whatever holds attention, without limit. What has changed is not that fakery is possible — it is very old. It is its <strong style="color:#fff">price</strong>.`,
+  's0.line':`Lesson 5 showed how a machine <strong style="color:#fff">arranges</strong> whatever holds attention. This one adds the other half: a machine that <strong style="color:#fff">manufactures</strong> whatever holds attention, without limit. What has changed is not that fakery is possible — it is very old. It is its <strong style="color:#fff">price</strong>.`,
   's0.kick':`Synthetic content · bots · deepfakes · provenance · reflexes`,
 
   /* --- 1 · le prix --- */
@@ -833,7 +835,7 @@ const I18N = { en: {
         `,
   's1.c3':`
           <h3>And the target has changed</h3>
-          <div class="sub">consequence of lesson 16</div>
+          <div class="sub">consequence of lesson 5</div>
           <p>That throughput lands in a system that ranks by <b>attention held</b>. The two machines meet — and neither has any view about truth.</p>
         `,
 
@@ -854,7 +856,7 @@ const I18N = { en: {
         `,
   's3.c2':`
           <h3>Speed</h3>
-          <div class="sub">lesson 16</div>
+          <div class="sub">lesson 5</div>
           <p>Sharing takes a second, checking takes ten minutes. In a feed ranked by reaction, <b>the fake travels before the truth is checked</b>.</p>
         `,
   's3.c3':`
@@ -968,10 +970,10 @@ const I18N = { en: {
   's9.lead':`For each one, only one answer holds. Careful: in most cases the right answer is not to decide whether it is true — it is to know <b>what you are entitled to claim</b>.`,
 
   /* --- 10 · charnière --- */
-  's10.eye':`The question that opens the final block`,
+  's10.eye':`The question that opens the last part of the course`,
   's10.q':`You know how<br>it works. And<br><em>now</em>?`,
   's10.a':`Sixteen lessons spent taking the object apart: tokens, noise, data, the neuron, layers, tools, ranking, fakery. You can now answer almost any sentence you hear about AI — and say, for each one, <b>whether it has been measured</b>. What is left is the only thing no model will decide for you: <b>what we do with it, collectively.</b> Work, school, energy, the law, and what we agree to automate.`,
-  's10.next':`Next block · What choices do we face?`,
+  's10.next':`Next lesson · What it really costs`,
 
   /* --- 11 · activité --- */
   's11.tag':`Activity for this lesson · 45 minutes · in pairs, then as a class`,

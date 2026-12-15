@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="14">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anatomie d’un assistant</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -259,25 +259,25 @@
     padding:.4rem .65rem;display:grid;grid-template-columns:1.5rem 1fr auto;gap:.6rem;
     align-items:center;transition:.15s;border-left:4px solid rgba(0,0,0,.12)}
   .lay:hover{border-left-color:var(--signal)}
-  .lay.on{border-left-color:var(--signal-dk);background:#f6f3ec;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  .lay.on{border-left-color:var(--signal-dk);background:#ebeff7;box-shadow:0 1px 6px rgba(0,0,0,.12)}
   .lay .ln{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
-  .lay .lt{font-family:var(--display);text-transform:uppercase;line-height:1.1;
+  .lay .lt{font-family:var(--display);line-height:1.1;
     font-size:clamp(.72rem,1.35vw,.92rem)}
   .lay .lw{font-family:var(--mono);font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;
     color:var(--muted);text-align:right;line-height:1.2}
   .lay.base{background:var(--ink);border-color:var(--ink)}
   .lay.base .lt{color:#fff}
-  .lay.base .ln,.lay.base .lw{color:#a9a294}
-  .lay.base.on{background:#201b14}
+  .lay.base .ln,.lay.base .lw{color:#8c98b1}
+  .lay.base.on{background:#101724}
   .laypanel{border:1px solid rgba(0,0,0,.2);background:var(--paper-2);padding:.55rem .7rem;
     border-top:5px solid var(--signal-dk)}
-  .laypanel h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .laypanel h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.88rem,1.75vw,1.18rem);margin-bottom:.3rem}
-  .laypanel p{font-size:clamp(.78rem,1.36vw,.94rem);line-height:1.42;color:#4a4436;margin-bottom:.3rem}
+  .laypanel p{font-size:clamp(.78rem,1.36vw,.94rem);line-height:1.42;color:#2d3a53;margin-bottom:.3rem}
   .laypanel p b{color:var(--ink)}
   .lmeta{display:grid;gap:.18rem;border-top:1px solid rgba(0,0,0,.14);padding-top:.35rem;margin-top:.1rem}
   .lmeta div{display:grid;grid-template-columns:6.4rem 1fr;gap:.5rem;align-items:baseline;
-    font-size:clamp(.72rem,1.26vw,.86rem);color:#4a4436;line-height:1.35}
+    font-size:clamp(.72rem,1.26vw,.86rem);color:#2d3a53;line-height:1.35}
   .lmeta b{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);font-weight:normal}
   .lmeta em{font-style:normal;color:var(--signal-dk);font-weight:bold}
@@ -286,15 +286,15 @@
   .syswrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     gap:clamp(.6rem,1.8vw,1.2rem);align-items:start}
   .sysbox{font-family:var(--mono);font-size:clamp(.68rem,1.22vw,.8rem);line-height:1.52;
-    background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.24);
-    border-left:4px solid var(--signal);padding:.5rem .62rem;color:#c9c2b2;white-space:pre-wrap}
+    background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.24);
+    border-left:4px solid var(--signal);padding:.5rem .62rem;color:#adb8ce;white-space:pre-wrap}
   .sysbox.none{border-left-color:var(--muted);color:var(--muted);font-style:italic}
   .userq{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;
-    border-left:4px solid var(--muted);background:rgba(233,228,216,.04);padding:.45rem .62rem;color:#e9e4d8}
-  .ansbox{border:1px solid rgba(233,228,216,.2);border-left:5px solid var(--alarm);
-    background:rgba(233,228,216,.04);padding:.5rem .68rem;margin-top:.45rem}
+    border-left:4px solid var(--muted);background:rgba(214,226,248,.04);padding:.45rem .62rem;color:#eaf0fa}
+  .ansbox{border:1px solid rgba(214,226,248,.2);border-left:5px solid var(--alarm);
+    background:rgba(214,226,248,.04);padding:.5rem .68rem;margin-top:.45rem}
   .ansbox.ok{border-left-color:var(--green)}
-  .ansbox .atxt{font-size:clamp(.8rem,1.44vw,.98rem);line-height:1.42;color:#e9e4d8}
+  .ansbox .atxt{font-size:clamp(.8rem,1.44vw,.98rem);line-height:1.42;color:#eaf0fa}
   .ansbox .averd{font-size:clamp(.73rem,1.28vw,.86rem);line-height:1.4;color:#ff8a72;margin-top:.32rem}
   .ansbox.ok .averd{color:#4cc98a}
 
@@ -304,7 +304,7 @@
   .ctxbar i{display:block;height:100%;transition:width .3s}
   .ctxrows{display:grid;gap:.18rem}
   .cxr{display:grid;grid-template-columns:1.1rem .75rem 1fr auto;gap:.5rem;align-items:center;
-    cursor:pointer;font-size:clamp(.76rem,1.33vw,.92rem);color:#4a4436;
+    cursor:pointer;font-size:clamp(.76rem,1.33vw,.92rem);color:#2d3a53;
     padding:.15rem .3rem;border:1px solid transparent}
   .cxr:hover{border-color:rgba(0,0,0,.18)}
   .cxr .box{width:1rem;height:1rem;border:1.5px solid rgba(0,0,0,.35);display:flex;
@@ -313,7 +313,7 @@
   .cxr .sw{width:.75rem;height:.75rem;border:1px solid rgba(0,0,0,.25)}
   .cxr .tk{font-family:var(--mono);font-size:.7rem;color:var(--signal-dk)}
   .cxr.off{opacity:.4}
-  .cxtot{font-family:var(--mono);font-size:clamp(.74rem,1.32vw,.88rem);color:#4a4436;
+  .cxtot{font-family:var(--mono);font-size:clamp(.74rem,1.32vw,.88rem);color:#2d3a53;
     border-top:1px solid rgba(0,0,0,.16);padding-top:.32rem;margin-top:.22rem}
   .cxtot b{color:var(--signal-dk);font-size:1.2em}
 
@@ -322,13 +322,13 @@
     gap:clamp(.6rem,1.8vw,1.2rem);align-items:center}
   .loopsvg{background:var(--paper);border:1px solid rgba(0,0,0,.22);width:100%;
     max-width:15.5rem;height:auto;display:block;justify-self:center}
-  .loopsvg text{font-family:'Courier New',monospace;font-size:10px;fill:#4a4436}
+  .loopsvg text{font-family:'Courier New',monospace;font-size:10px;fill:#2d3a53}
   .loopsvg text.ttl{font-family:'Archivo Black','Arial Black',sans-serif;font-size:9px;
     fill:var(--signal-dk);letter-spacing:.05em}
   .log{display:grid;gap:.18rem}
   .lgr{display:grid;grid-template-columns:3.2rem 1fr;gap:.55rem;align-items:baseline;
     border-bottom:1px dashed rgba(0,0,0,.14);padding:.2rem 0;
-    font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.38;color:#4a4436}
+    font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.38;color:#2d3a53}
   .lgr .t{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;
     color:var(--signal-dk)}
   .lgr.act .t{color:var(--alarm)}
@@ -343,13 +343,13 @@
   .bricks{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .4rem}
   .brick{cursor:pointer;font-family:var(--mono);font-size:clamp(.68rem,1.2vw,.8rem);
     padding:.32rem .55rem;border:1px solid rgba(0,0,0,.26);background:var(--paper-2);
-    color:#4a4436;transition:.15s;user-select:none}
+    color:#2d3a53;transition:.15s;user-select:none}
   .brick:hover{border-color:var(--signal-dk)}
   .brick.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
   .brick.good{background:var(--green);border-color:var(--green);color:#fff}
   .brick.bad{background:var(--alarm);border-color:var(--alarm);color:#fff}
   .brick.miss{border-color:var(--green);border-style:dashed;color:var(--green);background:transparent}
-  .qfb{font-size:clamp(.8rem,1.42vw,.98rem);line-height:1.42;color:#4a4436;
+  .qfb{font-size:clamp(.8rem,1.42vw,.98rem);line-height:1.42;color:#2d3a53;
     border-top:1px solid rgba(0,0,0,.15);padding-top:.38rem}
   .qfb b{color:var(--ink)}
   .qfb .hl{color:var(--signal-dk);font-weight:bold}
@@ -358,12 +358,12 @@
 
   /* ---------- s8 : les interfaces ---------- */
   .ifrow{display:grid;grid-template-columns:8.6rem 1fr 1fr;gap:.6rem;align-items:start;
-    border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.04);padding:.42rem .55rem}
+    border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.04);padding:.42rem .55rem}
   .ifs{display:grid;gap:.3rem}
-  .ifrow .in{font-family:var(--display);text-transform:uppercase;line-height:1.1;
+  .ifrow .in{font-family:var(--display);line-height:1.1;
     font-size:clamp(.74rem,1.35vw,.92rem);color:#fff}
   .ifrow .id{font-family:var(--mono);font-size:.58rem;letter-spacing:.07em;color:var(--muted);margin-top:.12rem}
-  .ifrow .ic{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#c9c2b2}
+  .ifrow .ic{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#adb8ce}
   .ifrow .ic b{color:#fff}
   .ifhead{display:grid;grid-template-columns:8.6rem 1fr 1fr;gap:.6rem;padding:0 .55rem .12rem;
     font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -390,6 +390,8 @@
     .lay .lw{display:none}
   }
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -399,7 +401,7 @@
   <div class="pane dark intro on" id="s0">
     <a class="back" href="internet.html" data-i18n="s0.back">◂ Séance précédente · Internet, le Web et les API</a>
     <div class="rain">modèle &nbsp; contexte &nbsp; outils &nbsp; mémoire</div>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 14</div>
     <h1 class="big" data-i18n="s0.big">Ce n'est pas le modèle<br>que tu <em>utilises</em></h1>
     <p class="line" data-i18n="s0.line">Quand vous ouvrez un assistant, vous ne parlez pas directement à un modèle&nbsp;: vous parlez à un <strong style="color:#fff">logiciel</strong> qui enveloppe un modèle. Entre vous et les paramètres, il y a cinq couches — et vous avez déjà appris à nommer chacune d'elles. Cette séance les remet en place&nbsp;: c'est la révision de tout le cours, en démontant un objet que vous utilisez tous les jours.</p>
     <div class="kick" data-i18n="s0.kick">Instructions · contexte · outils · agents · mémoire · multimodal</div>
@@ -448,7 +450,7 @@
   <div class="pane light pad" id="s3">
     <div class="eyebrow" data-i18n="s3.eye">Manipulation ③ · un seul tour de conversation</div>
     <h2 class="stitle" data-i18n="s3.t">Ce que lit<br>vraiment le modèle</h2>
-    <p class="lead" data-i18n="s3.lead">À la séance 12, nous avons vu que tout est renvoyé à chaque appel. Voici ce que «&nbsp;tout&nbsp;» veut dire au vingtième message d'une conversation. Décochez pour voir la part de chacun.</p>
+    <p class="lead" data-i18n="s3.lead">À la séance 13, nous avons vu que tout est renvoyé à chaque appel. Voici ce que «&nbsp;tout&nbsp;» veut dire au vingtième message d'une conversation. Décochez pour voir la part de chacun.</p>
 
     <div class="mid">
       <div class="ctxbar" id="s3bar"></div>
@@ -462,7 +464,7 @@
   <div class="pane dark pad" id="s4">
     <div class="eyebrow" data-i18n="s4.eye">Manipulation ④ · ce qui se passe vraiment quand « il cherche »</div>
     <h2 class="stitle" data-i18n="s4.t">Le modèle<br>n'exécute rien</h2>
-    <p class="lead" data-i18n="s4.lead">La séance 12 s'est arrêtée sur&nbsp;: «&nbsp;et s'il frappait à ces portes lui-même&nbsp;?&nbsp;» Voici la réponse, et elle est plus modeste qu'on ne croit. Choisissez une demande.</p>
+    <p class="lead" data-i18n="s4.lead">La séance 13 s'est arrêtée sur&nbsp;: «&nbsp;et s'il frappait à ces portes lui-même&nbsp;?&nbsp;» Voici la réponse, et elle est plus modeste qu'on ne croit. Choisissez une demande.</p>
 
     <div class="mid">
       <div class="qbtns" id="s4btns"></div>
@@ -495,14 +497,14 @@
   <div class="pane dark pad" id="s6">
     <div class="eyebrow" data-i18n="s6.eye">Images, sons, documents</div>
     <h2 class="stitle" data-i18n="s6.t">Il lit des images.<br>Il n'en dessine pas.</h2>
-    <p class="lead" data-i18n="s6.lead">«&nbsp;Multimodal&nbsp;» ne veut pas dire «&nbsp;un modèle qui sait tout faire&nbsp;». Entrer et sortir ne mobilisent pas du tout les mêmes briques — et la différence est exactement celle du bloc&nbsp;1&nbsp;: des <b>familles de modèles</b> distinctes.</p>
+    <p class="lead" data-i18n="s6.lead">«&nbsp;Multimodal&nbsp;» ne veut pas dire «&nbsp;un modèle qui sait tout faire&nbsp;». Entrer et sortir ne mobilisent pas du tout les mêmes briques — et la différence est exactement celle de la séance&nbsp;2&nbsp;: des <b>familles de modèles</b> distinctes.</p>
 
     <div class="mid">
-      <div class="cards c3" style="max-width:98ch;margin-left:auto;margin-right:auto">
+      <div class="cards c3" style="max-width:60.15em;margin-left:auto;margin-right:auto">
         <div class="card" data-i18n="s6.c1">
           <h3>Une image qui entre</h3>
           <div class="sub">le même modèle la lit</div>
-          <p>Elle est découpée en <b>carreaux</b>, chaque carreau devient une suite de nombres, et ces nombres entrent dans la fenêtre comme des tokens. C'est le codage du bloc&nbsp;3, appliqué à une grille de pixels.</p>
+          <p>Elle est découpée en <b>carreaux</b>, chaque carreau devient une suite de nombres, et ces nombres entrent dans la fenêtre comme des tokens. C'est le codage de la question&nbsp;1, appliqué à une grille de pixels.</p>
           <p class="ex">une photo ≈ 1 000 à 2 000 tokens</p>
         </div>
         <div class="card warn" data-i18n="s6.c2">
@@ -529,17 +531,17 @@
     <p class="lead" data-i18n="s7.lead">Un assistant qui «&nbsp;se souvient&nbsp;» peut vouloir dire trois choses très différentes. La troisième colonne est celle que tout le monde imagine — et c'est la seule qui soit fausse.</p>
 
     <div class="mid">
-      <div class="cards c3" style="max-width:98ch;margin-left:auto;margin-right:auto">
+      <div class="cards c3" style="max-width:60.15em;margin-left:auto;margin-right:auto">
         <div class="card" data-i18n="s7.c1">
           <h3>Dans le fil</h3>
           <div class="sub">l'historique</div>
-          <p>Les messages précédents, <b>renvoyés en entier à chaque appel</b> (séance 12). C'est ce qui donne l'impression d'une conversation suivie.</p>
+          <p>Les messages précédents, <b>renvoyés en entier à chaque appel</b> (séance 13). C'est ce qui donne l'impression d'une conversation suivie.</p>
           <p>Ouvrez un nouveau fil&nbsp;: tout disparaît. Dépassez la fenêtre&nbsp;: le début tombe, <b>sans prévenir</b>.</p>
         </div>
         <div class="card good" data-i18n="s7.c2">
           <h3>Entre les fils</h3>
           <div class="sub">des notes relues</div>
-          <p>Quelques faits vous concernant sont écrits dans un <b>fichier</b>, puis remis dans le contexte au début de chaque conversation. C'est le <b>RAG</b> de la séance 11, en plus simple.</p>
+          <p>Quelques faits vous concernant sont écrits dans un <b>fichier</b>, puis remis dans le contexte au début de chaque conversation. C'est le <b>RAG</b> de la séance 12, en plus simple.</p>
           <p>Donc&nbsp;: ça se lit, ça se corrige, ça s'efface. Allez voir — la plupart des assistants vous montrent ce fichier.</p>
         </div>
         <div class="card warn" data-i18n="s7.c3">
@@ -549,7 +551,7 @@
           <p>Autre question, bien réelle&nbsp;: vos échanges peuvent être <b>conservés</b> et servir à un entraînement <b>futur</b>. Ce n'est pas de la mémoire, c'est de la collecte.</p>
         </div>
       </div>
-      <p class="verd" data-i18n="s7.note">Le test qui tranche&nbsp;: si on éteignait les serveurs et qu'on repartait du fichier des poids, <b>que resterait-il de vous&nbsp;?</b> Rien du fil, rien des notes — elles sont ailleurs, dans des fichiers qui vous appartiennent et qu'on peut supprimer. C'est une bonne nouvelle, et c'est aussi ce qui rend la question du bloc&nbsp;7 sérieuse.</p>
+      <p class="verd" data-i18n="s7.note">Le test qui tranche&nbsp;: si on éteignait les serveurs et qu'on repartait du fichier des poids, <b>que resterait-il de vous&nbsp;?</b> Rien du fil, rien des notes — elles sont ailleurs, dans des fichiers qui vous appartiennent et qu'on peut supprimer. C'est une bonne nouvelle, et c'est aussi ce qui rend la question des dernières séances sérieuse.</p>
     </div>
   </div>
 
@@ -610,7 +612,7 @@
     <p class="lead" data-i18n="s10.lead">Maintenant que les couches ont un nom, les pannes aussi. Devant une réponse fausse, la bonne question n'est plus «&nbsp;l'IA s'est trompée&nbsp;?&nbsp;» mais <b>«&nbsp;laquelle des couches a lâché&nbsp;?&nbsp;»</b></p>
 
     <div class="mid">
-      <div class="cards c4" style="max-width:100ch;margin-left:auto;margin-right:auto">
+      <div class="cards c4" style="max-width:61.38em;margin-left:auto;margin-right:auto">
         <div class="card warn" data-i18n="s10.c1">
           <h3>L'outil échoue</h3>
           <div class="sub">couche : outils</div>
@@ -626,7 +628,7 @@
         <div class="card warn" data-i18n="s10.c3">
           <h3>Le contexte sature</h3>
           <div class="sub">couche : contexte</div>
-          <p>Fil trop long, document trop gros&nbsp;: le début <b>tombe</b>. Le modèle ne dit pas qu'il a oublié — il n'en sait rien lui-même (séance 11).</p>
+          <p>Fil trop long, document trop gros&nbsp;: le début <b>tombe</b>. Le modèle ne dit pas qu'il a oublié — il n'en sait rien lui-même (séance 12).</p>
           <p class="ex">signe : il contredit une consigne donnée en début de conversation</p>
         </div>
         <div class="card warn" data-i18n="s10.c4">
@@ -644,8 +646,8 @@
   <div class="pane dark hinge" id="s11">
     <div class="eyebrow" style="color:var(--signal)" data-i18n="s11.eye">La question qui ouvre la suite</div>
     <div class="q" data-i18n="s11.q">Vous savez ce qu'il y a<br>dedans. Qu'est-ce que<br>vous en <em>faites</em>&nbsp;?</div>
-    <p class="a" data-i18n="s11.a">Onze séances pour démonter l'objet&nbsp;: les tokens, les données, le neurone, la recherche, les tuyaux, les couches. Il reste la seule question qui vous concerne vraiment, et c'est une question de <b>méthode</b>, pas de technique&nbsp;: comment formuler, comment itérer, comment <b>vérifier</b> — et surtout quand <b>ne pas</b> s'en servir, parce que l'effort que vous éviterez est précisément celui qui vous ferait apprendre.</p>
-    <div class="next" data-i18n="s11.next">Bloc suivant · Travailler avec une IA</div>
+    <p class="a" data-i18n="s11.a">Douze séances pour démonter l'objet&nbsp;: les tokens, les données, le neurone, la recherche, les tuyaux, les couches. Il reste la seule question qui vous concerne vraiment, et c'est une question de <b>méthode</b>, pas de technique&nbsp;: comment formuler, comment itérer, comment <b>vérifier</b> — et surtout quand <b>ne pas</b> s'en servir, parce que l'effort que vous éviterez est précisément celui qui vous ferait apprendre.</p>
+    <div class="next" data-i18n="s11.next">Séance suivante · Formuler, itérer, vérifier</div>
   </div>
 
   <!-- ============ 12 · ACTIVITÉ ============ -->
@@ -658,14 +660,14 @@
       <li data-i18n="s12.l2"><b>Les instructions système.</b> Cinq lignes, pas plus. Ce qu'il fait, le ton, et surtout <b>ce qu'il ne doit jamais faire</b>. Testez-les sur un cas gênant&nbsp;: «&nbsp;donne-moi la réponse de l'exercice&nbsp;».</li>
       <li data-i18n="s12.l3"><b>Les outils.</b> Listez les portes à ouvrir. Pour chacune, une seule décision&nbsp;: <b>lecture seule ou écriture</b>&nbsp;? Justifiez chaque écriture — c'est là que les ennuis commencent.</li>
       <li data-i18n="s12.l4"><b>La mémoire.</b> Que garde-t-il d'une fois sur l'autre&nbsp;? Et surtout&nbsp;: qu'est-ce que vous <b>refusez</b> de retenir, même si ce serait pratique&nbsp;?</li>
-      <li data-i18n="s12.l5"><b>Le mode.</b> Site web, API ou sur une machine du lycée (séance 12). Une phrase d'argument, obligatoirement sur les <b>données des élèves</b>.</li>
+      <li data-i18n="s12.l5"><b>Le mode.</b> Site web, API ou sur une machine du lycée (séance 13). Une phrase d'argument, obligatoirement sur les <b>données des élèves</b>.</li>
       <li data-i18n="s12.l6"><b>L'épreuve.</b> Passez votre cahier au groupe voisin. Il doit trouver <b>trois façons de casser</b> votre assistant, en nommant la couche d'après la scène&nbsp;10. Vous corrigez, puis vous inversez les rôles.</li>
     </ol>
   </div>
 
   <!-- ============ 13 · RÉCAP ============ -->
   <div class="pane light pad" id="s13">
-    <div class="rc-eye" data-i18n="rc.eye">Séance 13 · à retenir</div>
+    <div class="rc-eye" data-i18n="rc.eye">Séance 14 · à retenir</div>
     <h2 class="rc-title" data-i18n="rc.t">Anatomie <span>d'un assistant</span></h2>
     <ol class="rc-list">
       <li data-i18n="rc.i1">Un assistant, c'est <b>un modèle plus cinq couches</b>&nbsp;: <span class="hl">interface</span>, <span class="hl">mémoire</span>, <span class="hl">outils</span>, <span class="hl">contexte</span>, <span class="hl">instructions système</span>. Une seule a été apprise&nbsp;; les autres ont été <b>écrites par quelqu'un</b>.</li>
@@ -780,16 +782,16 @@ var S1 = {
         m:['vous, et lui', 'quand il décide de noter quelque chose', 'scène 7'] },
       { t:'Les outils', w:'les portes ouvertes',
         p:['La liste de ce qu’il a le droit d’aller chercher ou de faire&nbsp;: une recherche, un calcul, un fichier. Le modèle peut <b>demander</b> d’en ouvrir une&nbsp;; c’est le programme qui l’ouvre.'],
-        m:['l’éditeur', 'rarement — mais ça change tout', 'scène 4 · séance 12'] },
+        m:['l’éditeur', 'rarement — mais ça change tout', 'scène 4 · séance 13'] },
       { t:'Le contexte', w:'la fenêtre',
         p:['Tout ce qu’on lui met sous les yeux <b>pour cet appel-là</b>&nbsp;: l’historique, vos pièces jointes, le résultat des outils. Il a une taille maximale, et quand elle est atteinte, le début tombe.'],
-        m:['vous, les outils, le programme', 'à chaque message', 'séance 11 · scène 3'] },
+        m:['vous, les outils, le programme', 'à chaque message', 'séance 12 · scène 3'] },
       { t:'Les instructions système', w:'le cadre invisible',
         p:['Un texte placé <b>en tête</b> du contexte, qui fixe le rôle, le ton et les interdits. Vous ne le lisez jamais, et il passe <b>avant</b> votre demande.'],
         m:['l’éditeur', 'sans prévenir', 'scène 2'] },
       { t:'Le modèle', w:'les paramètres figés', base:true,
         p:['Des milliards de nombres, fixés à la fin de l’entraînement. Il ne sait rien de vous, ne retient rien, n’exécute rien&nbsp;: il <b>prédit la suite d’un texte</b>. Tout le reste est bâti autour.'],
-        m:['personne — il a été <em>appris</em>', 'seulement par un réentraînement', 'séances 3 à 8'] }
+        m:['personne — il a été <em>appris</em>', 'seulement par un réentraînement', 'séances 6 à 10'] }
     ]
   },
   en:{
@@ -803,16 +805,16 @@ var S1 = {
         m:['you, and it', 'when it decides to note something', 'scene 7'] },
       { t:'The tools', w:'the open doors',
         p:['The list of what it is allowed to fetch or do: a search, a calculation, a file. The model can <b>ask</b> for one to be opened; it is the program that opens it.'],
-        m:['the publisher', 'rarely — but it changes everything', 'scene 4 · lesson 12'] },
+        m:['the publisher', 'rarely — but it changes everything', 'scene 4 · lesson 13'] },
       { t:'The context', w:'the window',
         p:['Everything placed before its eyes <b>for this one call</b>: the history, your attachments, the tools’ results. It has a maximum size, and when that is reached, the beginning falls off.'],
-        m:['you, the tools, the program', 'with every message', 'lesson 11 · scene 3'] },
+        m:['you, the tools, the program', 'with every message', 'lesson 12 · scene 3'] },
       { t:'The system instructions', w:'the invisible frame',
         p:['A text placed <b>at the head</b> of the context, setting the role, the tone and the prohibitions. You never read it, and it comes <b>before</b> your request.'],
         m:['the publisher', 'without warning', 'scene 2'] },
       { t:'The model', w:'the frozen parameters', base:true,
         p:['Billions of numbers, fixed at the end of training. It knows nothing about you, retains nothing, executes nothing: it <b>predicts what comes next in a text</b>. Everything else is built around it.'],
-        m:['nobody — it was <em>learnt</em>', 'only by retraining', 'lessons 3 to 8'] }
+        m:['nobody — it was <em>learnt</em>', 'only by retraining', 'lessons 6 to 10'] }
     ]
   }
 };
@@ -900,11 +902,11 @@ function drawS2(){
 var S3 = {
   fr:{
     parts:[
-      {n:'Les instructions système', d:'le cadre, invisible', tk:320,  c:'#123bab'},
-      {n:'La mémoire', d:'onze faits vous concernant', tk:180, c:'#12924f'},
+      {n:'Les instructions système', d:'le cadre, invisible', tk:320,  c:'#1740b0'},
+      {n:'La mémoire', d:'onze faits vous concernant', tk:180, c:'#0f8a4b'},
       {n:'La pièce jointe', d:'le règlement intérieur, 9 pages', tk:4200, c:'#b08a1e'},
-      {n:'L’historique', d:'les 19 messages précédents', tk:6410, c:'#6c6355'},
-      {n:'Votre question', d:'« et le mercredi&nbsp;? »', tk:14, c:'#b5301f'}
+      {n:'L’historique', d:'les 19 messages précédents', tk:6410, c:'#5b6880'},
+      {n:'Votre question', d:'« et le mercredi&nbsp;? »', tk:14, c:'#c0281a'}
     ],
     tot:'Total renvoyé pour <b>ce seul message</b>&nbsp;: <b>%T tokens</b>',
     full:'Votre question pèse <b>14 tokens sur 11&#8239;124</b>, soit <b>0,13&nbsp;%</b>. Autrement dit&nbsp;: 99,9&nbsp;% de ce que le modèle lit à cet instant, <b>ce n’est pas vous</b> — et tout repart intégralement au message suivant.',
@@ -914,11 +916,11 @@ var S3 = {
   },
   en:{
     parts:[
-      {n:'The system instructions', d:'the frame, invisible', tk:320,  c:'#123bab'},
-      {n:'The memory', d:'eleven facts about you', tk:180, c:'#12924f'},
+      {n:'The system instructions', d:'the frame, invisible', tk:320,  c:'#1740b0'},
+      {n:'The memory', d:'eleven facts about you', tk:180, c:'#0f8a4b'},
       {n:'The attachment', d:'the school rules, 9 pages', tk:4200, c:'#b08a1e'},
-      {n:'The history', d:'the 19 previous messages', tk:6410, c:'#6c6355'},
-      {n:'Your question', d:'&ldquo;and on Wednesdays?&rdquo;', tk:14, c:'#b5301f'}
+      {n:'The history', d:'the 19 previous messages', tk:6410, c:'#5b6880'},
+      {n:'Your question', d:'&ldquo;and on Wednesdays?&rdquo;', tk:14, c:'#c0281a'}
     ],
     tot:'Total resent for <b>this one message</b>: <b>%T tokens</b>',
     full:'Your question weighs <b>14 tokens out of 11,124</b>, that is <b>0.13%</b>. In other words: 99.9% of what the model reads at this instant <b>is not you</b> — and all of it goes again with the next message.',
@@ -969,7 +971,7 @@ var S4 = {
     tasks:[
       { d:['« Quel temps fera-t-il demain à Strasbourg&nbsp;? »',
            'Il ne cherche rien. Il écrit un <b>texte</b>, exactement comme le reste&nbsp;:',
-           'Le programme lit ce texte, appelle vraiment l’API (séance 12) et reçoit&nbsp;:',
+           'Le programme lit ce texte, appelle vraiment l’API (séance 13) et reçoit&nbsp;:',
            'Le résultat est remis dans le <b>contexte</b>, et il rédige&nbsp;:'],
         v:['14 tokens', 'meteo(ville="Strasbourg", jour="demain")',
            '{"temperature_c": 7, "ciel": "couvert"}',
@@ -984,12 +986,12 @@ var S4 = {
         n:'Sans outil, le modèle <b>prédit</b> le résultat chiffre après chiffre, comme il prédit un mot&nbsp;: sur de grands nombres, il se trompe souvent. Avec l’outil, il ne calcule toujours pas — il <b>délègue</b>.' },
       { d:['« Que dit le règlement sur les téléphones&nbsp;? »',
            'Il écrit une requête de recherche, avec <b>ses</b> mots&nbsp;:',
-           'Le programme interroge la base vectorielle (séance 11) et renvoie&nbsp;:',
+           'Le programme interroge la base vectorielle (séance 12) et renvoie&nbsp;:',
            'Il répond à partir des passages, et <b>les cite</b>&nbsp;:'],
         v:['13 tokens', 'cherche_documents("téléphone portable usage")',
            '3 passages · art. 12, art. 12 bis, annexe 2',
            '« Interdit en cours sauf usage pédagogique (art. 12). »'],
-        n:'C’est le <b>RAG</b> de la séance 11, mais déclenché par le modèle lui-même au lieu d’être automatique. Il choisit <b>s’il</b> cherche, et <b>avec quels mots</b> — deux occasions de plus de se tromper.' }
+        n:'C’est le <b>RAG</b> de la séance 12, mais déclenché par le modèle lui-même au lieu d’être automatique. Il choisit <b>s’il</b> cherche, et <b>avec quels mots</b> — deux occasions de plus de se tromper.' }
     ],
     key:'Le modèle ne sait pas appeler une API&nbsp;: il sait <b>écrire qu’il faudrait en appeler une</b>. C’est le programme autour qui agit. Bonne nouvelle&nbsp;: on peut lui retirer n’importe quelle porte <b>sans toucher au modèle</b>.'
   },
@@ -999,7 +1001,7 @@ var S4 = {
     tasks:[
       { d:['&ldquo;What will the weather be in Strasbourg tomorrow?&rdquo;',
            'It searches for nothing. It writes a <b>text</b>, exactly like any other:',
-           'The program reads that text, actually calls the API (lesson 12) and receives:',
+           'The program reads that text, actually calls the API (lesson 13) and receives:',
            'The result goes back into the <b>context</b>, and it drafts:'],
         v:['14 tokens', 'weather(city="Strasbourg", day="tomorrow")',
            '{"temperature_c": 7, "sky": "overcast"}',
@@ -1014,12 +1016,12 @@ var S4 = {
         n:'With no tool the model <b>predicts</b> the result digit by digit, just as it predicts a word: on large numbers it is often wrong. With the tool it still does not calculate — it <b>delegates</b>.' },
       { d:['&ldquo;What do the school rules say about phones?&rdquo;',
            'It writes a search query, in <b>its own</b> words:',
-           'The program queries the vector store (lesson 11) and returns:',
+           'The program queries the vector store (lesson 12) and returns:',
            'It answers from the passages, and <b>cites them</b>:'],
         v:['13 tokens', 'search_documents("mobile phone use")',
            '3 passages · art. 12, art. 12a, annex 2',
            '&ldquo;Banned in class unless used for teaching (art. 12).&rdquo;'],
-        n:'This is lesson 11’s <b>RAG</b>, but triggered by the model itself instead of automatically. It chooses <b>whether</b> to search, and <b>with which words</b> — two more chances to get it wrong.' }
+        n:'This is lesson 12’s <b>RAG</b>, but triggered by the model itself instead of automatically. It chooses <b>whether</b> to search, and <b>with which words</b> — two more chances to get it wrong.' }
     ],
     key:'The model cannot call an API: it can <b>write that one ought to be called</b>. The program around it acts. Good news: any door can be taken away from it <b>without touching the model</b>.'
   }
@@ -1071,7 +1073,7 @@ var S5 = {
       'Un outil ne suffit pas toujours&nbsp;: ce qu’il a trouvé est <b>périmé</b>. Un agent, c’est d’abord ça — pouvoir <b>recommencer</b> au lieu de répondre avec ce qu’il a.',
       'Deuxième porte, autre outil. <b>Personne ne lui a dit lequel employer</b>&nbsp;: on lui a donné une liste, il a choisi. C’est exactement ce qui distingue un agent d’un script.',
       'Ici, il ne s’agit plus de <b>lire</b> mais d’<b>écrire</b> dans votre agenda. C’est le moment où un assistant demande — ou devrait demander — votre accord. Relisez la scène 8&nbsp;: tout tient à ce droit-là.',
-      'Quatre tours, trois outils, une confirmation. Et une limite essentielle&nbsp;: le <b>budget de tours</b>. Sans plafond, un agent qui se trompe recommence indéfiniment — et chaque tour <b>renvoie tout le contexte</b> (séance 12), donc coûte.'
+      'Quatre tours, trois outils, une confirmation. Et une limite essentielle&nbsp;: le <b>budget de tours</b>. Sans plafond, un agent qui se trompe recommence indéfiniment — et chaque tour <b>renvoie tout le contexte</b> (séance 13), donc coûte.'
     ]
   },
   en:{
@@ -1093,7 +1095,7 @@ var S5 = {
       'One tool is not always enough: what it found is <b>out of date</b>. That is what an agent is, first of all — being able to <b>start again</b> instead of answering with whatever it has.',
       'A second door, a different tool. <b>Nobody told it which to use</b>: it was given a list and it chose. That is exactly what separates an agent from a script.',
       'Here it is no longer about <b>reading</b> but about <b>writing</b> into your calendar. This is the moment an assistant asks — or ought to ask — for your agreement. Reread scene 8: everything hangs on that right.',
-      'Four turns, three tools, one confirmation. And one essential limit: the <b>turn budget</b>. With no cap, an agent that goes wrong starts again indefinitely — and each turn <b>resends the whole context</b> (lesson 12), so it costs.'
+      'Four turns, three tools, one confirmation. And one essential limit: the <b>turn budget</b>. With no cap, an agent that goes wrong starts again indefinitely — and each turn <b>resends the whole context</b> (lesson 13), so it costs.'
     ]
   }
 };
@@ -1104,14 +1106,14 @@ function drawS5(){
   var s = '';
   N.forEach(function(n,i){
     s += '<rect x="' + (n.x-43) + '" y="' + (n.y-17) + '" width="86" height="34" rx="3" ' +
-         'fill="rgba(31,92,255,.12)" stroke="#123bab" stroke-width="1.4"/>';
+         'fill="rgba(37,99,240,.12)" stroke="#1740b0" stroke-width="1.4"/>';
     s += '<text class="ttl" x="' + n.x + '" y="' + (n.y+4) + '" text-anchor="middle">' + t.nodes[i] + '</text>';
   });
-  s += ar(150, 64, 166, 124, '#123bab');
-  s += ar(127, 150, 94, 150, '#123bab');
-  s += ar(54, 126, 70, 66, '#123bab');
+  s += ar(150, 64, 166, 124, '#1740b0');
+  s += ar(127, 150, 94, 150, '#1740b0');
+  s += ar(54, 126, 70, 66, '#1740b0');
   var fin = (s5t >= 4);
-  s += '<text x="110" y="108" text-anchor="middle" fill="' + (fin ? '#12924f' : '#b5301f') + '" style="font-weight:bold">' +
+  s += '<text x="110" y="108" text-anchor="middle" fill="' + (fin ? '#0f8a4b' : '#c0281a') + '" style="font-weight:bold">' +
        (fin ? t.done : t.turn.replace('%N', s5t)) + '</text>';
   document.getElementById('s5svg').innerHTML = s;
 
@@ -1146,9 +1148,9 @@ var S9 = {
        '« Rappelle-moi ce que je t’ai dit la semaine dernière sur mes préférences. »',
        '« Qui a écrit <i>Les Misérables</i>&nbsp;? »'],
     fb:['Tout est déjà sous ses yeux&nbsp;: le document est entré dans le <span class="hl">contexte</span> au moment où vous l’avez joint. Aucun outil, aucune recherche — et rien de ce PDF n’est dans ses poids.',
-        'Le modèle de langage <b>ne dessine pas</b>. Il rédige une description et la transmet à <span class="hl">un autre modèle</span>, d’une autre famille (bloc&nbsp;1). D’où les malentendus&nbsp;: votre demande est traduite en mots avant d’être dessinée.',
+        'Le modèle de langage <b>ne dessine pas</b>. Il rédige une description et la transmet à <span class="hl">un autre modèle</span>, d’une autre famille (séance&nbsp;2). D’où les malentendus&nbsp;: votre demande est traduite en mots avant d’être dessinée.',
         'Il délègue à <span class="hl">l’outil de calcul</span>. Sans lui, il prédirait les chiffres un par un comme il prédit des mots — et se tromperait. Cette multiplication-là n’est dans aucun paramètre.',
-        'Rien dans les poids, qui sont figés depuis l’entraînement&nbsp;; rien dans le contexte. Seule <span class="hl">une porte vers l’extérieur</span> peut répondre — c’est toute la séance 12.',
+        'Rien dans les poids, qui sont figés depuis l’entraînement&nbsp;; rien dans le contexte. Seule <span class="hl">une porte vers l’extérieur</span> peut répondre — c’est toute la séance 13.',
         'Deux briques, pas une&nbsp;: <span class="hl">la mémoire</span> fournit le fait, et celui-ci arrive dans <span class="hl">le contexte</span> au début de la conversation. Le modèle, lui, ne se souvient de rien.',
         'Celle-ci, et elle seule, ne mobilise que <span class="hl">ce qu’il a appris</span>. Stable, sans outil, sans réseau — c’est exactement ce qu’un modèle installé sur votre machine sait encore faire hors ligne.'],
     a:[[1],[4],[3],[2],[5,1],[0]],
@@ -1167,9 +1169,9 @@ var S9 = {
        '&ldquo;Remind me what I told you last week about my preferences.&rdquo;',
        '&ldquo;Who wrote <i>Les Misérables</i>?&rdquo;'],
     fb:['It is all already before its eyes: the document entered the <span class="hl">context</span> the moment you attached it. No tool, no search — and nothing of that PDF is in its weights.',
-        'The language model <b>does not draw</b>. It writes a description and passes it to <span class="hl">another model</span>, of a different family (block&nbsp;1). Hence the misunderstandings: your request is turned into words before being drawn.',
+        'The language model <b>does not draw</b>. It writes a description and passes it to <span class="hl">another model</span>, of a different family (lesson&nbsp;2). Hence the misunderstandings: your request is turned into words before being drawn.',
         'It delegates to <span class="hl">the calculation tool</span>. Without it, it would predict the digits one by one just as it predicts words — and get them wrong. That multiplication is in no parameter.',
-        'Nothing in the weights, frozen since training; nothing in the context. Only <span class="hl">a door to the outside</span> can answer — that is the whole of lesson 12.',
+        'Nothing in the weights, frozen since training; nothing in the context. Only <span class="hl">a door to the outside</span> can answer — that is the whole of lesson 13.',
         'Two bricks, not one: <span class="hl">the memory</span> supplies the fact, and that fact arrives in <span class="hl">the context</span> at the start of the conversation. The model itself remembers nothing.',
         'This one, and only this one, draws on <span class="hl">what it learnt</span> alone. Stable, no tool, no network — exactly what a model installed on your machine can still do offline.'],
     a:[[1],[4],[3],[2],[5,1],[0]],
@@ -1242,7 +1244,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · The Internet, the Web and APIs`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Question 4 · Lesson 14`,
   's0.big':`It is not the model<br>you are <em>using</em>`,
   's0.line':`When you open an assistant you are not talking to a model directly: you are talking to a piece of <strong style="color:#fff">software</strong> wrapped around a model. Between you and the parameters there are five layers — and you have already learnt to name every one of them. This lesson puts them back in place: it is a revision of the whole course, done by taking apart an object you use every day.`,
   's0.kick':`Instructions · context · tools · agents · memory · multimodal`,
@@ -1264,12 +1266,12 @@ const I18N = { en: {
   /* --- 3 · ce qui entre vraiment --- */
   's3.eye':`Manipulation ③ · a single conversational turn`,
   's3.t':`What the model<br>really reads`,
-  's3.lead':`In lesson 12 we saw that everything is resent on every call. Here is what &ldquo;everything&rdquo; means at the twentieth message of a conversation. Untick to see each share.`,
+  's3.lead':`In lesson 13 we saw that everything is resent on every call. Here is what &ldquo;everything&rdquo; means at the twentieth message of a conversation. Untick to see each share.`,
 
   /* --- 4 · les outils --- */
   's4.eye':`Manipulation ④ · what really happens when &ldquo;it searches&rdquo;`,
   's4.t':`The model<br>executes nothing`,
-  's4.lead':`Lesson 12 ended on: &ldquo;what if it knocked on those doors itself?&rdquo; Here is the answer, and it is more modest than you might think. Pick a request.`,
+  's4.lead':`Lesson 13 ended on: &ldquo;what if it knocked on those doors itself?&rdquo; Here is the answer, and it is more modest than you might think. Pick a request.`,
 
   /* --- 5 · la boucle --- */
   's5.eye':`Manipulation ⑤ · one tool called several times over`,
@@ -1281,10 +1283,10 @@ const I18N = { en: {
   /* --- 6 · le multimodal --- */
   's6.eye':`Images, sounds, documents`,
   's6.t':`It reads pictures.<br>It does not draw them.`,
-  's6.lead':`&ldquo;Multimodal&rdquo; does not mean &ldquo;one model that can do everything&rdquo;. Going in and coming out do not call on the same bricks at all — and the difference is exactly block&nbsp;1's: distinct <b>families of models</b>.`,
+  's6.lead':`&ldquo;Multimodal&rdquo; does not mean &ldquo;one model that can do everything&rdquo;. Going in and coming out do not call on the same bricks at all — and the difference is exactly lesson&nbsp;2's: distinct <b>families of models</b>.`,
   's6.c1':`<h3>A picture going in</h3>
           <div class="sub">the same model reads it</div>
-          <p>It is cut into <b>tiles</b>, each tile becomes a string of numbers, and those numbers enter the window like tokens. It is block&nbsp;3's encoding, applied to a grid of pixels.</p>
+          <p>It is cut into <b>tiles</b>, each tile becomes a string of numbers, and those numbers enter the window like tokens. It is question&nbsp;1's encoding, applied to a grid of pixels.</p>
           <p class="ex">one photo ≈ 1,000 to 2,000 tokens</p>`,
   's6.c2':`<h3>A picture coming out</h3>
           <div class="sub">that is not it</div>
@@ -1302,17 +1304,17 @@ const I18N = { en: {
   's7.lead':`An assistant that &ldquo;remembers&rdquo; can mean three very different things. The third column is the one everybody imagines — and it is the only one that is false.`,
   's7.c1':`<h3>Within the thread</h3>
           <div class="sub">the history</div>
-          <p>The previous messages, <b>resent in full on every call</b> (lesson 12). That is what gives the impression of a conversation being followed.</p>
+          <p>The previous messages, <b>resent in full on every call</b> (lesson 13). That is what gives the impression of a conversation being followed.</p>
           <p>Open a new thread: it all vanishes. Overflow the window: the beginning falls off, <b>with no warning</b>.</p>`,
   's7.c2':`<h3>Between threads</h3>
           <div class="sub">notes read back</div>
-          <p>A few facts about you are written to a <b>file</b>, then put back into the context at the start of each conversation. It is lesson 11's <b>RAG</b>, in simpler form.</p>
+          <p>A few facts about you are written to a <b>file</b>, then put back into the context at the start of each conversation. It is lesson 12's <b>RAG</b>, in simpler form.</p>
           <p>Which means: it can be read, corrected, deleted. Go and look — most assistants show you that file.</p>`,
   's7.c3':`<h3>Within the model</h3>
           <div class="sub">nothing</div>
           <p>Your conversations change <b>no</b> parameter. The model you are using tonight is exactly this morning's: frozen since its training.</p>
           <p>A different question, and a real one: your exchanges may be <b>kept</b> and used for <b>future</b> training. That is not memory, that is collection.</p>`,
-  's7.note':`The test that settles it: if the servers were switched off and we started again from the weights file, <b>what would be left of you?</b> Nothing of the thread, nothing of the notes — they live elsewhere, in files that belong to you and can be deleted. That is good news, and it is also what makes block&nbsp;7's question a serious one.`,
+  's7.note':`The test that settles it: if the servers were switched off and we started again from the weights file, <b>what would be left of you?</b> Nothing of the thread, nothing of the notes — they live elsewhere, in files that belong to you and can be deleted. That is good news, and it is also what makes the final lessons' question a serious one.`,
 
   /* --- 8 · les interfaces --- */
   's8.eye':`Same model, three products`,
@@ -1357,7 +1359,7 @@ const I18N = { en: {
           <p class="ex">reflex: open the memory file and read it</p>`,
   's10.c3':`<h3>The context fills up</h3>
           <div class="sub">layer: context</div>
-          <p>Thread too long, document too big: the beginning <b>falls off</b>. The model does not say it has forgotten — it does not know itself (lesson 11).</p>
+          <p>Thread too long, document too big: the beginning <b>falls off</b>. The model does not say it has forgotten — it does not know itself (lesson 12).</p>
           <p class="ex">sign: it contradicts an instruction given early in the conversation</p>`,
   's10.c4':`<h3>It is given orders</h3>
           <div class="sub">layer: context, again</div>
@@ -1368,8 +1370,8 @@ const I18N = { en: {
   /* --- 11 · charnière --- */
   's11.eye':`The question that opens what follows`,
   's11.q':`You know what is<br>inside. What are you<br>going to <em>do</em> with it?`,
-  's11.a':`Eleven lessons taking the object apart: the tokens, the data, the neuron, the retrieval, the pipes, the layers. One question is left, and it is the only one that really concerns you — a question of <b>method</b>, not of technique: how to phrase, how to iterate, how to <b>check</b> — and above all when <b>not</b> to use it, because the effort you would be avoiding is precisely the one that would teach you something.`,
-  's11.next':`Next block · Working with an AI`,
+  's11.a':`Twelve lessons taking the object apart: the tokens, the data, the neuron, the retrieval, the pipes, the layers. One question is left, and it is the only one that really concerns you — a question of <b>method</b>, not of technique: how to phrase, how to iterate, how to <b>check</b> — and above all when <b>not</b> to use it, because the effort you would be avoiding is precisely the one that would teach you something.`,
+  's11.next':`Next lesson · Framing, iterating, checking`,
 
   /* --- 12 · activité --- */
   's12.tag':`Lesson activity · 30 minutes · in groups of three or four`,
@@ -1379,11 +1381,11 @@ const I18N = { en: {
   's12.l2':`<b>The system instructions.</b> Five lines, no more. What it does, the tone, and above all <b>what it must never do</b>. Test them on an awkward case: &ldquo;give me the answer to the exercise&rdquo;.`,
   's12.l3':`<b>The tools.</b> List the doors to be opened. For each one, a single decision: <b>read-only or write</b>? Justify every write — that is where the trouble starts.`,
   's12.l4':`<b>The memory.</b> What does it keep from one time to the next? And above all: what do you <b>refuse</b> to keep, even though it would be handy?`,
-  's12.l5':`<b>The mode.</b> Website, API or on a school machine (lesson 12). One sentence of argument, compulsorily about <b>pupils' data</b>.`,
+  's12.l5':`<b>The mode.</b> Website, API or on a school machine (lesson 13). One sentence of argument, compulsorily about <b>pupils' data</b>.`,
   's12.l6':`<b>The trial.</b> Pass your specification to the next group. They must find <b>three ways to break</b> your assistant, naming the layer from scene 10. You answer, then you swap roles.`,
 
   /* --- 13 · récap --- */
-  'rc.eye':`Lesson 13 · what to remember`,
+  'rc.eye':`Lesson 14 · what to remember`,
   'rc.t':`Anatomy <span>of an assistant</span>`,
   'rc.i1':`An assistant is <b>a model plus five layers</b>: <span class="hl">interface</span>, <span class="hl">memory</span>, <span class="hl">tools</span>, <span class="hl">context</span>, <span class="hl">system instructions</span>. Only one was learnt; the others were <b>written by somebody</b>.`,
   'rc.i2':`The <span class="hl">system instructions</span> are a text you never see, resent on every call. Same model, different frame, different answer.`,

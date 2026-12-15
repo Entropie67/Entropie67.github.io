@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +12,11 @@
      (absents de ces polices) retombent sur une police système CJK.
      ========================================================= */
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --display:'Archivo Black','Arial Black',Impact,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;
-    --serif:'Georgia','Times New Roman','Songti SC','Noto Serif SC','Microsoft YaHei',serif;
-    --mono:'Courier New',ui-monospace,'Menlo','PingFang SC','Microsoft YaHei',monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,'Songti SC','Noto Serif SC','Microsoft YaHei',sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,'Menlo','PingFang SC','Microsoft YaHei',monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -46,11 +46,11 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.55rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .stitle{font-family:var(--display);line-height:.98;
     font-size:clamp(1.6rem,4.6vw,3.3rem)}
-  .lead{max-width:84ch;margin-top:.5rem;font-size:clamp(.9rem,1.7vw,1.12rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:51.56em;margin-top:.5rem;font-size:clamp(.9rem,1.7vw,1.12rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .lead b{color:inherit}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
@@ -59,7 +59,7 @@
      SCÈNE 0 — OUVERTURE
      ========================================================= */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
@@ -67,13 +67,13 @@
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;
     text-transform:uppercase;color:var(--signal);margin-bottom:1.2rem;
     opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.86;
+  .intro .big{font-family:var(--display);line-height:.86;
     font-size:clamp(2.4rem,10vw,8rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.5rem;max-width:58ch;font-size:clamp(1rem,2vw,1.3rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.5rem;max-width:35.6em;font-size:clamp(1rem,2vw,1.3rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -91,13 +91,13 @@
   .tok.a{background:#dbe4f6;border-color:#b6c6ee}
   .tok.b{background:#f6e1d9;border-color:#eec3b3}
   .tok.c{background:#dcefe2;border-color:#b3dcc1}
-  .tok.p{background:#ecebe6;color:#7a7365}
+  .tok.p{background:#e4e7ee;color:#55678a}
   .tok-count{font-family:var(--mono);font-size:.8rem;color:var(--signal-dk)}
   .tok-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2vw,1.6rem);
     margin-top:clamp(1rem,3vh,1.6rem)}
   .tok-note{border-left:4px solid var(--signal);padding-left:.9rem}
   .tok-note b{display:block;font-size:clamp(.95rem,1.7vw,1.15rem);margin-bottom:.15rem}
-  .tok-note span{font-size:clamp(.8rem,1.4vw,.95rem);color:#4a4436;line-height:1.4}
+  .tok-note span{font-size:clamp(.8rem,1.4vw,.95rem);color:#2d3a53;line-height:1.4}
 
   /* =========================================================
      SCÈNE 2 — LA TÂCHE UNIQUE (boucle de prédiction)
@@ -105,38 +105,38 @@
   .loop{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
   .loop-row{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;
     gap:.6rem;margin:clamp(1.2rem,3.5vh,2.2rem) 0}
-  .lbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .lbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1.1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;justify-content:center}
   .lbox .n{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.35rem}
-  .lbox .t{font-family:var(--serif);font-size:clamp(.9rem,1.6vw,1.08rem);line-height:1.35;color:#e9e4d8}
-  .lbox.model{border-color:var(--signal);background:rgba(31,92,255,.12);
-    box-shadow:0 0 22px rgba(31,92,255,.25)}
+  .lbox .t{font-family:var(--serif);font-size:clamp(.9rem,1.6vw,1.08rem);line-height:1.35;color:#eaf0fa}
+  .lbox.model{border-color:var(--signal);background:rgba(37,99,240,.12);
+    box-shadow:0 0 22px rgba(37,99,240,.25)}
   .larrow{align-self:center;color:var(--signal);font-size:1.6rem;line-height:1}
   .loop-back{text-align:center;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;
     color:#7db0ff;margin-top:.4rem}
-  .loop-punch{text-align:center;max-width:80ch;margin:clamp(1rem,3vh,1.6rem) auto 0;
-    font-family:var(--serif);font-size:clamp(1rem,2vw,1.35rem);line-height:1.45;color:#cfc8b8}
+  .loop-punch{text-align:center;max-width:49.1em;margin:clamp(1rem,3vh,1.6rem) auto 0;
+    font-family:var(--serif);font-size:clamp(1rem,2vw,1.35rem);line-height:1.45;color:#b3bed4}
   .loop-punch b{color:#fff}
-  .loop-caveat{text-align:center;max-width:74ch;margin:.7rem auto 0;
+  .loop-caveat{text-align:center;max-width:44.4em;margin:.7rem auto 0;
     font-family:var(--mono);font-size:clamp(.72rem,1.3vw,.85rem);line-height:1.5;
-    color:#9fb0c8;border-top:1px solid rgba(233,228,216,.12);padding-top:.7rem}
+    color:#9fb0c8;border-top:1px solid rgba(214,226,248,.12);padding-top:.7rem}
   .loop-caveat b{color:#cfe0ff}
   .loop-caveat .soft{opacity:.7}
 
   /* =========================================================
      SCÈNE 3 — DÉMO INTERACTIVE
      ========================================================= */
-  .demo .dlead{max-width:84ch;color:#c9c2b2;margin-top:.4rem;
+  .demo .dlead{max-width:51.56em;color:#adb8ce;margin-top:.4rem;
     font-size:clamp(.86rem,1.55vw,1.05rem);line-height:1.5}
   .dctx{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .3rem}
   .dchip{font-family:var(--mono);font-size:.75rem;letter-spacing:.03em;
-    padding:.45rem .8rem;border:1px solid rgba(233,228,216,.3);background:transparent;
-    color:#cfc8b8;cursor:pointer;transition:.15s}
+    padding:.45rem .8rem;border:1px solid rgba(214,226,248,.3);background:transparent;
+    color:#b3bed4;cursor:pointer;transition:.15s}
   .dchip:hover{border-color:#9fb8ff;color:#fff}
   .dchip.on{background:var(--signal);border-color:var(--signal);color:#fff}
   .dstage{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.7rem}
-  .dsentence{font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.6rem);line-height:1.4;color:#e9e4d8}
+  .dsentence{font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.6rem);line-height:1.4;color:#eaf0fa}
   .dsentence .blank{color:var(--signal);border-bottom:3px solid var(--signal);
     padding:0 .55em;letter-spacing:.1em;animation:blink 1.3s steps(1) infinite}
   @keyframes blink{50%{border-color:transparent}}
@@ -145,11 +145,11 @@
   .dbar{display:flex;align-items:center;gap:.7rem;margin-bottom:.42rem;width:100%;
     background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0;cursor:pointer}
   .dbar .lab{flex:0 0 clamp(8.5rem,24vw,14rem);text-align:right;
-    font-family:var(--mono);font-size:clamp(.72rem,1.5vw,.95rem);color:#c9c2b2}
-  .dbar .track{flex:1 1 auto;height:clamp(17px,2.7vh,25px);background:rgba(233,228,216,.06);position:relative}
-  .dbar .fill{height:100%;background:#6b6455;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-  .dbar .pct{flex:0 0 3rem;font-family:var(--mono);font-size:clamp(.7rem,1.4vw,.9rem);color:#a9a294}
-  .dbar.top .fill{background:var(--signal);box-shadow:0 0 16px rgba(31,92,255,.55)}
+    font-family:var(--mono);font-size:clamp(.72rem,1.5vw,.95rem);color:#adb8ce}
+  .dbar .track{flex:1 1 auto;height:clamp(17px,2.7vh,25px);background:rgba(214,226,248,.06);position:relative}
+  .dbar .fill{height:100%;background:#485878;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .dbar .pct{flex:0 0 3rem;font-family:var(--mono);font-size:clamp(.7rem,1.4vw,.9rem);color:#8c98b1}
+  .dbar.top .fill{background:var(--signal);box-shadow:0 0 16px rgba(37,99,240,.55)}
   .dbar.win .fill{background:#ff6a4d;box-shadow:0 0 18px rgba(255,106,77,.6)}
   .dbar:hover .lab{color:#fff}
   .dbar.chosen .track{outline:2px solid #fff;outline-offset:1px}
@@ -168,14 +168,14 @@
     border-top:5px solid var(--signal)}
   .tcard .q{font-family:var(--mono);font-size:clamp(.85rem,1.6vw,1.05rem);color:var(--ink);line-height:1.4}
   .tcard .q em{font-style:normal;color:var(--signal-dk);border-bottom:2px solid var(--signal);padding:0 .2em}
-  .tcard .need{margin-top:.7rem;font-family:var(--display);text-transform:uppercase;
+  .tcard .need{margin-top:.7rem;font-family:var(--display);
     font-size:clamp(.95rem,1.8vw,1.25rem);color:var(--ink)}
-  .tcard p{margin-top:.4rem;font-size:clamp(.82rem,1.45vw,.98rem);line-height:1.45;color:#4a4436}
-  .triv-punch{text-align:center;max-width:86ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(1rem,2vw,1.35rem);line-height:1.45;color:#3a352c}
+  .tcard p{margin-top:.4rem;font-size:clamp(.82rem,1.45vw,.98rem);line-height:1.45;color:#2d3a53}
+  .triv-punch{text-align:center;max-width:52.79em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(1rem,2vw,1.35rem);line-height:1.45;color:#252e41}
   .triv-punch b{color:var(--signal-dk)}
   .triv-punch .cite{display:block;margin-top:.6rem;font-size:clamp(.82rem,1.4vw,1rem);
-    font-style:italic;color:#5a5344}
+    font-style:italic;color:#394865}
 
   /* =========================================================
      SCÈNE 5 — TROIS LEVIERS (contexte / contenu / langue)
@@ -185,13 +185,13 @@
     margin:clamp(1rem,3vh,1.8rem) 0}
   .lcard{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:clamp(1rem,2.4vw,1.5rem);
     border-top:5px solid var(--alarm)}
-  .lcard h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1rem,2vw,1.4rem);margin-bottom:.5rem}
-  .lcard .demo2{font-family:var(--serif);font-size:clamp(.86rem,1.55vw,1.05rem);line-height:1.7;color:#3a352c}
+  .lcard h3{font-family:var(--display);font-size:clamp(1rem,2vw,1.4rem);margin-bottom:.5rem}
+  .lcard .demo2{font-family:var(--serif);font-size:clamp(.86rem,1.55vw,1.05rem);line-height:1.7;color:#252e41}
   .lcard .demo2 .a{color:var(--signal-dk);font-weight:bold}
   .lcard .demo2 .b{color:var(--alarm);font-weight:bold}
-  .lcard .cc{margin-top:.6rem;font-size:.8rem;color:#5a5344;line-height:1.4}
-  .lev-foot{text-align:center;max-width:82ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.7vw,1.12rem);line-height:1.45;color:#3a352c}
+  .lcard .cc{margin-top:.6rem;font-size:.8rem;color:#394865;line-height:1.4}
+  .lev-foot{text-align:center;max-width:50.33em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.7vw,1.12rem);line-height:1.45;color:#252e41}
   .lev-foot b{color:var(--signal-dk)}
 
   /* =========================================================
@@ -199,19 +199,19 @@
      ========================================================= */
   .lg{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
   .lg-formula{margin:clamp(.8rem,2.4vh,1.4rem) auto 0;font-family:var(--mono);text-align:center;
-    display:flex;flex-direction:column;gap:.25rem;font-size:clamp(.8rem,1.6vw,1.12rem);color:#cfc8b8;
-    border:1px solid rgba(233,228,216,.22);padding:.8rem 1.4rem;background:rgba(233,228,216,.04)}
+    display:flex;flex-direction:column;gap:.25rem;font-size:clamp(.8rem,1.6vw,1.12rem);color:#b3bed4;
+    border:1px solid rgba(214,226,248,.22);padding:.8rem 1.4rem;background:rgba(214,226,248,.04)}
   .lg-formula b{color:#fff}
   .lg-formula em{font-style:normal;color:#ff8a72;font-weight:bold;margin-right:.4rem}
   .lg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2.2vw,1.8rem);margin:clamp(.9rem,2.8vh,1.6rem) 0}
-  .lg-card{border:1px solid rgba(233,228,216,.2);border-top:5px solid var(--signal);padding:clamp(.8rem,2vw,1.3rem);
-    background:rgba(233,228,216,.04)}
+  .lg-card{border:1px solid rgba(214,226,248,.2);border-top:5px solid var(--signal);padding:clamp(.8rem,2vw,1.3rem);
+    background:rgba(214,226,248,.04)}
   .lg-card .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#9fb8ff;margin-bottom:.35rem}
-  .lg-card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;font-size:clamp(.95rem,1.9vw,1.3rem);margin-bottom:.5rem}
-  .lg-card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.48;color:#c9c2b2}
+  .lg-card h3{font-family:var(--display);line-height:1.05;font-size:clamp(.95rem,1.9vw,1.3rem);margin-bottom:.5rem}
+  .lg-card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.48;color:#adb8ce}
   .lg-card p b{color:#fff} .lg-card p i{color:#ffd9cf}
-  .lg-foot{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.9rem,1.65vw,1.1rem);line-height:1.45;color:#cfc8b8}
+  .lg-foot{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.9rem,1.65vw,1.1rem);line-height:1.45;color:#b3bed4}
   .lg-foot b{color:#fff}
 
   /* =========================================================
@@ -222,13 +222,13 @@
   .nb-lang{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .nb-word{font-family:var(--display);font-size:clamp(1.4rem,3.2vw,2.2rem);color:var(--signal-dk);margin:.2rem 0 .5rem;line-height:1}
   .nb-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .45rem;line-height:1.2}
-  .nb-cloud span{font-family:var(--serif);color:#3a352c;border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:.22em .6em;background:var(--paper)}
+  .nb-cloud span{font-family:var(--serif);color:#252e41;border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:.22em .6em;background:var(--paper)}
   .nb-cloud .s3{font-size:clamp(.9rem,1.6vw,1.1rem);font-weight:bold;color:var(--ink)}
   .nb-cloud .s2{font-size:clamp(.8rem,1.4vw,.98rem)}
-  .nb-cloud .s1{font-size:clamp(.72rem,1.2vw,.86rem);color:#6c6355}
+  .nb-cloud .s1{font-size:clamp(.72rem,1.2vw,.86rem);color:#5b6880}
   .nb-cloud small{display:block;font-size:.72em;color:var(--muted);font-family:var(--mono)}
-  .nb-foot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.6rem);max-width:110ch}
-  .nb-care,.nb-try{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#3a352c;padding:.5rem .85rem;background:var(--paper-2)}
+  .nb-foot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.6rem);max-width:67.52em}
+  .nb-care,.nb-try{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#252e41;padding:.5rem .85rem;background:var(--paper-2)}
   .nb-care{border-left:4px solid var(--alarm)} .nb-care b{color:var(--alarm)}
   .nb-try{border-left:4px solid var(--signal)} .nb-try b{color:var(--signal-dk)}
   .nb-try .soft{color:var(--muted);font-style:italic}
@@ -239,17 +239,17 @@
   .temp{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
   .temp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.5vw,3rem);
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .tmode{border:1px solid rgba(233,228,216,.2);padding:clamp(1rem,2.5vw,1.6rem);
+  .tmode{border:1px solid rgba(214,226,248,.2);padding:clamp(1rem,2.5vw,1.6rem);
     display:flex;flex-direction:column;gap:.55rem}
   .tmode.cold{border-top:5px solid var(--signal)}
   .tmode.hot{border-top:5px solid #ff6a4d}
-  .tmode h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.05rem,2.2vw,1.5rem)}
+  .tmode h3{font-family:var(--display);font-size:clamp(1.05rem,2.2vw,1.5rem)}
   .tmode .sub{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
-  .tmode p{font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.5;color:#c9c2b2}
+  .tmode p{font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.5;color:#adb8ce}
   .tmode p b{color:#fff}
   .tmode.cold .sub{color:#9fb8ff} .tmode.hot .sub{color:#ffb9a8}
-  .temp-foot{text-align:center;max-width:82ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.7vw,1.12rem);line-height:1.45;color:#cfc8b8}
+  .temp-foot{text-align:center;max-width:50.33em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.7vw,1.12rem);line-height:1.45;color:#b3bed4}
   .temp-foot b{color:#fff}
 
   /* =========================================================
@@ -261,40 +261,40 @@
   .recap{justify-content:center}
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.4rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.5rem,4.6vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.3rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.3vh,.7rem);max-width:96ch;counter-reset:r;margin:0;padding:0}
+  .rc-list{display:grid;gap:clamp(.4rem,1.3vh,.7rem);max-width:58.92em;counter-reset:r;margin:0;padding:0}
   .rc-list li{list-style:none;position:relative;padding-left:2.3rem;
-    font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.38;color:#3a352c}
+    font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.38;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.55rem;height:1.55rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:110ch}
+  .rc-voc{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:67.52em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .7rem;
-    border-left:4px solid var(--signal);font-size:clamp(.72rem,1.25vw,.9rem);line-height:1.32;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.72rem,1.25vw,.9rem);line-height:1.32;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.86em;letter-spacing:.02em;display:block;margin-bottom:.12rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.2rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.6rem,1.8vh,.9rem);
-    font-size:clamp(.95rem,1.9vw,1.25rem);color:var(--signal-dk);max-width:82ch}
+    font-size:clamp(.95rem,1.9vw,1.25rem);color:var(--signal-dk);max-width:50.33em}
   .rc-key b{font-style:normal}
   html[lang="zh"] .rc-title,html[lang="zh"] .rc-term b{letter-spacing:0}
   html[lang="zh"] .rc-eye{letter-spacing:.06em}
   @media (max-width:820px){ .rc-voc{grid-template-columns:1fr 1fr} }
 
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.95;font-size:clamp(1.7rem,5.5vw,3.8rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:1rem;max-width:66ch;font-size:clamp(.95rem,1.9vw,1.2rem);line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.4rem auto 0;max-width:72ch;text-align:left;display:grid;gap:.5rem;counter-reset:s}
+  .act h2{font-family:var(--display);line-height:.95;font-size:clamp(1.7rem,5.5vw,3.8rem)}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:1rem;max-width:40.51em;font-size:clamp(.95rem,1.9vw,1.2rem);line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.4rem auto 0;max-width:44.19em;text-align:left;display:grid;gap:.5rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.85rem,1.6vw,1.02rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.85rem,1.6vw,1.02rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -351,15 +351,17 @@
     .dbar .lab{flex-basis:7rem}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
 
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="intro">
-    <a class="back" href="zoologie.html" data-i18n="s0.back">◂ Séance 2 · La famille des IA</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA · Séance 3</div>
+    <a class="back" href="se-tester-2.html" data-i18n="s0.back">◂ Séance précédente · Faire un point</a>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 9</div>
     <h1 class="big" data-i18n="s0.title">Le prochain<br><em>mot</em></h1>
     <p class="line" data-i18n="s0.line">On est entrés dans le cercle «&nbsp;génératif&nbsp;» de la carte. Au cœur d'un ChatGPT, un moteur tout simple à décrire — mais loin d'être aussi bête qu'il en a l'air.</p>
     <div class="kick" data-i18n="s0.kick">Token · prédiction du prochain token · et pourquoi ce n'est pas si trivial</div>
@@ -443,7 +445,7 @@
           <p data-i18n="s4.c2p">Le bon token, «&nbsp;68&nbsp;», n'apparaît que si le modèle <b>fait le calcul</b> — pas juste s'il a « déjà vu » la phrase.</p>
         </div>
         <div class="tcard">
-          <div class="q" data-i18n="s4.c3q">« …et le coupable était <em>___</em> » <span style="color:#7a7365">(dernière page d'un polar)</span></div>
+          <div class="q" data-i18n="s4.c3q">« …et le coupable était <em>___</em> » <span style="color:#55678a">(dernière page d'un polar)</span></div>
           <div class="need" data-i18n="s4.c3need">→ il faut avoir suivi</div>
           <p data-i18n="s4.c3p">Prédire le bon nom oblige à avoir <b>compris toute l'intrigue</b>&nbsp;: les indices, les alibis, le mobile.</p>
         </div>
@@ -585,7 +587,7 @@
 
   <!-- ============ 10 · CE QUE JE DOIS RETENIR ============ -->
   <div class="pane light pad recap" id="recap">
-    <div class="rc-eye" data-i18n="rc.eye">Fin de la séance 3</div>
+    <div class="rc-eye" data-i18n="rc.eye">Fin de la séance 9</div>
     <h2 class="rc-title" data-i18n="rc.title">Ce que je dois <span>retenir</span></h2>
     <ol class="rc-list">
       <li data-i18n="rc.i1">Un modèle de langue ne lit ni des lettres ni vraiment des mots&nbsp;: il découpe le texte en <span class="hl">tokens</span> (≈&nbsp;3 à 4 lettres), son unité de base pour lire <em>et</em> pour écrire.</li>
@@ -643,8 +645,8 @@
      ========================================================= */
   const I18N = {
     en: {
-      's0.back':`◂ Lesson 2 · The AI Family`,
-      's0.tag':`SNT · AI Course · Lesson 3`,
+      's0.back':`◂ Previous lesson · Taking stock`,
+      's0.tag':`Question 4 · Lesson 9`,
       's0.title':`The next<br><em>word</em>`,
       's0.line':`We've stepped into the “generative” circle of the map. At the heart of a ChatGPT sits one very simple engine to describe — yet far less dumb than it looks.`,
       's0.kick':`Token · next-token prediction · and why it isn't so trivial`,
@@ -680,7 +682,7 @@
       's4.c2q':`“17 × 4 = <em>___</em>”`,
       's4.c2need':`→ you must compute`,
       's4.c2p':`The right token, “68”, only shows up if the model <b>does the math</b> — not just if it has “seen” the sentence before.`,
-      's4.c3q':`“…and the culprit was <em>___</em>” <span style="color:#7a7365">(last page of a crime novel)</span>`,
+      's4.c3q':`“…and the culprit was <em>___</em>” <span style="color:#55678a">(last page of a crime novel)</span>`,
       's4.c3need':`→ you must have followed`,
       's4.c3p':`Predicting the right name means having <b>understood the whole plot</b>: the clues, the alibis, the motive.`,
       's4.punch':`To predict the next word “for real” is to be <b>forced to model the world</b> that produced those words — the facts, the logic, the story.<span class="cite">It's exactly the question from Lesson 1: by predicting well enough, do “understanding” and “reasoning” end up emerging?</span>`,
@@ -732,7 +734,7 @@
       's7.step4':`Vary the <b>context, content, language</b> and watch the ranking shift.`,
       's7.step5':`<b>The challenge:</b> find the context that puts “a dinosaur” (or “a car”, “a rabbit”…) right at the top.`,
       's7.cta':`Join PédagoIA<small>edu-nsi-web.vercel.app →</small>`,
-      'rc.eye':`End of lesson 3`,
+      'rc.eye':`End of lesson 9`,
       'rc.title':`What I must <span>remember</span>`,
       'rc.i1':`A language model reads neither letters nor quite words: it cuts text into <span class="hl">tokens</span> (≈ 3 to 4 letters), its basic unit for reading <em>and</em> writing.`,
       'rc.i2':`Its engine does <b>one single thing</b>: give a probability to every possible token to <span class="hl">guess the next one</span>, add it to the context, and start again. Writing a text means asking that question hundreds of times.`,
@@ -750,8 +752,8 @@
       's.prev':`◀ Back`, 's.menu':`Course map`, 's.next':`Next ▶`
     },
     zh: {
-      's0.back':`◂ 第2课 · 人工智能大家族`,
-      's0.tag':`SNT · 人工智能课 · 第3课`,
+      's0.back':`◂ 上一课 · 阶段小结`,
+      's0.tag':`问题四 · 第9课`,
       's0.title':`下一个<br><em>词</em>`,
       's0.line':`我们进入了地图上「生成式」的那个圆圈。ChatGPT 的核心，是一台说起来非常简单的引擎——但远没有看上去那么笨。`,
       's0.kick':`词元 · 预测下一个词元 · 以及为什么这并不简单`,
@@ -787,7 +789,7 @@
       's4.c2q':`「17 × 4 = <em>___</em>」`,
       's4.c2need':`→ 必须「计算」`,
       's4.c2p':`正确的词元「68」只有在模型<b>真的算了</b>才会出现——而不是因为它「见过」这句话。`,
-      's4.c3q':`「……凶手是<em>___</em>」<span style="color:#7a7365">（侦探小说的最后一页）</span>`,
+      's4.c3q':`「……凶手是<em>___</em>」<span style="color:#55678a">（侦探小说的最后一页）</span>`,
       's4.c3need':`→ 必须「读懂全篇」`,
       's4.c3p':`要预测对名字，就必须<b>理解整个情节</b>：线索、不在场证明、动机。`,
       's4.punch':`「真正地」预测下一个词，就<b>不得不为产生这些词的世界建模</b>——事实、逻辑、故事。<span class="cite">这正是第 1 课的问题：预测得足够好之后，「理解」和「推理」会不会最终涌现出来？</span>`,
@@ -839,7 +841,7 @@
       's7.step4':`改变<b>上下文、内容、语言</b>，看排名如何变化。`,
       's7.step5':`<b>挑战：</b>找到一个上下文，让「恐龙」（或「汽车」「兔子」……）排到最前面。`,
       's7.cta':`进入 PédagoIA<small>edu-nsi-web.vercel.app →</small>`,
-      'rc.eye':`第3课结束`,
+      'rc.eye':`第9课结束`,
       'rc.title':`我该<span>记住</span>什么`,
       'rc.i1':`语言模型读的既不是字母，也不完全是词：它把文本切成<span class="hl">词元（token）</span>（约 3 到 4 个字母），这是它读<em>和</em>写的基本单位。`,
       'rc.i2':`它的引擎只做<b>一件事</b>：给每个可能的词元一个概率，来<span class="hl">猜下一个</span>，把它加进上下文，再来一遍。写一段文字，就是把这个问题问上几百次。`,

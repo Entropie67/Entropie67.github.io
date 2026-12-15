@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qui choisit ce que je vois ?</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -252,33 +252,33 @@
     color:var(--muted);margin-bottom:.25rem}
 
   /* ---------- s2 : le fil classé ---------- */
-  .feed{display:grid;gap:.2rem;max-width:92ch;margin:0 auto;width:100%}
+  .feed{display:grid;gap:.2rem;max-width:56.47em;margin:0 auto;width:100%}
   #s2 .lead{font-size:clamp(.84rem,1.5vw,1rem);line-height:1.4}
   #s2 .verd{font-size:clamp(.8rem,1.4vw,.96rem);line-height:1.36;padding-top:.32rem;margin-top:.32rem}
   .fit{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 16.5rem 4rem;gap:.5rem;align-items:center;
     border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:.24rem .5rem;transition:.25s}
   .fit .rk{font-family:var(--display);font-size:clamp(.8rem,1.5vw,1rem);color:var(--muted);text-align:center}
-  .fit .tx{font-family:var(--serif);font-size:clamp(.76rem,1.3vw,.92rem);color:#3a352c;line-height:1.3}
+  .fit .tx{font-family:var(--serif);font-size:clamp(.76rem,1.3vw,.92rem);color:#252e41;line-height:1.3}
   .fit .tx i{font-style:normal;font-family:var(--mono);font-size:.58rem;letter-spacing:.05em;
     text-transform:uppercase;color:var(--muted);display:block;line-height:1.3}
   .fit .mt{font-family:var(--mono);font-size:.6rem;color:var(--muted);line-height:1.3;white-space:nowrap}
   .fit .sc{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);text-align:right}
-  .fit.top{border-color:var(--signal-dk);background:rgba(31,92,255,.09)}
+  .fit.top{border-color:var(--signal-dk);background:rgba(37,99,240,.09)}
   .fit.top .rk{color:var(--signal-dk)}
   .fit.hotc{border-left:4px solid var(--alarm)}
 
   /* ---------- s5 : la boucle ---------- */
-  .dist{display:grid;gap:.34rem;max-width:52ch;margin:.2rem auto .3rem;width:100%}
-  .drow{display:grid;grid-template-columns:9.5ch minmax(0,1fr) 4.5ch;gap:.55rem;align-items:center}
-  .drow .dl{font-family:var(--mono);font-size:clamp(.64rem,1.1vw,.76rem);color:#a9a294}
-  .drow .db{height:15px;background:rgba(233,228,216,.08);border:1px solid rgba(233,228,216,.2)}
+  .dist{display:grid;gap:.34rem;max-width:31.92em;margin:.2rem auto .3rem;width:100%}
+  .drow{display:grid;grid-template-columns:5.83em minmax(0,1fr) 2.76em;gap:.55rem;align-items:center}
+  .drow .dl{font-family:var(--mono);font-size:clamp(.64rem,1.1vw,.76rem);color:#8c98b1}
+  .drow .db{height:15px;background:rgba(214,226,248,.08);border:1px solid rgba(214,226,248,.2)}
   .drow .db i{display:block;height:100%;background:#6c9eff;transition:width .3s}
   .drow.fav .db i{background:#ff6a4d}
-  .drow .dv{font-family:var(--mono);font-size:.68rem;color:#e9e4d8;text-align:right}
+  .drow .dv{font-family:var(--mono);font-size:.68rem;color:#eaf0fa;text-align:right}
   .stepr{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:.5rem 0 .25rem;
-    font-family:var(--mono);font-size:.68rem;color:#a9a294;flex-wrap:wrap}
+    font-family:var(--mono);font-size:.68rem;color:#8c98b1;flex-wrap:wrap}
   .stepr input[type=range]{width:clamp(150px,30vw,320px);accent-color:var(--signal)}
-  .stepr b{color:#7fa0ff;min-width:7ch;text-align:left}
+  .stepr b{color:#7fa0ff;min-width:4.3em;text-align:left}
 
   /* ---------- s7 : mesuré / non mesuré ---------- */
   .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -293,8 +293,8 @@
   /* ---------- s8 : les commandes ---------- */
   .ctrl{display:grid;gap:.3rem}
   .crow{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:.6rem;align-items:center;
-    border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.04);padding:.4rem .62rem}
-  .crow p{font-family:var(--serif);font-size:clamp(.76rem,1.3vw,.92rem);color:#cfc8b8;line-height:1.34}
+    border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.04);padding:.4rem .62rem}
+  .crow p{font-family:var(--serif);font-size:clamp(.76rem,1.3vw,.92rem);color:#b3bed4;line-height:1.34}
   .crow p b{color:#fff}
   .crow .ef{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
     text-align:center;padding:.22rem .3rem;border:1px solid currentColor;line-height:1.2}
@@ -309,6 +309,8 @@
   #s12 .rc-term{font-size:.72rem;padding:.4rem .55rem}
 
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -316,10 +318,10 @@
 
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
-    <a class="back" href="effort.html" data-i18n="s0.back">◂ Séance précédente · L'effort qu'on évite</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <a class="back" href="la-donnee.html" data-i18n="s0.back">◂ Séance précédente · Qu'est-ce qu'une donnée&nbsp;?</a>
+    <div class="tag" data-i18n="s0.tag">Question 2 · Séance 5</div>
     <h1 class="big" data-i18n="s0.big">Vous n'avez<br>rien <em>choisi</em>.<br>Et pourtant.</h1>
-    <p class="line" data-i18n="s0.line">Quatorze séances pour apprendre à <strong style="color:#fff">décider</strong> quand ouvrir un assistant. Mais l'essentiel de votre temps d'écran ne ressemble pas à ça&nbsp;: vous ouvrez une application, et <strong style="color:#fff">ce qui apparaît a déjà été choisi</strong>. Par une IA — qui n'est pas du tout celle des quatorze séances précédentes.</p>
+    <p class="line" data-i18n="s0.line">On croit <strong style="color:#fff">décider</strong> de ce qu'on regarde. Mais l'essentiel de votre temps d'écran se passe autrement&nbsp;: vous ouvrez une application, et <strong style="color:#fff">ce qui apparaît a déjà été choisi</strong>. Par une IA — qui n'écrit rien et ne dessine rien&nbsp;: elle classe.</p>
     <div class="kick" data-i18n="s0.kick">Classement · signaux · objectif · boucle · ce qu'on peut régler</div>
   </div>
 
@@ -347,7 +349,7 @@
           <p>Un modèle attribue un <b>score</b> à chaque publication candidate, et trie. Y compris sur des contenus de gens auxquels vous n'êtes <b>pas abonné</b> — c'est le changement le plus récent et le plus profond.</p>
         </div>
       </div>
-      <p class="chain-note" data-i18n="s1.note">Le mot «&nbsp;algorithme&nbsp;» sert à désigner ce tri, souvent comme s'il s'agissait d'une entité. C'est un <b>modèle d'apprentissage</b>, de la même grande famille que ceux des séances 8 et 9 — entraîné par descente de gradient, sur des données. Mais il ne génère rien&nbsp;: <b>il range</b>.</p>
+      <p class="chain-note" data-i18n="s1.note">Le mot «&nbsp;algorithme&nbsp;» sert à désigner ce tri, souvent comme s'il s'agissait d'une entité. C'est un <b>modèle d'apprentissage</b>, réglé automatiquement à partir de données — la question 3 montrera comment (séances 6 et 7). Mais il ne génère rien&nbsp;: <b>il range</b>.</p>
     </div>
   </div>
 
@@ -397,9 +399,9 @@
 
   <!-- ============ 4 · LA FONCTION DE COÛT, ENCORE ============ -->
   <div class="pane dark pad" id="s4">
-    <div class="eyebrow" data-i18n="s4.eye">Retour à la séance 9</div>
+    <div class="eyebrow" data-i18n="s4.eye">Le mécanisme, en une phrase</div>
     <h2 class="stitle" data-i18n="s4.t">Un nombre à rendre<br>grand. C'est tout.</h2>
-    <p class="lead" data-i18n="s4.lead">Vous connaissez déjà le mécanisme&nbsp;: on définit un nombre, et on règle des millions de paramètres pour le faire monter ou descendre. Ici le nombre s'appelle souvent <b>l'engagement</b>. Tout le reste en découle.</p>
+    <p class="lead" data-i18n="s4.lead">Tout part d'un mécanisme simple&nbsp;: on définit un nombre, et on règle des millions de paramètres pour le faire monter ou descendre (séance 7). Ici le nombre s'appelle souvent <b>l'engagement</b>. Tout le reste en découle.</p>
 
     <div class="mid">
       <div class="chain">
@@ -509,7 +511,7 @@
         <div class="crow"><p><b>Effacer son historique de visionnage.</b> Remet une partie du profil à zéro — qui se reconstitue en quelques jours d'usage normal.</p><div class="ef b">partiellement</div></div>
         <div class="crow"><p><b>Mettre « je n'aime pas ».</b> C'est encore une interaction, donc encore un signal d'engagement. L'effet attendu n'est pas toujours celui qu'on obtient.</p><div class="ef c">peu ou pas</div></div>
       </div>
-      <p class="chain-note" data-i18n="s8.note">Un septième levier, hors application&nbsp;: <b>décider à l'avance de ce qu'on vient faire</b>. Toutes les études d'usage convergent sur ce point — l'intention formulée avant d'ouvrir est ce qui résiste le mieux au classement. C'est aussi, exactement, la méthode de la séance 15.</p>
+      <p class="chain-note" data-i18n="s8.note">Un septième levier, hors application&nbsp;: <b>décider à l'avance de ce qu'on vient faire</b>. Toutes les études d'usage convergent sur ce point — l'intention formulée avant d'ouvrir est ce qui résiste le mieux au classement. C'est aussi, exactement, ce que détaillera la séance 16.</p>
     </div>
   </div>
 
@@ -523,13 +525,13 @@
       <div class="cards c3">
         <div class="card" data-i18n="s9.c1">
           <h3>Deux familles, un rappel</h3>
-          <div class="sub">bloc 1</div>
+          <div class="sub">séance 2</div>
           <p><b>Recommander</b> «&nbsp;que montrer ensuite&nbsp;?&nbsp;» et <b>générer</b> «&nbsp;créons un texte&nbsp;» sont deux usages de la même grande famille de techniques — mais deux modèles, deux objectifs, deux métiers.</p>
         </div>
         <div class="card" data-i18n="s9.c2">
           <h3>Ce qu'elles partagent</h3>
-          <div class="sub">tout le bloc 3</div>
-          <p>Des <b>paramètres</b> réglés par descente de gradient, sur d'énormes quantités de données, pour faire descendre un nombre. Aucune compréhension du monde ni dans l'une ni dans l'autre.</p>
+          <div class="sub">questions 3 et 4, à venir</div>
+          <p>Des <b>paramètres</b> réglés automatiquement, sur d'énormes quantités de données, pour faire descendre un nombre. Aucune compréhension du monde ni dans l'une ni dans l'autre.</p>
         </div>
         <div class="card warn" data-i18n="s9.c3">
           <h3>Et maintenant, elles se croisent</h3>
@@ -537,7 +539,7 @@
           <p>L'IA générative arrive sur les réseaux <b>par l'autre bout</b>&nbsp;: elle ne classe pas, elle <b>fabrique</b> ce qui sera classé. Et elle le fabrique en quantité illimitée, à coût presque nul.</p>
         </div>
       </div>
-      <p class="chain-note" data-i18n="s9.note">C'est la rencontre des deux moitiés du cours&nbsp;: d'un côté un système qui range selon ce qui retient l'attention, de l'autre une machine capable de produire à l'infini ce qui retient l'attention. <b>La séance suivante traite exactement de ça.</b></p>
+      <p class="chain-note" data-i18n="s9.note">C'est la rencontre des deux moitiés du cours&nbsp;: d'un côté un système qui range selon ce qui retient l'attention, de l'autre une machine capable de produire à l'infini ce qui retient l'attention. <b>La séance 17 traite exactement de ça.</b></p>
     </div>
   </div>
 
@@ -546,7 +548,7 @@
     <div class="eyebrow" style="color:var(--signal)" data-i18n="s10.eye">La question qui ouvre la suite</div>
     <div class="q" data-i18n="s10.q">Et si ce qu'il<br>vous montre<br>n'existait <em>pas</em>&nbsp;?</div>
     <p class="a" data-i18n="s10.a">Vous savez maintenant <b>comment</b> le tri se fait, et sur quel nombre. Toute la scène supposait pourtant une chose qui n'est plus garantie&nbsp;: que les publications candidates aient été écrites, filmées ou photographiées par <b>quelqu'un</b>. Un système qui range ce qui retient l'attention, et une machine qui produit à l'infini ce qui retient l'attention&nbsp;: la question n'est plus seulement «&nbsp;qui choisit&nbsp;?&nbsp;», c'est <b>«&nbsp;qui a fait ça, et est-ce que ça a eu lieu&nbsp;?&nbsp;»</b></p>
-    <div class="next" data-i18n="s10.next">Séance suivante · Ce qui n'a jamais eu lieu</div>
+    <div class="next" data-i18n="s10.next">Séance suivante · Comment une IA apprend</div>
   </div>
 
   <!-- ============ 11 · ACTIVITÉ ============ -->
@@ -566,7 +568,7 @@
 
   <!-- ============ 12 · RÉCAP ============ -->
   <div class="pane light pad" id="s12">
-    <div class="rc-eye" data-i18n="rc.eye">Séance 16 · à retenir</div>
+    <div class="rc-eye" data-i18n="rc.eye">Séance 5 · à retenir</div>
     <h2 class="rc-title" data-i18n="rc.t">Qui choisit <span>ce que je vois</span></h2>
     <ol class="rc-list">
       <li data-i18n="rc.i1">Un fil n'est plus une liste&nbsp;: c'est un <span class="hl">classement</span>. Un modèle donne un score à chaque publication candidate — y compris de comptes que vous ne suivez pas — et trie.</li>
@@ -586,7 +588,7 @@
       <div class="rc-term" data-i18n="rc.v5"><b>Boucle de rétroaction</b>Il apprend de ce qu'il a montré.</div>
       <div class="rc-term" data-i18n="rc.v6"><b>Bulle de filtre</b>Une hypothèse célèbre, en partie vérifiée.</div>
     </div>
-    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>et si ce qui est classé n'avait jamais eu lieu ?</b></p>
+    <p class="rc-key" data-i18n="rc.key">Prochaine étape&nbsp;: <b>comment règle-t-on un tel modèle ? Avec des données — beaucoup de données.</b></p>
   </div>
 
 </div>
@@ -823,10 +825,10 @@ const I18N = { en: {
   'hud.menu':`Course map`, 'hud.prev':`◀ Back`, 'hud.next':`Next ▶`,
 
   /* --- 0 · ouverture --- */
-  's0.back':`◂ Previous lesson · The effort we dodge`,
-  's0.tag':`SNT · AI Course`,
+  's0.back':`◂ Previous lesson · What is a piece of data?`,
+  's0.tag':`Question 2 · Lesson 5`,
   's0.big':`You chose<br><em>nothing</em>.<br>And yet.`,
-  's0.line':`Fourteen lessons spent learning how to <strong style="color:#fff">decide</strong> when to open an assistant. But most of your screen time looks nothing like that: you open an app, and <strong style="color:#fff">what appears has already been chosen</strong>. By an AI — and not at all the one from the previous fourteen lessons.`,
+  's0.line':`We think we <strong style="color:#fff">decide</strong> what we watch. But most of your screen time goes differently: you open an app, and <strong style="color:#fff">what appears has already been chosen</strong>. By an AI — one that writes nothing and draws nothing: it ranks.`,
   's0.kick':`Ranking · signals · objective · feedback loop · what you can set`,
 
   /* --- 1 · le mur a disparu --- */
@@ -848,7 +850,7 @@ const I18N = { en: {
           <div class="sub">today, everywhere</div>
           <p>A model gives a <b>score</b> to every candidate post and sorts. Including posts from people you do <b>not</b> follow — the most recent and the deepest change of all.</p>
         `,
-  's1.note':`The word &ldquo;algorithm&rdquo; is used for this sorting, often as if it were a creature. It is a <b>machine-learning model</b>, of the same broad family as those in lessons 8 and 9 — trained by gradient descent, on data. But it generates nothing: <b>it arranges</b>.`,
+  's1.note':`The word &ldquo;algorithm&rdquo; is used for this sorting, often as if it were a creature. It is a <b>machine-learning model</b>, tuned automatically from data — question 3 will show how (lessons 6 and 7). But it generates nothing: <b>it arranges</b>.`,
 
   /* --- 2 · le classement --- */
   's2.eye':`Hands on · change the objective, watch the order`,
@@ -880,9 +882,9 @@ const I18N = { en: {
   's3.note':`Notice what is not on the list: <b>what you thought of it</b>. A recommender does not know whether you enjoyed it, learnt from it, or regretted it. It knows you <b>stayed</b>. And it can only optimise what it measures.`,
 
   /* --- 4 · la fonction de coût --- */
-  's4.eye':`Back to lesson 9`,
+  's4.eye':`The mechanism, in one sentence`,
   's4.t':`One number to make<br>large. That is all.`,
-  's4.lead':`You already know the mechanism: define a number, then tune millions of parameters to push it up or down. Here the number is often called <b>engagement</b>. Everything else follows from it.`,
+  's4.lead':`It all starts from a simple mechanism: define a number, then tune millions of parameters to push it up or down (lesson 7). Here the number is often called <b>engagement</b>. Everything else follows from it.`,
   's4.b1':`<div class="n">choose</div><div class="t">a measurable number</div><div class="v">time spent, clicks, shares, coming back tomorrow</div>`,
   's4.b2':`<div class="n">train</div><div class="t">to predict it</div><div class="v">&ldquo;how long will they stay on this video?&rdquo;</div>`,
   's4.b3':`<div class="n">sort</div><div class="t">by predicted value</div><div class="v">it is not looking for the best content: for the most retaining</div>`,
@@ -950,7 +952,7 @@ const I18N = { en: {
         <div class="crow"><p><b>Clear your watch history.</b> Resets part of the profile — which rebuilds itself within a few days of ordinary use.</p><div class="ef b">partly</div></div>
         <div class="crow"><p><b>Hit &ldquo;not interested&rdquo;.</b> That is still an interaction, so still an engagement signal. The effect you get is not always the effect you expected.</p><div class="ef c">little or none</div></div>
       `,
-  's8.note':`A seventh lever, outside the app: <b>deciding in advance what you came for</b>. Every usage study converges on this — an intention formulated before opening is what best resists the ranking. It is also, exactly, the method of lesson 15.`,
+  's8.note':`A seventh lever, outside the app: <b>deciding in advance what you came for</b>. Every usage study converges on this — an intention formulated before opening is what best resists the ranking. It is also, exactly, what lesson 16 will spell out.`,
 
   /* --- 9 · et l'IA générative --- */
   's9.eye':`Joining this up with the rest of the course`,
@@ -958,26 +960,26 @@ const I18N = { en: {
   's9.lead':`Read the eight previous scenes again: generating text never came up once. Ranking is a <b>different</b> AI — older, simpler to describe, and far more present in your day.`,
   's9.c1':`
           <h3>Two families, a reminder</h3>
-          <div class="sub">block 1</div>
+          <div class="sub">lesson 2</div>
           <p><b>Recommending</b> &ldquo;what to show next?&rdquo; and <b>generating</b> &ldquo;let us make a text&rdquo; are two uses of the same broad family of techniques — but two models, two objectives, two trades.</p>
         `,
   's9.c2':`
           <h3>What they share</h3>
-          <div class="sub">the whole of block 3</div>
-          <p><b>Parameters</b> tuned by gradient descent, on enormous amounts of data, to bring a number down. No understanding of the world in either of them.</p>
+          <div class="sub">questions 3 and 4, still to come</div>
+          <p><b>Parameters</b> tuned automatically, on enormous amounts of data, to bring a number down. No understanding of the world in either of them.</p>
         `,
   's9.c3':`
           <h3>And now they meet</h3>
           <div class="sub">since 2023</div>
           <p>Generative AI arrives on social networks <b>from the other end</b>: it does not rank, it <b>manufactures</b> what will be ranked. And it manufactures without limit, at almost no cost.</p>
         `,
-  's9.note':`This is where the two halves of the course meet: on one side a system that sorts by what holds attention, on the other a machine that can produce, endlessly, whatever holds attention. <b>The next lesson is about exactly that.</b>`,
+  's9.note':`This is where the two halves of the course meet: on one side a system that sorts by what holds attention, on the other a machine that can produce, endlessly, whatever holds attention. <b>Lesson 17 is about exactly that.</b>`,
 
   /* --- 10 · charnière --- */
   's10.eye':`The question that opens the next lesson`,
   's10.q':`And what if what<br>it shows you<br>never <em>existed</em>?`,
   's10.a':`You now know <b>how</b> the sorting is done, and on what number. Yet the whole scene assumed something that is no longer guaranteed: that the candidate posts were written, filmed or photographed by <b>somebody</b>. A system that ranks whatever holds attention, and a machine that produces whatever holds attention without limit: the question is no longer only &ldquo;who chooses?&rdquo;, it is <b>&ldquo;who made this, and did it happen?&rdquo;</b>`,
-  's10.next':`Next lesson · What never happened`,
+  's10.next':`Next lesson · How an AI learns`,
 
   /* --- 11 · activité --- */
   's11.tag':`Activity for this lesson · 30 minutes in class · a log at home`,
@@ -991,7 +993,7 @@ const I18N = { en: {
   's11.l6':`<b>The conclusion.</b> In three sentences: which number do you think this app is trying to make large? What are you basing that on? What would change your mind?`,
 
   /* --- 12 · récap --- */
-  'rc.eye':`Lesson 16 · to remember`,
+  'rc.eye':`Lesson 5 · to remember`,
   'rc.t':`Who chooses <span>what I see</span>`,
   'rc.i1':`A feed is no longer a list: it is a <span class="hl">ranking</span>. A model scores every candidate post — including from accounts you do not follow — and sorts.`,
   'rc.i2':`The score is computed from behavioural <span class="hl">signals</span>, not from content: what you do, what you are, what people like you do.`,
@@ -1007,7 +1009,7 @@ const I18N = { en: {
   'rc.v4':`<b>Collaborative filtering</b>&ldquo;People like you watched…&rdquo;`,
   'rc.v5':`<b>Feedback loop</b>It learns from what it showed.`,
   'rc.v6':`<b>Filter bubble</b>A famous hypothesis, partly verified.`,
-  'rc.key':`Next step: <b>and what if what is being ranked never happened?</b>`
+  'rc.key':`Next step: <b>how is such a model tuned? With data — a great deal of data.</b>`
 } };
 
 const frCache = {};

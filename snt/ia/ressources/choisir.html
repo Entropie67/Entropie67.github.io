@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="20">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quel rapport je veux avoir</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -264,38 +264,38 @@
 
   /* ---------- s2 : le fil rouge ---------- */
   .thread{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.4rem;
-    max-width:98ch;margin:.3rem auto}
-  .tnode{flex:1 1 9.5rem;max-width:13rem;border:1px solid rgba(233,228,216,.22);
-    background:rgba(233,228,216,.04);padding:.45rem .55rem}
+    max-width:60.15em;margin:.3rem auto}
+  .tnode{flex:1 1 9.5rem;max-width:13rem;border:1px solid rgba(214,226,248,.22);
+    background:rgba(214,226,248,.04);padding:.45rem .55rem}
   .tnode .tn{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.12rem}
-  .tnode .tt{font-family:var(--display);text-transform:uppercase;font-size:clamp(.72rem,1.22vw,.86rem);
-    line-height:1.08;color:#e9e4d8;margin-bottom:.15rem}
-  .tnode .td{font-family:var(--serif);font-size:clamp(.68rem,1.14vw,.79rem);color:#a9a294;line-height:1.3}
+  .tnode .tt{font-family:var(--display);font-size:clamp(.72rem,1.22vw,.86rem);
+    line-height:1.08;color:#eaf0fa;margin-bottom:.15rem}
+  .tnode .td{font-family:var(--serif);font-size:clamp(.68rem,1.14vw,.79rem);color:#8c98b1;line-height:1.3}
 
   /* ---------- s3 : le positionnement ---------- */
   .scale{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .45rem;justify-content:center}
   .sc{cursor:pointer;font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;
-    padding:.42rem .7rem;border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);
-    color:#c9c2b2;transition:.15s;max-width:14rem;line-height:1.25;text-align:center}
+    padding:.42rem .7rem;border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);
+    color:#adb8ce;transition:.15s;max-width:14rem;line-height:1.25;text-align:center}
   .sc:hover{border-color:var(--signal)}
   .sc.on{background:var(--signal);border-color:var(--signal);color:#fff}
   .args{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin-top:.3rem}
-  .arg{border:1px solid rgba(233,228,216,.2);background:rgba(233,228,216,.04);padding:.45rem .65rem}
+  .arg{border:1px solid rgba(214,226,248,.2);background:rgba(214,226,248,.04);padding:.45rem .65rem}
   .arg .h{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
     margin-bottom:.14rem}
   .arg.pro .h{color:#7fe0ac}
   .arg.con .h{color:#ff8a72}
-  .arg p{font-family:var(--serif);font-size:clamp(.75rem,1.28vw,.9rem);color:#cfc8b8;line-height:1.34}
+  .arg p{font-family:var(--serif);font-size:clamp(.75rem,1.28vw,.9rem);color:#b3bed4;line-height:1.34}
   .arg p b{color:#fff}
 
   /* ---------- s10 : le bilan de l'année ---------- */
   .yr{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.4rem;
-    max-width:98ch;margin:.3rem auto}
+    max-width:60.15em;margin:.3rem auto}
   .yrb{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:.42rem .55rem}
   .yrb .n{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--signal-dk)}
-  .yrb .t{font-family:var(--serif);font-size:clamp(.74rem,1.22vw,.88rem);color:#3a352c;line-height:1.3}
+  .yrb .t{font-family:var(--serif);font-size:clamp(.74rem,1.22vw,.88rem);color:#252e41;line-height:1.3}
 
   /* ---------- resserrements de projection ---------- */
   #s10 .rc-list{gap:.26rem}
@@ -304,6 +304,8 @@
   #s10 .rc-term{font-size:.71rem;padding:.38rem .52rem}
 
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -312,7 +314,7 @@
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
     <a class="back" href="droit.html" data-i18n="s0.back">◂ Séance précédente · Ce que dit la loi</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA · dernière séance</div>
+    <div class="tag" data-i18n="s0.tag">Conclusion · dernière séance</div>
     <h1 class="big" data-i18n="s0.big">Dix-huit séances.<br>Une seule <em>question</em><br>vous reste.</h1>
     <p class="line" data-i18n="s0.line">Vous savez ce qu'il y a dans la boîte, ce que ça coûte, ce que dit la loi. Tout cela était <strong style="color:#fff">vérifiable</strong>. Ce qui reste ne l'est pas&nbsp;: <strong style="color:#fff">quel rapport vous voulez avoir avec ces outils.</strong> Cette séance ne vous donnera pas la réponse — elle vous donne de quoi la défendre.</p>
     <div class="kick" data-i18n="s0.kick">Réviser · se situer · distinguer faits et valeurs · débattre</div>
@@ -339,13 +341,13 @@
 
     <div class="mid">
       <div class="thread" data-i18n="s2.thread">
-        <div class="tnode"><div class="tn">séances 1 à 4</div><div class="tt">Devenir des nombres</div><div class="td">tokens, pixels, tranches sonores&nbsp;: tout entre sous la même forme</div></div>
-        <div class="tnode"><div class="tn">séances 5 à 7</div><div class="tt">Être stockée</div><div class="td">bits et octets, puis la question de savoir ce qu'est une donnée, et à qui elle est</div></div>
-        <div class="tnode"><div class="tn">séances 8 et 9</div><div class="tt">Devenir des paramètres</div><div class="td">des milliards de boutons réglés par descente de gradient&nbsp;: c'est ça, « apprendre »</div></div>
-        <div class="tnode"><div class="tn">séances 11 et 12</div><div class="tt">Être retrouvée</div><div class="td">ce que le modèle n'a pas appris, il faut aller le chercher&nbsp;: RAG, API</div></div>
-        <div class="tnode"><div class="tn">séance 13</div><div class="tt">Entrer dans le contexte</div><div class="td">tout ce qu'il lit à cet instant — et qui repart à chaque message</div></div>
-        <div class="tnode"><div class="tn">séances 14 et 15</div><div class="tt">Passer par vous</div><div class="td">formuler, itérer, vérifier — et savoir quand ne pas ouvrir</div></div>
-        <div class="tnode"><div class="tn">séances 16 et 17</div><div class="tt">Être classée</div><div class="td">un score, un tri, et des contenus qui n'ont peut-être jamais existé</div></div>
+        <div class="tnode"><div class="tn">séances 9 et 10</div><div class="tt">Devenir des nombres</div><div class="td">tokens, pixels, tranches sonores&nbsp;: tout entre sous la même forme</div></div>
+        <div class="tnode"><div class="tn">séances 3 et 4</div><div class="tt">Être stockée</div><div class="td">bits et octets, puis la question de savoir ce qu'est une donnée, et à qui elle est</div></div>
+        <div class="tnode"><div class="tn">séances 6 et 7</div><div class="tt">Devenir des paramètres</div><div class="td">des milliards de boutons réglés par descente de gradient&nbsp;: c'est ça, « apprendre »</div></div>
+        <div class="tnode"><div class="tn">séances 12 et 13</div><div class="tt">Être retrouvée</div><div class="td">ce que le modèle n'a pas appris, il faut aller le chercher&nbsp;: RAG, API</div></div>
+        <div class="tnode"><div class="tn">séance 14</div><div class="tt">Entrer dans le contexte</div><div class="td">tout ce qu'il lit à cet instant — et qui repart à chaque message</div></div>
+        <div class="tnode"><div class="tn">séances 15 et 16</div><div class="tt">Passer par vous</div><div class="td">formuler, itérer, vérifier — et savoir quand ne pas ouvrir</div></div>
+        <div class="tnode"><div class="tn">séances 5 et 17</div><div class="tt">Être classée</div><div class="td">un score, un tri, et des contenus qui n'ont peut-être jamais existé</div></div>
         <div class="tnode"><div class="tn">séances 18 et 19</div><div class="tt">Coûter, et être encadrée</div><div class="td">de l'énergie, du travail, de la concentration — et un droit qui arrive après</div></div>
       </div>
       <p class="chain-note" data-i18n="s2.note">Une seule phrase traverse les dix-huit&nbsp;: <b>à aucun moment la machine ne comprend ce qu'elle manipule.</b> Elle transforme des nombres selon des règles que nous avons écrites, avec des paramètres que nous n'avons pas choisis un par un. Tout le reste — l'impression d'intelligence, la fluidité, la confiance — vient de nous.</p>
@@ -373,7 +375,7 @@
     <p class="lead" data-i18n="s4.lead">La plupart des discussions sur l'IA s'enlisent parce qu'on mélange deux choses différentes. Les séparer ne règle pas le désaccord — mais ça permet enfin de savoir sur quoi il porte.</p>
 
     <div class="mid">
-      <div class="cards c2" style="max-width:96ch;margin-left:auto;margin-right:auto">
+      <div class="cards c2" style="max-width:58.92em;margin-left:auto;margin-right:auto">
         <div class="card" data-i18n="s4.c1">
           <h3>Un désaccord de fait</h3>
           <div class="sub">« est-ce que c'est vrai ? »</div>
@@ -401,7 +403,7 @@
       <div class="cards c4">
         <div class="card" data-i18n="s5.c1">
           <h3>Qualité des données</h3>
-          <div class="sub">séances 7 et 18</div>
+          <div class="sub">séances 4 et 18</div>
           <p>Construire, documenter et vérifier les corpus. C'est là que se jouent les biais, et c'est le poste le plus demandé — <b>bien plus que celui qui entraîne le modèle</b>.</p>
         </div>
         <div class="card" data-i18n="s5.c2">
@@ -411,8 +413,8 @@
         </div>
         <div class="card" data-i18n="s5.c3">
           <h3>Intégration</h3>
-          <div class="sub">séances 12 et 13</div>
-          <p>Brancher un modèle sur les outils et les données d'une organisation. L'essentiel du travail n'est pas le modèle&nbsp;: c'est tout ce qu'il y a autour — les cinq couches de la séance 13.</p>
+          <div class="sub">séances 13 et 14</div>
+          <p>Brancher un modèle sur les outils et les données d'une organisation. L'essentiel du travail n'est pas le modèle&nbsp;: c'est tout ce qu'il y a autour — les cinq couches de la séance 14.</p>
         </div>
         <div class="card" data-i18n="s5.c4">
           <h3>Dans votre métier</h3>
@@ -614,13 +616,13 @@ var S1 = {
     items:[
       { q:'« L’IA comprend ce qu’elle dit. »', v:2,
         a:'Avant de répondre, il faut dire ce que «&nbsp;comprendre&nbsp;» veut dire — et c’est là que les gens ne sont pas d’accord. Ce qu’on peut affirmer sans discussion&nbsp;: le modèle <b>prédit le jeton suivant</b> à partir de régularités, et rien dans le mécanisme ne ressemble à une représentation du monde. Dire «&nbsp;non, c’est juste des statistiques&nbsp;» est aussi rapide que l’inverse.',
-        s:'séances 3 et 9' },
+        s:'séances 7 et 9' },
       { q:'« Quand je lui pose une question, il va chercher sur Internet. »', v:0,
         a:'Par défaut, <b>non</b>&nbsp;: il répond hors ligne, avec ce qu’il a appris, figé à une date. Certains assistants ont <b>en plus</b> un outil de recherche — mais c’est une couche branchée autour, et vous pouvez vérifier s’il l’a utilisé en demandant la source.',
-        s:'séances 11, 12 et 13' },
+        s:'séances 12, 13 et 14' },
       { q:'« C’est une boîte noire, personne ne sait comment ça marche. »', v:1,
         a:'Le <b>mécanisme</b> est entièrement connu&nbsp;: on l’a écrit en entier, de la multiplication au pas de gradient. Ce qu’on ignore, c’est le <b>sens de chaque paramètre</b>, parce que personne ne les a posés un par un. <b>Ignorance du sens, pas du mécanisme</b> — la nuance change tout le débat.',
-        s:'séance 9, scène 10' },
+        s:'séance 7, scène 10' },
       { q:'« Pour repérer une image générée, il suffit de compter les doigts. »', v:0,
         a:'Vrai jusqu’en 2024, <b>faux depuis</b>. Tous les indices qui portent sur l’image se périment en quelques mois, puisque c’est exactement ce que les modèles s’améliorent à corriger. Ce qui ne se périme pas&nbsp;: remonter à la source, chercher ailleurs.',
         s:'séance 17' },
@@ -629,7 +631,7 @@ var S1 = {
         s:'séance 18, scènes 2 et 3' },
       { q:'« L’algorithme m’enferme dans une bulle. »', v:1,
         a:'La <b>concentration</b> existe et se mesure&nbsp;: c’est la boucle de rétroaction. Mais l’enfermement total est rare, plusieurs études trouvent même une exposition <b>plus</b> variée chez les usagers des réseaux, et la part de l’algorithme face à nos propres clics n’est pas tranchée.',
-        s:'séance 16, scènes 5 et 6' },
+        s:'séance 5, scènes 5 et 6' },
       { q:'« L’IA, c’est un vide juridique. »', v:0,
         a:'Faux depuis le début&nbsp;: données personnelles, droit d’auteur et droit à l’image s’appliquaient déjà, quel que soit l’outil. Et depuis 2024 un règlement européen encadre les <b>usages</b> en quatre niveaux. Ce qui manque vraiment&nbsp;: l’énergie, l’annotation, la concentration.',
         s:'séance 19' },
@@ -641,7 +643,7 @@ var S1 = {
         s:'séance 18, scène 6' },
       { q:'« Ça va remplacer les professeurs, les médecins, les avocats. »', v:2,
         a:'La phrase mélange une question de fait non tranchée (les études existent et divergent) et une question de valeur (qu’est-ce qu’on <b>veut</b> automatiser&nbsp;?). Ce qu’on sait&nbsp;: les tâches se recomposent plus qu’elles ne disparaissent, et <b>toute prédiction chiffrée à dix ans est une opinion</b>.',
-        s:'séances 15 et 20' }
+        s:'séances 16 et 20' }
     ]
   },
   en:{
@@ -651,13 +653,13 @@ var S1 = {
     items:[
       { q:'&ldquo;AI understands what it says.&rdquo;', v:2,
         a:'Before answering you have to say what &ldquo;understand&rdquo; means — and that is where people disagree. What can be asserted without argument: the model <b>predicts the next token</b> from regularities, and nothing in the mechanism resembles a representation of the world. Saying &ldquo;no, it is just statistics&rdquo; is as hasty as the opposite.',
-        s:'lessons 3 and 9' },
+        s:'lessons 7 and 9' },
       { q:'&ldquo;When I ask it a question, it searches the Internet.&rdquo;', v:0,
         a:'By default, <b>no</b>: it answers offline, with what it learnt, frozen at a date. Some assistants <b>also</b> have a search tool — but that is a layer bolted on, and you can check whether it used it by asking for the source.',
-        s:'lessons 11, 12 and 13' },
+        s:'lessons 12, 13 and 14' },
       { q:'&ldquo;It is a black box, nobody knows how it works.&rdquo;', v:1,
         a:'The <b>mechanism</b> is entirely known: we wrote all of it, from the multiplication to the gradient step. What is unknown is the <b>meaning of each parameter</b>, because nobody set them one by one. <b>Ignorance of meaning, not of mechanism</b> — the distinction changes the whole debate.',
-        s:'lesson 9, scene 10' },
+        s:'lesson 7, scene 10' },
       { q:'&ldquo;To spot a generated image, just count the fingers.&rdquo;', v:0,
         a:'True until 2024, <b>false since</b>. Every clue about the image itself goes stale within months, because that is exactly what models get better at fixing. What does not go stale: tracing the source, looking elsewhere.',
         s:'lesson 17' },
@@ -666,7 +668,7 @@ var S1 = {
         s:'lesson 18, scenes 2 and 3' },
       { q:'&ldquo;The algorithm locks me in a bubble.&rdquo;', v:1,
         a:'<b>Concentration</b> is real and measurable: it is the feedback loop. But total enclosure is rare, several studies even find <b>more</b> varied exposure among social media users, and the algorithm’s share against our own clicks is not settled.',
-        s:'lesson 16, scenes 5 and 6' },
+        s:'lesson 5, scenes 5 and 6' },
       { q:'&ldquo;AI is a legal void.&rdquo;', v:0,
         a:'False from the start: personal data, copyright and image rights already applied, whatever the tool. And since 2024 a European regulation frames <b>uses</b> in four levels. What is genuinely missing: energy, annotation work, concentration.',
         s:'lesson 19' },
@@ -678,7 +680,7 @@ var S1 = {
         s:'lesson 18, scene 6' },
       { q:'&ldquo;It will replace teachers, doctors, lawyers.&rdquo;', v:2,
         a:'The sentence mixes an unsettled factual question (studies exist and diverge) with a question of value (what do we <b>want</b> to automate?). What we do know: tasks recompose more than they disappear, and <b>any ten-year numerical prediction is an opinion</b>.',
-        s:'lessons 15 and 20' }
+        s:'lessons 16 and 20' }
     ]
   }
 };
@@ -786,7 +788,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · What the law says`,
-  's0.tag':`SNT · AI Course · final lesson`,
+  's0.tag':`Conclusion · final lesson`,
   's0.big':`Eighteen lessons.<br>One <em>question</em><br>is left.`,
   's0.line':`You know what is inside the box, what it costs, what the law says. All of that was <strong style="color:#fff">checkable</strong>. What is left is not: <strong style="color:#fff">what relationship you want to have with these tools.</strong> This lesson will not give you the answer — it gives you what you need to defend one.`,
   's0.kick':`Revise · take a position · tell facts from values · argue`,
@@ -801,13 +803,13 @@ const I18N = { en: {
   's2.t':`One single thing,<br>eight transformations`,
   's2.lead':`If you were to keep only one diagram, it is this one. The whole course follows <b>information</b> — from the moment it becomes numbers to the moment it comes back to you, ranked.`,
   's2.thread':`
-        <div class="tnode"><div class="tn">lessons 1 to 4</div><div class="tt">Becoming numbers</div><div class="td">tokens, pixels, sound slices: everything enters in the same form</div></div>
-        <div class="tnode"><div class="tn">lessons 5 to 7</div><div class="tt">Being stored</div><div class="td">bits and bytes, then the question of what data is, and whose it is</div></div>
-        <div class="tnode"><div class="tn">lessons 8 and 9</div><div class="tt">Becoming parameters</div><div class="td">billions of knobs set by gradient descent: that is what &ldquo;learning&rdquo; is</div></div>
-        <div class="tnode"><div class="tn">lessons 11 and 12</div><div class="tt">Being retrieved</div><div class="td">what the model did not learn has to be fetched: RAG, APIs</div></div>
-        <div class="tnode"><div class="tn">lesson 13</div><div class="tt">Entering the context</div><div class="td">everything it reads at this instant — and that goes again with every message</div></div>
-        <div class="tnode"><div class="tn">lessons 14 and 15</div><div class="tt">Passing through you</div><div class="td">frame it, iterate, check — and know when not to open it</div></div>
-        <div class="tnode"><div class="tn">lessons 16 and 17</div><div class="tt">Being ranked</div><div class="td">a score, a sort, and content that may never have existed</div></div>
+        <div class="tnode"><div class="tn">lessons 9 and 10</div><div class="tt">Becoming numbers</div><div class="td">tokens, pixels, sound slices: everything enters in the same form</div></div>
+        <div class="tnode"><div class="tn">lessons 3 and 4</div><div class="tt">Being stored</div><div class="td">bits and bytes, then the question of what data is, and whose it is</div></div>
+        <div class="tnode"><div class="tn">lessons 6 and 7</div><div class="tt">Becoming parameters</div><div class="td">billions of knobs set by gradient descent: that is what &ldquo;learning&rdquo; is</div></div>
+        <div class="tnode"><div class="tn">lessons 12 and 13</div><div class="tt">Being retrieved</div><div class="td">what the model did not learn has to be fetched: RAG, APIs</div></div>
+        <div class="tnode"><div class="tn">lesson 14</div><div class="tt">Entering the context</div><div class="td">everything it reads at this instant — and that goes again with every message</div></div>
+        <div class="tnode"><div class="tn">lessons 15 and 16</div><div class="tt">Passing through you</div><div class="td">frame it, iterate, check — and know when not to open it</div></div>
+        <div class="tnode"><div class="tn">lessons 5 and 17</div><div class="tt">Being ranked</div><div class="td">a score, a sort, and content that may never have existed</div></div>
         <div class="tnode"><div class="tn">lessons 18 and 19</div><div class="tt">Costing, and being framed</div><div class="td">energy, labour, concentration — and a law that arrives afterwards</div></div>
       `,
   's2.note':`One sentence runs through all eighteen: <b>at no point does the machine understand what it handles.</b> It transforms numbers according to rules we wrote, with parameters we did not choose one by one. All the rest — the impression of intelligence, the fluency, the trust — comes from us.`,
@@ -841,7 +843,7 @@ const I18N = { en: {
   's5.lead':`People always talk about &ldquo;working in AI&rdquo; as if it meant writing models. That is a small part of it. The jobs that recruit most are next door — and several did not exist five years ago.`,
   's5.c1':`
           <h3>Data quality</h3>
-          <div class="sub">lessons 7 and 18</div>
+          <div class="sub">lessons 4 and 18</div>
           <p>Building, documenting and checking corpora. This is where biases are decided, and it is the most in-demand role — <b>far more than the one that trains the model</b>.</p>
         `,
   's5.c2':`
@@ -851,8 +853,8 @@ const I18N = { en: {
         `,
   's5.c3':`
           <h3>Integration</h3>
-          <div class="sub">lessons 12 and 13</div>
-          <p>Plugging a model into an organisation's tools and data. Most of the work is not the model: it is everything around it — lesson 13's five layers.</p>
+          <div class="sub">lessons 13 and 14</div>
+          <p>Plugging a model into an organisation's tools and data. Most of the work is not the model: it is everything around it — lesson 14's five layers.</p>
         `,
   's5.c4':`
           <h3>Inside your own trade</h3>

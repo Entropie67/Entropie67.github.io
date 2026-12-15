@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="11">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Se tester</title>
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -34,24 +34,24 @@
 
   /* ---- ouverture ---- */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.1rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.9;
+  .intro .big{font-family:var(--display);line-height:.9;
     font-size:clamp(2.2rem,9vw,6.6rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.3rem;max-width:58ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.3rem;max-width:35.6em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .chapters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.3rem;
     opacity:0;animation:rise .7s ease .8s forwards}
-  .chapter{border:1px solid rgba(233,228,216,.25);padding:.45rem .8rem;font-family:var(--mono);
-    font-size:.74rem;color:#cfc8b8}
+  .chapter{border:1px solid rgba(214,226,248,.25);padding:.45rem .8rem;font-family:var(--mono);
+    font-size:.74rem;color:#b3bed4}
   .chapter b{color:var(--signal)}
   .intro .go{margin-top:1.6rem;opacity:0;animation:rise .7s ease 1s forwards}
   .gobtn small{display:block;font-size:.62em;letter-spacing:.04em;opacity:.8;margin-top:.2rem}
@@ -59,7 +59,7 @@
     margin-top:1.1rem;opacity:0;animation:rise .7s ease 1.15s forwards}
   .series .slbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
     text-transform:uppercase;color:#8f9cb8}
-  .serie{cursor:pointer;border:1px solid rgba(233,228,216,.28);background:transparent;color:#cfc8b8;
+  .serie{cursor:pointer;border:1px solid rgba(214,226,248,.28);background:transparent;color:#b3bed4;
     font-family:var(--mono);font-size:.72rem;padding:.45rem .8rem;transition:.15s}
   .serie:hover{border-color:#9fb8ff;color:#fff}
   .serie b{color:var(--signal)}
@@ -71,7 +71,7 @@
 
   /* ---- quiz ---- */
   .qtop{flex:0 0 auto;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.5rem}
-  .qcount{font-family:var(--display);text-transform:uppercase;font-size:clamp(.85rem,1.8vw,1.15rem);
+  .qcount{font-family:var(--display);font-size:clamp(.85rem,1.8vw,1.15rem);
     color:var(--signal-dk)}
   .qcat{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
     padding:.25rem .6rem;background:var(--paper-2);border:1px solid rgba(0,0,0,.16);color:var(--muted)}
@@ -81,35 +81,35 @@
   .qbar i{display:block;height:100%;background:var(--signal);transition:width .35s ease}
 
   .qmid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
-  .qtext{font-family:var(--display);text-transform:uppercase;line-height:1.08;
-    font-size:clamp(1.05rem,2.7vw,1.9rem);max-width:30ch;margin-bottom:clamp(.8rem,2.4vh,1.2rem)}
-  .qchoices{display:grid;gap:.45rem;max-width:74ch}
-  .qchoices.two{grid-template-columns:1fr 1fr;max-width:86ch;gap:.4rem .55rem}
+  .qtext{font-family:var(--display);line-height:1.08;
+    font-size:clamp(1.05rem,2.7vw,1.9rem);max-width:20.01em;margin-bottom:clamp(.8rem,2.4vh,1.2rem)}
+  .qchoices{display:grid;gap:.45rem;max-width:45.42em}
+  .qchoices.two{grid-template-columns:1fr 1fr;max-width:52.79em;gap:.4rem .55rem}
   .qc{text-align:left;cursor:pointer;font-family:var(--serif);
     font-size:clamp(.85rem,1.6vw,1.05rem);line-height:1.35;
     padding:.6rem .85rem;border:1px solid rgba(0,0,0,.2);background:var(--paper-2);color:var(--ink);
     display:flex;gap:.7rem;align-items:flex-start;transition:.12s}
-  .qc:hover:not(.done){border-color:var(--signal);background:#e6e0d0}
+  .qc:hover:not(.done){border-color:var(--signal);background:#cdd6e9}
   .qc .ltr{font-family:var(--mono);font-weight:bold;color:var(--signal-dk);flex:0 0 auto}
-  .qc.ok{border-color:var(--green);background:rgba(18,146,79,.14)}
+  .qc.ok{border-color:var(--green);background:rgba(15,138,75,.14)}
   .qc.ok .ltr{color:var(--green)}
-  .qc.ko{border-color:var(--alarm);background:rgba(181,48,31,.12);opacity:.85}
+  .qc.ko{border-color:var(--alarm);background:rgba(192,40,26,.12);opacity:.85}
   .qc.ko .ltr{color:var(--alarm)}
   .qc.done{cursor:default}
   .qc.sel{border-color:var(--signal);background:#dde5f8}
   .qc .box{flex:0 0 auto;width:1em;height:1em;margin-top:.22em;border:2px solid var(--signal-dk);border-radius:3px}
   .qc.sel .box{background:var(--signal);box-shadow:inset 0 0 0 2px var(--paper-2)}
-  .qc.miss{border-color:var(--green);border-style:dashed;background:rgba(18,146,79,.07)}
+  .qc.miss{border-color:var(--green);border-style:dashed;background:rgba(15,138,75,.07)}
   .qc.miss .box{border-color:var(--green)}
   .qclaim{font-family:var(--serif);text-transform:none;letter-spacing:0;font-weight:normal;
-    font-size:.7em;line-height:1.3;display:block;margin-top:.45rem;color:#4a4437}
+    font-size:.7em;line-height:1.3;display:block;margin-top:.45rem;color:#2e3a53}
   .qvalid{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
     font-family:var(--mono);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;
     padding:.6rem 1.2rem;margin-right:auto;transition:.15s}
   .qvalid:hover:not([disabled]){background:var(--signal-dk)}
   .qvalid[disabled]{opacity:.35;cursor:default}
-  .qwhy{margin-top:.8rem;max-width:80ch;border-left:4px solid var(--signal);padding:.6rem .9rem;
-    background:rgba(31,92,255,.07);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.45;color:#3a352c;
+  .qwhy{margin-top:.8rem;max-width:49.1em;border-left:4px solid var(--signal);padding:.6rem .9rem;
+    background:rgba(37,99,240,.07);font-size:clamp(.82rem,1.5vw,1rem);line-height:1.45;color:#252e41;
     display:none}
   .qwhy.show{display:block}
   .qwhy b{color:var(--signal-dk)}
@@ -122,16 +122,16 @@
 
   /* ---- bilan ---- */
   .bil{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 35%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 35%, #15316c 0%, var(--ink) 62%)}
   .bil .tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:.8rem}
   .bscore{font-family:var(--display);line-height:.92;font-size:clamp(3rem,13vw,8rem);color:var(--signal);
-    text-shadow:0 0 34px rgba(31,92,255,.55)}
-  .bscore small{font-size:.38em;color:#cfc8b8;text-shadow:none}
-  .bmsg{margin-top:.8rem;max-width:56ch;font-size:clamp(.98rem,1.95vw,1.3rem);line-height:1.5;color:#cfc8b8}
+    text-shadow:0 0 34px rgba(37,99,240,.55)}
+  .bscore small{font-size:.38em;color:#b3bed4;text-shadow:none}
+  .bmsg{margin-top:.8rem;max-width:34.37em;font-size:clamp(.98rem,1.95vw,1.3rem);line-height:1.5;color:#b3bed4}
   .bmsg b{color:#fff}
   .bcats{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
-  .bcat{border:1px solid rgba(233,228,216,.22);padding:.6rem .9rem;min-width:12rem;text-align:left}
+  .bcat{border:1px solid rgba(214,226,248,.22);padding:.6rem .9rem;min-width:12rem;text-align:left}
   .bcat .n{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);margin-bottom:.2rem}
   .bcat .s{font-family:var(--display);font-size:clamp(1rem,2.2vw,1.4rem);line-height:1}
@@ -171,21 +171,23 @@
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   @media (max-width:900px){ .hint{display:none} .qscore{margin-left:0;width:100%} }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
 
   <!-- 0 · OUVERTURE -->
   <div class="pane dark intro on" id="s0">
-    <a class="back" href="generer.html" data-i18n="s0.back">◂ Séance précédente · Le prochain mot</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA · Faire un point</div>
+    <a class="back" href="generer.html" data-i18n="s0.back">◂ Séance précédente · Générer une image, générer un son</a>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Faire un point</div>
     <h1 class="big" data-i18n="s0.title">Se <em>tester</em></h1>
-    <p class="line" data-i18n="s0.line">Tout ce qu’on a vu depuis la rentrée : des questions de cours, les <strong style="color:#fff">idées reçues</strong> à démonter, et des questions à <strong style="color:#fff">plusieurs bonnes réponses</strong>. Pas de piège&nbsp;— et à chaque fois, <strong style="color:#fff">on explique pourquoi</strong>.</p>
+    <p class="line" data-i18n="s0.line">L’ouverture et le prochain mot (séances 1, 2 et 9)&nbsp;: des questions de cours, les <strong style="color:#fff">idées reçues</strong> à démonter, et des questions à <strong style="color:#fff">plusieurs bonnes réponses</strong>. Pas de piège&nbsp;— et à chaque fois, <strong style="color:#fff">on explique pourquoi</strong>.</p>
     <div class="chapters">
       <div class="chapter" data-i18n="s0.ch1"><b>1</b> · Où en est l'IA</div>
       <div class="chapter" data-i18n="s0.ch2"><b>2</b> · La famille des IA</div>
-      <div class="chapter" data-i18n="s0.ch3"><b>3</b> · Le prochain mot</div>
+      <div class="chapter" data-i18n="s0.ch3"><b>9</b> · Le prochain mot</div>
       <div class="chapter" data-i18n="s0.ch4"><b>+</b> · Idées reçues</div>
     </div>
     <div class="go"><button class="gobtn" id="start"><span data-i18n="s0.start">Commencer ▶</span><small id="startn"></small></button></div>
@@ -421,7 +423,7 @@
     {t:'vf', c:C4, q:`Une hallucination peut ressembler trait pour trait à une bonne réponse.`, ok:0, why:`Une hallucination, ce n'est pas un délire. C'est une réponse fluide, bien écrite, avec un nom, une date, une citation ou une référence de livre… <b>qui n'existe pas</b>. Elle sort exactement de la même machine que le poème inédit : le mécanisme qui invente un vers invente aussi une source. On ne peut pas avoir la créativité sans le risque d'hallucination. Elle produit du texte plausible. Plausible et vrai, ce n'est pas la même chose.<br><b>À retenir :</b> Une IA plus puissante hallucine moins. Et de façon plus convaincante.`},
     {t:'vf', c:C4, q:`Quand elle répond avec assurance, c'est qu'elle sait.`, ok:1, why:`Le ton n'a <b>aucun rapport</b> avec la justesse. Elle a appris à écrire comme les textes de son entraînement, qui sont écrits avec assurance, y compris quand ils se trompent. Elle n'a pas de voyant rouge interne qui s'allume quand elle invente. Le style est prédit comme le reste. Un ton sûr est juste un ton probable.`},
     {t:'vf', c:C4, q:`Si je lui demande ses sources, elle me dit d'où vient sa réponse.`, ok:1, why:`Elle ne peut pas retrouver quel texte d'entraînement a produit sa réponse : rien n'est stocké tel quel (carte 4). Si vous insistez, elle <b>fabrique une source plausible</b> : un titre, un auteur, une URL… qui peut ne pas exister. Seul un système avec une recherche web branchée peut citer une vraie page. Et encore faut-il aller la lire. Demander une source à un modèle, c'est lui demander de prédire à quoi ressemblerait une source.`},
-    {t:'vf', c:C4, q:`Elle est nulle en maths.`, ok:1, why:`<b>C’était vrai il y a deux ans — plus aujourd’hui.</b> <b>Vrai en 2023</b> : ChatGPT se trompait sur 17 × 24 et comptait mal les « r » de strawberry. <b>Faux en 2026</b> : médaille d'or aux Olympiades internationales de mathématiques, problèmes ouverts résolus (séance 1). Les modèles écrivent désormais leur brouillon avant de répondre, et sortent une calculatrice quand il faut. Leçon : « ce que l'IA ne sait pas faire » est une cible qui bouge tous les six mois. Prédire « 68 » après « 17 × 4 = » oblige à calculer (séance 3). Et ils ont appris à réfléchir par écrit.<br><b>À retenir :</b> Méfiez-vous des affirmations datées. Vérifiez la date avant de vérifier le fait.`},
+    {t:'vf', c:C4, q:`Elle est nulle en maths.`, ok:1, why:`<b>C’était vrai il y a deux ans — plus aujourd’hui.</b> <b>Vrai en 2023</b> : ChatGPT se trompait sur 17 × 24 et comptait mal les « r » de strawberry. <b>Faux en 2026</b> : médaille d'or aux Olympiades internationales de mathématiques, problèmes ouverts résolus (séance 1). Les modèles écrivent désormais leur brouillon avant de répondre, et sortent une calculatrice quand il faut. Leçon : « ce que l'IA ne sait pas faire » est une cible qui bouge tous les six mois. Prédire « 68 » après « 17 × 4 = » oblige à calculer (séance 9). Et ils ont appris à réfléchir par écrit.<br><b>À retenir :</b> Méfiez-vous des affirmations datées. Vérifiez la date avant de vérifier le fait.`},
     {t:'vf', c:C4, q:`Ce que je lui raconte reste entre elle et moi.`, ok:1, why:`Vos conversations sont <b>stockées sur les serveurs</b> de l'entreprise, parfois relues par des humains pour contrôle, parfois utilisées pour entraîner le prochain modèle selon vos réglages. Écrire à un chatbot, c'est écrire à une entreprise. Ne lui confiez pas ce que vous ne mettriez pas dans un mail à un inconnu : nom complet, adresse, santé, secrets des autres. Le modèle tourne sur un serveur, pas sur votre téléphone. Tout ce que vous tapez y part.`},
     {t:'vf', c:C4, q:`Poser une question à l'IA, ça ne coûte rien.`, ok:1, why:`Chaque réponse fait tourner des <b>cartes graphiques</b> dans un centre de données, refroidi à l'eau. Une question de texte : quelques fois une recherche Google. Une image, une vidéo : beaucoup plus. Entraîner un grand modèle coûte des centaines de millions d'euros et l'électricité d'une petite ville pendant des mois. <b>Gratuit pour vous</b> ne veut pas dire gratuit tout court. Des milliards de multiplications par token, sur des machines qui chauffent.`}
   ];
@@ -615,7 +617,7 @@
     {q:`A hallucination can look exactly like a good answer.`, why:`A hallucination isn't raving. It's a fluent, well-written answer, with a name, a date, a quote or a book reference… <b>that doesn't exist</b>. It comes out of exactly the same machine as the brand-new poem: the mechanism that invents a line of verse also invents a source. You can't have the creativity without the risk of hallucination. It produces plausible text. Plausible and true are not the same thing.<br><b>Remember:</b> A more powerful AI hallucinates less. And more convincingly.`},
     {q:`When it answers confidently, it means it knows.`, why:`Tone has <b>nothing to do</b> with accuracy. It learned to write like the texts it was trained on, which are written confidently, including when they're wrong. It has no internal red light that turns on when it makes things up. Style is predicted like everything else. A confident tone is just a probable tone.`},
     {q:`If I ask it for its sources, it tells me where its answer comes from.`, why:`It can't find which training text produced its answer: nothing is stored as is. If you insist, it <b>makes up a plausible source</b>: a title, an author, a URL… that may not exist. Only a system with web search plugged in can cite a real page. And you still have to go and read it. Asking a model for a source is asking it to predict what a source would look like.`},
-    {q:`It's hopeless at maths.`, why:`<b>That was true two years ago — not any more.</b> <b>True in 2023</b>: ChatGPT got 17 × 24 wrong and miscounted the “r”s in strawberry. <b>False in 2026</b>: gold medal at the International Mathematical Olympiad, open problems solved (Lesson 1). Models now write a draft before answering, and pull out a calculator when needed. Lesson: “what AI can't do” is a target that moves every six months. Predicting “68” after “17 × 4 =” requires actually computing (Lesson 3). And they have learned to think in writing.<br><b>Remember:</b> Beware of dated claims. Check the date before checking the fact.`},
+    {q:`It's hopeless at maths.`, why:`<b>That was true two years ago — not any more.</b> <b>True in 2023</b>: ChatGPT got 17 × 24 wrong and miscounted the “r”s in strawberry. <b>False in 2026</b>: gold medal at the International Mathematical Olympiad, open problems solved (Lesson 1). Models now write a draft before answering, and pull out a calculator when needed. Lesson: “what AI can't do” is a target that moves every six months. Predicting “68” after “17 × 4 =” requires actually computing (Lesson 9). And they have learned to think in writing.<br><b>Remember:</b> Beware of dated claims. Check the date before checking the fact.`},
     {q:`What I tell it stays between it and me.`, why:`Your conversations are <b>stored on the company's servers</b>, sometimes reread by humans for checks, sometimes used to train the next model depending on your settings. Writing to a chatbot is writing to a company. Don't confide anything you wouldn't put in an email to a stranger: full name, address, health, other people's secrets. The model runs on a server, not on your phone. Everything you type goes there.`},
     {q:`Asking the AI a question costs nothing.`, why:`Each answer runs <b>graphics cards</b> in a data centre, cooled with water. A text question: a few times a Google search. An image, a video: much more. Training a large model costs hundreds of millions of euros and the electricity of a small town for months. <b>Free for you</b> doesn't mean free, full stop. Billions of multiplications per token, on machines that heat up.`}
   ];
@@ -659,11 +661,11 @@
 
   /* ================= langue : textes fixes (data-i18n) et textes du moteur ================= */
   const I18N = { en: {
-    's0.back':`◂ Previous lesson · The next word`,
-    's0.tag':`SNT · AI Course · Taking stock`,
+    's0.back':`◂ Previous lesson · Generating an image, generating a sound`,
+    's0.tag':`Question 4 · Taking stock`,
     's0.title':`Test <em>yourself</em>`,
-    's0.line':`Everything we've covered since the start of the year: course questions, <strong style="color:#fff">misconceptions</strong> to debunk, and questions with <strong style="color:#fff">several right answers</strong>. No tricks — and every time, <strong style="color:#fff">we explain why</strong>.`,
-    's0.ch1':`<b>1</b> · Where AI stands`, 's0.ch2':`<b>2</b> · The AI family`, 's0.ch3':`<b>3</b> · The next word`, 's0.ch4':`<b>+</b> · Misconceptions`,
+    's0.line':`The opening and the next word (lessons 1, 2 and 9): course questions, <strong style="color:#fff">misconceptions</strong> to debunk, and questions with <strong style="color:#fff">several right answers</strong>. No tricks — and every time, <strong style="color:#fff">we explain why</strong>.`,
+    's0.ch1':`<b>1</b> · Where AI stands`, 's0.ch2':`<b>2</b> · The AI family`, 's0.ch3':`<b>9</b> · The next word`, 's0.ch4':`<b>+</b> · Misconceptions`,
     's0.start':`Start ▶`,
     's1.valid':`Validate my selection`,
     's2.tag':`Results`, 's2.again':`Choose another series ↺`,

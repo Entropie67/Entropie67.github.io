@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="19">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ce que dit la loi</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   /* ---------- bouton d'action ---------- */
@@ -257,9 +257,9 @@
     border:1px solid rgba(0,0,0,.14);background:var(--paper-2);padding:.34rem .55rem;
     opacity:.5;transition:.2s}
   .lvl.hit{opacity:1;border-width:2px}
-  .lvl .ln{font-family:var(--display);text-transform:uppercase;font-size:clamp(.7rem,1.22vw,.84rem);
+  .lvl .ln{font-family:var(--display);font-size:clamp(.7rem,1.22vw,.84rem);
     line-height:1.08}
-  .lvl .lo{font-family:var(--serif);font-size:clamp(.72rem,1.24vw,.87rem);color:#4a4436;line-height:1.3}
+  .lvl .lo{font-family:var(--serif);font-size:clamp(.72rem,1.24vw,.87rem);color:#2d3a53;line-height:1.3}
   .lvl.k0{border-left:4px solid var(--alarm)}      .lvl.k0 .ln{color:var(--alarm)}
   .lvl.k1{border-left:4px solid #b08a1e}           .lvl.k1 .ln{color:#8a6a10}
   .lvl.k2{border-left:4px solid var(--signal-dk)}  .lvl.k2 .ln{color:var(--signal-dk)}
@@ -268,13 +268,13 @@
   .casebox{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.5rem .75rem;margin-bottom:.4rem}
   .casebox .ct{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.18rem}
-  .casebox p{font-family:var(--serif);font-size:clamp(.82rem,1.46vw,1rem);color:#3a352c;line-height:1.38}
+  .casebox p{font-family:var(--serif);font-size:clamp(.82rem,1.46vw,1rem);color:#252e41;line-height:1.38}
   .ansrow{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.35rem}
   .ans{cursor:pointer;font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;
-    padding:.4rem .66rem;border:1px solid rgba(0,0,0,.28);background:var(--paper);color:#4a4436;transition:.15s}
+    padding:.4rem .66rem;border:1px solid rgba(0,0,0,.28);background:var(--paper);color:#2d3a53;transition:.15s}
   .ans:hover{border-color:var(--signal-dk)}
-  .ans.ok{background:rgba(18,146,79,.18);border-color:var(--green);color:#0d6b3a}
-  .ans.no{background:rgba(181,48,31,.14);border-color:var(--alarm);color:var(--alarm)}
+  .ans.ok{background:rgba(15,138,75,.18);border-color:var(--green);color:#0d6b3a}
+  .ans.no{background:rgba(192,40,26,.14);border-color:var(--alarm);color:var(--alarm)}
 
   /* ---------- listes à deux colonnes (s5, s8) ---------- */
   .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -283,11 +283,11 @@
   .mdrow{border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:.45rem .7rem}
   .mdrow .h{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.14rem}
-  .mdrow p{font-family:var(--serif);font-size:clamp(.77rem,1.3vw,.93rem);color:#4a4436;line-height:1.36}
+  .mdrow p{font-family:var(--serif);font-size:clamp(.77rem,1.3vw,.93rem);color:#2d3a53;line-height:1.36}
   .mdrow b{color:var(--ink)}
-  .pane.dark .mdrow{border-color:rgba(233,228,216,.2);background:rgba(233,228,216,.04)}
+  .pane.dark .mdrow{border-color:rgba(214,226,248,.2);background:rgba(214,226,248,.04)}
   .pane.dark .mdrow .h{color:var(--signal)}
-  .pane.dark .mdrow p{color:#cfc8b8}
+  .pane.dark .mdrow p{color:#b3bed4}
   .pane.dark .mdrow b{color:#fff}
 
   /* ---------- s4 : les droits, en liste ---------- */
@@ -306,6 +306,8 @@
   #s11 .rc-term{font-size:.71rem;padding:.38rem .52rem}
 
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -314,7 +316,7 @@
   <!-- ============ 0 · OUVERTURE ============ -->
   <div class="pane dark intro on" id="s0">
     <a class="back" href="cout.html" data-i18n="s0.back">◂ Séance précédente · Ce que ça coûte vraiment</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Conclusion · Séance 19</div>
     <h1 class="big" data-i18n="s0.big">Ce n'est pas<br>un <em>vide</em><br>juridique.</h1>
     <p class="line" data-i18n="s0.line">La phrase qu'on entend le plus souvent est fausse depuis le début. La plupart des usages de l'IA tombaient <strong style="color:#fff">déjà</strong> sous des règles existantes — données personnelles, droit d'auteur, droit à l'image. Et depuis 2024, l'Europe a ajouté un texte <strong style="color:#fff">spécifique</strong>, qui s'applique par étapes.</p>
     <div class="kick" data-i18n="s0.kick">RGPD · règlement sur l'IA · droit d'auteur · votre image · ce qui manque</div>
@@ -395,7 +397,7 @@
   <div class="pane dark pad" id="s4">
     <div class="eyebrow" data-i18n="s4.eye">Ce que vous pouvez exiger</div>
     <h2 class="stitle" data-i18n="s4.t">Vos données,<br>vos droits</h2>
-    <p class="lead" data-i18n="s4.lead">Quand vous écrivez à un assistant, vous fournissez des données personnelles — les vôtres, et souvent celles d'autres personnes (séance 14). Voici ce que la loi vous donne, et ce qu'elle ne vous donne pas.</p>
+    <p class="lead" data-i18n="s4.lead">Quand vous écrivez à un assistant, vous fournissez des données personnelles — les vôtres, et souvent celles d'autres personnes (séance 15). Voici ce que la loi vous donne, et ce qu'elle ne vous donne pas.</p>
 
     <div class="mid">
       <div class="twoc">
@@ -412,7 +414,7 @@
         <div>
           <div class="plbl" data-i18n="s4.lbl2">Les limites réelles</div>
           <div class="lst no" data-i18n="s4.no">
-            <div class="lrow"><div class="mk">✗</div><div>Effacer votre historique <b>ne retire pas</b> ce qui a déjà servi à entraîner un modèle&nbsp;: les poids ne se «&nbsp;désapprennent&nbsp;» pas (séance 9)</div></div>
+            <div class="lrow"><div class="mk">✗</div><div>Effacer votre historique <b>ne retire pas</b> ce qui a déjà servi à entraîner un modèle&nbsp;: les poids ne se «&nbsp;désapprennent&nbsp;» pas (séance 7)</div></div>
             <div class="lrow"><div class="mk">✗</div><div>Un service hébergé hors d'Europe reste tenu par le RGPD s'il vise des Européens — mais <b>le faire respecter est plus long</b></div></div>
             <div class="lrow"><div class="mk">✗</div><div>En France, <b>avant 15 ans</b>, l'inscription à un service en ligne requiert l'accord d'un parent&nbsp;: la plupart des services ne le vérifient pas</div></div>
             <div class="lrow"><div class="mk">✗</div><div>Vos droits portent sur <b>vos</b> données&nbsp;: coller le message d'un camarade, c'est disposer des données d'un autre</div></div>
@@ -448,7 +450,7 @@
             <p>Imiter la <b>manière</b> d'un artiste n'est pas en soi une contrefaçon, parce qu'un style n'est pas protégé. C'est juridiquement établi, et c'est précisément ce que beaucoup d'illustrateurs contestent.</p></div>
         </div>
       </div>
-      <p class="chain-note" data-i18n="s5.note">Ce qu'il faut savoir dire&nbsp;: <b>la question de l'entraînement n'est pas tranchée, celle de la sortie l'est davantage.</b> Et pour un devoir&nbsp;: si vous utilisez une image générée, dites-le — ce n'est pas une obligation légale, c'est l'honnêteté de la séance 15.</p>
+      <p class="chain-note" data-i18n="s5.note">Ce qu'il faut savoir dire&nbsp;: <b>la question de l'entraînement n'est pas tranchée, celle de la sortie l'est davantage.</b> Et pour un devoir&nbsp;: si vous utilisez une image générée, dites-le — ce n'est pas une obligation légale, c'est l'honnêteté de la séance 16.</p>
     </div>
   </div>
 
@@ -482,9 +484,9 @@
 
   <!-- ============ 7 · LE BIAIS ============ -->
   <div class="pane light pad" id="s7">
-    <div class="eyebrow" data-i18n="s7.eye">Rappel du bloc 3, vu du droit</div>
+    <div class="eyebrow" data-i18n="s7.eye">Rappel de la question 3, vu du droit</div>
     <h2 class="stitle" data-i18n="s7.t">Un biais peut être<br>une discrimination</h2>
-    <p class="lead" data-i18n="s7.lead">Vous savez d'où viennent les biais&nbsp;: des données, qui portent la trace des décisions passées (séance 8). Le droit ajoute quelque chose que la technique ne dit pas&nbsp;: <b>à partir d'un certain usage, un biais n'est plus un défaut, c'est une infraction.</b></p>
+    <p class="lead" data-i18n="s7.lead">Vous savez d'où viennent les biais&nbsp;: des données, qui portent la trace des décisions passées (séance 6). Le droit ajoute quelque chose que la technique ne dit pas&nbsp;: <b>à partir d'un certain usage, un biais n'est plus un défaut, c'est une infraction.</b></p>
 
     <div class="mid">
       <div class="cards c3">
@@ -766,7 +768,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · What it really costs`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Conclusion · Lesson 19`,
   's0.big':`This is not<br>a legal <em>void</em>.`,
   's0.line':`The sentence you hear most often has been wrong from the start. Most uses of AI <strong style="color:#fff">already</strong> fell under existing rules — personal data, copyright, image rights. And since 2024 Europe has added a <strong style="color:#fff">specific</strong> text, applying in stages.`,
   's0.kick':`GDPR · the AI Act · copyright · your image · what is missing`,
@@ -821,7 +823,7 @@ const I18N = { en: {
   /* --- 4 · vos données --- */
   's4.eye':`What you can demand`,
   's4.t':`Your data,<br>your rights`,
-  's4.lead':`When you write to an assistant you supply personal data — your own, and often other people's (lesson 14). Here is what the law gives you, and what it does not.`,
+  's4.lead':`When you write to an assistant you supply personal data — your own, and often other people's (lesson 15). Here is what the law gives you, and what it does not.`,
   's4.lbl1':`What you can ask for`,
   's4.lbl2':`The real limits`,
   's4.yes':`
@@ -832,7 +834,7 @@ const I18N = { en: {
             <div class="lrow"><div class="mk">✓</div><div>Not be subject to a <b>fully automated decision</b> with a significant effect on you, with no human recourse</div></div>
           `,
   's4.no':`
-            <div class="lrow"><div class="mk">✗</div><div>Deleting your history <b>does not remove</b> what has already trained a model: weights do not &ldquo;unlearn&rdquo; (lesson 9)</div></div>
+            <div class="lrow"><div class="mk">✗</div><div>Deleting your history <b>does not remove</b> what has already trained a model: weights do not &ldquo;unlearn&rdquo; (lesson 7)</div></div>
             <div class="lrow"><div class="mk">✗</div><div>A service hosted outside Europe is still bound by the GDPR if it targets Europeans — but <b>enforcement takes longer</b></div></div>
             <div class="lrow"><div class="mk">✗</div><div>In France, <b>under 15</b>, signing up to an online service needs a parent's consent: most services do not check</div></div>
             <div class="lrow"><div class="mk">✗</div><div>Your rights cover <b>your</b> data: pasting a classmate's message means handling somebody else's</div></div>
@@ -855,7 +857,7 @@ const I18N = { en: {
             <p>If the output <b>resembles</b> an existing work too closely, it is an infringement — exactly as a hand-drawn copy would be. <b>The fact that a machine produced it is not an excuse.</b></p>`,
   's5.b3':`<div class="h">Style, again</div>
             <p>Imitating an artist's <b>manner</b> is not in itself infringement, because a style is not protected. That is legally settled, and it is precisely what many illustrators contest.</p>`,
-  's5.note':`What you should be able to say: <b>the training question is unsettled, the output question rather less so.</b> And for homework: if you use a generated image, say so — not a legal duty, but the honesty of lesson 15.`,
+  's5.note':`What you should be able to say: <b>the training question is unsettled, the output question rather less so.</b> And for homework: if you use a generated image, say so — not a legal duty, but the honesty of lesson 16.`,
 
   /* --- 6 · votre image --- */
   's6.eye':`The scene that may be useful tomorrow`,
@@ -879,9 +881,9 @@ const I18N = { en: {
   's6.note':`And a remark that loops back to lesson 17: now that fakery is easy, <b>evidence matters more than it used to</b>. Keeping records is not paranoia, it is what stops you ending up having to prove a negative.`,
 
   /* --- 7 · le biais --- */
-  's7.eye':`Block 3 revisited, from the legal side`,
+  's7.eye':`Question 3 revisited, from the legal side`,
   's7.t':`A bias can be<br>a discrimination`,
-  's7.lead':`You know where biases come from: from data, which carries the trace of past decisions (lesson 8). The law adds something the technology does not say: <b>beyond a certain use, a bias is no longer a flaw, it is an offence.</b>`,
+  's7.lead':`You know where biases come from: from data, which carries the trace of past decisions (lesson 6). The law adds something the technology does not say: <b>beyond a certain use, a bias is no longer a flaw, it is an offence.</b>`,
   's7.c1':`
           <h3>Existing law</h3>
           <div class="sub">long before AI</div>

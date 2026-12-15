@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,17 +11,17 @@
      ambiance kiosque + salle de contrôle.
      ========================================================= */
   :root{
-    --ink:        #14110d;
-    --paper:      #e9e4d8;
-    --paper-2:    #ddd6c5;
-    --signal:     #1f5cff;
-    --signal-dk:  #123bab;
-    --alarm:      #b5301f;
-    --muted:      #6c6355;
+    --ink:        #0b1b3b;
+    --paper:      #f7f9fc;
+    --paper-2:    #e9eef6;
+    --signal:     #2563f0;
+    --signal-dk:  #1740b0;
+    --alarm:      #c0281a;
+    --muted:      #5b6880;
 
-    --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
-    --serif:   'Georgia', 'Times New Roman', serif;
-    --mono:    'Courier New', ui-monospace, monospace;
+    --display: 'Archivo', 'Arial Black', 'Segoe UI', Arial, sans-serif;
+    --serif:   'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial,sans-serif;
+    --mono:    'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New', ui-monospace, monospace;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
@@ -65,7 +65,7 @@
   }
   .pane.light .eyebrow{color:var(--signal-dk)}
   .stitle{
-    font-family:var(--display);text-transform:uppercase;line-height:.98;
+    font-family:var(--display);line-height:.98;
     font-size:clamp(1.6rem,4.6vw,3.3rem);
   }
 
@@ -73,7 +73,7 @@
      SCÈNE 0 — OUVERTURE
      ========================================================= */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%);}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%);}
   .intro .back{
     position:absolute;top:1rem;left:1.2rem;
     font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
@@ -86,15 +86,15 @@
     opacity:0;animation:rise .6s ease .2s forwards;
   }
   .intro .big{
-    font-family:var(--display);text-transform:uppercase;line-height:.86;
+    font-family:var(--display);line-height:.86;
     font-size:clamp(2.6rem,12vw,9rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards;
   }
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
   .intro .line{
-    margin-top:1.5rem;max-width:56ch;font-family:var(--serif);
-    font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;color:#cfc8b8;
+    margin-top:1.5rem;max-width:34.37em;font-family:var(--serif);
+    font-size:clamp(1rem,2vw,1.3rem);line-height:1.5;color:#b3bed4;
     opacity:0;animation:rise .7s ease .6s forwards;
   }
   .intro .kick{
@@ -116,7 +116,7 @@
   .tl-head{
     flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
     padding:1rem clamp(1rem,4vw,3rem);
-    border-bottom:1px solid rgba(233,228,216,.12);
+    border-bottom:1px solid rgba(214,226,248,.12);
     font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
   }
   .tl-head-k{color:var(--paper)}
@@ -132,14 +132,14 @@
   .tl-track::before{
     content:"";position:absolute;left:max(1rem,5vw);top:0;bottom:0;width:2px;
     background:linear-gradient(to bottom,
-      rgba(233,228,216,.25) 0%,
-      rgba(233,228,216,.25) 34%,
+      rgba(214,226,248,.25) 0%,
+      rgba(214,226,248,.25) 34%,
       var(--signal) 46%,
       var(--signal) 100%);
     opacity:.5;
   }
   .ev{
-    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:64ch;
+    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:39.28em;
     opacity:.25;transform:translateY(8px);
     transition:opacity .5s ease, transform .5s ease;
   }
@@ -158,9 +158,9 @@
     font-family:var(--serif);font-weight:700;line-height:1.15;
     font-size:clamp(1.15rem,2.6vw,1.7rem);
   }
-  .ev.cold .ev-title{color:#c9c2b2}
+  .ev.cold .ev-title{color:#adb8ce}
   .ev.hot  .ev-title{color:var(--paper)}
-  .ev-note{margin-top:.6rem;font-size:clamp(.9rem,1.7vw,1.05rem);line-height:1.5;color:#a9a294}
+  .ev-note{margin-top:.6rem;font-size:clamp(.9rem,1.7vw,1.05rem);line-height:1.5;color:#8c98b1}
   .ev-note b{color:var(--paper)}
   .ev-en{font-style:italic;color:var(--muted)}
   .ev::before{
@@ -171,15 +171,15 @@
   .ev.hot::before{border-color:#7fa0ff}
   .ev.seen.hot::before{background:#7fa0ff}
   .ev.climax::before{border-color:var(--signal);background:var(--signal);
-    box-shadow:0 0 16px rgba(31,92,255,.8)}
+    box-shadow:0 0 16px rgba(37,99,240,.8)}
   .climax-title{
-    font-family:var(--display)!important;text-transform:uppercase;
+    font-family:var(--display)!important;
     font-size:clamp(1.4rem,3.6vw,2.4rem)!important;line-height:1!important;
-    color:var(--paper)!important;text-shadow:0 0 30px rgba(31,92,255,.4);
+    color:var(--paper)!important;text-shadow:0 0 30px rgba(37,99,240,.4);
   }
   /* charnière "les hivers de l'IA" */
   .ev-turn{
-    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:64ch;
+    position:relative;padding-left:clamp(2.5rem,7vw,5rem);max-width:39.28em;
     opacity:.3;transition:opacity .5s;
   }
   .ev-turn.seen{opacity:1}
@@ -199,7 +199,7 @@
      ========================================================= */
   .presse .pintro{flex:0 0 auto}
   .presse .plead{
-    font-family:var(--serif);color:#5a5344;max-width:80ch;margin-top:.5rem;
+    font-family:var(--serif);color:#394865;max-width:49.1em;margin-top:.5rem;
     font-size:clamp(.9rem,1.7vw,1.1rem);line-height:1.5;
   }
   .pgrid{
@@ -221,7 +221,7 @@
     font-size:clamp(1rem,2vw,1.35rem);
   }
   .pcard.alarm h3{color:var(--alarm)}
-  .pcard .src{margin-top:.4rem;font-family:var(--mono);font-size:.62rem;color:#7a715f}
+  .pcard .src{margin-top:.4rem;font-family:var(--mono);font-size:.62rem;color:#506389}
   .pfoot{
     flex:0 0 auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;
     color:var(--muted);border-top:1px solid rgba(0,0,0,.15);padding-top:.7rem;
@@ -240,21 +240,21 @@
     padding:clamp(1rem,2.6vw,1.6rem);position:relative;
     border-top:5px solid var(--muted);
   }
-  .branch.sym{border-top-color:#8a8172}
+  .branch.sym{border-top-color:#60749c}
   .branch.ml{border-top-color:var(--signal)}
   .branch h3{
-    font-family:var(--display);text-transform:uppercase;line-height:1;
+    font-family:var(--display);line-height:1;
     font-size:clamp(1.1rem,2.6vw,1.7rem);margin-bottom:.2rem;
   }
   .branch .fr{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
-  .branch p{font-size:clamp(.88rem,1.6vw,1.05rem);line-height:1.5;margin-bottom:.6rem;color:#4a4436}
+  .branch p{font-size:clamp(.88rem,1.6vw,1.05rem);line-height:1.5;margin-bottom:.6rem;color:#2d3a53}
   .branch p b{color:var(--ink)}
   .branch .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);letter-spacing:.02em}
   .split-punch{
     text-align:center;border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.9rem,2.5vh,1.4rem);
-    font-family:var(--serif);font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.45;max-width:82ch;
-    margin:0 auto;color:#3a352c;
+    font-family:var(--serif);font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.45;max-width:50.33em;
+    margin:0 auto;color:#252e41;
   }
   .split-punch b{color:var(--signal-dk)}
 
@@ -263,7 +263,7 @@
      ========================================================= */
   .venn .vhead{flex:0 0 auto}
   .venn .vlead{
-    font-family:var(--serif);color:#c9c2b2;max-width:84ch;margin-top:.5rem;
+    font-family:var(--serif);color:#adb8ce;max-width:51.56em;margin-top:.5rem;
     font-size:clamp(.88rem,1.6vw,1.08rem);line-height:1.5;
   }
   .vbody{
@@ -275,15 +275,15 @@
   .vlegend{display:flex;flex-direction:column;gap:.6rem}
   .vrow{padding-left:.9rem;border-left:4px solid}
   .vrow .n{font-weight:700;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.2}
-  .vrow .d{font-size:clamp(.78rem,1.35vw,.92rem);line-height:1.4;color:#a9a294;margin-top:.15rem}
-  .vrow .d em{color:#c9c2b2;font-style:normal}
-  .vrow.sym{border-left-color:#b8b0a0}   .vrow.sym .n{color:#d8d0c0}
+  .vrow .d{font-size:clamp(.78rem,1.35vw,.92rem);line-height:1.4;color:#8c98b1;margin-top:.15rem}
+  .vrow .d em{color:#adb8ce;font-style:normal}
+  .vrow.sym{border-left-color:#99a6bf}   .vrow.sym .n{color:#bcc7dc}
   .vrow.ml{border-left-color:#7fa0ff}    .vrow.ml .n{color:#9fb8ff}
   .vrow.dl{border-left-color:var(--signal)} .vrow.dl .n{color:#bcd0ff}
   .vrow.gen{border-left-color:#ff6a4d}    .vrow.gen .n{color:#ffb9a8}
-  .vcare{margin-top:.4rem;border-top:1px solid rgba(233,228,216,.14);padding-top:.7rem;
+  .vcare{margin-top:.4rem;border-top:1px solid rgba(214,226,248,.14);padding-top:.7rem;
     display:flex;flex-direction:column;gap:.55rem}
-  .vcare p{font-size:clamp(.74rem,1.3vw,.86rem);line-height:1.45;color:#a9a294}
+  .vcare p{font-size:clamp(.74rem,1.3vw,.86rem);line-height:1.45;color:#8c98b1}
   .vcare p b{color:#ff8a72}
 
   /* =========================================================
@@ -295,14 +295,14 @@
   .lcard{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);
     padding:clamp(1rem,2.4vw,1.5rem);border-top:5px solid var(--signal)}
   .lcard .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--muted)}
-  .lcard h3{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .lcard h3{font-family:var(--display);line-height:1;
     font-size:clamp(1rem,2.2vw,1.5rem);margin:.25rem 0 .1rem}
   .lcard .an{font-family:var(--serif);font-style:italic;color:var(--signal-dk);
     font-size:clamp(.82rem,1.5vw,1rem);margin-bottom:.7rem}
-  .lcard p{font-size:clamp(.82rem,1.5vw,1rem);line-height:1.5;color:#4a4436;margin-bottom:.55rem}
+  .lcard p{font-size:clamp(.82rem,1.5vw,1rem);line-height:1.5;color:#2d3a53;margin-bottom:.55rem}
   .lcard p b{color:var(--ink)}
   .lcard .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
-  .lnote{text-align:center;font-family:var(--serif);color:#3a352c;max-width:84ch;margin:0 auto;
+  .lnote{text-align:center;font-family:var(--serif);color:#252e41;max-width:51.56em;margin:0 auto;
     font-size:clamp(.9rem,1.7vw,1.1rem);line-height:1.45}
   .lnote b{color:var(--signal-dk)}
 
@@ -310,25 +310,25 @@
      SCÈNE 6 — GÉNÉRATIF vs DISCRIMINATIF (coupe transversale)
      ========================================================= */
   .gd{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
-  .gd .glead{font-family:var(--serif);color:#3a352c;max-width:84ch;margin-top:.5rem;
+  .gd .glead{font-family:var(--serif);color:#252e41;max-width:51.56em;margin-top:.5rem;
     font-size:clamp(.9rem,1.7vw,1.1rem);line-height:1.5}
   .gd .glead b{color:var(--alarm)}
   .gdgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.5vw,3rem);
-    margin:clamp(1rem,3vh,1.8rem) 0}
+    margin:clamp(.9rem,2.6vh,1.6rem) 0}
   .gdcard{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);
     padding:clamp(1rem,2.4vw,1.5rem);display:flex;flex-direction:column;gap:.6rem}
   .gdcard.disc{border-top:5px solid var(--signal)}
   .gdcard.gen{border-top:5px solid var(--alarm)}
-  .gdcard h3{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .gdcard h3{font-family:var(--display);line-height:1;
     font-size:clamp(1.05rem,2.4vw,1.6rem)}
   .gdcard .q{font-family:var(--serif);font-style:italic;font-size:clamp(.9rem,1.6vw,1.1rem);
     color:var(--ink)}
-  .gdcard p{font-size:clamp(.82rem,1.5vw,1rem);line-height:1.5;color:#4a4436}
+  .gdcard p{font-size:clamp(.82rem,1.5vw,1rem);line-height:1.5;color:#2d3a53}
   .gdcard p b{color:var(--ink)}
   .gdcard .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk)}
   .gdcard.gen .ex{color:var(--alarm)}
-  .mini{width:100%;height:auto;max-height:26vh;background:#f2eee2;border:1px solid rgba(0,0,0,.12)}
-  .gdfoot{text-align:center;font-family:var(--serif);color:#3a352c;max-width:88ch;margin:0 auto;
+  .mini{width:100%;height:auto;max-height:26vh;background:#e2e7f2;border:1px solid rgba(0,0,0,.12)}
+  .gdfoot{text-align:center;font-family:var(--serif);color:#252e41;max-width:54.01em;margin:0 auto;
     font-size:clamp(.88rem,1.6vw,1.08rem);line-height:1.45}
   .gdfoot b{color:var(--ink)}
 
@@ -336,19 +336,19 @@
      SCÈNE 7 — ACTIVITÉ
      ========================================================= */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%);}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%);}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.95;
+  .act h2{font-family:var(--display);line-height:.95;
     font-size:clamp(1.8rem,6vw,4rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:1rem;max-width:64ch;font-size:clamp(.95rem,1.9vw,1.25rem);
-    line-height:1.5;color:#cfc8b8}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:1rem;max-width:39.28em;font-size:clamp(.95rem,1.9vw,1.25rem);
+    line-height:1.5;color:#b3bed4}
   .act .crit{
-    margin:1.5rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.5rem;
+    margin:1.5rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.5rem;
   }
   .act .crit li{list-style:none;padding-left:1.7rem;position:relative;
-    font-size:clamp(.85rem,1.6vw,1.02rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.85rem,1.6vw,1.02rem);line-height:1.45;color:#bcc6db}
   .act .crit li::before{content:"▸";position:absolute;left:0;color:var(--signal);font-weight:bold}
   .act .crit li b{color:var(--paper)}
   .act .bareme{margin-top:1.3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
@@ -399,25 +399,25 @@
   .recap{justify-content:center}
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.4rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.5rem,4.6vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.3rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.3vh,.7rem);max-width:96ch;counter-reset:r;margin:0}
+  .rc-list{display:grid;gap:clamp(.4rem,1.3vh,.7rem);max-width:58.92em;counter-reset:r;margin:0}
   .rc-list li{list-style:none;position:relative;padding-left:2.3rem;
-    font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.38;color:#3a352c}
+    font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.38;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.55rem;height:1.55rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:110ch}
+  .rc-voc{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:clamp(.7rem,2.2vh,1.2rem);max-width:67.52em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .7rem;
-    border-left:4px solid var(--signal);font-size:clamp(.72rem,1.25vw,.9rem);line-height:1.32;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.72rem,1.25vw,.9rem);line-height:1.32;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.86em;letter-spacing:.02em;display:block;margin-bottom:.12rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.2rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.6rem,1.8vh,.9rem);
-    font-size:clamp(.95rem,1.9vw,1.25rem);color:var(--signal-dk);max-width:82ch}
+    font-size:clamp(.95rem,1.9vw,1.25rem);color:var(--signal-dk);max-width:50.33em}
   .rc-key b{font-style:normal}
 
   /* chinois : pas d'espacement de lettres sur les titres, un peu sur les sur-titres */
@@ -434,15 +434,15 @@
     gap:clamp(.8rem,2vw,1.6rem);margin-top:clamp(.5rem,1.6vh,1rem);align-items:stretch}
   .dz-side{display:flex;flex-direction:column;gap:.5rem;min-height:0}
   .dz-step{border-left:4px solid var(--signal);padding:.42rem .75rem;background:var(--paper-2);
-    font-size:clamp(.76rem,1.3vw,.94rem);line-height:1.38;color:#3a352c}
+    font-size:clamp(.76rem,1.3vw,.94rem);line-height:1.38;color:#252e41}
   .dz-step b{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
     text-transform:uppercase;color:var(--signal-dk);margin-bottom:.12rem}
   .dz-step i{color:var(--ink);font-style:normal;font-weight:bold}
   .dz-src{margin-top:auto;font-family:var(--mono);font-size:.62rem;color:var(--muted);line-height:1.4}
-  .dz-main{border:1px solid rgba(0,0,0,.18);background:#f4f0e6;position:relative;
+  .dz-main{border:1px solid rgba(0,0,0,.18);background:#e6ebf4;position:relative;
     display:flex;flex-direction:column;min-height:0;min-width:0}
   .dz-ctrl{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.5rem .65rem;
-    border-bottom:1px solid rgba(0,0,0,.12);font-family:var(--mono);font-size:.68rem;color:#4a4436}
+    border-bottom:1px solid rgba(0,0,0,.12);font-family:var(--mono);font-size:.68rem;color:#2d3a53}
   .dz-ctrl .lbl{letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-size:.6rem;margin-right:.2rem}
   .dz-btn{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);
     font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
@@ -458,12 +458,12 @@
   .dz-canvas{flex:1 1 auto;min-height:0;position:relative}
   .dz-canvas svg{position:absolute;inset:0;width:100%;height:100%}
   .dz-out{padding:.5rem .8rem;border-top:1px solid rgba(0,0,0,.12);font-family:var(--serif);
-    font-size:clamp(.82rem,1.45vw,1rem);line-height:1.38;color:#3a352c;min-height:2.9em}
+    font-size:clamp(.82rem,1.45vw,1rem);line-height:1.38;color:#252e41;min-height:2.9em}
   .dz-out b{color:var(--signal-dk)}
 
   /* scène 6 — supervisé : ardoise + mémoire des exemples */
   .sup-wrap{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;gap:.8rem;padding:.7rem;align-items:start}
-  .sup-board{border:2px solid var(--ink);background:#fdfbf5;touch-action:none;cursor:crosshair;
+  .sup-board{border:2px solid var(--ink);background:#f6f8fc;touch-action:none;cursor:crosshair;
     width:min(100%,36vh);aspect-ratio:1;display:block}
   .sup-mem{min-width:0;height:100%;overflow:auto;display:flex;flex-direction:column;gap:.4rem}
   .sup-mem .h{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -475,13 +475,13 @@
 
   /* scènes 7, 10 — nuages de points */
   .pt{transition:fill .35s}
-  .ax{font-family:'Courier New',monospace;font-size:11px;fill:#6c6355}
-  .axl{font-family:'Courier New',monospace;font-size:12px;fill:#3a352c;letter-spacing:.06em}
+  .ax{font-family:'Courier New',monospace;font-size:11px;fill:#5b6880}
+  .axl{font-family:'Courier New',monospace;font-size:12px;fill:#252e41;letter-spacing:.06em}
   .cen{stroke-width:3;fill:none}
 
   /* scène 8 — renforcement */
-  .rl-cell{stroke:#d9d2c2;stroke-width:1}
-  .rl-arrow{font-size:26px;text-anchor:middle;dominant-baseline:central;fill:#14110d;pointer-events:none}
+  .rl-cell{stroke:#bec8dd;stroke-width:1}
+  .rl-arrow{font-size:26px;text-anchor:middle;dominant-baseline:central;fill:#0b1b3b;pointer-events:none}
   .rl-emoji{font-size:34px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 
   /* scène 11 — génératif : prompt à gauche, image à droite */
@@ -494,17 +494,17 @@
   .bubble.ai{background:var(--paper-2);border:1px solid rgba(0,0,0,.14);align-self:flex-start;border-bottom-left-radius:4px}
   .bubble .who{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem;color:var(--muted)}
   .gen-note{margin-top:auto;border-left:4px solid var(--alarm);padding:.45rem .8rem;background:var(--paper-2);
-    font-size:clamp(.78rem,1.35vw,.95rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.78rem,1.35vw,.95rem);line-height:1.4;color:#252e41}
   .gen-note b{color:var(--alarm)}
-  .gen-pic{position:relative;min-height:0;border:1px solid rgba(0,0,0,.18);background:#e2dccb;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .gen-pic{position:relative;min-height:0;border:1px solid rgba(0,0,0,.18);background:#c8d2e5;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .gen-pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
   .gen-pic .missing{display:none;padding:1.5rem;text-align:center;font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--muted)}
   .gen-pic.nopic .missing{display:block}
   .gen-pic.nopic img{display:none}
-  .gen-pic .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(20,17,13,.7);color:#cfc8b8;
+  .gen-pic .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(11,27,59,.7);color:#b3bed4;
     font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem}
-  .gen-foot{margin-top:clamp(.5rem,1.6vh,1rem);text-align:center;font-family:var(--serif);max-width:90ch;margin-inline:auto;
-    font-size:clamp(.86rem,1.55vw,1.08rem);line-height:1.42;color:#3a352c}
+  .gen-foot{margin-top:clamp(.5rem,1.6vh,1rem);text-align:center;font-family:var(--serif);max-width:55.24em;margin-inline:auto;
+    font-size:clamp(.86rem,1.55vw,1.08rem);line-height:1.42;color:#252e41}
   .gen-foot b{color:var(--alarm)}
 
   @media (prefers-reduced-motion:reduce){
@@ -519,15 +519,17 @@
     .dz,.genlay{grid-template-columns:1fr}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 <div class="stage">
 
   <!-- ============ SCÈNE 0 : OUVERTURE ============ -->
   <div class="pane dark intro on" id="intro">
-    <a class="back" href="intro.html" data-i18n="s0.back">◂ Séance 1 · Où en est l'IA&nbsp;?</a>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA · Séance 2</div>
+    <a class="back" href="intro.html" data-i18n="s0.back">◂ Séance précédente · Où en est l'IA&nbsp;?</a>
+    <div class="tag" data-i18n="s0.tag">Ouverture · Séance 2</div>
     <h1 class="big" data-i18n="s0.title">La famille<br>des <em>IA</em></h1>
     <p class="line" data-i18n="s0.line">Deux questions simples&nbsp;: <strong style="color:#fff">d'où ça vient</strong>, et <strong style="color:#fff">comment on range toute la famille</strong>. Deep Blue, les hivers, ChatGPT… puis une carte pour ne plus jamais confondre «&nbsp;IA&nbsp;», «&nbsp;machine learning&nbsp;» et «&nbsp;deep learning&nbsp;».</p>
     <div class="kick" data-i18n="s0.kick">La semaine dernière&nbsp;: où on en est. Aujourd'hui&nbsp;: on ouvre le capot.</div>
@@ -690,16 +692,16 @@
     <div class="vbody">
       <svg class="vsvg" viewBox="0 0 660 520" role="img" aria-label="Blocs emboîtés : l'intelligence artificielle contient deux domaines frères, l'IA symbolique et le machine learning. Le machine learning contient le deep learning. L'IA générative est presque entièrement dans le deep learning, mais déborde un peu sur sa droite, dans le machine learning non profond.">
         <!-- INTELLIGENCE ARTIFICIELLE : le cadre englobant -->
-        <rect x="8" y="8" width="644" height="504" rx="16" fill="rgba(233,228,216,.035)" stroke="#b8b0a0" stroke-width="2"/>
-        <text x="30" y="42" fill="#d8d0c0" font-size="18" letter-spacing="1.5" data-i18n="v.svg.ai">INTELLIGENCE ARTIFICIELLE</text>
+        <rect x="8" y="8" width="644" height="504" rx="16" fill="rgba(214,226,248,.035)" stroke="#99a6bf" stroke-width="2"/>
+        <text x="30" y="42" fill="#bcc7dc" font-size="18" letter-spacing="1.5" data-i18n="v.svg.ai">INTELLIGENCE ARTIFICIELLE</text>
 
         <!-- IA SYMBOLIQUE : bloc frère, à gauche -->
-        <rect x="32" y="68" width="176" height="420" rx="12" fill="rgba(233,228,216,.06)" stroke="#b8b0a0" stroke-width="2"/>
-        <text x="48" y="106" fill="#cfc8b8" font-size="15" font-weight="bold" data-i18n="v.svg.sym">IA symbolique</text>
-        <text x="48" y="130" fill="#9a927f" font-size="11" data-i18n="v.svg.sym1">règles écrites</text>
-        <text x="48" y="147" fill="#9a927f" font-size="11" data-i18n="v.svg.sym2">à la main</text>
-        <text x="48" y="186" fill="#8a8272" font-size="11" data-i18n="v.svg.sym3">Deep Blue</text>
-        <text x="48" y="203" fill="#8a8272" font-size="11" data-i18n="v.svg.sym4">systèmes experts</text>
+        <rect x="32" y="68" width="176" height="420" rx="12" fill="rgba(214,226,248,.06)" stroke="#99a6bf" stroke-width="2"/>
+        <text x="48" y="106" fill="#b3bed4" font-size="15" font-weight="bold" data-i18n="v.svg.sym">IA symbolique</text>
+        <text x="48" y="130" fill="#7685a3" font-size="11" data-i18n="v.svg.sym1">règles écrites</text>
+        <text x="48" y="147" fill="#7685a3" font-size="11" data-i18n="v.svg.sym2">à la main</text>
+        <text x="48" y="186" fill="#60749c" font-size="11" data-i18n="v.svg.sym3">Deep Blue</text>
+        <text x="48" y="203" fill="#60749c" font-size="11" data-i18n="v.svg.sym4">systèmes experts</text>
 
         <!-- MACHINE LEARNING : bloc frère, à droite -->
         <rect x="232" y="68" width="396" height="420" rx="12" fill="rgba(127,160,255,.08)" stroke="#7fa0ff" stroke-width="2"/>
@@ -707,7 +709,7 @@
         <text x="252" y="128" fill="#8fa8e0" font-size="11" data-i18n="v.svg.ml2">régression · arbres de décision · k-means</text>
 
         <!-- DEEP LEARNING : dans le machine learning -->
-        <rect x="262" y="142" width="338" height="316" rx="10" fill="rgba(31,92,255,.16)" stroke="#1f5cff" stroke-width="2.5"/>
+        <rect x="262" y="142" width="338" height="316" rx="10" fill="rgba(37,99,240,.16)" stroke="#2563f0" stroke-width="2.5"/>
         <text x="282" y="176" fill="#bcd0ff" font-size="15" font-weight="bold" data-i18n="v.svg.dl">Deep learning</text>
 
         <!-- IA GÉNÉRATIVE : déborde volontairement à droite du deep learning -->
@@ -867,12 +869,12 @@
           <h3 data-i18n="d.c1h">Discriminatif</h3>
           <div class="q" data-i18n="d.c1q">« Chat ou chien&nbsp;? »</div>
           <svg class="mini" viewBox="0 0 240 150" role="img" aria-label="Deux nuages de points séparés par une droite.">
-            <line x1="35" y1="140" x2="205" y2="20" stroke="#1f5cff" stroke-width="3"/>
-            <g fill="#123bab">
+            <line x1="35" y1="140" x2="205" y2="20" stroke="#2563f0" stroke-width="3"/>
+            <g fill="#1740b0">
               <circle cx="55" cy="55" r="6"/><circle cx="80" cy="42" r="6"/><circle cx="70" cy="80" r="6"/>
               <circle cx="100" cy="60" r="6"/><circle cx="52" cy="90" r="6"/><circle cx="92" cy="92" r="6"/>
             </g>
-            <g fill="#b5301f">
+            <g fill="#c0281a">
               <circle cx="150" cy="60" r="6"/><circle cx="175" cy="80" r="6"/><circle cx="160" cy="100" r="6"/>
               <circle cx="190" cy="105" r="6"/><circle cx="140" cy="95" r="6"/><circle cx="185" cy="60" r="6"/>
             </g>
@@ -884,16 +886,16 @@
           <h3 data-i18n="d.c2h">Génératif</h3>
           <div class="q" data-i18n="d.c2q">« Dessine-moi un chat. »</div>
           <svg class="mini" viewBox="0 0 240 150" role="img" aria-label="Un nuage de points modélisé par une distribution, d'où l'on tire un nouveau point.">
-            <ellipse cx="95" cy="80" rx="62" ry="42" fill="rgba(181,48,31,.12)" stroke="#b5301f" stroke-width="2" stroke-dasharray="5 5"/>
-            <g fill="#123bab">
+            <ellipse cx="95" cy="80" rx="62" ry="42" fill="rgba(192,40,26,.12)" stroke="#c0281a" stroke-width="2" stroke-dasharray="5 5"/>
+            <g fill="#1740b0">
               <circle cx="70" cy="70" r="5"/><circle cx="95" cy="60" r="5"/><circle cx="110" cy="85" r="5"/>
               <circle cx="80" cy="95" r="5"/><circle cx="120" cy="70" r="5"/><circle cx="95" cy="90" r="5"/>
             </g>
-            <circle cx="185" cy="70" r="8" fill="#b5301f"/>
-            <text x="185" y="100" fill="#b5301f" font-family="Courier New,monospace" font-size="12" text-anchor="middle" data-i18n="d.c2new">nouveau&nbsp;!</text>
-            <path d="M150 75 L172 71" stroke="#b5301f" stroke-width="2" marker-end="url(#ah)"/>
+            <circle cx="185" cy="70" r="8" fill="#c0281a"/>
+            <text x="185" y="100" fill="#c0281a" font-family="Courier New,monospace" font-size="12" text-anchor="middle" data-i18n="d.c2new">nouveau&nbsp;!</text>
+            <path d="M150 75 L172 71" stroke="#c0281a" stroke-width="2" marker-end="url(#ah)"/>
             <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0 0 L6 3 L0 6 Z" fill="#b5301f"/></marker></defs>
+              <path d="M0 0 L6 3 L0 6 Z" fill="#c0281a"/></marker></defs>
           </svg>
           <p data-i18n="d.c2p">Il apprend <b>à quoi ressemblent</b> les données — pour en <b>produire de nouvelles</b>.</p>
           <div class="ex" data-i18n="d.c2ex">▸ ChatGPT, Claude · Midjourney</div>
@@ -938,7 +940,7 @@
       <div class="gen-chat">
         <div class="bubble user"><span class="who" data-i18n="gen.who1">Le prof · à une IA générative d'images</span><span data-i18n="gen.prompt">«&nbsp;génère une image symbolisant l'amitié entre un lycée de Strasbourg et un lycée de Shanghai&nbsp;»</span></div>
         <div class="bubble ai"><span class="who" data-i18n="gen.who2">L'IA · quelques secondes plus tard</span><span data-i18n="gen.answer">Voici l'image → Cathédrale, colombages, tour de la Perle, lanternes, deux drapeaux noués en cœur… et quatre lycéens qui se serrent la main.</span></div>
-        <div class="gen-note" data-i18n="gen.note"><b>Rien de tout ça n'a été copié.</b> Aucune photo de ce genre n'existait. Le modèle a appris, sur des millions d'images, <i>à quoi ressemblent</i> une cathédrale, un drapeau, une poignée de main — et il en a produit une combinaison nouvelle. Même principe pour le texte&nbsp;: c'est la séance 3.</div>
+        <div class="gen-note" data-i18n="gen.note"><b>Rien de tout ça n'a été copié.</b> Aucune photo de ce genre n'existait. Le modèle a appris, sur des millions d'images, <i>à quoi ressemblent</i> une cathédrale, un drapeau, une poignée de main — et il en a produit une combinaison nouvelle. Même principe pour le texte&nbsp;: c'est la séance 9.</div>
       </div>
       <div class="gen-pic" id="genPic">
         <img src="img/amitie-strasbourg-shanghai.jpg" alt="Image générée : deux lycéens strasbourgeois et deux lycéens shanghaïens se serrent la main devant la cathédrale et la tour de la Perle" onerror="this.parentNode.classList.add('nopic')">
@@ -1029,8 +1031,8 @@
      ========================================================= */
   const I18N = {
     en: {
-      's0.back':`◂ Lesson 1 · Where does AI stand?`,
-      's0.tag':`SNT · AI Course · Lesson 2`,
+      's0.back':`◂ Previous lesson · Where does AI stand?`,
+      's0.tag':`Opening · Lesson 2`,
       's0.title':`The AI<br><em>family</em>`,
       's0.line':`Two simple questions: <strong style="color:#fff">where it comes from</strong>, and <strong style="color:#fff">how to sort out the whole family</strong>. Deep Blue, the winters, ChatGPT… then a map so you never again confuse “AI”, “machine learning” and “deep learning”.`,
       's0.kick':`Last week: where things stand. Today: we open the hood.`,
@@ -1183,14 +1185,14 @@
       'gen.prompt':`“generate an image symbolising the friendship between a high school in Strasbourg and a high school in Shanghai” <span style="opacity:.6">(prompt given in French)</span>`,
       'gen.who2':`The AI · a few seconds later`,
       'gen.answer':`Here's the image → Cathedral, half-timbered houses, Pearl Tower, lanterns, two flags tied into a heart… and four students shaking hands.`,
-      'gen.note':`<b>None of this was copied.</b> No such photo existed. The model learned, from millions of images, <i>what</i> a cathedral, a flag, a handshake <i>look like</i> — and produced a new combination. Same principle for text: that's Lesson 3.`,
+      'gen.note':`<b>None of this was copied.</b> No such photo existed. The model learned, from millions of images, <i>what</i> a cathedral, a flag, a handshake <i>look like</i> — and produced a new combination. Same principle for text: that's Lesson 9.`,
       'gen.cap':`AI-generated image · September 2026 · prompt opposite`,
       'gen.foot':`That's them, our famous “AIs”: ChatGPT, Claude, Gemini, Midjourney… They don't <b>sort</b> images, they <b>produce</b> them. And you now have every word to place them: AI → machine learning → deep learning → <b>generative</b>.`,
       'hud.prev':`◀ Back`, 'hud.menu':`Course map`, 'hud.next':`Next ▶`
     },
     zh: {
-      's0.back':`◂ 第1课 · 人工智能到哪一步了？`,
-      's0.tag':`SNT · 人工智能课 · 第2课`,
+      's0.back':`◂ 上一课 · 人工智能到哪一步了？`,
+      's0.tag':`开篇 · 第2课`,
       's0.title':`人工智能<br><em>大家族</em>`,
       's0.line':`两个简单的问题：<strong style="color:#fff">它从哪里来</strong>，以及<strong style="color:#fff">怎么给这个大家族分类</strong>。深蓝、AI 寒冬、ChatGPT……然后是一张地图，让你再也不会混淆「人工智能」「机器学习」和「深度学习」。`,
       's0.kick':`上周：现状如何。今天：打开引擎盖。`,
@@ -1533,12 +1535,12 @@
     const out=document.getElementById('supOut'), mem=document.getElementById('supMem'), stat=document.getElementById('supStat');
     const digits=document.getElementById('supDigits');
     let drawing=false, last=null, ink=false, examples=[], nearIdx=[];
-    function clear(){ ctx.fillStyle='#fdfbf5'; ctx.fillRect(0,0,W,W); ink=false; }
+    function clear(){ ctx.fillStyle='#f6f8fc'; ctx.fillRect(0,0,W,W); ink=false; }
     clear();
     function pos(e){ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*W/r.width,(t.clientY-r.top)*W/r.height]; }
     cv.addEventListener('pointerdown',e=>{ drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
     cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e);
-      ctx.strokeStyle='#14110d'; ctx.lineWidth=18; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.strokeStyle='#0b1b3b'; ctx.lineWidth=18; ctx.lineCap='round'; ctx.lineJoin='round';
       ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; ink=true; });
     cv.addEventListener('pointerup',()=>{ drawing=false; }); cv.addEventListener('pointercancel',()=>{ drawing=false; });
     cv.addEventListener('click',e=>e.stopPropagation());
@@ -1593,7 +1595,7 @@
   (function(){
     const svg=document.getElementById('unsupSvg'); if(!svg) return;
     const out=document.getElementById('unsupOut'), stat=document.getElementById('unsupStat');
-    const COL=['#1f5cff','#b5301f','#2a8a4a','#7a3fb5'], GREY='#a9a294';
+    const COL=['#2563f0','#c0281a','#2a8a4a','#7a3fb5'], GREY='#8c98b1';
     const M={l:52,r:14,t:12,b:40}, VW=560, VH=330, MAX=240;
     const r=rng(20260917), pts=[];
     [[38,195,16],[200,42,16],[150,150,11]].forEach(([cx,cy,n])=>{ for(let i=0;i<n;i++) pts.push({x:Math.min(MAX,Math.max(2,cx+gauss(r)*24)), y:Math.min(MAX,Math.max(2,cy+gauss(r)*24)), c:-1}); });
@@ -1602,7 +1604,7 @@
     const sx=v=>M.l+(v/MAX)*(VW-M.l-M.r), sy=v=>VH-M.b-(v/MAX)*(VH-M.t-M.b);
     function draw(){
       const D=dz().unsup; svg.innerHTML='';
-      svg.appendChild(svgEl('rect',{x:M.l,y:M.t,width:VW-M.l-M.r,height:VH-M.t-M.b,fill:'#fbf9f3',stroke:'#d9d2c2'}));
+      svg.appendChild(svgEl('rect',{x:M.l,y:M.t,width:VW-M.l-M.r,height:VH-M.t-M.b,fill:'#f3f6fb',stroke:'#bec8dd'}));
       [0,60,120,180,240].forEach(v=>{ svg.appendChild(svgEl('text',{x:sx(v),y:VH-M.b+14,class:'ax','text-anchor':'middle'},v)); svg.appendChild(svgEl('text',{x:M.l-6,y:sy(v)+4,class:'ax','text-anchor':'end'},v)); });
       svg.appendChild(svgEl('text',{x:(M.l+VW-M.r)/2,y:VH-8,class:'axl','text-anchor':'middle'},D.axes[0]));
       const yl=svgEl('text',{x:14,y:(M.t+VH-M.b)/2,class:'axl','text-anchor':'middle',transform:`rotate(-90 14 ${(M.t+VH-M.b)/2})`},D.axes[1]); svg.appendChild(yl);
@@ -1652,7 +1654,7 @@
       const allq=Q.flat(); const mx=Math.max(1,...allq.map(v=>Math.abs(v)));
       for(let y=0;y<R;y++)for(let x=0;x<C;x++){
         const isW=WALL.has(x+','+y), q=Q[key(x,y)], best=Math.max(...q);
-        let fill='#fbf9f3'; if(isW) fill='#5a5344'; else if(best>0) fill=`rgba(31,92,255,${Math.min(.75,best/mx*.8)})`; else if(best<0) fill=`rgba(181,48,31,${Math.min(.75,-best/mx*.8)})`;
+        let fill='#f3f6fb'; if(isW) fill='#394865'; else if(best>0) fill=`rgba(37,99,240,${Math.min(.75,best/mx*.8)})`; else if(best<0) fill=`rgba(192,40,26,${Math.min(.75,-best/mx*.8)})`;
         svg.appendChild(svgEl('rect',{x:x*CS,y:y*CS,width:CS,height:CS,class:'rl-cell',fill}));
         if(!isW && best!==0 && !(x===GOAL[0]&&y===GOAL[1]) && !(x===TRAP[0]&&y===TRAP[1])) svg.appendChild(svgEl('text',{x:x*CS+CS/2,y:y*CS+CS/2,class:'rl-arrow'},ARR[q.indexOf(best)]));
       }
@@ -1676,7 +1678,7 @@
   (function(){
     const svg=document.getElementById('knnSvg'); if(!svg) return;
     const out=document.getElementById('knnOut'), stat=document.getElementById('knnStat');
-    const COL=['#1f5cff','#b5301f'], M={l:52,r:14,t:12,b:40}, VW=560, VH=330, X0=30,X1=60,Y0=170,Y1=235;
+    const COL=['#2563f0','#c0281a'], M={l:52,r:14,t:12,b:40}, VW=560, VH=330, X0=30,X1=60,Y0=170,Y1=235;
     const r=rng(1130), pts=[];
     for(let i=0;i<16;i++) pts.push({x:38.8+gauss(r)*2.6,y:190+gauss(r)*6,c:0});
     for(let i=0;i<16;i++) pts.push({x:47.5+gauss(r)*3,y:217+gauss(r)*6,c:1});
@@ -1686,19 +1688,19 @@
     function vote(p){ const near=pts.map((e,i)=>({i,d:d2(e,p),c:e.c})).sort((a,b)=>a.d-b.d).slice(0,k); const g=near.filter(n=>n.c===1).length; return {near, a:k-g, g, res:g>k/2?1:0}; }
     function draw(){
       const D=dz().knn; svg.innerHTML='';
-      svg.appendChild(svgEl('rect',{x:M.l,y:M.t,width:VW-M.l-M.r,height:VH-M.t-M.b,fill:'#fbf9f3',stroke:'#d9d2c2'}));
+      svg.appendChild(svgEl('rect',{x:M.l,y:M.t,width:VW-M.l-M.r,height:VH-M.t-M.b,fill:'#f3f6fb',stroke:'#bec8dd'}));
       if(border){ const NX=44,NY=28, cw=(VW-M.l-M.r)/NX, ch=(VH-M.t-M.b)/NY;
         for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){ const p={x:X0+(i+.5)/NX*(X1-X0), y:Y1-(j+.5)/NY*(Y1-Y0)}; const v=vote(p);
-          svg.appendChild(svgEl('rect',{x:M.l+i*cw,y:M.t+j*ch,width:cw+.5,height:ch+.5,fill:v.res?'rgba(181,48,31,.16)':'rgba(31,92,255,.16)'})); } }
+          svg.appendChild(svgEl('rect',{x:M.l+i*cw,y:M.t+j*ch,width:cw+.5,height:ch+.5,fill:v.res?'rgba(192,40,26,.16)':'rgba(37,99,240,.16)'})); } }
       [30,40,50,60].forEach(v=>svg.appendChild(svgEl('text',{x:sx(v),y:VH-M.b+14,class:'ax','text-anchor':'middle'},v)));
       [180,200,220].forEach(v=>svg.appendChild(svgEl('text',{x:M.l-6,y:sy(v)+4,class:'ax','text-anchor':'end'},v)));
       svg.appendChild(svgEl('text',{x:(M.l+VW-M.r)/2,y:VH-8,class:'axl','text-anchor':'middle'},D.axes[0]));
       svg.appendChild(svgEl('text',{x:14,y:(M.t+VH-M.b)/2,class:'axl','text-anchor':'middle',transform:`rotate(-90 14 ${(M.t+VH-M.b)/2})`},D.axes[1]));
       // légende
       D.names.forEach((n,i)=>{ svg.appendChild(svgEl('circle',{cx:M.l+14+i*120,cy:M.t+14,r:5,fill:COL[i]})); svg.appendChild(svgEl('text',{x:M.l+24+i*120,y:M.t+18,class:'ax'},n)); });
-      let v=null; if(q){ v=vote(q); v.near.forEach(n=>svg.appendChild(svgEl('line',{x1:sx(q.x),y1:sy(q.y),x2:sx(pts[n.i].x),y2:sy(pts[n.i].y),stroke:'#14110d','stroke-width':1.5,'stroke-dasharray':'4 3'}))); }
-      pts.forEach((p,i)=>svg.appendChild(svgEl('circle',{cx:sx(p.x),cy:sy(p.y),r:v&&v.near.some(n=>n.i===i)?8:6,class:'pt',fill:COL[p.c],stroke:v&&v.near.some(n=>n.i===i)?'#14110d':'#fff','stroke-width':2})));
-      if(q){ svg.appendChild(svgEl('circle',{cx:sx(q.x),cy:sy(q.y),r:11,fill:COL[v.res],stroke:'#14110d','stroke-width':2.5})); svg.appendChild(svgEl('text',{x:sx(q.x),y:sy(q.y)+5,'text-anchor':'middle','font-size':'14','fill':'#fff','font-weight':'bold'},'?')); }
+      let v=null; if(q){ v=vote(q); v.near.forEach(n=>svg.appendChild(svgEl('line',{x1:sx(q.x),y1:sy(q.y),x2:sx(pts[n.i].x),y2:sy(pts[n.i].y),stroke:'#0b1b3b','stroke-width':1.5,'stroke-dasharray':'4 3'}))); }
+      pts.forEach((p,i)=>svg.appendChild(svgEl('circle',{cx:sx(p.x),cy:sy(p.y),r:v&&v.near.some(n=>n.i===i)?8:6,class:'pt',fill:COL[p.c],stroke:v&&v.near.some(n=>n.i===i)?'#0b1b3b':'#fff','stroke-width':2})));
+      if(q){ svg.appendChild(svgEl('circle',{cx:sx(q.x),cy:sy(q.y),r:11,fill:COL[v.res],stroke:'#0b1b3b','stroke-width':2.5})); svg.appendChild(svgEl('text',{x:sx(q.x),y:sy(q.y)+5,'text-anchor':'middle','font-size':'14','fill':'#fff','font-weight':'bold'},'?')); }
       stat.textContent=D.stat(pts.length);
       out.innerHTML = q ? D.vote(k,v.a,v.g,D.names[v.res]) + (border?' '+D.border:'') : (border ? D.border : D.start);
     }

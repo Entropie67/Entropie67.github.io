@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ordre="programme" data-seance="13">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet, le Web et les API</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14110d; --paper:#e9e4d8; --paper-2:#ddd6c5;
-    --signal:#1f5cff; --signal-dk:#123bab; --alarm:#b5301f; --muted:#6c6355;
-    --green:#12924f;
-    --display:'Archivo Black','Arial Black',Impact,sans-serif;
-    --serif:'Georgia','Times New Roman',serif;
-    --mono:'Courier New',ui-monospace,monospace;
+    --ink:#0b1b3b; --paper:#f7f9fc; --paper-2:#e9eef6;
+    --signal:#2563f0; --signal-dk:#1740b0; --alarm:#c0281a; --muted:#5b6880;
+    --green:#0f8a4b;
+    --display:'Archivo','Arial Black','Segoe UI',Arial,sans-serif;
+    --serif:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'IBM Plex Mono','Cascadia Mono',Consolas,'Courier New',ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
@@ -35,31 +35,31 @@
   .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;
     text-transform:uppercase;color:var(--signal);margin-bottom:.5rem}
   .pane.light .eyebrow{color:var(--signal-dk)}
-  .stitle{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .stitle{font-family:var(--display);line-height:1;
     font-size:clamp(1.45rem,4.2vw,2.9rem)}
-  .lead{max-width:88ch;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
-  .pane.light .lead{color:#4a4436}
-  .pane.dark .lead{color:#c9c2b2}
+  .lead{max-width:54.01em;margin-top:.55rem;font-size:clamp(.86rem,1.6vw,1.08rem);line-height:1.5}
+  .pane.light .lead{color:#2d3a53}
+  .pane.dark .lead{color:#adb8ce}
   .pane.light .lead b{color:var(--ink)}
   .pane.dark .lead b{color:#fff}
   .mid{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 
   /* ouverture */
   .intro{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .intro .back{position:absolute;top:1rem;left:1.2rem;font-family:var(--mono);
     font-size:.68rem;letter-spacing:.08em;color:#8f9cb8;text-decoration:none;
     border-bottom:1px solid rgba(143,156,184,.35)}
   .intro .back:hover{color:var(--paper)}
   .intro .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1.2rem;opacity:0;animation:rise .6s ease .2s forwards}
-  .intro .big{font-family:var(--display);text-transform:uppercase;line-height:.88;
+  .intro .big{font-family:var(--display);line-height:.88;
     font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;
     opacity:0;animation:rise .7s ease .35s forwards}
   .intro .big em{font-style:normal;color:var(--signal);
-    text-shadow:0 0 24px rgba(31,92,255,.7),0 0 60px rgba(31,92,255,.35)}
-  .intro .line{margin-top:1.4rem;max-width:62ch;font-size:clamp(.98rem,1.95vw,1.25rem);
-    line-height:1.5;color:#cfc8b8;opacity:0;animation:rise .7s ease .6s forwards}
+    text-shadow:0 0 24px rgba(37,99,240,.7),0 0 60px rgba(37,99,240,.35)}
+  .intro .line{margin-top:1.4rem;max-width:38.06em;font-size:clamp(.98rem,1.95vw,1.25rem);
+    line-height:1.5;color:#b3bed4;opacity:0;animation:rise .7s ease .6s forwards}
   .intro .kick{margin-top:1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);opacity:0;animation:rise .7s ease .85s forwards}
   .intro .rain{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;color:rgba(127,160,255,.35);
@@ -75,40 +75,40 @@
     padding:clamp(.7rem,1.7vw,1rem);border-top:5px solid var(--signal)}
   .card.warn{border-top-color:var(--alarm)}
   .card.good{border-top-color:var(--green)}
-  .card h3{font-family:var(--display);text-transform:uppercase;line-height:1.05;
+  .card h3{font-family:var(--display);line-height:1.05;
     font-size:clamp(.92rem,1.9vw,1.28rem);margin-bottom:.3rem}
   .card .sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
-  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#4a4436;margin-bottom:.32rem}
+  .card p{font-size:clamp(.8rem,1.4vw,.98rem);line-height:1.45;color:#2d3a53;margin-bottom:.32rem}
   .card p b{color:var(--ink)}
   .card .ex{font-family:var(--mono);font-size:.72rem;color:var(--signal-dk);line-height:1.5}
   .card.warn .ex{color:var(--alarm)}
-  .pane.dark .card{background:rgba(233,228,216,.05);border-color:rgba(233,228,216,.2)}
+  .pane.dark .card{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
   .pane.dark .card.warn{border-top-color:var(--alarm)}
   .pane.dark .card:not(.warn):not(.good){border-top-color:var(--signal)}
   .pane.dark .card.good{border-top-color:var(--green)}
-  .pane.dark .card p{color:#c9c2b2}
+  .pane.dark .card p{color:#adb8ce}
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
-  .pane.dark .card .sub{color:#a9a294}
+  .pane.dark .card .sub{color:#8c98b1}
 
   /* chaîne */
   .chain{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.55rem;
     margin:clamp(1rem,3vh,1.8rem) 0}
-  .cbox{background:rgba(233,228,216,.05);border:1px solid rgba(233,228,216,.22);
+  .cbox{background:rgba(214,226,248,.05);border:1px solid rgba(214,226,248,.22);
     padding:.9rem 1rem;min-width:9rem;max-width:15rem;display:flex;flex-direction:column;gap:.3rem}
   .cbox .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
-  .cbox .t{font-family:var(--display);text-transform:uppercase;font-size:clamp(.82rem,1.5vw,1rem);
-    line-height:1.05;color:#e9e4d8}
-  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#a9a294}
+  .cbox .t{font-family:var(--display);font-size:clamp(.82rem,1.5vw,1rem);
+    line-height:1.05;color:#eaf0fa}
+  .cbox .d{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.35;color:#8c98b1}
   .cbox .v{font-family:var(--mono);font-size:.74rem;color:#7fa0ff;margin-top:.15rem}
   .cbox.hot{border-color:var(--alarm)}
   .cbox.hot .v{color:#ff8a72}
   .carrow{align-self:center;color:var(--signal);font-size:1.5rem;line-height:1}
-  .chain-note{text-align:center;max-width:84ch;margin:0 auto;font-family:var(--serif);
-    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#cfc8b8}
+  .chain-note{text-align:center;max-width:51.56em;margin:0 auto;font-family:var(--serif);
+    font-size:clamp(.92rem,1.85vw,1.22rem);line-height:1.45;color:#b3bed4}
   .chain-note b{color:#fff}
-  .pane.light .chain-note{color:#3a352c}
+  .pane.light .chain-note{color:#252e41}
   .pane.light .chain-note b{color:var(--signal-dk)}
 
   /* tableau */
@@ -117,18 +117,18 @@
   .tbl th{background:var(--paper-2);text-align:left;padding:.28rem .6rem;
     border-bottom:1px solid rgba(0,0,0,.2);color:var(--signal-dk);font-size:.78em;
     letter-spacing:.06em;text-transform:uppercase}
-  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
+  .tbl td{padding:.2rem .6rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
   .tbl td b{color:var(--ink)}
   .codebox{font-family:var(--mono);font-size:clamp(.66rem,1.2vw,.8rem);line-height:1.6;
-    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#4a4436;
+    background:var(--paper);border:1px solid rgba(0,0,0,.2);padding:.6rem .7rem;color:#2d3a53;
     white-space:pre;overflow-x:auto}
   .codebox .k{color:var(--signal-dk);font-weight:bold}
   .codebox .r{color:var(--alarm);font-weight:bold}
 
   /* chips */
-  .chip{border:1px solid rgba(233,228,216,.3);padding:.6rem .95rem;font-family:var(--mono);
-    font-size:clamp(.8rem,1.5vw,1rem);color:#c9c2b2;background:rgba(233,228,216,.04)}
-  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(181,48,31,.12)}
+  .chip{border:1px solid rgba(214,226,248,.3);padding:.6rem .95rem;font-family:var(--mono);
+    font-size:clamp(.8rem,1.5vw,1rem);color:#adb8ce;background:rgba(214,226,248,.04)}
+  .chip.out{border-color:var(--alarm);color:#ff8a72;background:rgba(192,40,26,.12)}
   .cross{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;
     margin:clamp(.8rem,2.4vh,1.4rem) 0}
   .op{color:var(--signal);font-size:1.3rem;font-family:var(--display)}
@@ -136,29 +136,29 @@
 
   /* charnière */
   .hinge{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 40%, #10233f 0%, var(--ink) 62%)}
-  .hinge .q{font-family:var(--display);text-transform:uppercase;line-height:1.05;
-    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:24ch}
-  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
+    background:radial-gradient(ellipse at 50% 40%, #15316c 0%, var(--ink) 62%)}
+  .hinge .q{font-family:var(--display);line-height:1.05;
+    font-size:clamp(1.3rem,4.2vw,2.8rem);max-width:16.01em}
+  .hinge .q em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
   .hinge .a{margin-top:1.3rem;font-family:var(--serif);font-size:clamp(.98rem,2vw,1.35rem);
-    line-height:1.5;color:#cfc8b8;max-width:62ch}
+    line-height:1.5;color:#b3bed4;max-width:38.06em}
   .hinge .a b{color:#fff}
   .hinge .next{margin-top:1.4rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;
     text-transform:uppercase;color:#7db0ff}
 
   /* activité */
   .act{align-items:center;justify-content:center;text-align:center;padding:2rem;
-    background:radial-gradient(ellipse at 50% 32%, #10233f 0%, var(--ink) 62%)}
+    background:radial-gradient(ellipse at 50% 32%, #15316c 0%, var(--ink) 62%)}
   .act .tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
     color:var(--signal);margin-bottom:1rem}
-  .act h2{font-family:var(--display);text-transform:uppercase;line-height:.98;
+  .act h2{font-family:var(--display);line-height:.98;
     font-size:clamp(1.5rem,4.8vw,3.3rem)}
-  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(31,92,255,.5)}
-  .act .sub{margin-top:.9rem;max-width:66ch;font-size:clamp(.9rem,1.8vw,1.15rem);
-    line-height:1.5;color:#cfc8b8}
-  .act .steps{margin:1.2rem auto 0;max-width:70ch;text-align:left;display:grid;gap:.42rem;counter-reset:s}
+  .act h2 em{font-style:normal;color:var(--signal);text-shadow:0 0 26px rgba(37,99,240,.5)}
+  .act .sub{margin-top:.9rem;max-width:40.51em;font-size:clamp(.9rem,1.8vw,1.15rem);
+    line-height:1.5;color:#b3bed4}
+  .act .steps{margin:1.2rem auto 0;max-width:42.97em;text-align:left;display:grid;gap:.42rem;counter-reset:s}
   .act .steps li{list-style:none;padding-left:2.1rem;position:relative;
-    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#d7d0c0}
+    font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.45;color:#bcc6db}
   .act .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
     width:1.4rem;height:1.4rem;border:1px solid var(--signal);color:var(--signal);
     font-family:var(--mono);font-size:.75rem;display:flex;align-items:center;justify-content:center}
@@ -167,25 +167,25 @@
   /* récap */
   .rc-eye{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
     color:var(--signal-dk);margin-bottom:.45rem}
-  .rc-title{font-family:var(--display);text-transform:uppercase;line-height:1;
+  .rc-title{font-family:var(--display);line-height:1;
     font-size:clamp(1.4rem,4.4vw,3rem);margin-bottom:clamp(.7rem,2.4vh,1.2rem)}
   .rc-title span{color:var(--signal)}
-  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:96ch;counter-reset:r}
+  .rc-list{display:grid;gap:clamp(.4rem,1.4vh,.7rem);max-width:58.92em;counter-reset:r}
   .rc-list li{list-style:none;position:relative;padding-left:2.2rem;
-    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#3a352c}
+    font-size:clamp(.85rem,1.6vw,1.1rem);line-height:1.4;color:#252e41}
   .rc-list li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:.05em;
     width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--paper);
     font-family:var(--mono);font-size:.76rem;display:flex;align-items:center;justify-content:center}
   .rc-list li b{color:var(--ink)}
   .rc-list li .hl{color:var(--signal-dk);font-weight:bold}
-  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:96ch}
+  .rc-voc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.6rem,2vh,1rem);max-width:58.92em}
   .rc-term{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.45rem .75rem;
-    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#4a4436}
-  .rc-term b{font-family:var(--display);text-transform:uppercase;color:var(--signal-dk);
+    border-left:4px solid var(--signal);font-size:clamp(.76rem,1.35vw,.92rem);line-height:1.35;color:#2d3a53}
+  .rc-term b{font-family:var(--display);color:var(--signal-dk);
     font-size:.9em;letter-spacing:.02em;display:block;margin-bottom:.08rem}
   .rc-key{margin-top:clamp(.7rem,2.2vh,1.1rem);font-family:var(--serif);font-style:italic;
     border-top:1px solid rgba(0,0,0,.15);padding-top:clamp(.55rem,1.6vh,.85rem);
-    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:86ch}
+    font-size:clamp(.92rem,1.85vw,1.25rem);color:var(--signal-dk);max-width:52.79em}
   .rc-key b{font-style:normal}
 
   /* HUD */
@@ -228,16 +228,16 @@
   /* ---------- boutons de choix (communs aux manipulations) ---------- */
   .qbtns{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .55rem}
   .qb{cursor:pointer;font-family:var(--serif);font-size:clamp(.74rem,1.3vw,.9rem);padding:.32rem .6rem;
-    border:1px solid rgba(233,228,216,.3);background:rgba(233,228,216,.05);color:#c9c2b2;transition:.15s}
+    border:1px solid rgba(214,226,248,.3);background:rgba(214,226,248,.05);color:#adb8ce;transition:.15s}
   .qb:hover{border-color:var(--signal)}
   .qb.on{background:var(--signal);border-color:var(--signal);color:#fff}
-  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#4a4436}
+  .pane.light .qb{border-color:rgba(0,0,0,.28);background:var(--paper-2);color:#2d3a53}
   .pane.light .qb:hover{border-color:var(--signal-dk)}
   .pane.light .qb.on{background:var(--signal-dk);border-color:var(--signal-dk);color:#fff}
-  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#cfc8b8;
-    border-top:1px solid rgba(233,228,216,.18);padding-top:.4rem;margin-top:.45rem}
+  .verd{font-family:var(--serif);font-size:clamp(.84rem,1.5vw,1.02rem);line-height:1.4;color:#b3bed4;
+    border-top:1px solid rgba(214,226,248,.18);padding-top:.4rem;margin-top:.45rem}
   .verd b{color:#fff}
-  .pane.light .verd{color:#3a352c;border-top-color:rgba(0,0,0,.15)}
+  .pane.light .verd{color:#252e41;border-top-color:rgba(0,0,0,.15)}
   .pane.light .verd b{color:var(--signal-dk)}
 
   .bigbtn{cursor:pointer;border:1px solid var(--signal-dk);background:var(--signal);color:#fff;
@@ -249,10 +249,10 @@
 
   /* ---------- s2 : l'adresse et le trajet ---------- */
   .urlbar{font-family:var(--mono);font-size:clamp(.78rem,1.6vw,1.05rem);line-height:1.2;
-    background:rgba(233,228,216,.06);border:1px solid rgba(233,228,216,.26);
+    background:rgba(214,226,248,.06);border:1px solid rgba(214,226,248,.26);
     padding:.5rem .6rem;overflow-x:auto;white-space:nowrap}
   .urlbar i{font-style:normal;padding:.06em .12em;border-bottom:3px solid transparent}
-  .urlbar i.p{color:#a9a294;border-bottom-color:#a9a294}
+  .urlbar i.p{color:#8c98b1;border-bottom-color:#8c98b1}
   .urlbar i.h{color:#7fa0ff;border-bottom-color:var(--signal)}
   .urlbar i.c{color:#4cc98a;border-bottom-color:var(--green)}
   .urlbar i.q{color:#e0b24c;border-bottom-color:#e0b24c}
@@ -260,16 +260,16 @@
     font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase}
   .ulegend span{color:var(--muted)}
   .ulegend span b{font-weight:normal}
-  .ulegend .p b{color:#a9a294}.ulegend .h b{color:#7fa0ff}
+  .ulegend .p b{color:#8c98b1}.ulegend .h b{color:#7fa0ff}
   .ulegend .c b{color:#4cc98a}.ulegend .q b{color:#e0b24c}
   .trip{display:grid;gap:.22rem}
   .trow{display:grid;grid-template-columns:1.45rem 9.5rem 1fr;gap:.55rem;align-items:baseline;
-    border-bottom:1px dashed rgba(233,228,216,.16);padding:.22rem 0}
+    border-bottom:1px dashed rgba(214,226,248,.16);padding:.22rem 0}
   .trow .n{font-family:var(--mono);font-size:.68rem;color:var(--signal);border:1px solid var(--signal);
     width:1.35rem;height:1.35rem;display:flex;align-items:center;justify-content:center;line-height:1}
-  .trow .w{font-family:var(--display);text-transform:uppercase;font-size:clamp(.68rem,1.25vw,.82rem);
-    color:#e9e4d8;line-height:1.15}
-  .trow .v{font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.8rem);color:#c9c2b2;line-height:1.4}
+  .trow .w{font-family:var(--display);font-size:clamp(.68rem,1.25vw,.82rem);
+    color:#eaf0fa;line-height:1.15}
+  .trow .v{font-family:var(--mono);font-size:clamp(.68rem,1.25vw,.8rem);color:#adb8ce;line-height:1.4}
   .trow .v em{font-style:normal;color:#7fa0ff}
   .trow .v s{text-decoration:none;color:#ff8a72}
 
@@ -277,10 +277,10 @@
   .gen{display:grid;gap:.3rem}
   .grow{display:grid;grid-template-columns:9.5rem 1fr 1fr 6.5rem;gap:.6rem;align-items:start;
     border:1px solid rgba(0,0,0,.16);background:var(--paper-2);padding:.4rem .55rem}
-  .grow .gn{font-family:var(--display);text-transform:uppercase;font-size:clamp(.7rem,1.3vw,.86rem);
+  .grow .gn{font-family:var(--display);font-size:clamp(.7rem,1.3vw,.86rem);
     line-height:1.1;color:var(--signal-dk)}
   .grow .gd{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted);margin-top:.12rem}
-  .grow .gc{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#4a4436}
+  .grow .gc{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.35;color:#2d3a53}
   .grow .gc b{color:var(--ink)}
   .grow .gc code{font-family:var(--mono);font-size:.92em;color:var(--signal-dk)}
   .grow .gv{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;
@@ -293,24 +293,24 @@
 
   /* ---------- s4 : deux emballages ---------- */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.8vw,1.2rem);align-items:start}
-  .wrap2{border:1px solid rgba(233,228,216,.22);background:rgba(233,228,216,.04);padding:.5rem .6rem}
-  .wrap2 h4{font-family:var(--display);text-transform:uppercase;font-size:clamp(.74rem,1.4vw,.94rem);
+  .wrap2{border:1px solid rgba(214,226,248,.22);background:rgba(214,226,248,.04);padding:.5rem .6rem}
+  .wrap2 h4{font-family:var(--display);font-size:clamp(.74rem,1.4vw,.94rem);
     color:#fff;line-height:1.1}
   .wrap2 .how{font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;
     color:var(--muted);margin:.1rem 0 .4rem}
-  .mock{background:#f4f1ea;color:#2a2620;border:1px solid rgba(0,0,0,.3);font-family:Arial,Helvetica,sans-serif;
+  .mock{background:#e8edf6;color:#1b222f;border:1px solid rgba(0,0,0,.3);font-family:Arial,Helvetica,sans-serif;
     font-size:.68rem;line-height:1.3;overflow:hidden}
   .mock .mb{background:#2b3a66;color:#fff;padding:.2rem .4rem;font-size:.62rem;letter-spacing:.04em}
-  .mock .mn{background:#e2ddd2;padding:.14rem .4rem;font-size:.56rem;color:#6a6355;border-bottom:1px solid rgba(0,0,0,.12)}
+  .mock .mn{background:#cfd6e5;padding:.14rem .4rem;font-size:.56rem;color:#485877;border-bottom:1px solid rgba(0,0,0,.12)}
   .mock .mc{padding:.4rem}
   .mock .mbig{font-size:1.55rem;font-weight:bold;line-height:1;color:#1b2b55}
-  .mock .msm{font-size:.62rem;color:#5c564a}
-  .mock .mad{margin-top:.35rem;border:1px dashed #b9b2a2;background:#eceadf;color:#8a8372;
+  .mock .msm{font-size:.62rem;color:#3e4c68}
+  .mock .mad{margin-top:.35rem;border:1px dashed #9ba7c0;background:#dde3ee;color:#60749c;
     text-align:center;padding:.3rem;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase}
-  .mock .mf{background:#e2ddd2;padding:.14rem .4rem;font-size:.52rem;color:#8a8372}
+  .mock .mf{background:#cfd6e5;padding:.14rem .4rem;font-size:.52rem;color:#60749c}
   .jsonb{font-family:var(--mono);font-size:clamp(.64rem,1.2vw,.78rem);line-height:1.5;
-    background:rgba(0,0,0,.3);border:1px solid rgba(233,228,216,.22);padding:.45rem .55rem;
-    color:#c9c2b2;white-space:pre;overflow-x:auto}
+    background:rgba(0,0,0,.3);border:1px solid rgba(214,226,248,.22);padding:.45rem .55rem;
+    color:#adb8ce;white-space:pre;overflow-x:auto}
   .jsonb .k{color:#7fa0ff}.jsonb .s{color:#4cc98a}.jsonb .nb{color:#e0b24c}
   .wt{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-top:.35rem;line-height:1.5}
   .wt b{color:#ff8a72}
@@ -325,8 +325,8 @@
     font-size:clamp(.66rem,1.2vw,.78rem);background:var(--paper);border:1px solid rgba(0,0,0,.2)}
   .ctab th{background:var(--paper-2);text-align:left;padding:.22rem .5rem;color:var(--signal-dk);
     font-size:.78em;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,.2)}
-  .ctab td{padding:.18rem .5rem;border-bottom:1px solid rgba(0,0,0,.1);color:#4a4436}
-  .ctab tr.cur td{background:rgba(31,92,255,.1);color:var(--ink);font-weight:bold}
+  .ctab td{padding:.18rem .5rem;border-bottom:1px solid rgba(0,0,0,.1);color:#2d3a53}
+  .ctab tr.cur td{background:rgba(37,99,240,.1);color:var(--ink);font-weight:bold}
   .ctab td.r{text-align:right}
   .ctot{font-family:var(--mono);font-size:clamp(.72rem,1.3vw,.86rem);color:var(--signal-dk);margin-top:.3rem}
   .ctot b{font-size:1.2em}
@@ -335,18 +335,18 @@
   /* ---------- s6 : les trois façons ---------- */
   .depwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
     gap:clamp(.6rem,1.8vw,1.2rem);align-items:center}
-  .depsvg{background:rgba(233,228,216,.04);border:1px solid rgba(233,228,216,.2);
+  .depsvg{background:rgba(214,226,248,.04);border:1px solid rgba(214,226,248,.2);
     width:100%;height:auto;display:block}
-  .depsvg text{font-family:'Courier New',monospace;font-size:10px;fill:#c9c2b2}
-  .depsvg text.ttl{font-family:'Archivo Black','Arial Black',sans-serif;font-size:9px;fill:#e9e4d8;letter-spacing:.06em}
-  .depsvg .zone{fill:rgba(233,228,216,.05);stroke:rgba(233,228,216,.28);stroke-width:1}
-  .depsvg .zone.off{fill:rgba(233,228,216,.02);stroke:rgba(233,228,216,.12);stroke-dasharray:4 4}
-  .depsvg .mdl{fill:rgba(31,92,255,.22);stroke:var(--signal);stroke-width:1.6}
+  .depsvg text{font-family:'Courier New',monospace;font-size:10px;fill:#adb8ce}
+  .depsvg text.ttl{font-family:'Archivo Black','Arial Black',sans-serif;font-size:9px;fill:#eaf0fa;letter-spacing:.06em}
+  .depsvg .zone{fill:rgba(214,226,248,.05);stroke:rgba(214,226,248,.28);stroke-width:1}
+  .depsvg .zone.off{fill:rgba(214,226,248,.02);stroke:rgba(214,226,248,.12);stroke-dasharray:4 4}
+  .depsvg .mdl{fill:rgba(37,99,240,.22);stroke:var(--signal);stroke-width:1.6}
   .deprows{display:grid;gap:.2rem;align-content:start}
   .drw{display:grid;grid-template-columns:8.6rem 1fr;gap:.5rem;align-items:baseline;
-    border-bottom:1px dashed rgba(233,228,216,.16);padding:.18rem 0}
+    border-bottom:1px dashed rgba(214,226,248,.16);padding:.18rem 0}
   .drw .dk{font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .drw .dv{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.3;color:#c9c2b2}
+  .drw .dv{font-size:clamp(.74rem,1.3vw,.88rem);line-height:1.3;color:#adb8ce}
   .drw .dv b{color:#fff}
   .drw .dv.y{color:#4cc98a}.drw .dv.n{color:#ff8a72}
 
@@ -359,12 +359,12 @@
     text-transform:uppercase;color:var(--muted)}
   .szctl select{font-family:var(--mono);font-size:.84rem;padding:.26rem .35rem;width:100%;
     background:var(--paper);border:1px solid rgba(0,0,0,.3);color:var(--ink)}
-  .szout{font-family:var(--mono);font-size:clamp(.74rem,1.4vw,.92rem);color:#4a4436;line-height:1.6;
+  .szout{font-family:var(--mono);font-size:clamp(.74rem,1.4vw,.92rem);color:#2d3a53;line-height:1.6;
     border:1px solid rgba(0,0,0,.2);background:var(--paper-2);padding:.4rem .55rem}
   .szout b{color:var(--signal-dk);font-size:1.35em}
   .machines{display:grid;gap:.2rem}
   .mach{display:grid;grid-template-columns:1.15rem 1fr auto;gap:.5rem;align-items:center;
-    font-size:clamp(.74rem,1.3vw,.9rem);color:#4a4436;border-bottom:1px dashed rgba(0,0,0,.14);padding:.2rem 0}
+    font-size:clamp(.74rem,1.3vw,.9rem);color:#2d3a53;border-bottom:1px dashed rgba(0,0,0,.14);padding:.2rem 0}
   .mach .ic{width:1.05rem;height:1.05rem;border:1.5px solid rgba(0,0,0,.3);display:flex;
     align-items:center;justify-content:center;font-size:.72rem;line-height:1;color:#fff}
   .mach.ok .ic{background:var(--green);border-color:var(--green)}
@@ -398,6 +398,8 @@
     .trow .w{display:none}
   }
 </style>
+<link rel="stylesheet" href="deck.css?v=1">
+<script src="deck.js?v=1"></script>
 </head>
 <body>
 
@@ -407,7 +409,7 @@
   <div class="pane dark intro on" id="s0">
     <a class="back" href="chercher.html" data-i18n="s0.back">◂ Séance précédente · Chercher avant de répondre</a>
     <div class="rain">GET &nbsp; 200 &nbsp; { } &nbsp; 404</div>
-    <div class="tag" data-i18n="s0.tag">SNT · Enseignement IA</div>
+    <div class="tag" data-i18n="s0.tag">Question 4 · Séance 13</div>
     <h1 class="big" data-i18n="s0.big">Comment deux machines<br><em>se parlent</em></h1>
     <p class="line" data-i18n="s0.line">La séance dernière, <strong style="color:#fff">nous</strong> cherchions les documents à sa place. Pour qu'un assistant aille les chercher lui-même, il doit savoir frapper à la porte d'autres machines. Ces portes ont un nom&nbsp;: les <strong style="color:#fff">API</strong>. Et avant d'y arriver, il faut remettre deux mots à leur place&nbsp;: Internet et le Web.</p>
     <div class="kick" data-i18n="s0.kick">Internet · Web · URL · API · JSON · où tourne le modèle</div>
@@ -420,7 +422,7 @@
     <p class="lead" data-i18n="s1.lead">On les emploie l'un pour l'autre, et c'est une erreur utile à corriger&nbsp;: tout le reste de la séance en dépend. L'un est un <b>réseau</b>, l'autre est un <b>service qui circule dessus</b>. Comme la route et l’autocar.</p>
 
     <div class="mid">
-      <div class="cards c2" style="max-width:76ch;margin-left:auto;margin-right:auto">
+      <div class="cards c2" style="max-width:46.65em;margin-left:auto;margin-right:auto">
         <div class="card" data-i18n="s1.c1">
           <h3>Internet</h3>
           <div class="sub">l'infrastructure · 1969 →</div>
@@ -551,7 +553,7 @@
   <div class="pane light pad" id="s7">
     <div class="eyebrow" data-i18n="s7.eye">Manipulation ⑥ · pourquoi tout le monde ne l'a pas chez soi</div>
     <h2 class="stitle" data-i18n="s7.t">Combien ça pèse&nbsp;?</h2>
-    <p class="lead" data-i18n="s7.lead">«&nbsp;Sur ma machine&nbsp;» suppose que le modèle y tienne. Les <b>paramètres</b> de la séance précédente sont des nombres&nbsp;: il suffit de compter les octets, comme au chapitre du codage. Choisissez un modèle et une précision.</p>
+    <p class="lead" data-i18n="s7.lead">«&nbsp;Sur ma machine&nbsp;» suppose que le modèle y tienne. Les <b>paramètres</b> de la séance 7 sont des nombres&nbsp;: il suffit de compter les octets, comme au chapitre du codage. Choisissez un modèle et une précision.</p>
 
     <div class="mid">
       <div class="szwrap">
@@ -567,7 +569,7 @@
           <div class="szout" id="s7out"></div>
           <div class="card" data-i18n="s7.c1">
             <h3>Quantifier</h3>
-            <div class="sub">le même arbitrage qu'au bloc 3</div>
+            <div class="sub">le même arbitrage qu'à la séance 3</div>
             <p>Garder moins de chiffres par paramètre allège le fichier d'autant. C'est exactement le choix fait pour une photo ou un son&nbsp;: <b>moins d'octets, un peu moins de fidélité</b>.</p>
             <p>Jusqu'à 8 ou 4 bits, la perte est faible. En dessous, le modèle se dégrade visiblement.</p>
           </div>
@@ -587,7 +589,7 @@
     <p class="lead" data-i18n="s8.lead">Pour télécharger un modèle, encore faut-il qu'on vous le donne. Mais «&nbsp;ouvert&nbsp;» n'est pas un oui ou un non&nbsp;: c'est un curseur à plusieurs crans, et le mot sert souvent d'argument de vente.</p>
 
     <div class="mid">
-      <div class="cards c3" style="max-width:96ch;margin-left:auto;margin-right:auto">
+      <div class="cards c3" style="max-width:58.92em;margin-left:auto;margin-right:auto">
         <div class="card warn" data-i18n="s8.c1">
           <h3>Fermé</h3>
           <div class="sub">on n'a que la porte</div>
@@ -659,7 +661,7 @@
 
   <!-- ============ 12 · RÉCAP ============ -->
   <div class="pane light pad" id="s12">
-    <div class="rc-eye" data-i18n="rc.eye">Séance 12 · à retenir</div>
+    <div class="rc-eye" data-i18n="rc.eye">Séance 13 · à retenir</div>
     <h2 class="rc-title" data-i18n="rc.t">Internet, le Web <span>et les API</span></h2>
     <ol class="rc-list">
       <li data-i18n="rc.i1"><span class="hl">Internet</span> est le réseau — des câbles et des paquets. Le <span class="hl">Web</span> est un service qui circule dedans, inventé trente ans plus tard. Le courrier, la visio et les API y circulent aussi.</li>
@@ -853,7 +855,7 @@ var S3 = {
           {a:'Il faut déjà connaître le site, puis fouiller le menu&nbsp;: Vie scolaire, CDI, Informations pratiques…', b:'Vous y arrivez, en cinq ou six clics.', v:'laborieux', c:'mid'},
           {a:'Vous tapez <code>horaires cdi lycée</code>.', b:'Une liste de pages. <b>À vous</b> de les ouvrir et de lire.', v:'il faut lire', c:'mid'},
           {a:'Vous posez la question en français.', b:'Une réponse en une phrase — <b>à condition</b> qu’il ait lu la bonne page.', v:'rapide, fragile', c:'mid'} ],
-        n:'C’est le cas intéressant&nbsp;: la troisième génération est la plus <b>rapide</b> et la plus <b>fragile</b>. Sans accès à la page, elle brode — exactement le problème que le <b>RAG</b> de la séance 11 vient réparer.' },
+        n:'C’est le cas intéressant&nbsp;: la troisième génération est la plus <b>rapide</b> et la plus <b>fragile</b>. Sans accès à la page, elle brode — exactement le problème que le <b>RAG</b> de la séance 12 vient réparer.' },
       { rows:[
           {a:'Aucune adresse ne répond à cette demande. Il n’existe pas d’URL «&nbsp;pour un enfant de huit ans&nbsp;».', b:'Rien.', v:'impossible', c:'no'},
           {a:'Vous tapez <code>pourquoi le ciel est bleu</code>.', b:'Dix pages correctes, aucune écrite pour un enfant de huit ans.', v:'à adapter', c:'mid'},
@@ -876,7 +878,7 @@ var S3 = {
           {a:'You must already know the site, then dig through the menu: School life, Library, Practical information…', b:'You get there, in five or six clicks.', v:'tedious', c:'mid'},
           {a:'You type <code>library hours school</code>.', b:'A list of pages. <b>You</b> have to open and read them.', v:'reading required', c:'mid'},
           {a:'You ask the question in plain language.', b:'A one-sentence answer — <b>provided</b> it has read the right page.', v:'fast, fragile', c:'mid'} ],
-        n:'This is the interesting case: the third generation is the <b>fastest</b> and the <b>most fragile</b>. With no access to the page it improvises — exactly the problem <b>RAG</b> fixed in lesson 11.' },
+        n:'This is the interesting case: the third generation is the <b>fastest</b> and the <b>most fragile</b>. With no access to the page it improvises — exactly the problem <b>RAG</b> fixed in lesson 12.' },
       { rows:[
           {a:'No address answers this. There is no URL &ldquo;for an eight-year-old&rdquo;.', b:'Nothing.', v:'impossible', c:'no'},
           {a:'You type <code>why is the sky blue</code>.', b:'Ten correct pages, none written for an eight-year-old.', v:'needs adapting', c:'mid'},
@@ -1023,7 +1025,7 @@ var S5 = {
     tot:'Facturé en entrée depuis le début&nbsp;: <b>%T tokens</b>',
     verd:[ 'Premier appel&nbsp;: la consigne du lycée, puis la question. Rien d’étonnant.',
            'Deuxième appel&nbsp;: le programme a <b>tout renvoyé</b> — la consigne, la première question, et même la réponse que le modèle avait produite. Il la relit comme s’il la découvrait.',
-           'Troisième appel&nbsp;: <b>55 tokens en entrée pour une question de 6 tokens</b>. Dans une conversation de trente échanges, on renvoie des dizaines de milliers de tokens à <b>chaque</b> message. C’est là que part la facture — et c’est là que la <b>fenêtre de contexte</b> de la séance 11 finit par saturer.' ],
+           'Troisième appel&nbsp;: <b>55 tokens en entrée pour une question de 6 tokens</b>. Dans une conversation de trente échanges, on renvoie des dizaines de milliers de tokens à <b>chaque</b> message. C’est là que part la facture — et c’est là que la <b>fenêtre de contexte</b> de la séance 12 finit par saturer.' ],
     nw:'nouveau'
   },
   en:{
@@ -1037,7 +1039,7 @@ var S5 = {
     tot:'Billed as input so far: <b>%T tokens</b>',
     verd:[ 'First call: the school’s instruction, then the question. Nothing surprising.',
            'Second call: the program resent <b>everything</b> — the instruction, the first question, and even the answer the model itself produced. It reads it again as if for the first time.',
-           'Third call: <b>55 input tokens for a 6-token question</b>. In a thirty-turn conversation you resend tens of thousands of tokens with <b>every</b> message. That is where the bill comes from — and where lesson 11’s <b>context window</b> eventually fills up.' ],
+           'Third call: <b>55 input tokens for a 6-token question</b>. In a thirty-turn conversation you resend tens of thousands of tokens with <b>every</b> message. That is where the bill comes from — and where lesson 12’s <b>context window</b> eventually fills up.' ],
     nw:'new'
   }
 };
@@ -1162,15 +1164,15 @@ function drawS6(){
   s += '<text class="ttl" x="467" y="22" text-anchor="middle" opacity="' + (m.loc ? '.35' : '1') + '">' + t.z[2].toUpperCase() + '</text>';
   /* l'appareil */
   var dy = m.loc ? 46 : 58;
-  s += '<rect x="28" y="' + dy + '" width="130" height="34" fill="rgba(233,228,216,.1)" stroke="#a9a294" stroke-width="1.2"/>';
-  s += '<text x="93" y="' + (dy + 21) + '" text-anchor="middle" fill="#e9e4d8">' + m.dev + '</text>';
+  s += '<rect x="28" y="' + dy + '" width="130" height="34" fill="rgba(214,226,248,.1)" stroke="#8c98b1" stroke-width="1.2"/>';
+  s += '<text x="93" y="' + (dy + 21) + '" text-anchor="middle" fill="#eaf0fa">' + m.dev + '</text>';
   /* le modèle */
   var mx = m.loc ? 23 : 397, my = m.loc ? 110 : 58;
   s += '<rect class="mdl" x="' + mx + '" y="' + my + '" width="140" height="46"/>';
   s += '<text class="ttl" x="' + (mx+70) + '" y="' + (my+20) + '" text-anchor="middle" fill="#7fa0ff">' + t.mdl + '</text>';
   s += '<text x="' + (mx+70) + '" y="' + (my+35) + '" text-anchor="middle" fill="#9db4ff" style="font-size:9px">' + t.mdlsub + '</text>';
   if(m.loc){
-    s += ar(72, 82, 72, 106, '#1f5cff');
+    s += ar(72, 82, 72, 106, '#2563f0');
     s += ar(114, 106, 114, 84, '#4cc98a');
     s += '<text x="280" y="110" text-anchor="middle" opacity=".45">' + t.unused + '</text>';
     s += '<text x="467" y="110" text-anchor="middle" opacity=".45">' + t.unused + '</text>';
@@ -1178,10 +1180,10 @@ function drawS6(){
   } else {
     for(var g = 0; g < 7; g++){
       var gx = 206 + g * 25;
-      s += '<line x1="' + gx + '" y1="46" x2="' + gx + '" y2="162" stroke="rgba(233,228,216,.1)" stroke-width="1" stroke-dasharray="3 5"/>';
+      s += '<line x1="' + gx + '" y1="46" x2="' + gx + '" y2="162" stroke="rgba(214,226,248,.1)" stroke-width="1" stroke-dasharray="3 5"/>';
     }
     /* aller : une flèche droite, l'étiquette au-dessus */
-    s += ar(160, 75, 393, 75, '#1f5cff');
+    s += ar(160, 75, 393, 75, '#2563f0');
     s += '<text x="277" y="68" text-anchor="middle" fill="#7fa0ff">' + t.up + (m.key ? ' ' + m.key : '') + '</text>';
     /* retour : il redescend, traverse, et remonte vers l'appareil */
     s += '<polyline points="467,106 467,140 93,140" fill="none" stroke="#4cc98a" stroke-width="2"/>';
@@ -1273,7 +1275,7 @@ const I18N = { en: {
 
   /* --- 0 · ouverture --- */
   's0.back':`◂ Previous lesson · Retrieve before answering`,
-  's0.tag':`SNT · AI Course`,
+  's0.tag':`Question 4 · Lesson 13`,
   's0.big':`How two machines<br><em>talk to each other</em>`,
   's0.line':`Last lesson, <strong style="color:#fff">we</strong> did the searching on its behalf. For an assistant to fetch documents itself, it must know how to knock on other machines' doors. Those doors have a name: <strong style="color:#fff">APIs</strong>. And before we get there, two words need putting back in their place: the Internet and the Web.`,
   's0.kick':`Internet · Web · URL · API · JSON · where the model runs`,
@@ -1334,10 +1336,10 @@ const I18N = { en: {
   /* --- 7 · la taille --- */
   's7.eye':`Manipulation ⑥ · why not everyone has one at home`,
   's7.t':`How much does<br>it weigh?`,
-  's7.lead':`&ldquo;On my machine&rdquo; assumes the model fits there. The <b>parameters</b> from last lesson are numbers: it is enough to count the bytes, as in the chapter on encoding. Pick a model and a precision.`,
+  's7.lead':`&ldquo;On my machine&rdquo; assumes the model fits there. The <b>parameters</b> from lesson 7 are numbers: it is enough to count the bytes, as in the chapter on encoding. Pick a model and a precision.`,
   's7.k1':`Model`, 's7.k2':`Precision`,
   's7.c1':`<h3>Quantising</h3>
-          <div class="sub">the same trade-off as in block 3</div>
+          <div class="sub">the same trade-off as in lesson 3</div>
           <p>Keeping fewer digits per parameter makes the file lighter by just as much. It is exactly the choice made for a photo or a sound: <b>fewer bytes, slightly less fidelity</b>.</p>
           <p>Down to 8 or 4 bits the loss is small. Below that, the model degrades visibly.</p>`,
 
@@ -1393,7 +1395,7 @@ const I18N = { en: {
   's11.l6':`<b>The verdict.</b> The school wants an assistant answering about this service. Pick <b>website, API or local</b> from the table in scene 9, and defend your choice in two sentences — one of them about <b>pupils' data</b>.`,
 
   /* --- 12 · récap --- */
-  'rc.eye':`Lesson 12 · what to remember`,
+  'rc.eye':`Lesson 13 · what to remember`,
   'rc.t':`The Internet, the Web <span>and APIs</span>`,
   'rc.i1':`The <span class="hl">Internet</span> is the network — cables and packets. The <span class="hl">Web</span> is a service travelling inside it, invented thirty years later. Email, video calls and APIs travel there too.`,
   'rc.i2':`A <span class="hl">URL</span> reads in four parts: <b>scheme</b>, <b>domain name</b>, <b>path</b>, <b>parameters</b>. <span class="hl">DNS</span> turns the name into an address, then <span class="hl">HTTP</span> carries the request and the answer.`,

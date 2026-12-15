@@ -1,0 +1,89 @@
+/* =====================================================================
+   deck.css — charte commune des diaporamas « Intelligence artificielle
+   et informatique » (ex-SNT), seconde.
+
+   Chargée APRÈS le <style> de chaque page : elle porte tout ce qui est
+   commun (typographie, bandeau, barre de navigation, cartes). La palette
+   et les polices vivent dans le :root de chaque page ; pour changer le
+   nom du cours affiché en haut de chaque écran, c'est la variable
+   --course-label ci-dessous, et rien d'autre.
+
+   Les unités de fenêtre s'écrivent var(--fit-vw, 1vw) / var(--fit-vh, 1vh) :
+   deck.js les règle quand il met la page à l'échelle de l'écran.
+   ===================================================================== */
+
+:root{
+  --course-label:"Intelligence artificielle et informatique (ex-SNT) · Seconde";
+  --rule:#cdd6e5;            /* filets et bordures sur fond clair */
+  --accent-on-dark:#8fb1ff;  /* petit texte d'accent sur fond bleu nuit */
+}
+
+/* ---------- fond : plus de grain « papier journal » ---------- */
+body::before{display:none!important}
+/* Interligne par défaut : celui des anciennes polices (Georgia, Courier), pour
+   que les lignes sans interligne explicite gardent la hauteur calibrée. */
+body{background:var(--paper);line-height:1.135}
+button,input,select,textarea{line-height:1.135}
+
+/* ---------- écrans clairs et sombres ---------- */
+.pane.dark{
+  --muted:#9aa9c6;
+  background:radial-gradient(120% 85% at 50% 0%, #15316c 0%, var(--ink) 62%);
+}
+.pane.light{background:var(--paper)}
+
+/* ---------- bandeau : filet bleu + nom du cours, sur chaque écran ---------- */
+.stage::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:var(--signal);z-index:40;pointer-events:none;
+}
+.stage::after{
+  content:var(--course-label);position:absolute;top:.55rem;right:1.15rem;z-index:40;
+  font-family:var(--mono);font-size:.56rem;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;color:#8492ad;pointer-events:none;white-space:nowrap;
+}
+
+/* ---------- titres : bas de casse, graisse forte, interlettrage serré ---------- */
+.stitle,.rc-title,.hinge .q,.act h2,.intro .big,.card h3,.cbox .t{letter-spacing:-.012em}
+.intro .big{
+  font-size:clamp(2rem,calc(7.4*var(--fit-vw,1vw)),5.6rem);line-height:.98;letter-spacing:-.025em;
+}
+.intro .big em,.hinge .q em,.act h2 em{text-shadow:none;color:#8fb1ff}
+.rc-title span{color:var(--signal-dk)}
+
+/* ---------- petits textes d'accent : lisibles sur le bleu nuit ---------- */
+.pane.dark .eyebrow,.intro .tag,.act .tag,.pane.dark .cbox .n,.hinge .next{color:var(--accent-on-dark)}
+.eyebrow,.rc-eye,.intro .tag,.act .tag{font-weight:600}
+.intro .rain{display:none}
+.intro .back{color:#a9b8d6;border-bottom-color:rgba(169,184,214,.4)}
+
+/* ---------- cartes, encadrés, tableaux ---------- */
+.card,.cbox,.chip,.qb,.bigbtn,.rc-term,.codebox,.tbl,.btn,.homelink{border-radius:3px}
+.pane.light .card{background:#fff;border-color:var(--rule);box-shadow:0 1px 2px rgba(11,27,59,.05)}
+.pane.light .card{border-top-color:var(--signal)}
+.pane.light .card.warn{border-top-color:var(--alarm)}
+.pane.light .card.good{border-top-color:var(--green)}
+.pane.light .rc-term{background:#fff;border-color:var(--rule);border-left-color:var(--signal)}
+.pane.light .tbl,.pane.light .codebox{background:#fff;border-color:var(--rule)}
+.pane.light .tbl th{background:var(--paper-2);border-bottom-color:var(--rule)}
+.pane.light .qb{background:#fff;border-color:#b9c5d9}
+.pane.dark .card,.cbox{background:rgba(255,255,255,.055);border-color:rgba(190,208,245,.24)}
+.rc-list li::before{background:var(--signal-dk);color:#fff}
+
+/* ---------- barre de navigation ---------- */
+.hud{
+  background:#fff;border-top:1px solid var(--rule);box-shadow:none;color:var(--muted);
+}
+.btn{border-color:#b9c5d9;color:var(--ink);font-weight:600}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.dot{background:#c7d1e0}
+.dot.active{background:var(--signal)}
+.homelink{border-color:#c7d1e0}
+.homelink:hover{color:#fff}
+.langsw button.on{background:var(--ink);color:#fff}
+.langsw button{border-radius:3px;font-weight:600}
+.hint{color:#8492ad}
+
+/* ---------- impression : pas de bandeau ---------- */
+@media print{.stage::before,.stage::after{display:none}}
+@media (max-width:900px){.stage::after{display:none}}
