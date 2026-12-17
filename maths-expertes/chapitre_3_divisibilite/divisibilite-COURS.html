@@ -133,19 +133,23 @@ pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
   .calc{background:#f0f0f0;color:#333}
 }
 
-.toc-back{position:fixed;inset:0;background:rgba(20,18,40,.62);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
-.toc-back.open{opacity:1;pointer-events:auto}
-.toc{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(430px,92vw);max-height:76vh;overflow-y:auto;
-     background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.1rem 1.2rem;
-     opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.toc.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.toc h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;color:var(--violet-soft);margin-bottom:.6rem;padding-left:.5rem}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc button{width:100%;display:flex;gap:.75rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
-            font-family:inherit;font-size:.97rem;line-height:1.35;color:var(--paper);padding:.62rem .55rem;border-radius:9px;transition:background .18s}
-.toc button:hover,.toc button:focus-visible{background:rgba(124,77,255,.22);outline:none}
-.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.8rem;min-width:1.1rem;flex:none}
 
+.toc{position:fixed;inset:0;margin:auto;width:min(610px,94vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;
+     background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0007}
+.toc::backdrop{background:rgba(20,18,40,.72);backdrop-filter:blur(3px)}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.35rem;margin:0}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc button,.reveal{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
+            font-family:inherit;font-size:.94rem;line-height:1.35;color:var(--paper);padding:.6rem .5rem;border-radius:9px}
+.toc li button{width:100%}
+.toc button:hover,.toc button:focus-visible,.toc button[aria-current="true"],.reveal:hover{background:rgba(124,77,255,.25)}
+.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{font-weight:bold;margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--violet-soft)}
+.toc .item-method button{color:#ffd172}
+.toc .documents{margin:.5rem 0 1rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
 body.mobile{overflow:visible;height:auto;min-height:100%;-webkit-text-size-adjust:100%}
 body.mobile .deck{position:static;inset:auto}
 body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;
@@ -166,26 +170,116 @@ body.mobile .eyebrow{font-size:.78rem;margin-bottom:.7rem}
 body.mobile .two-col,body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr;gap:1.3rem}
 body.mobile .card{max-width:none}
 body.mobile pre.code{max-width:none;font-size:.78rem}
+
+:root{--muted:#bbb6d5}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}
+.documents a{display:inline-flex;align-items:center;gap:.85rem;padding:.8rem 1rem;text-decoration:none;
+ color:var(--paper);border-radius:.6rem;border:1px solid #baadff77;font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--indigo)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.45rem;font-size:.89rem;color:var(--violet-soft);text-underline-offset:.25rem}
+.card p+p{margin-top:.65rem}
+.reveal{margin-top:1rem;border:1px solid var(--line);color:var(--violet-soft)}
+.table-wrap{max-width:100%;margin:.9rem 0;overflow:auto}
+.restes{border-collapse:collapse;min-width:100%;font-size:.95rem}
+.restes caption{font-size:.82rem;text-align:left;color:var(--muted);padding-bottom:.5rem}
+.restes td,.restes th{border:1px solid #b5aac658;padding:.42rem .65rem;text-align:center;white-space:nowrap;line-height:1.45}
+.restes th{background:#b79cff1a;font-weight:600}
+.restes td b,.restes .match{color:var(--amber);font-weight:700}
+.parametres{display:flex;gap:.9rem;flex-wrap:wrap}
+.parametres label{font-size:.85rem;font-weight:600;flex:1 1 8rem}
+.parametres input{font:inherit;font-size:1rem;display:block;margin-top:.4rem;background:var(--indigo);color:var(--paper);padding:.5rem .6rem;border:1px solid #b79cff88;border-radius:6px;width:100%}
+.exrow .vl{display:block}
+pre.code .cm{color:#a7aec6}
+.grid2 > .card{margin-top:0}
+.grid2 > div,.two-col > div{min-width:0}
+.katex-display{margin:.25rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.22rem 0}
+[data-tex-display]{max-width:100%}
+[data-tex]:not([data-done]){overflow-wrap:anywhere}
+.toggle input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.toggle input:focus-visible+.track{outline:2px solid var(--amber);outline-offset:3px}
+@media screen{
+  .deck{bottom:4.7rem}
+  .slide{padding:4vh 7vw;overflow:auto;justify-content:flex-start;justify-content:safe center}
+  .slide > *{flex-shrink:0;min-width:0}
+  .slide > .card{max-width:min(86ch,100%)}
+  .slide > .card.atelier{max-width:min(90ch,100%)}
+  .slide > .card .katex-display{font-size:1.1em}
+  .slide.section{justify-content:safe center}
+  .slide .two-col{gap:2rem;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)}
+  .method .card{max-width:none}
+  .method .two-col:has(.answer[hidden]){grid-template-columns:minmax(0,80ch)}
+  .method .answer[hidden]{display:none}
+  .method .reveal{color:var(--paper);border-color:#b79cff80;padding:.65rem .95rem}
+  .slide pre.code{max-width:min(95ch,100%)}
+  .controls{white-space:nowrap;bottom:.9rem}
+  .controls button:disabled{opacity:.45;cursor:default}
+  .controls #next,.controls #prev{font-size:1.45rem;line-height:1;padding:.28rem .7rem}
+  body.mobile .controls{max-width:calc(100vw - 1rem);background:var(--ink);bottom:max(.6rem,env(safe-area-inset-bottom))}
+  body.mobile #next,body.mobile #prev,body.mobile .controls .num,body.mobile .controls .sep:first-of-type{display:none}
+  body.mobile .controls .num+.sep,body.mobile #next+.sep{display:none}
+  body.mobile .slide > .card{max-width:100%}
+  body.mobile .slide .two-col{grid-template-columns:1fr;gap:1rem}
+  body.mobile .card{padding:1rem}
+  body.mobile .restes th,body.mobile .restes td{padding:.35rem .45rem}
+  body.mobile .documents{gap:.65rem}
+  body.mobile .documents a{font-size:.87rem;padding:.68rem .72rem;gap:.5rem}
+  body.mobile pre.code{max-width:100%}
+  @media(max-width:600px){
+    .controls .sep,.controls #printBtn,.controls .toggle span:last-child{display:none}
+    .controls .toggle::after{content:"Portable"}
+    .controls{gap:.1rem}
+    .controls .toggle,.controls #tocBtn,.controls #prev,.controls #next{padding:.45rem}
+    .controls .num{min-width:2.6rem}
+    .slide{padding:1.65rem 1rem}
+    .card{padding:.88rem}
+    .slide .two-col,.grid2{grid-template-columns:1fr;gap:1rem}
+    .slide .sm,.slide .lead{overflow-wrap:anywhere}
+    .slide .katex{white-space:normal}
+    .slide .katex .base{white-space:nowrap}
+    .slide [data-tex]{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%;padding-block:.15rem}
+    .slide .restes [data-tex]{padding-block:0;overflow:visible}
+  }
+}
+@media print{
+  :root{--indigo:#000;--ink:#000;--muted:#000;--paper:#fff;--amber:#000;--violet:#000;--violet-soft:#000;--green:#000;--rose:#000}
+  .reveal,.documents,.back,.toc,#atelier{display:none!important}
+  .answer[hidden],body.mobile .slide{display:block!important}
+  body.mobile .slide,body.mobile .slide.section{padding:0;margin:0 0 5mm}
+  .slide.scroll{break-inside:auto;overflow:visible}
+  .slide h1,.slide h2,.slide h3,.slide.section,.tp-badge{break-after:avoid}
+  .card,.table-wrap,.exrow,pre.code{break-inside:avoid}
+  .deck .slide *:not(.katex *),body.mobile .slide.section{color:#000!important;background:none!important;border-color:#333}
+  .slide .exrow{display:grid;grid-template-columns:repeat(2,1fr)}
+  .slide pre.code,body.mobile .slide pre.code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:8pt}
+  .slide .katex-display{overflow:visible}
+  .slide .card{margin:0 0 2mm;max-width:none}
+}
 </style>
 </head>
 
 <body>
 <div class="progress" id="prog"></div>
 
-<div class="deck">
+<main class="deck">
 
 <!-- COUVERTURE -->
 <section class="slide cover active">
   <div class="eyebrow"><span class="dot"></span>Chapitre 3 · Maths expertes · Terminale</div>
   <h1>Divisibilité<br>dans ℤ</h1>
-  <p class="lead" style="margin-top:1rem">Trois notions qui s'enchaînent et préparent toute l'arithmétique de l'année :
-    la <b>relation de divisibilité</b> dans ℤ, la <b>division euclidienne</b> et sa décomposition unique, les
-    <b>congruences</b> comme arithmétique « enroulée » modulo un entier. Deux TP Python en fin de chapitre : changement
-    de base et conjecture de Syracuse.</p>
+  <p class="lead" style="margin-top:1rem">Comment trouver le chiffre des unités d’une puissance sans la calculer&nbsp;? Comment retrouver un diviseur quand on ne connaît que le dividende et le reste&nbsp;?</p>
+  <p class="sm muted" style="margin-top:.8rem">Divisibilité, division euclidienne et congruences · Six méthodes résolues · 32 exercices · Deux TP Python</p>
+  <div class="documents">
+    <a href="Arithmetique-Cours.pdf">Cours <span>PDF</span></a>
+    <a href="Arithmetique-Exercices.pdf">Exercices <span>PDF</span></a>
+  </div>
+  <a class="back" href="../index.html">← Tous les chapitres de maths expertes</a>
 </section>
 
 <!-- ============ §1 DIVISIBILITÉ ============ -->
-<section class="slide section">
+<section class="slide section" id="divisibilite">
   <div class="num-big">1</div>
   <h1>Relation<br>de divisibilité</h1>
 </section>
@@ -197,7 +291,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     <span class="tag">Définition</span>
     <p class="sm">Soient <span data-tex>a</span> et <span data-tex>b</span> deux entiers relatifs. On dit que <b><span data-tex>a</span> divise <span data-tex>b</span></b> (ou que <span data-tex>b</span> est un <b>multiple</b> de <span data-tex>a</span>), et l'on note <span data-tex>a \mid b</span>, lorsqu'il existe un entier relatif <span data-tex>k</span> tel que :</p>
     <div data-tex-display>b = k\,a</div>
-    <p class="sm">On note <span data-tex>a \nmid b</span> quand ce n'est pas le cas.</p>
+    <p class="sm">On dit aussi que <span data-tex>a</span> est un <b>diviseur</b> de <span data-tex>b</span>. On note <span data-tex>a \nmid b</span> quand ce n’est pas le cas.</p>
   </div>
   <div class="exrow">
     <div><span class="lb">Divise</span><span class="vl">3 | 12</span>&nbsp;<span class="muted">car 12 = 4×3</span></div>
@@ -209,16 +303,33 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     <span class="tag">Attention — cas particuliers</span>
     <ul class="props sm">
       <li>Tout entier divise <b>zéro</b> : pour tout <span data-tex>a\in\mathbb{Z}</span>, <span data-tex>a \mid 0</span> (prendre <span data-tex>k=0</span>).</li>
-      <li>Les seuls entiers divisés par <b>n'importe quel</b> entier sont 0.</li>
-      <li>Seul <b>1</b> et <b>−1</b> divisent tous les entiers.</li>
+      <li>Si <span data-tex>0 \mid b</span>, alors <span data-tex>b=0</span> puisque <span data-tex>0\times k=0</span>. En particulier, <span data-tex>0 \mid 0</span>. La <b>division</b> par zéro, elle, est impossible.</li>
+      <li>Seuls <b>1</b> et <b>−1</b> divisent tous les entiers.</li>
       <li>Pour <span data-tex>a\neq 0</span>, les diviseurs de <span data-tex>a</span> sont <b>en nombre fini</b>, et <span data-tex>|a|</span> est le plus grand.</li>
     </ul>
   </div>
 </section>
 
+<section class="slide" id="signes">
+  <div class="eyebrow"><span class="dot"></span>Démonstrations</div>
+  <h2>Signes et bornes des diviseurs</h2>
+  <div class="card">
+    <span class="tag">Changer les signes</span>
+    <p class="sm">Si <span data-tex>b=ka</span>, alors <span data-tex>b=(-k)(-a)</span> et <span data-tex>-b=(-k)a=k(-a)</span>. En appliquant deux fois le même changement de signe, on revient à l’égalité de départ. Ainsi</p>
+    <div data-tex-display>a\mid b\iff (-a)\mid b\iff a\mid(-b)\iff (-a)\mid(-b).</div>
+    <p class="sm">Par exemple, <span data-tex>-124=(-31)\times4</span>. Les entiers <span data-tex>-31</span>, <span data-tex>31</span>, <span data-tex>4</span> et <span data-tex>-4</span> divisent tous <span data-tex>-124</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Encadrer les diviseurs d’un entier non nul</span>
+    <p class="sm">Si <span data-tex>a\mid b</span> et <span data-tex>b\ne 0</span>, on peut écrire <span data-tex>b=ka</span> avec <span data-tex>k\ne0</span>. Comme <span data-tex>|k|\ge1</span>, on obtient</p>
+    <div data-tex-display>|b|=|k|\,|a|\ge |a|.</div>
+    <p class="sm">Tous les diviseurs de <span data-tex>b</span> appartiennent à l’intervalle <span data-tex>[-|b|,|b|]</span>. Il n’y en a donc qu’un nombre fini. En revanche, tout entier divise zéro.</p>
+  </div>
+</section>
+
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Propriétés</div>
-  <h2>Les règles du jeu</h2>
+  <h2>Propriétés de la divisibilité</h2>
   <div class="card">
     <span class="tag">Propriétés — à savoir manipuler</span>
     <ul class="props sm">
@@ -226,7 +337,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
       <li><b>Transitivité</b> : si <span data-tex>a \mid b</span> et <span data-tex>b \mid c</span>, alors <span data-tex>a \mid c</span>.</li>
       <li><b>Combinaison linéaire</b> : si <span data-tex>a \mid b</span> et <span data-tex>a \mid c</span>, alors pour tous entiers <span data-tex>u,v</span>, <span data-tex>a \mid (u b + v c)</span>.</li>
       <li><b>Produit</b> : si <span data-tex>a \mid b</span>, alors pour tout <span data-tex>c\in\mathbb{Z}</span>, <span data-tex>a \mid bc</span>.</li>
-      <li><b>Antisymétrie partielle</b> : si <span data-tex>a \mid b</span> et <span data-tex>b \mid a</span>, alors <span data-tex>a = b</span> ou <span data-tex>a = -b</span>.</li>
+      <li><b>Divisibilité réciproque</b> : si <span data-tex>a \mid b</span> et <span data-tex>b \mid a</span>, alors <span data-tex>a = b</span> ou <span data-tex>a = -b</span>.</li>
     </ul>
   </div>
   <div class="card demo" style="margin-top:.9rem">
@@ -235,34 +346,109 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide" id="preuves-divisibilite">
+  <div class="eyebrow"><span class="dot"></span>Démonstrations</div>
+  <h2>De la définition aux propriétés</h2>
+  <div class="card demo">
+    <span class="tag">Transitivité</span>
+    <p class="sm">Si <span data-tex>a\mid b</span> puis <span data-tex>b\mid c</span>, il existe deux entiers <span data-tex>k</span> et <span data-tex>\ell</span> tels que <span data-tex>b=ka</span> et <span data-tex>c=\ell b</span>. Ainsi <span data-tex>c=(\ell k)a</span> avec <span data-tex>\ell k\in\mathbb Z</span>, ce qui prouve <span data-tex>a\mid c</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Divisibilité réciproque</span>
+    <p class="sm">Supposons <span data-tex>a\mid b</span> et <span data-tex>b\mid a</span>. Si l’un est nul, l’autre l’est aussi. Sinon, les deux inégalités <span data-tex>|a|\le |b|</span> et <span data-tex>|b|\le |a|</span> imposent <span data-tex>|a|=|b|</span>. Donc <span data-tex>a=b</span> ou <span data-tex>a=-b</span>.</p>
+    <p class="sm">Par exemple, <span data-tex>3\mid(-3)</span> et <span data-tex>-3\mid3</span>, alors que <span data-tex>3\ne-3</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Deux conséquences des combinaisons linéaires</span>
+    <p class="sm">Si <span data-tex>a\mid b</span>, comme <span data-tex>a\mid a</span>, on a <span data-tex>a\mid(a+b)</span> et <span data-tex>a\mid(a-b)</span>. On obtient aussi <span data-tex>a\mid cb</span> pour tout entier <span data-tex>c</span>.</p>
+  </div>
+</section>
+
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Application</div>
-  <h2>Un exemple-type d'arithmétique</h2>
+  <h2>Trois entiers consécutifs et un diviseur commun</h2>
   <div class="card amber">
     <span class="tag">Exemple</span>
     <p class="sm">Montrons que, pour tout entier <span data-tex>n</span>, <b>3 divise <span data-tex>n^3 + 2n</span></b>.</p>
-    <p class="sm" style="margin-top:.5rem">On factorise : <span data-tex>n^3 + 2n = n(n^2+2) = n(n-1)(n+1) + 3n</span>.</p>
+    <p class="sm" style="margin-top:.5rem">On fait apparaître trois facteurs consécutifs : <span data-tex>n^3 + 2n = n(n^2+2) = n(n-1)(n+1) + 3n</span>.</p>
     <ul class="props sm" style="margin-top:.4rem">
       <li><span data-tex>n(n-1)(n+1)</span> est le produit de <b>trois entiers consécutifs</b> : l'un d'eux est divisible par 3. Donc 3 divise ce produit.</li>
-      <li>3 divise évidemment <span data-tex>3n</span>.</li>
+      <li>3 divise <span data-tex>3n</span>.</li>
       <li>Par combinaison linéaire : 3 divise la somme <span data-tex>n^3+2n</span>. ■</li>
     </ul>
   </div>
   <div class="card green" style="margin-top:.8rem">
     <span class="tag">Autre exemple</span>
-    <p class="sm">Si <span data-tex>a \mid 15</span> et <span data-tex>a \mid 21</span>, que peut-on dire de <span data-tex>a</span> ? Par combinaison : <span data-tex>a \mid (21 - 15) = 6</span>, puis <span data-tex>a \mid (15 - 2\cdot 6) = 3</span>. Donc <span data-tex>a \in \{\pm 1, \pm 3\}</span>. On retrouve que <span data-tex>a</span> divise le PGCD de 15 et 21 — l'algorithme d'Euclide (ch. 4) formalisera cette technique.</p>
+    <p class="sm">Si <span data-tex>a \mid 15</span> et <span data-tex>a \mid 21</span>, que peut-on dire de <span data-tex>a</span> ? Par combinaison : <span data-tex>a \mid 6</span> car <span data-tex>21-15=6</span>, puis <span data-tex>a \mid 3</span> car <span data-tex>15-2\cdot 6=3</span>. Donc <span data-tex>a \in \{\pm 1, \pm 3\}</span>. Ces quatre entiers conviennent. On retrouve que <span data-tex>a</span> divise le PGCD de 15 et 21 — l'algorithme d'Euclide (ch. 4) formalisera cette technique.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-1" data-method="1">
+  <div class="eyebrow"><span class="dot"></span>Méthode 1 sur 6</div>
+  <h2>Factoriser une différence de carrés</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">Trouver tous les couples <span data-tex>(a,b)\in\mathbb N^2</span> tels que</p>
+    <div data-tex-display>a^2-b^2=35.</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Poser <span data-tex>u=a-b</span> et <span data-tex>v=a+b</span>. Que sait-on de l’ordre et de la parité de ces deux facteurs&nbsp;?</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-1">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-1">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <p class="sm">Puisque <span data-tex>a^2&gt;b^2</span> et <span data-tex>a,b\ge0</span>, on a <span data-tex>a&gt;b</span>. Ainsi <span data-tex>0&lt;u\le v</span> et <span data-tex>uv=35</span>. Les seules possibilités sont <span data-tex>(1,35)</span> et <span data-tex>(5,7)</span>.</p>
+    <p class="sm">Les deux facteurs ont la même parité. On retrouve donc des entiers en posant</p>
+    <div data-tex-display>a=\frac{u+v}{2},\qquad b=\frac{v-u}{2}.</div>
+    <p class="sm">On obtient <b><span data-tex>(18,17)</span> et <span data-tex>(6,1)</span></b>. Réciproquement, <span data-tex>324-289=35</span> et <span data-tex>36-1=35</span> confirment les deux solutions.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-2" data-method="2">
+  <div class="eyebrow"><span class="dot"></span>Méthode 2 sur 6</div>
+  <h2>Éliminer l’inconnue par combinaison</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">Déterminer les entiers relatifs <span data-tex>n</span> vérifiant</p>
+    <div data-tex-display>(2n+7)\mid(n-3).</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Poser <span data-tex>d=2n+7</span>. En combinant <span data-tex>d</span> et <span data-tex>n-3</span>, chercher un multiple de <span data-tex>d</span> qui ne dépende plus de <span data-tex>n</span>.</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-2">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-2">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <p class="sm">Si <span data-tex>d\mid(n-3)</span>, alors <span data-tex>d</span> divise aussi</p>
+    <div data-tex-display>(2n+7)-2(n-3)=13.</div>
+    <p class="sm">Les seuls candidats pour <span data-tex>d</span> sont <span data-tex>-13,-1,1,13</span>. On calcule <span data-tex>n=(d-7)/2</span> puis on vérifie la condition initiale.</p>
+    <div class="table-wrap"><table class="restes"><caption>Vérification des quatre candidats</caption><thead><tr><th scope="col"><span data-tex>d</span></th><th scope="col"><span data-tex>-13</span></th><th scope="col"><span data-tex>-1</span></th><th scope="col"><span data-tex>1</span></th><th scope="col"><span data-tex>13</span></th></tr></thead><tbody><tr><th scope="row"><span data-tex>n</span></th><td><span data-tex>-10</span></td><td><span data-tex>-4</span></td><td><span data-tex>-3</span></td><td><span data-tex>3</span></td></tr><tr><th scope="row"><span data-tex>\dfrac{n-3}{d}</span></th><td><span data-tex>1</span></td><td><span data-tex>7</span></td><td><span data-tex>-6</span></td><td><span data-tex>0</span></td></tr></tbody></table></div>
+    <p class="sm">Les quatre quotients sont entiers. Ainsi <span data-tex>S=\{-10,-4,-3,3\}</span>.</p>
+  </div>
+    </div>
   </div>
 </section>
 
 <!-- ============ §2 DIVISION EUCLIDIENNE ============ -->
-<section class="slide section">
+<section class="slide section" id="division-euclidienne">
   <div class="num-big">2</div>
   <h1>Division<br>euclidienne</h1>
 </section>
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Théorème fondamental</div>
-  <h2>Un quotient, un reste,<br>uniques</h2>
+  <h2>Un quotient et un reste uniques</h2>
   <div class="card">
     <span class="tag">Théorème</span>
     <p class="sm">Soient <span data-tex>a\in\mathbb{Z}</span> et <span data-tex>b\in\mathbb{Z}^*</span> (<span data-tex>b\neq 0</span>). Il existe un <b>unique couple</b> <span data-tex>(q,r)\in\mathbb{Z}\times\mathbb{N}</span> tel que :</p>
@@ -274,8 +460,26 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     <ul class="props sm">
       <li><span data-tex>b \mid a</span> si et seulement si <span data-tex>r = 0</span>.</li>
       <li>En Python : <code>q = a // b</code> et <code>r = a % b</code> — à condition que <code>b &gt; 0</code>.</li>
-      <li>Le reste est toujours <b>positif</b>, même pour <span data-tex>a&lt;0</span>.</li>
+      <li>Le reste est toujours <b>positif ou nul</b>, même pour <span data-tex>a&lt;0</span>.</li>
     </ul>
+  </div>
+</section>
+
+<section class="slide" id="existence">
+  <div class="eyebrow"><span class="dot"></span>Démonstration</div>
+  <h2>Pourquoi ce couple existe-t-il et est-il unique&nbsp;?</h2>
+  <div class="card demo">
+    <span class="tag">Existence pour un diviseur strictement positif</span>
+    <p class="sm">Soient <span data-tex>a\in\mathbb Z</span> et <span data-tex>b\in\mathbb N^*</span>. On pose <span data-tex>q=\lfloor a/b\rfloor</span>, le plus grand entier inférieur ou égal à <span data-tex>a/b</span>. Ainsi</p>
+    <div data-tex-display>q\le\frac{a}{b}&lt;q+1\implies bq\le a&lt;bq+b.</div>
+    <p class="sm">En retranchant <span data-tex>bq</span>, on obtient <span data-tex>0\le a-bq&lt;b</span>. Il suffit donc de poser <span data-tex>r=a-bq</span>. Pour <span data-tex>a\ge0</span>, le quotient est lui aussi dans <span data-tex>\mathbb N</span>.</p>
+    <p class="sm">Si <span data-tex>b&lt;0</span>, on divise d’abord par <span data-tex>|b|</span> puis on change le signe du quotient. Le reste est inchangé.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Unicité</span>
+    <p class="sm">Supposons <span data-tex>a=bq+r=bq'+r'</span> avec <span data-tex>0\le r,r'&lt;|b|</span>. Alors</p>
+    <div data-tex-display>r'-r=b(q-q')\quad\text{et}\quad |r'-r|&lt;|b|.</div>
+    <p class="sm">Le seul multiple de <span data-tex>b</span> de valeur absolue strictement inférieure à <span data-tex>|b|</span> est zéro. Donc <span data-tex>r'=r</span>, puis <span data-tex>q'=q</span> puisque <span data-tex>b\ne0</span>.</p>
   </div>
 </section>
 
@@ -289,18 +493,87 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     <div class="hi"><span class="lb">−17 ÷ 5</span><span class="vl">−17 = 5×(−4) + 3</span><span class="muted">q=−4, r=3</span></div>
   </div>
   <div class="card demo" style="margin-top:.5rem">
-    <span class="tag">Attention — reste positif</span>
+    <span class="tag">Attention — reste positif ou nul</span>
     <p class="sm">Pour <span data-tex>-17 \div 5</span>, on peut être tenté d'écrire <span data-tex>-17 = 5\times(-3) + (-2)</span>. Mais la définition impose <span data-tex>r \geq 0</span>. On ajuste donc : <span data-tex>-17 = 5\times(-4) + 3</span>, et c'est bien cette écriture, unique, qu'il faut retenir.</p>
   </div>
-  <div class="card demo" style="margin-top:.5rem">
-    <span class="tag">Démonstration — unicité</span>
-    <p class="sm">Supposons <span data-tex>a = bq+r = bq'+r'</span> avec <span data-tex>0\leq r,r'&lt;|b|</span>. Alors <span data-tex>b(q-q') = r'-r</span>, et donc <span data-tex>|b| \mid |r'-r|</span>. Or <span data-tex>|r'-r|&lt;|b|</span>, ce qui force <span data-tex>r' = r</span>, puis <span data-tex>q' = q</span>. ■</p>
+</section>
+
+<section class="slide" id="restes">
+  <div class="eyebrow"><span class="dot"></span>Conséquences</div>
+  <h2>Quel reste pour un entier négatif&nbsp;?</h2>
+  <div class="card amber">
+    <span class="tag">Passer d’un entier à son opposé</span>
+    <p class="sm">La division de <span data-tex>524</span> par <span data-tex>17</span> donne <span data-tex>524=17\times30+14</span>. En prenant les opposés, on obtient <span data-tex>-524=17\times(-30)-14</span>. Le terme <span data-tex>-14</span> ne peut pas être un reste. On retranche une unité au quotient et on ajoute le diviseur au reste&nbsp;:</p>
+    <div data-tex-display>-524=17\times(-31)+(17-14)=17\times(-31)+3.</div>
+    <p class="sm">Ainsi <span data-tex>q=-31</span> et <span data-tex>r=3</span>. En général, si <span data-tex>a=bq+r</span> et <span data-tex>0&lt;r&lt;b</span>, alors <span data-tex>-a=b(-q-1)+(b-r)</span>. Si <span data-tex>r=0</span>, le reste ne change pas et le quotient devient <span data-tex>-q</span>.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Raisonner par disjonction de cas</span>
+    <p class="sm">Pour <span data-tex>b\ge2</span>, tout entier est de l’une et d’une seule des formes</p>
+    <div data-tex-display>bq,\quad bq+1,\quad \ldots,\quad bq+(b-1),\qquad q\in\mathbb Z.</div>
+    <p class="sm">C’est la liste complète des restes possibles. Pour <span data-tex>b=2</span>, on retrouve les entiers pairs et les entiers impairs.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-3" data-method="3">
+  <div class="eyebrow"><span class="dot"></span>Méthode 3 sur 6</div>
+  <h2>Distinguer les restes possibles</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">Montrer que pour tout <span data-tex>n\in\mathbb N</span>,</p>
+    <div data-tex-display>3\mid n(n-2)(n+2).</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Distinguer les trois restes possibles de la division de <span data-tex>n</span> par <span data-tex>3</span>. Dans chaque cas, il suffit de trouver un facteur divisible par <span data-tex>3</span>.</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-3">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-3">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <p class="sm">D’après la division euclidienne, il existe un entier naturel <span data-tex>k</span> tel que l’un des trois cas suivants se présente.</p>
+    <div class="table-wrap"><table class="restes"><caption>Repérage d’un facteur multiple de 3</caption><thead><tr><th scope="col">Écriture de <span data-tex>n</span></th><th scope="col">Facteur retenu</th></tr></thead><tbody><tr><th scope="row"><span data-tex>n=3k</span></th><td><span data-tex>n=3k</span></td></tr><tr><th scope="row"><span data-tex>n=3k+1</span></th><td><span data-tex>n+2=3(k+1)</span></td></tr><tr><th scope="row"><span data-tex>n=3k+2</span></th><td><span data-tex>n-2=3k</span></td></tr></tbody></table></div>
+    <p class="sm">Dans chaque cas, un facteur est un multiple de <span data-tex>3</span>. Le produit tout entier est donc divisible par <span data-tex>3</span>, même s’il vaut zéro.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-4" data-method="4">
+  <div class="eyebrow"><span class="dot"></span>Méthode 4 sur 6</div>
+  <h2>Retrouver le diviseur et le quotient</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">La division euclidienne de <span data-tex>-37</span> par un entier naturel non nul <span data-tex>b</span> a pour reste <span data-tex>14</span>. Quels couples <span data-tex>(b,q)</span> conviennent&nbsp;?</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Traduire l’égalité <b>et</b> l’encadrement du reste. Quel entier connu est alors divisible par <span data-tex>b</span>&nbsp;?</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-4">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-4">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <p class="sm">On cherche <span data-tex>b&gt;14</span> et <span data-tex>q\in\mathbb Z</span> tels que</p>
+    <div data-tex-display>-37=bq+14,\qquad\text{soit}\quad bq=-51.</div>
+    <p class="sm">Comme <span data-tex>51=3\times17</span>, ses diviseurs positifs sont <span data-tex>1,3,17</span> et <span data-tex>51</span>. Seuls <span data-tex>17</span> et <span data-tex>51</span> dépassent <span data-tex>14</span>.</p>
+    <div data-tex-display>-37=17\times(-3)+14</div>
+    <div data-tex-display>-37=51\times(-1)+14</div>
+    <p class="sm">Les couples cherchés sont <b><span data-tex>(17,-3)</span> et <span data-tex>(51,-1)</span></b>.</p>
+  </div>
+    </div>
   </div>
 </section>
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Application</div>
-  <h2>Divisibilité par 2, 3, 5, 9</h2>
+  <h2>Critères de divisibilité en base 10</h2>
   <div class="card">
     <span class="tag">Critères classiques</span>
     <ul class="props sm">
@@ -320,14 +593,14 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 </section>
 
 <!-- ============ §3 CONGRUENCES ============ -->
-<section class="slide section">
+<section class="slide section" id="congruences">
   <div class="num-big">3</div>
   <h1>Congruences<br>modulo n</h1>
 </section>
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Définition</div>
-  <h2>Deux entiers « équivalents »<br>à n près</h2>
+  <h2>Avoir le même reste</h2>
   <div class="card">
     <span class="tag">Définition</span>
     <p class="sm">Soit <span data-tex>n\in\mathbb{N}^*</span>. On dit que deux entiers <span data-tex>a</span> et <span data-tex>b</span> sont <b>congrus modulo <span data-tex>n</span></b>, et on note :</p>
@@ -346,20 +619,61 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide" id="equivalence">
+  <div class="eyebrow"><span class="dot"></span>Démonstration</div>
+  <h2>Des restes à la divisibilité</h2>
+  <div class="card">
+    <span class="tag">Deux formulations équivalentes</span>
+    <p class="sm">Pour <span data-tex>m\in\mathbb N^*</span>, la notation <span data-tex>a\equiv b\ [m]</span> se lit «&nbsp;<span data-tex>a</span> est congru à <span data-tex>b</span> modulo <span data-tex>m</span>&nbsp;». On a</p>
+    <div data-tex-display>a\equiv b\pmod{m}\iff m\mid(a-b).</div>
+    <p class="sm">En particulier, <span data-tex>a\equiv0\pmod m</span> signifie que <span data-tex>m\mid a</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Écrivons <span data-tex>a=mq+r</span> et <span data-tex>b=mq'+r'</span> avec <span data-tex>0\le r,r'&lt;m</span>.</p>
+    <p class="sm">Si <span data-tex>r=r'</span>, alors <span data-tex>a-b=m(q-q')</span> est un multiple de <span data-tex>m</span>.</p>
+    <p class="sm">Réciproquement, si <span data-tex>m\mid(a-b)</span>, alors <span data-tex>m</span> divise <span data-tex>r-r'=(a-b)-m(q-q')</span>. Puisque <span data-tex>|r-r'|&lt;m</span>, on a <span data-tex>r=r'</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Transitivité</span>
+    <p class="sm">Si <span data-tex>a\equiv b\pmod m</span> et <span data-tex>b\equiv c\pmod m</span>, alors <span data-tex>a</span> et <span data-tex>c</span> ont le même reste que <span data-tex>b</span>. Donc <span data-tex>a\equiv c\pmod m</span>.</p>
+  </div>
+</section>
+
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Propriétés essentielles</div>
-  <h2>La congruence se transporte<br>par les opérations</h2>
+  <h2>Calculer avec les congruences</h2>
   <div class="card">
     <span class="tag">Propriétés</span>
     <p class="sm">Si <span data-tex>a \equiv a' \pmod{n}</span> et <span data-tex>b \equiv b' \pmod{n}</span>, alors :</p>
     <div data-tex-display>a + b \equiv a' + b' \pmod{n}</div>
     <div data-tex-display>a - b \equiv a' - b' \pmod{n}</div>
     <div data-tex-display>a \times b \equiv a' \times b' \pmod{n}</div>
-    <p class="sm">Et pour tout <span data-tex>k\in\mathbb{N}</span> : <span data-tex>a^k \equiv (a')^k \pmod{n}</span>.</p>
+    <p class="sm">Et pour tout <span data-tex>k\in\mathbb{N}^*</span> : <span data-tex>a^k \equiv (a')^k \pmod{n}</span>.</p>
   </div>
   <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Attention — on ne divise pas comme ça</span>
+    <span class="tag">Attention — simplification</span>
     <p class="sm">La division par un entier modulo <span data-tex>n</span> n'est pas toujours autorisée : par exemple, <span data-tex>2\times 3 \equiv 2\times 0 \pmod{6}</span>, mais <span data-tex>3 \not\equiv 0 \pmod{6}</span>. L'inverse modulaire existe seulement sous certaines conditions (voir chapitre 4 sur Bézout).</p>
+  </div>
+</section>
+
+<section class="slide" id="preuves-congruences">
+  <div class="eyebrow"><span class="dot"></span>Démonstrations</div>
+  <h2>Pourquoi ces opérations sont-elles permises&nbsp;?</h2>
+  <div class="card demo">
+    <span class="tag">Addition et soustraction</span>
+    <p class="sm">Supposons <span data-tex>a\equiv a'\pmod n</span> et <span data-tex>b\equiv b'\pmod n</span>. Alors <span data-tex>n</span> divise <span data-tex>a-a'</span> et <span data-tex>b-b'</span>. Il divise donc leur somme et leur différence, soit</p>
+    <div data-tex-display>(a\pm b)-(a'\pm b')=(a-a')\pm(b-b').</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Multiplication</span>
+    <p class="sm">On ajoute puis on retranche <span data-tex>a'b</span> pour faire apparaître deux multiples de <span data-tex>n</span>.</p>
+    <div data-tex-display>ab-a'b'=b(a-a')+a'(b-b').</div>
+    <p class="sm">Par combinaison linéaire, <span data-tex>n\mid(ab-a'b')</span>. Donc <span data-tex>ab\equiv a'b'\pmod n</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Puissances</span>
+    <p class="sm">Pour <span data-tex>k=1</span>, la propriété est l’hypothèse <span data-tex>a\equiv a'\pmod n</span>. Si <span data-tex>a^k\equiv(a')^k\pmod n</span>, la règle du produit donne <span data-tex>a^{k+1}\equiv(a')^{k+1}\pmod n</span>. On conclut par récurrence pour tout entier <span data-tex>k\ge1</span>.</p>
   </div>
 </section>
 
@@ -380,7 +694,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
           <div class="hi"><span class="lb">cycle</span><span class="vl">2,4,3,1</span></div>
         </div>
       </li>
-      <li>Le cycle est de longueur 4. Et <span data-tex>2024 = 4 \times 506</span>, donc <span data-tex>2^{2024} = (2^4)^{506} \equiv 1^{506} \equiv 1 \pmod 5</span>.</li>
+      <li>Comme <span data-tex>2^4\equiv1\pmod5</span>, on a <span data-tex>2^{k+4}\equiv2^k\pmod5</span> pour tout entier naturel <span data-tex>k</span>. Les quatre restes sont distincts. La période minimale est donc 4. Or <span data-tex>2024 = 4 \times 506</span>, donc <span data-tex>2^{2024} = (2^4)^{506} \equiv 1^{506} \equiv 1 \pmod 5</span>.</li>
       <li><b>Conclusion</b> : <span data-tex>7^{2024}</span> a pour reste <span class="result">1</span> dans la division par 5.</li>
     </ul>
   </div>
@@ -388,19 +702,19 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Justification</div>
-  <h2>Le critère par 3 et par 9,<br>enfin démontrés</h2>
+  <h2>Pourquoi additionner les chiffres&nbsp;?</h2>
   <div class="card">
     <span class="tag">Preuve du critère par 9</span>
-    <p class="sm">Écrivons un entier <span data-tex>N</span> en base 10 : <span data-tex>N = \sum_{k=0}^{p} c_k\,10^k</span>, où <span data-tex>c_k</span> sont ses chiffres.</p>
+    <p class="sm">Écrivons un entier naturel <span data-tex>N</span> en base 10 : <span data-tex>N = \sum_{k=0}^{p} c_k\,10^k</span>, où les <span data-tex>c_k</span> sont ses chiffres.</p>
     <p class="sm" style="margin-top:.4rem">Puisque <span data-tex>10 \equiv 1 \pmod 9</span>, on a <span data-tex>10^k \equiv 1^k = 1 \pmod 9</span> pour tout <span data-tex>k</span>. Donc :</p>
     <div data-tex-display>N \equiv \sum_{k=0}^{p} c_k \cdot 1 = c_0 + c_1 + \cdots + c_p \pmod 9</div>
-    <p class="sm"><span data-tex>N</span> est divisible par 9 si et seulement si la somme de ses chiffres l'est. Pour <b>3</b> : même preuve, car <span data-tex>10 \equiv 1 \pmod 3</span>. Pour <b>11</b> : <span data-tex>10 \equiv -1 \pmod{11}</span>, d'où la somme <b>alternée</b> des chiffres. ■</p>
+    <p class="sm"><span data-tex>N</span> est divisible par 9 si et seulement si la somme de ses chiffres l'est. Pour <b>3</b>, la même preuve s’applique car <span data-tex>10 \equiv 1 \pmod 3</span>. Pour <b>11</b> : <span data-tex>10 \equiv -1 \pmod{11}</span>, d'où la somme <b>alternée</b> des chiffres. ■</p>
   </div>
 </section>
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Table des restes</div>
-  <h2>Un outil systématique</h2>
+  <h2>Construire un tableau de restes</h2>
   <div class="card amber">
     <span class="tag">Méthode — étudier les restes modulo n</span>
     <p class="sm">Pour prouver un énoncé « <b>pour tout entier n, telle propriété est vraie</b> », il suffit souvent de dresser le tableau des restes possibles modulo un petit entier bien choisi.</p>
@@ -417,13 +731,124 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide method" id="methode-5" data-method="5">
+  <div class="eyebrow"><span class="dot"></span>Méthode 5 sur 6</div>
+  <h2>Dresser un tableau de congruences</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">Prouver que, pour tout entier relatif <span data-tex>n</span>, le nombre</p>
+    <div data-tex-display>P(n)=n(n+1)(2n+1)</div>
+    <p class="sm">est divisible par <span data-tex>3</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Calculer les restes de chacun des trois facteurs modulo <span data-tex>3</span>, puis ceux de leur produit. Une colonne représente une classe entière de valeurs de <span data-tex>n</span>.</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-5">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-5">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <p class="sm">Comme la congruence est compatible avec l’addition et le produit, les trois cas suivants suffisent.</p>
+    <div class="table-wrap"><table class="restes"><caption>Restes modulo 3</caption><thead><tr><th scope="col"><span data-tex>n</span></th><th scope="col"><span data-tex>0</span></th><th scope="col"><span data-tex>1</span></th><th scope="col"><span data-tex>2</span></th></tr></thead><tbody><tr><th scope="row"><span data-tex>n+1</span></th><td><span data-tex>1</span></td><td><span data-tex>2</span></td><td><span data-tex>0</span></td></tr><tr><th scope="row"><span data-tex>2n+1</span></th><td><span data-tex>1</span></td><td><span data-tex>0</span></td><td><span data-tex>2</span></td></tr><tr><th scope="row"><span data-tex>P(n)</span></th><td><span data-tex>0</span></td><td><span data-tex>0</span></td><td><span data-tex>0</span></td></tr></tbody></table></div>
+    <p class="sm">Dans chaque colonne, au moins un facteur a un reste nul. Ainsi <span data-tex>P(n)\equiv0\pmod3</span> pour tout <span data-tex>n\in\mathbb Z</span>.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="inverses">
+  <div class="eyebrow"><span class="dot"></span>Définition</div>
+  <h2>Inverses modulo un entier</h2>
+  <div class="card">
+    <span class="tag">Inverse modulo m</span>
+    <p class="sm">Soient <span data-tex>a\in\mathbb Z</span> et <span data-tex>m\in\mathbb N^*</span>. On dit que <span data-tex>a</span> est <b>inversible modulo <span data-tex>m</span></b> s’il existe un entier <span data-tex>u</span> tel que</p>
+    <div data-tex-display>au\equiv1\pmod m.</div>
+    <p class="sm">On appelle alors <span data-tex>u</span> un <b>inverse</b> de <span data-tex>a</span> modulo <span data-tex>m</span>. Par exemple <span data-tex>8\times2=16\equiv1\pmod3</span>, donc <span data-tex>2</span> est un inverse de <span data-tex>8</span> modulo <span data-tex>3</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Unicité modulo m</span>
+    <p class="sm">Si <span data-tex>u</span> et <span data-tex>v</span> sont deux inverses de <span data-tex>a</span>, alors <span data-tex>u\equiv u(av)=(ua)v\equiv v\pmod m</span>. Réciproquement, tout entier de la forme <span data-tex>u+km</span>, avec <span data-tex>k\in\mathbb Z</span>, est un inverse car il est congru à <span data-tex>u</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Simplifier un facteur inversible</span>
+    <p class="sm">Si <span data-tex>ax\equiv ay\pmod m</span>, on peut multiplier les deux membres par un inverse de <span data-tex>a</span> lorsqu’il existe. On obtient alors <span data-tex>x\equiv y\pmod m</span>.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-6" data-method="6">
+  <div class="eyebrow"><span class="dot"></span>Méthode 6 sur 6</div>
+  <h2>Chercher un inverse</h2>
+  <div class="two-col top">
+    <div>
+  <div class="card amber">
+    <span class="tag">Question</span>
+    <p class="sm">Montrer que <span data-tex>3</span> admet un inverse modulo <span data-tex>5</span> et que <span data-tex>4</span> n’en admet pas modulo <span data-tex>6</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Indication</span>
+    <p class="sm">Faire varier <span data-tex>x</span> parmi les restes possibles. Dans la ligne des produits, on cherche le reste <span data-tex>1</span>.</p>
+  </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-6">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-6">
+  <div class="card green">
+    <span class="tag">Solution</span>
+    <div class="table-wrap"><table class="restes"><caption>Multiples de 3 modulo 5</caption><thead><tr><th scope="col"><span data-tex>x</span></th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row"><span data-tex>3x</span></th><td>0</td><td>3</td><td><b>1</b></td><td>4</td><td>2</td></tr></tbody></table></div>
+    <p class="sm">On lit <span data-tex>3\times2\equiv1\pmod5</span>. Les inverses de <span data-tex>3</span> modulo <span data-tex>5</span> sont exactement les entiers <span data-tex>5k+2</span> avec <span data-tex>k\in\mathbb Z</span>.</p>
+    <div class="table-wrap"><table class="restes"><caption>Multiples de 4 modulo 6</caption><thead><tr><th scope="col"><span data-tex>x</span></th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row"><span data-tex>4x</span></th><td>0</td><td>4</td><td>2</td><td>0</td><td>4</td><td>2</td></tr></tbody></table></div>
+    <p class="sm">Le reste <span data-tex>1</span> n’apparaît jamais. D’ailleurs, <span data-tex>4x-1</span> est impair et ne peut donc pas être un multiple de <span data-tex>6</span>.</p>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="equations">
+  <div class="eyebrow"><span class="dot"></span>Application</div>
+  <h2>Résoudre une équation de congruence</h2>
+  <div class="card">
+    <span class="tag">Quand le coefficient est inversible</span>
+    <p class="sm">Si <span data-tex>au\equiv1\pmod m</span>, alors</p>
+    <div data-tex-display>ax\equiv b\pmod m\iff x\equiv ub\pmod m.</div>
+    <p class="sm">On multiplie par <span data-tex>u</span> pour l’implication directe et par <span data-tex>a</span> pour la réciproque.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Résolvons <span data-tex>3x\equiv4\pmod5</span>. Comme <span data-tex>2</span> est un inverse de <span data-tex>3</span>, il vient <span data-tex>x\equiv8\equiv3\pmod5</span>. Dans <span data-tex>\mathbb Z</span>, les solutions sont <span data-tex>x=5k+3</span>, avec <span data-tex>k\in\mathbb Z</span>.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Quand le coefficient n’est pas inversible</span>
+    <p class="sm">Le tableau de <span data-tex>4x</span> modulo <span data-tex>6</span> donne deux classes de solutions pour <span data-tex>4x\equiv2\pmod6</span>. On a <span data-tex>x\equiv2\pmod6</span> ou <span data-tex>x\equiv5\pmod6</span>. En revanche, <span data-tex>4x\equiv1\pmod6</span> n’a aucune solution.</p>
+  </div>
+</section>
+
+<section class="slide" id="atelier">
+  <div class="eyebrow"><span class="dot"></span>Travail guidé</div>
+  <h2>Combien de classes de solutions&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Résoudre une équation par tableau</span>
+    <p class="sm">On cherche les entiers <span data-tex>x</span> tels que <span data-tex>ax\equiv b\pmod m</span>. Comparer les résultats pour <span data-tex>a=4</span> et <span data-tex>m=6</span>, en faisant varier <span data-tex>b</span> de <span data-tex>0</span> à <span data-tex>5</span>. Puis changer de module. Pour chercher un inverse, choisir <span data-tex>b=1</span>.</p>
+  </div>
+  <div class="card green atelier">
+    <div class="parametres">
+      <label>Coefficient <i>a</i><input id="coef" type="number" step="1" min="-9999" max="9999" value="4" required></label>
+      <label>Second membre <i>b</i><input id="cible" type="number" step="1" min="-9999" max="9999" value="2" required></label>
+      <label>Module <i>m</i><input id="modulo" type="number" step="1" min="2" max="20" value="6" required></label>
+    </div>
+    <div id="tableau" class="table-wrap"></div>
+    <p id="reponse" class="sm" role="status"></p>
+  </div>
+</section>
+
 <!-- ============ §4 TP ============ -->
-<section class="slide section">
+<section class="slide section" id="tp-python">
   <div class="num-big">4</div>
   <h1>TP Python</h1>
 </section>
 
-<section class="slide scroll">
+<section class="slide scroll" id="bases">
   <div class="tp-badge">TP 1</div>
   <h2>Changement de base</h2>
   <p class="sm" style="max-width:70ch;margin-bottom:.8rem">Un entier naturel <span data-tex>N</span> s'écrit, en base <span data-tex>b \geq 2</span>, comme <span data-tex>N = \sum c_k b^k</span>. Pour trouver ses chiffres, on effectue des divisions euclidiennes successives : <b>le reste donne le chiffre</b>, le quotient devient le nouveau nombre à diviser.</p>
@@ -444,11 +869,12 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 <span class="cm"># Exemples</span>
 <span class="fn">base_10_vers_b</span>(<span class="nb">13</span>, <span class="nb">2</span>)     <span class="cm"># → [1, 0, 1, 1]  → 1101 en base 2</span>
 <span class="fn">base_10_vers_b</span>(<span class="nb">255</span>, <span class="nb">16</span>)   <span class="cm"># → [15, 15]      → FF en base 16</span>
-<span class="fn">base_10_vers_b</span>(<span class="nb">100</span>, <span class="nb">7</span>)    <span class="cm"># → [2, 2, 2]     → 222 en base 7</span></pre>
+<span class="fn">base_10_vers_b</span>(<span class="nb">100</span>, <span class="nb">7</span>)    <span class="cm"># → [2, 0, 2]     → 202 en base 7</span></pre>
 
   <h3>2. Formatage avec les symboles 0–9, A–F…</h3>
 <pre class="code"><span class="kw">def</span> <span class="fn">en_base</span>(n, b):
     <span class="st">"""Renvoie une chaîne : la représentation de n en base b (2 ≤ b ≤ 16)."""</span>
+    <span class="kw">assert</span> n &gt;= 0 <span class="kw">and</span> 2 &lt;= b &lt;= 16
     symboles = <span class="st">"0123456789ABCDEF"</span>
     <span class="kw">if</span> n == <span class="nb">0</span>:
         <span class="kw">return</span> <span class="st">"0"</span>
@@ -465,7 +891,8 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   <h3>3. L'inverse : de la base b vers la base 10</h3>
 <pre class="code"><span class="kw">def</span> <span class="fn">base_b_vers_10</span>(chaine, b):
     <span class="st">"""Décode une chaîne écrite en base b (2 ≤ b ≤ 16) en entier décimal."""</span>
-    symboles = <span class="st">"0123456789ABCDEF"</span>
+    <span class="kw">assert</span> chaine <span class="kw">and</span> 2 &lt;= b &lt;= 16
+    symboles = <span class="st">"0123456789ABCDEF"</span>[:b]
     n = <span class="nb">0</span>
     <span class="kw">for</span> c <span class="kw">in</span> chaine:
         n = n * b + symboles.<span class="fn">index</span>(c)   <span class="cm"># schéma de Horner</span>
@@ -477,11 +904,11 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 
   <div class="card green" style="margin-top:1rem">
     <span class="tag">À essayer</span>
-    <p class="sm">Vérifier que <code>base_b_vers_10(en_base(n, b), b) == n</code> pour tout <span data-tex>n \geq 0</span> et <span data-tex>2 \leq b \leq 16</span>. C'est un bon test unitaire : les deux fonctions sont inverses l'une de l'autre.</p>
+    <p class="sm">Tester <code>base_b_vers_10(en_base(n, b), b) == n</code> pour <span data-tex>0\le n\le1000</span> et <span data-tex>2\le b\le16</span>. Expliquer ensuite pourquoi l’égalité reste vraie pour tout entier naturel <span data-tex>n</span>.</p>
   </div>
 </section>
 
-<section class="slide scroll">
+<section class="slide scroll" id="syracuse">
   <div class="tp-badge">TP 2</div>
   <h2>La conjecture de Syracuse</h2>
   <p class="sm" style="max-width:70ch;margin-bottom:.8rem">Partons d'un entier <span data-tex>n &gt; 0</span>. On lui applique la règle suivante :</p>
@@ -492,7 +919,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
       <li>si <span data-tex>n</span> est <b>impair</b>, on le remplace par <span data-tex>3n+1</span>.</li>
     </ul>
     <p class="sm" style="margin-top:.4rem">On répète. La <b>conjecture de Syracuse</b> (ou de Collatz, 1937) affirme : <b>quel que soit n &gt; 0, la suite finit toujours par atteindre 1</b>.</p>
-    <p class="sm">La conjecture est vérifiée pour tous les entiers jusqu'à environ <span data-tex>10^{20}</span>, mais aucune preuve générale n'est connue — un des grands problèmes ouverts des mathématiques.</p>
+    <p class="sm">Une expérience sur un ensemble fini de valeurs ne démontre pas cette affirmation pour tous les entiers. Le programme qui suit s’arrête si la trajectoire atteint 1.</p>
   </div>
 
   <h3 style="margin-top:1rem">1. La fonction de Syracuse</h3>
@@ -508,6 +935,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 <pre class="code"><span class="kw">def</span> <span class="fn">trajectoire</span>(n):
     <span class="st">"""Renvoie la liste des termes de la suite de Syracuse partant de n,
     jusqu'à atteindre 1."""</span>
+    <span class="kw">assert</span> n &gt; 0
     traj = [n]
     <span class="kw">while</span> n != <span class="nb">1</span>:
         n = <span class="fn">syracuse</span>(n)
@@ -543,7 +971,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 </section>
 
 <!-- ============ L'ESSENTIEL ============ -->
-<section class="slide scroll">
+<section class="slide scroll" id="synthese">
   <div class="eyebrow"><span class="dot"></span>Fiche de révision</div>
   <h2>L'essentiel du chapitre</h2>
   <div class="grid2">
@@ -553,7 +981,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     </div>
     <div class="card">
       <span class="tag">Division euclidienne</span>
-      <p class="sm">Pour <span data-tex>b\neq 0</span>, unique <span data-tex>(q,r)</span> avec <span data-tex>a = bq + r</span> et <span data-tex>0\leq r &lt;|b|</span>. En Python : <code>a // b</code> et <code>a % b</code>.</p>
+      <p class="sm">Pour <span data-tex>b\neq 0</span>, il existe un unique couple <span data-tex>(q,r)</span> avec <span data-tex>a = bq + r</span> et <span data-tex>0\leq r &lt;|b|</span>. Pour <code>b &gt; 0</code> en Python, on utilise <code>a // b</code> et <code>a % b</code>.</p>
     </div>
     <div class="card amber">
       <span class="tag">Congruence</span>
@@ -567,67 +995,213 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
       <span class="tag">Critères</span>
       <p class="sm">Divisible par 3 ou 9 : somme des chiffres. Par 11 : somme alternée. Preuve via <span data-tex>10\equiv 1\pmod 3</span> et <span data-tex>10\equiv -1\pmod{11}</span>.</p>
     </div>
+  <div class="card green">
+    <span class="tag">Équations de congruence</span>
+    <p class="sm">Si <span data-tex>au\equiv1\pmod m</span>, alors <span data-tex>ax\equiv b\pmod m</span> équivaut à <span data-tex>x\equiv ub\pmod m</span>. Sans inverse, dresser un tableau pour les petits modules.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Trouver un diviseur</span>
+    <p class="sm">Si la division euclidienne de <span data-tex>a</span> par <span data-tex>b&gt;0</span> donne <span data-tex>a=bq+r</span>, alors <span data-tex>b\mid(a-r)</span> et <span data-tex>b&gt;r</span>. Garder uniquement les candidats qui vérifient l’énoncé.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Puissances</span>
+    <p class="sm">Si <span data-tex>a^t\equiv1\pmod m</span> avec <span data-tex>t&gt;0</span>, écrire <span data-tex>k=tq+r</span>, avec <span data-tex>0\le r&lt;t</span>. Pour <span data-tex>k\ge0</span>, on a <span data-tex>a^k\equiv a^r\pmod m</span>, en convenant que <span data-tex>a^0=1</span>.</p>
+  </div>
     <div class="card green">
       <span class="tag">TP Python</span>
       <p class="sm">Changement de base avec <code>n % b</code> et <code>n // b</code>. Suite de Syracuse : <code>n//2</code> ou <code>3*n+1</code>, jusqu'à atteindre 1.</p>
     </div>
   </div>
+  <div class="documents">
+    <a href="Arithmetique-Cours.pdf">Cours <span>PDF</span></a>
+    <a href="Arithmetique-Exercices.pdf">Exercices <span>PDF</span></a>
+  </div>
+  <p class="sm muted" style="margin-top:1.2rem">Les six applications sont adaptées du manuel <i>Mathématiques expertes</i>, terminale, LeLivreScolaire.fr, chapitre 3, p. 94 à 100.</p>
 </section>
 
-</div>
+</main>
 
 <div class="controls">
-  <button id="prev">‹</button>
-  <span class="num"><span id="cur">1</span>/<span id="tot">1</span></span>
-  <button id="next">›</button>
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
   <span class="sep"></span>
-  <button id="tocBtn" title="Aller à une partie">Sommaire</button>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
   <span class="sep"></span>
   <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
   <span class="sep"></span>
   <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
 </div>
 
-<div class="toc-back" id="tocBack"></div>
-<nav class="toc" id="toc" aria-label="Sommaire du chapitre" aria-hidden="true">
-  <h4>Sommaire</h4>
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Arithmetique-Cours.pdf">Cours <span>PDF</span></a>
+    <a href="Arithmetique-Exercices.pdf">Exercices <span>PDF</span></a>
+  </div>
   <ol id="tocList"></ol>
-</nav>
+</dialog>
 
 <script>
-function renderMath(){
-  document.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-  document.querySelectorAll('[data-tex-display]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{displayMode:true,throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
+const slides = Array.from(document.querySelectorAll('.slide'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+function renderMath() {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {
+    katex.render(el.textContent, el, { displayMode:el.hasAttribute('data-tex-display'), throwOnError:false, strict:false });
+    el.dataset.done = '1';
+  });
 }
-window.addEventListener('load',()=>setTimeout(renderMath,150));
-const slides=[...document.querySelectorAll('.slide')];let i=0;
-const cur=document.getElementById('cur'),tot=document.getElementById('tot'),prog=document.getElementById('prog');
-tot.textContent=slides.length;
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));cur.textContent=i+1;prog.style.width=((i+1)/slides.length*100)+'%';if(slides[i].scrollTop!==undefined)slides[i].scrollTop=0;}
-document.getElementById('next').onclick=()=>show(i+1);
-document.getElementById('prev').onclick=()=>show(i-1);
-document.addEventListener('keydown',e=>{if(document.body.classList.contains('mobile'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
-document.getElementById('printBtn').onclick=()=>window.print();
-const toc=document.getElementById('toc'),tocBack=document.getElementById('tocBack'),tocList=document.getElementById('tocList');
-function titleOf(h){if(!h)return'Partie';const c=h.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(document.createTextNode(' ')));return c.textContent.replace(/\s+/g,' ').trim();}
-(function buildToc(){
-  const entries=[{n:'↑',t:'Début',k:0}];
-  slides.forEach((s,k)=>{if(!s.classList.contains('section'))return;const num=s.querySelector('.num-big');entries.push({n:num?num.textContent.trim():'',t:titleOf(s.querySelector('h1')),k});});
-  entries.forEach(e=>{const li=document.createElement('li'),b=document.createElement('button');b.dataset.i=e.k;const sp=document.createElement('span');sp.className='tnum';sp.textContent=e.n;b.append(sp,document.createTextNode(e.t));li.append(b);tocList.append(li);});
-})();
-function openToc(o){toc.classList.toggle('open',o);tocBack.classList.toggle('open',o);toc.setAttribute('aria-hidden',String(!o));}
-document.getElementById('tocBtn').onclick=()=>openToc(!toc.classList.contains('open'));
-tocBack.onclick=()=>openToc(false);
-tocList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.i;openToc(false);if(document.body.classList.contains('mobile')){if(n===0)window.scrollTo({top:0,behavior:'smooth'});else slides[n].scrollIntoView({behavior:'smooth',block:'start'});}else show(n);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openToc(false)});
-const mobileToggle=document.getElementById('mobileToggle');
-const mq=window.matchMedia('(max-width: 820px)');let manual=false;
-function scrollProg(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.width=(max>4?Math.min(100,h.scrollTop/max*100):100)+'%';}
-function setMobile(on){document.body.classList.toggle('mobile',on);mobileToggle.checked=on;openToc(false);if(on){requestAnimationFrame(()=>{if(i>0)slides[i].scrollIntoView({block:'start'});scrollProg();});}else{window.scrollTo(0,0);show(i);}}
-mobileToggle.addEventListener('change',e=>{manual=true;setMobile(e.target.checked)});
-mq.addEventListener('change',e=>{if(!manual)setMobile(e.matches)});
-window.addEventListener('scroll',()=>{if(document.body.classList.contains('mobile'))scrollProg()},{passive:true});
-show(0);setMobile(mq.matches);
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return title.textContent.replace(/\s+/g,' ').trim();
+}
+slides.forEach((s,k) => {
+  if (!s.id) s.id = 'page-'+(k+1);
+  const li = document.createElement('li'), button = document.createElement('button');
+  const num = document.createElement('span');
+  num.className = 'tnum';
+  num.textContent = String(k+1).padStart(2,'0');
+  if (s.classList.contains('section')) li.className='part';
+  if (s.dataset.method) li.className='item-method';
+  const prefix = s.dataset.method ? 'Méthode '+s.dataset.method+' · ' : '';
+  button.append(num,document.createTextNode(prefix+heading(s)));
+  button.addEventListener('click',()=>{toc.close(); goTo(k);});
+  li.append(button);
+  tocList.append(li);
+});
+function progress() {
+  const root = document.documentElement;
+  const scrollHeight = root.scrollHeight-root.clientHeight;
+  const value = mobileToggle.checked ? (scrollHeight>0 ? root.scrollTop/scrollHeight : 1) : (current+1)/slides.length;
+  byId('prog').style.width = (100*Math.min(1,Math.max(0,value)))+'%';
+}
+function goTo(k,remember=true) {
+  current = Math.max(0,Math.min(slides.length-1,k));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  byId('cur').textContent = current+1;
+  byId('prev').disabled = current===0;
+  byId('next').disabled = current===slides.length-1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({block:'start'});
+  else target.scrollTop = 0;
+  if (remember && location.protocol!=='file:') history.replaceState(null,'','#'+target.id);
+  progress();
+}
+function fromHash() {
+  const k = slides.findIndex(s=>'#'+s.id===location.hash);
+  goTo(k<0?0:k,false);
+}
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile',value);
+  mobileToggle.checked=value;
+  if(!value) window.scrollTo(0,0);
+  goTo(k,false);
+}
+function getMobilePosition(){
+  const k=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.25);
+  return k<0?slides.length-1:k;
+}
+byId('next').onclick=()=>goTo(current+1);
+byId('prev').onclick=()=>goTo(current-1);
+byId('printBtn').onclick=()=>window.print();
+byId('tocBtn').onclick=()=>{
+  const k=mobileToggle.checked?getMobilePosition():current;
+  Array.from(tocList.children).forEach((li,n)=>li.firstChild.setAttribute('aria-current',String(k===n)));
+  toc.showModal();
+  tocList.children[k].scrollIntoView({block:'center'});
+};
+byId('closeToc').onclick=()=>toc.close();
+toc.addEventListener('click',event=>{
+  if(event.target!==toc) return;
+  const box=toc.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) toc.close();
+});
+document.addEventListener('keydown',e=>{
+  if (toc.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight*.8;
+  if (e.key==='ArrowRight') goTo(current+1);
+  else if (e.key==='ArrowLeft') goTo(current-1);
+  else if (e.key==='PageDown'||e.key===' ') {
+    if (s.scrollTop+s.clientHeight<s.scrollHeight-2) s.scrollBy(0,amount);
+    else goTo(current+1);
+  } else if (e.key==='PageUp') {
+    if (s.scrollTop>1) s.scrollBy(0,-amount);
+    else goTo(current-1);
+  } else if(e.key==='Home') goTo(0);
+  else if(e.key==='End') goTo(slides.length-1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change',()=>{manual=true;setMobile(mobileToggle.checked)});
+mq.addEventListener('change',()=>{if(!manual)setMobile(mq.matches)});
+window.addEventListener('scroll',()=>{if(mobileToggle.checked)progress()},{passive:true});
+window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.reveal').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const el=byId(button.getAttribute('aria-controls'));
+    el.hidden=!el.hidden;
+    button.setAttribute('aria-expanded',String(!el.hidden));
+    button.textContent=el.hidden?'Afficher la solution':'Masquer la solution';
+    progress();
+  });
+});
+const parameters=['coef','cible','modulo'].map(byId);
+function solve() {
+  const area=byId('tableau'), result=byId('reponse');
+  area.replaceChildren();
+  if (parameters.some(p=>!p.validity.valid)) {
+    result.textContent='Choisir des entiers a et b entre −9 999 et 9 999, et un module entier de 2 à 20.';
+    return;
+  }
+  const [a,b,m]=parameters.map(p=>p.valueAsNumber);
+  const mod=n=>((n%m)+m)%m;
+  const t=document.createElement('table');
+  t.className='restes';
+  t.createCaption().textContent='Restes modulo '+m+' pour '+a+'x ≡ '+b+' (mod '+m+')';
+  const top=t.createTHead().insertRow(), bottom=t.createTBody().insertRow();
+  function cell(row,val,header,match=false){
+    const c=document.createElement(header?'th':'td');
+    if(header) c.scope=row===top?'col':'row';
+    c.textContent=val;
+    if(match)c.className='match';
+    row.append(c);
+  }
+  cell(top,'x',true);
+  cell(bottom,a+'x',true);
+  const solutions=[];
+  for(let x=0;x<m;x++) {
+    const y=mod(a*x), match=y===mod(b);
+    cell(top,x,true,match);
+    cell(bottom,y,false,match);
+    if(match)solutions.push(x);
+  }
+  area.append(t);
+  if(!solutions.length)result.textContent='Aucune solution entière. Le reste '+mod(b)+' ne figure pas sur la seconde ligne.';
+  else if (solutions.length===m) result.textContent='Tous les entiers relatifs conviennent.';
+  else result.textContent=(solutions.length===1?'Une classe de solutions. ':'Il y a '+solutions.length+' classes de solutions. ')+
+    solutions.map(x=>'x ≡ '+x).join(' ou ')+' (mod '+m+').';
+}
+parameters.forEach(p=>p.addEventListener('input',solve));
+solve();
+setMobile(mq.matches);
+fromHash();
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMath();
+  if(location.hash && mobileToggle.checked) document.fonts.ready.then(fromHash);
+  progress();
+});
 </script>
 </body>
 </html>
+
