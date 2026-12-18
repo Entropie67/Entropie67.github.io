@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexité d'un algorithme — Première NSI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../../../logo.png">
+<link rel="stylesheet" href="../../../css/style.css">
+<style>
+  :root{ --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+         --nsi:var(--accent-nsi); --nsi-dim:var(--accent-nsi-dim);
+         --ok:#34d399; --warn:#ffc53d; --bad:#ff5c7a; --vio:#b57bff; --pink:#ff4fa3; }
+
+  .chapnav{position:sticky;top:56px;z-index:90;background:rgba(15,17,23,.92);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .chapnav-in{max-width:var(--max-w);margin:0 auto;display:flex;gap:.4rem;overflow-x:auto;
+    padding:.55rem 1.5rem;scrollbar-width:none}
+  .chapnav-in::-webkit-scrollbar{display:none}
+  .chapnav a{flex:none;text-decoration:none;color:var(--text-muted);font-size:.82rem;font-weight:500;
+    padding:.35rem .7rem;border-radius:100px;border:1px solid transparent;white-space:nowrap;transition:.18s}
+  .chapnav a:hover{color:var(--text);background:var(--bg-card)}
+  .chapnav a.on{color:var(--nsi);background:var(--nsi-dim);border-color:rgba(108,158,255,.3)}
+  .backlink{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-muted);
+    text-decoration:none;font-size:.85rem;margin-bottom:1.2rem}
+  .backlink:hover{color:var(--nsi)}
+
+  .part{scroll-margin-top:110px;margin-bottom:3.2rem}
+  .part > h2{display:flex;align-items:baseline;gap:.7rem;font-size:1.45rem;
+    padding-bottom:.55rem;border-bottom:1px solid var(--border);margin-bottom:1.3rem}
+  .part > h2 .pn{font-family:var(--mono);font-size:.85rem;color:var(--nsi);
+    background:var(--nsi-dim);padding:.2rem .55rem;border-radius:6px;flex:none}
+  .part h3{font-size:1.02rem;color:var(--nsi);margin:1.6rem 0 .5rem}
+  .part p{margin-bottom:.85rem;color:#c9cdda}
+  .part ul,.part ol{margin:0 0 .9rem 1.2rem;color:#c9cdda}
+  .part li{margin-bottom:.35rem}
+  .part b,.part strong{color:var(--text);font-weight:600}
+  code,.m{font-family:var(--mono);font-size:.92em}
+  .m{color:var(--nsi);background:rgba(108,158,255,.09);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+  .m.v{color:var(--vio);background:rgba(181,123,255,.11)}
+  .m.o{color:var(--warn);background:rgba(255,197,61,.11)}
+  .m.g{color:var(--ok);background:rgba(52,211,153,.11)}
+  sub,sup{font-size:.72em}
+
+  .box{border:1px solid var(--border);border-left:3px solid var(--nsi);border-radius:0 8px 8px 0;
+    background:var(--bg-card);padding:1rem 1.2rem;margin:1.1rem 0}
+  .box .lbl{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--nsi);display:block;margin-bottom:.5rem}
+  .box.meth{border-left-color:var(--vio)} .box.meth .lbl{color:var(--vio)}
+  .box.warn{border-left-color:var(--warn)} .box.warn .lbl{color:var(--warn)}
+  .box.key{border-left-color:var(--ok);background:rgba(52,211,153,.06)} .box.key .lbl{color:var(--ok)}
+  .box.def{border-left-color:var(--pink)} .box.def .lbl{color:var(--pink)}
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+  .tbl{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+  .tbl th,.tbl td{border:1px solid var(--border);padding:.45rem .6rem;text-align:center}
+  .tbl th{background:var(--bg-card);color:var(--nsi);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+  .tbl td{color:#c9cdda}
+  .tbl td.mono{font-family:var(--mono)}
+  .tbl td.l{text-align:left}
+  .tbl tr:nth-child(even) td{background:rgba(255,255,255,.017)}
+  .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+  .scrollx .tbl{margin:0;min-width:480px}
+
+  pre.code{font-family:var(--mono);font-size:.84rem;line-height:1.6;background:#0c0e15;
+    border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0;
+    overflow-x:auto;color:#d6dae6;white-space:pre;font-variant-ligatures:none}
+  pre.code .kw{color:#c792ea} pre.code .fn{color:#82aaff} pre.code .nb{color:#f78c6c}
+  pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic} pre.code .hl{background:rgba(108,158,255,.16);display:inline-block;width:100%}
+
+  /* "boîte" représentant une case de tableau */
+  .cells{display:flex;gap:.3rem;margin:1rem 0;overflow-x:auto;padding-bottom:.4rem;justify-content:center}
+  .cells .cell{min-width:48px;text-align:center;border:1px solid var(--border);border-radius:7px;
+    padding:.4rem .3rem;background:var(--bg-card);font-family:var(--mono)}
+  .cells .cell .idx{font-size:.7rem;color:var(--text-muted);margin-bottom:.15rem}
+  .cells .cell .val{font-size:.95rem;color:var(--nsi);font-weight:600}
+  .cells .cell.neg .idx{color:var(--warn)}
+  .cells .cell.hi{border-color:var(--nsi);background:var(--nsi-dim)}
+  .cells .cell.base{border-color:var(--ok)} .cells .cell.base .val{color:var(--ok)}
+
+  /* matrice */
+  .mat{display:inline-grid;gap:.25rem;padding:.5rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);margin:.6rem 0}
+  .mat .mc{min-width:38px;text-align:center;font-family:var(--mono);font-size:.9rem;padding:.3rem;border:1px solid var(--border);border-radius:5px;background:var(--bg)}
+  .mat .mc.h{background:var(--nsi-dim);border-color:var(--nsi);color:var(--nsi)}
+
+  /* références */
+  .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+  .refs .ref{border:1px solid var(--border);border-radius:10px;background:var(--bg-card);padding:.9rem}
+  .refs .ref h4{font-size:.78rem;color:var(--nsi);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.6rem}
+  .refs .ref svg{width:100%;height:auto}
+  svg .box-ref{fill:#1a1f2e;stroke:rgba(255,255,255,.4);stroke-width:1.5}
+  svg .box-ref.var{fill:var(--nsi-dim);stroke:var(--nsi)}
+  svg .box-ref.list{fill:#2a1d3f;stroke:var(--vio)}
+  svg .arr-ref{stroke:var(--vio);stroke-width:1.6;fill:none;marker-end:url(#rmk)}
+  svg text{fill:#fff;font-family:'JetBrains Mono', monospace;font-size:12px}
+  svg text.lab{fill:var(--text-muted);font-size:10px}
+  svg text.varlab{fill:var(--nsi);font-weight:700}
+
+  .cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid var(--border);
+    border-left:3px solid var(--ok);border-radius:0 10px 10px 0;background:rgba(52,211,153,.06);
+    padding:1.1rem 1.3rem;margin:2.5rem 0 1rem}
+  .cta .t{flex:1 1 240px} .cta .t b{display:block;margin-bottom:.2rem} .cta .t span{font-size:.85rem;color:var(--text-muted)}
+  .cta a{flex:none;text-decoration:none;background:var(--ok);color:#06281c;font-weight:600;font-size:.88rem;padding:.6rem 1.1rem;border-radius:8px}
+  .cta a:hover{filter:brightness(1.08)}
+
+  .recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem;margin:1rem 0}
+  .recap div{border:1px solid var(--border);border-radius:9px;background:var(--bg-card);padding:.7rem .85rem;font-size:.86rem;color:#c9cdda}
+  .recap div b{display:block;color:var(--ok);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+
+  .choose{overflow-x:auto}
+  .choose table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+  .choose th,.choose td{border:1px solid var(--border);padding:.5rem .7rem;text-align:left;vertical-align:top}
+  .choose th{background:var(--bg-card);color:var(--nsi);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+  .choose td.t{color:var(--text);font-family:var(--mono);white-space:nowrap}
+
+  @media (max-width:640px){
+    .chapnav-in{padding:.5rem 1rem}
+    .part > h2{font-size:1.2rem}
+    pre.code{font-size:.76rem}
+  }
+
+  /* ── propres au chapitre complexité ── */
+  .schema{margin:1.2rem 0;text-align:center}
+  .schema svg{width:100%;max-width:560px;height:auto}
+  .schema .s-in,.schema .s-out{fill:#1a1f2e;stroke:rgba(255,255,255,.35);stroke-width:1.5}
+  .schema .s-algo{fill:var(--nsi-dim);stroke:var(--nsi);stroke-width:1.6}
+  .schema .s-arr{stroke:var(--nsi);stroke-width:2;marker-end:url(#sm)}
+  .schema text{fill:#e8ebf3;font-family:Inter,sans-serif;font-size:15px;font-weight:600}
+  .schema text.s-small{font-size:11.5px;font-weight:400;fill:var(--text-muted)}
+  .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .twocol .cap{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:-.5rem}
+  .formula{text-align:center;font-family:var(--mono);font-size:1rem;color:var(--text);margin:.8rem 0 1rem}
+  .curves{margin:1.2rem 0;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);padding:.8rem}
+  .curves svg{width:100%;height:auto;display:block}
+  .curves .grid{stroke:rgba(255,255,255,.07);stroke-width:1}
+  .curves text.ax{fill:var(--text-muted);font-family:var(--mono);font-size:11px}
+  .curves text.fl{font-family:var(--mono);font-size:13px;font-weight:600}
+  .curves figcaption{font-size:.82rem;color:var(--text-muted);margin-top:.4rem;text-align:center}
+  .note{font-size:.8rem;color:var(--text-muted)}
+  .inf{color:var(--bad);white-space:normal}
+  .tbl th{text-transform:none;letter-spacing:.02em}  /* n et N ne sont pas la même chose */
+  #times td{white-space:nowrap}
+  .lnk{color:var(--nsi)}
+  .mini{border:1px solid var(--border);border-radius:10px;background:var(--bg-card);padding:.9rem 1.1rem;margin:1rem 0}
+  .mini-q{color:#c9cdda;margin-bottom:.4rem}
+  .mini pre.code{margin:.6rem 0}
+  .mini details summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:.88rem}
+  .mini details p{margin:.6rem 0 0}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="../../../index.html" class="nav-home">Sciences</a>
+    <a href="../../../snt/index.html">IA &amp; informatique</a>
+    <span class="nav-sep">|</span>
+    <a href="../../../nsi/index.html" class="active-nsi">NSI</a>
+    <span class="nav-sep">|</span>
+    <a href="../../../maths-expertes/index.html">Maths expertes</a>
+    <span class="nav-sep">|</span>
+    <a href="../../../physique/index.html">Physique</a>
+  </nav>
+</header>
+
+<div class="chapnav">
+  <div class="chapnav-in" id="chapnav">
+    <a href="#p1">1 · Algorithme</a>
+    <a href="#p2">2 · Complexité</a>
+    <a href="#p3">3 · Compter : T(n)</a>
+    <a href="#p4">4 · Exemples</a>
+    <a href="#p5">5 · Notation O</a>
+    <a href="#p6">6 · Classes</a>
+    <a href="#p7">7 · Temps d'exécution</a>
+    <a href="#p8">8 · La méthode</a>
+    <a href="#p9">9 · À vous !</a>
+    <a href="#p10">10 · Limites</a>
+    <a href="#p11">11 · À retenir</a>
+  </div>
+</div>
+
+<main>
+  <a href="../../index.html" class="backlink">← NSI</a>
+
+  <div class="section-header">
+    <h1>Complexité d'un algorithme <span class="badge badge-nsi">Première</span></h1>
+    <p class="subtitle">Pour un même problème, certains algorithmes sont bien plus rapides que d'autres. Ce chapitre apprend
+      à <b>compter</b> les opérations d'un algorithme, à résumer ce compte avec la <b>notation O</b>, et à reconnaître
+      d'un coup d'œil les grandes classes : constante, logarithmique, linéaire, quadratique…</p>
+  </div>
+
+  <!-- ══════════════════ 1 ══════════════════ -->
+  <section class="part" id="p1">
+    <h2><span class="pn">1</span> Algorithme et pseudo-langage</h2>
+    <h3>Un peu d'histoire</h3>
+    <p>Bien que généralement associée à l'informatique, la notion d'algorithme vient de la déformation orale du nom d'un
+      mathématicien persan du IX<sup>e</sup> siècle : <b>Al-Khwârizmî</b>. La notion d'algorithme est donc très ancienne,
+      bien antérieure au premier ordinateur ; elle est liée à la notion de <b>méthode de calcul</b>.</p>
+
+    <div class="box def">
+      <span class="lbl">Définition — Algorithme</span>
+      <p>Un <b>algorithme</b> est une suite <b>finie</b> de calculs (ou d'instructions élémentaires), exécutés dans un ordre
+        déterminé, qui permettent de résoudre un problème.</p>
+    </div>
+    <p>L'ordre dans lequel on enchaîne ces « opérations élémentaires » a donc son importance. Une opération élémentaire est
+      une action simple, facilement compréhensible par celui (ou ce) qui doit l'effectuer.</p>
+    <p>Un algorithme prend en <b>entrée</b> des données et fournit un <b>résultat</b> en sortie. La sortie n'est pas
+      forcément du même type que l'entrée : un algorithme peut recevoir une liste de nombres et renvoyer un booléen.</p>
+
+    <figure class="schema">
+      <svg viewBox="0 0 560 120" role="img" aria-label="Entrées, puis une suite finie d'instructions, puis la sortie">
+        <defs><marker id="sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6c9eff"/></marker></defs>
+        <rect x="10" y="35" width="120" height="50" rx="10" class="s-in"/>
+        <text x="70" y="65" text-anchor="middle">Entrées</text>
+        <line x1="134" y1="60" x2="196" y2="60" class="s-arr"/>
+        <rect x="200" y="20" width="180" height="80" rx="12" class="s-algo"/>
+        <text x="290" y="55" text-anchor="middle">Algorithme</text>
+        <text x="290" y="77" text-anchor="middle" class="s-small">suite finie d'instructions</text>
+        <line x1="384" y1="60" x2="426" y2="60" class="s-arr"/>
+        <rect x="430" y="35" width="120" height="50" rx="10" class="s-out"/>
+        <text x="490" y="65" text-anchor="middle">Sortie</text>
+      </svg>
+    </figure>
+
+    <h3>Le pseudo-langage</h3>
+    <p>Pour décrire des algorithmes sans être gêné par les détails d'un langage de programmation, on utilise un
+      <b>pseudo-langage</b> (ou pseudo-code) : inspiré d'un langage de programmation, il reste proche du langage naturel.
+      Il n'est pas exécuté par une machine, ce qui autorise quelques libertés de notation. Notre langage étant Python, les
+      algorithmes de ce cours seront écrits tantôt en pseudo-langage, tantôt directement en Python.</p>
+    <div class="twocol">
+      <div>
+        <div class="cap">En pseudo-langage</div>
+<pre class="code"><span class="cm"># déclaration des variables et de leur type</span>
+Variables :
+  n  entier
+  x  flottant
+  y  flottant
+Début
+  y ← <span class="nb">1</span>            <span class="cm"># affectation</span>
+  Pour i de <span class="nb">1</span> à n :
+      y ← y + x
+  FinPour
+Fin</pre>
+      </div>
+      <div>
+        <div class="cap">En Python</div>
+<pre class="code">y = <span class="nb">1</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nb">1</span>, n + <span class="nb">1</span>):
+    y = y + x</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 2 ══════════════════ -->
+  <section class="part" id="p2">
+    <h2><span class="pn">2</span> La notion de complexité</h2>
+    <p>La complexité est une notion très mathématique de l'informatique, qui utilise des outils qui ne sont pas tous au
+      programme de mathématiques de première : ce que nous voyons ici n'en est qu'une <b>approche</b>.</p>
+    <div class="box def">
+      <span class="lbl">Définition — Complexité algorithmique</span>
+      <p>Calculer la <b>complexité</b> d'un algorithme, c'est évaluer la quantité de ressources (en temps et en mémoire)
+        dont il a besoin pour résoudre un problème. L'objectif premier est de <b>comparer l'efficacité</b>
+        d'algorithmes qui résolvent le même problème.</p>
+    </div>
+    <p>Pour un même problème, il existe souvent plusieurs algorithmes, certains bien plus efficaces que d'autres. Pour
+      des données volumineuses, la différence de durée entre deux algorithmes peut se compter en jours, en années… ou
+      rendre le problème impossible à résoudre, même sur un ordinateur moderne.</p>
+    <p>On distingue la complexité <b>en temps</b> et la complexité <b>en mémoire</b>. Dans ce cours, nous nous
+      intéressons uniquement à la <b>complexité en temps</b>, directement liée au nombre d'opérations élémentaires à
+      exécuter pour résoudre le problème.</p>
+    <div class="box meth">
+      <span class="lbl">Deux principes</span>
+      <ul>
+        <li><b>Indépendante de la machine.</b> Le même programme s'exécute plus ou moins vite selon l'ordinateur, mais le
+          <b>nombre d'opérations</b> ne change pas : c'est lui qu'on compte.</li>
+        <li><b>Pour de grandes données.</b> On compare les algorithmes quand la taille <span class="m">n</span> des
+          données devient très grande (comportement <b>asymptotique</b>) : sur dix valeurs, n'importe quel algorithme est
+          rapide.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 3 ══════════════════ -->
+  <section class="part" id="p3">
+    <h2><span class="pn">3</span> Opérations élémentaires et fonction T(n)</h2>
+    <p>Pour calculer la complexité en temps, on examine chaque ligne de code et on lui attribue un <b>coût</b>. Ce coût
+      n'a pas d'unité : c'est un nombre d'opérations, chacune étant supposée prendre le même temps (1 unité).</p>
+    <div class="box def">
+      <span class="lbl">Définition — Opération élémentaire</span>
+      <ul>
+        <li>une opération arithmétique entre deux nombres (<code>+ - * / % //</code>), ou une opération de base sur les
+          listes (lire ou écrire <code>t[i]</code>) ;</li>
+        <li>un accès mémoire : affectation, lecture ou écriture d'une variable ;</li>
+        <li>une comparaison de valeurs (<code>&lt;</code>, <code>&gt;</code>, <code>==</code>…) ;</li>
+        <li>un appel ou un retour de fonction.</li>
+      </ul>
+    </div>
+    <div class="box def">
+      <span class="lbl">Définition — Complexité temporelle T(n)</span>
+      <p>On compte le nombre d'opérations élémentaires et on l'exprime en fonction de la taille des données, souvent un
+        entier <span class="m">n</span>. La complexité en temps est donc une fonction notée <b>T</b> (pour <i>time</i>) :
+        <span class="m">T(n)</span> est la somme des coûts de toutes les opérations effectuées.</p>
+    </div>
+    <p>Pour une même taille <span class="m">n</span>, le nombre d'opérations peut dépendre des données elles-mêmes. On
+      distingue alors trois complexités :</p>
+    <ul>
+      <li>dans le <b>meilleur des cas</b> : la situation la plus favorable ;</li>
+      <li>dans le <b>pire des cas</b> : la situation la plus défavorable ;</li>
+      <li><b>en moyenne</b> : la difficulté est alors de définir une entrée « moyenne ».</li>
+    </ul>
+    <p>En pratique, on calcule le plus souvent la complexité <b>dans le pire des cas</b> : c'est une garantie, l'algorithme
+      ne fera jamais plus.</p>
+
+    <h3>Exemple 1 — une seule instruction</h3>
+    <p>L'instruction <code>x = c * 3</code> coûte 3 opérations élémentaires : lecture de <code>c</code>, calcul du
+      produit, affectation à <code>x</code>. On peut noter <span class="m">T(n) = 3</span> : ce coût ne dépend pas de
+      <span class="m">n</span>.</p>
+
+    <h3>Exemple 2 — le maximum d'une liste de n nombres</h3>
+<pre class="code">maxi = tab[<span class="nb">0</span>]                <span class="cm"># tab est une liste de n nombres</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nb">1</span>, n):
+    <span class="kw">if</span> tab[i] &gt; maxi:
+        maxi = tab[i]</pre>
+    <p>La boucle fait <span class="m">n − 1</span> tours. On compte, ligne par ligne, les opérations dans le <b>pire des
+      cas</b> : la liste est triée par ordre croissant, donc le test est vrai à chaque tour et la ligne 4 s'exécute
+      toujours.</p>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>Ligne</th><th>Opérations élémentaires</th><th>Par exécution</th><th>Exécutions</th><th>Total</th></tr>
+      <tr><td>1</td><td class="l">accès à <code>tab[0]</code>, affectation de <code>maxi</code></td><td>2</td><td>1</td><td class="mono">2</td></tr>
+      <tr><td>2</td><td class="l">affectation de <code>i</code>, comparaison de <code>i</code> à <code>n</code></td><td>2</td><td>n − 1</td><td class="mono">2(n − 1)</td></tr>
+      <tr><td>3</td><td class="l">accès à <code>tab[i]</code>, lecture de <code>maxi</code>, comparaison</td><td>3</td><td>n − 1</td><td class="mono">3(n − 1)</td></tr>
+      <tr><td>4</td><td class="l">accès à <code>tab[i]</code>, affectation de <code>maxi</code></td><td>2</td><td>n − 1</td><td class="mono">2(n − 1)</td></tr>
+    </table></div>
+    <p>Au total : <span class="m">T(n) = 2 + 7(n − 1) = 7n − 5</span> opérations élémentaires dans le pire des cas.
+      Dans le <b>meilleur</b> des cas (le maximum est en tête, la ligne 4 ne s'exécute jamais), on trouve
+      <span class="m">5n − 3</span> : un peu moins, mais <b>toujours proportionnel à n</b>. C'est ce qui va compter.</p>
+  </section>
+
+  <!-- ══════════════════ 4 ══════════════════ -->
+  <section class="part" id="p4">
+    <h2><span class="pn">4</span> Exemples commentés</h2>
+    <p>Compter chaque opération est vite fastidieux. Dans les exemples suivants, on compte seulement l'opération
+      <b>dominante</b> (celle qui est répétée le plus souvent : une comparaison, un tour de boucle) ; la section 5
+      expliquera pourquoi c'est suffisant.</p>
+
+    <h3>Exemple 3 — la somme des éléments : une boucle simple</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">somme</span>(t):
+    s = <span class="nb">0</span>
+    <span class="kw">for</span> x <span class="kw">in</span> t:
+        s = s + x
+    <span class="kw">return</span> s</pre>
+    <p>Le corps de la boucle s'exécute une fois par élément, soit <span class="m">n</span> fois, et coûte toujours le
+      même nombre d'opérations. Le coût est de la forme <span class="m">a·n + b</span> : il est
+      <b>proportionnel à n</b>. Deux fois plus d'éléments, deux fois plus de travail.</p>
+
+    <h3>Exemple 4 — la recherche séquentielle : meilleur et pire des cas</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">recherche</span>(t, x):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(t)):
+        <span class="kw">if</span> t[i] == x:
+            <span class="kw">return</span> i
+    <span class="kw">return</span> <span class="nb">-1</span></pre>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>Cas</th><th>Situation</th><th>Comparaisons <code>t[i] == x</code></th></tr>
+      <tr><td>Meilleur</td><td class="l"><code>x</code> est le premier élément</td><td class="mono">1</td></tr>
+      <tr><td>Pire</td><td class="l"><code>x</code> est absent (ou en dernière position)</td><td class="mono">n</td></tr>
+      <tr><td>Moyen</td><td class="l"><code>x</code> présent, à une position au hasard</td><td class="mono">environ n / 2</td></tr>
+    </table></div>
+    <p>Dans le pire des cas, il faut <span class="m">n</span> comparaisons : la recherche séquentielle est
+      <b>linéaire</b>.</p>
+
+    <h3>Exemple 5 — chercher un doublon : deux boucles imbriquées</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">a_un_doublon</span>(t):
+    n = <span class="fn">len</span>(t)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(i + <span class="nb">1</span>, n):
+            <span class="kw">if</span> t[i] == t[j]:
+                <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">return</span> <span class="kw">False</span></pre>
+    <p>Dans le pire des cas (aucun doublon), on compare chaque élément à tous ceux qui le suivent : le premier à
+      <span class="m">n − 1</span> autres, le deuxième à <span class="m">n − 2</span>, …, l'avant-dernier à 1. Au total :</p>
+    <p class="formula">(n − 1) + (n − 2) + … + 2 + 1 = <b>n(n − 1) / 2</b> comparaisons</p>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>n</th><th>10</th><th>100</th><th>1 000</th></tr>
+      <tr><td>Comparaisons</td><td class="mono">45</td><td class="mono">4 950</td><td class="mono">499 500</td></tr>
+    </table></div>
+    <p>Quand <span class="m">n</span> est multiplié par 10, le nombre de comparaisons est multiplié par environ
+      <b>100</b> : le coût croît comme <span class="m">n²</span>. C'est un algorithme <b>quadratique</b>.</p>
+    <div class="box warn">
+      <span class="lbl">Boucles imbriquées</span>
+      <p>Deux boucles imbriquées qui dépendent toutes les deux de <span class="m">n</span> donnent en général un coût
+        en <span class="m">n²</span>, même si la boucle intérieure est « triangulaire » (elle commence à
+        <code>i + 1</code>) : <span class="m">n(n − 1)/2 = n²/2 − n/2</span>, c'est toujours de l'ordre de
+        <span class="m">n²</span>.</p>
+    </div>
+
+    <h3>Exemple 6 — la recherche dichotomique : diviser par deux</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">dichotomie</span>(t, x):
+    <span class="st">"""t est une liste triée par ordre croissant."""</span>
+    g, d = <span class="nb">0</span>, <span class="fn">len</span>(t) - <span class="nb">1</span>
+    <span class="kw">while</span> g &lt;= d:
+        m = (g + d) // <span class="nb">2</span>
+        <span class="kw">if</span> t[m] == x:
+            <span class="kw">return</span> m
+        <span class="kw">elif</span> t[m] &lt; x:
+            g = m + <span class="nb">1</span>
+        <span class="kw">else</span>:
+            d = m - <span class="nb">1</span>
+    <span class="kw">return</span> <span class="nb">-1</span></pre>
+    <p>À chaque tour, la zone de recherche <code>[g, d]</code> est <b>coupée en deux</b>. Combien de fois peut-on
+      diviser <span class="m">n</span> par 2 avant d'arriver à une zone vide ? Environ
+      <span class="m">log₂(n)</span> fois : c'est la définition même du logarithme de base 2. Dans le pire des cas, la
+      boucle fait exactement <span class="m">⌊log₂ n⌋ + 1</span> tours.</p>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>n</th><th>10</th><th>100</th><th>1 000</th><th>1 000 000</th><th>1 000 000 000</th></tr>
+      <tr><td>Tours (pire cas)</td><td class="mono">4</td><td class="mono">7</td><td class="mono">10</td><td class="mono">20</td><td class="mono">30</td></tr>
+      <tr><td>Recherche séquentielle</td><td class="mono">10</td><td class="mono">100</td><td class="mono">1 000</td><td class="mono">1 000 000</td><td class="mono">1 000 000 000</td></tr>
+    </table></div>
+    <p>Pour un milliard d'éléments triés, 30 comparaisons suffisent, contre un milliard pour la recherche séquentielle.
+      La recherche dichotomique est <b>logarithmique</b>. Elle a un prix : la liste doit être <b>triée</b>.</p>
+
+    <h3>Exemple 7 — diviser par deux, encore : le nombre de chiffres en binaire</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">nb_bits</span>(n):          <span class="cm"># n ≥ 1</span>
+    k = <span class="nb">0</span>
+    <span class="kw">while</span> n &gt; <span class="nb">0</span>:
+        n = n // <span class="nb">2</span>
+        k = k + <span class="nb">1</span>
+    <span class="kw">return</span> k</pre>
+    <p>La boucle tourne autant de fois qu'il y a de chiffres dans l'écriture binaire de <span class="m">n</span>, soit
+      <span class="m">⌊log₂ n⌋ + 1</span> : 10 tours pour 1 000, 20 pour un million. Dès qu'une variable est
+      <b>divisée</b> (ou multipliée) par une constante à chaque tour, pensez <b>logarithme</b>.</p>
+
+    <h3>Exemple 8 — les tris par sélection et par insertion</h3>
+<pre class="code"><span class="kw">def</span> <span class="fn">tri_selection</span>(t):
+    n = <span class="fn">len</span>(t)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n - <span class="nb">1</span>):
+        imin = i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(i + <span class="nb">1</span>, n):
+            <span class="kw">if</span> t[j] &lt; t[imin]:
+                imin = j
+        t[i], t[imin] = t[imin], t[i]</pre>
+    <p>Le tri par sélection fait <b>toujours</b> <span class="m">n(n − 1)/2</span> comparaisons, que la liste soit déjà
+      triée ou non : meilleur et pire cas sont quadratiques. Le tri par <b>insertion</b>, lui, dépend des données :</p>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>Tri par insertion</th><th>Liste</th><th>Comparaisons</th><th>Pour n = 10</th></tr>
+      <tr><td>Meilleur cas</td><td class="l">déjà triée</td><td class="mono">n − 1</td><td class="mono">9</td></tr>
+      <tr><td>Pire cas</td><td class="l">triée à l'envers</td><td class="mono">n(n − 1)/2</td><td class="mono">45</td></tr>
+    </table></div>
+    <p>Dans le pire des cas, les deux tris sont <b>quadratiques</b>. Voyez-les à l'œuvre, comparaisons comptées, dans
+      l'<a href="../../animation/tris.html#selection" class="lnk">animation des tris</a>.</p>
+  </section>
+
+  <!-- ══════════════════ 5 ══════════════════ -->
+  <section class="part" id="p5">
+    <h2><span class="pn">5</span> La notation de Landau : le « grand O »</h2>
+    <p>Pour comparer des algorithmes, on raisonne sur de très grandes données : plus il y en a, plus les différences
+      sont flagrantes. Il n'est alors pas nécessaire de connaître précisément <span class="m">T(n)</span> : seul compte
+      son <b>ordre de grandeur</b> quand <span class="m">n</span> devient très grand, noté avec la notation de Landau
+      <b>O</b> (« grand O »), dans le pire des cas.</p>
+    <div class="box warn">
+      <span class="lbl">Remarque</span>
+      <p>La définition précise n'est pas au programme. Il faut surtout retenir que cet ordre de grandeur concerne les
+        cas où <span class="m">n</span> est très, très grand.</p>
+    </div>
+    <div class="box def">
+      <span class="lbl">Définition — Notation O</span>
+      <p>On dit que <span class="m">f(n)</span> est <span class="m">O(g(n))</span> s'il existe un entier
+        <span class="m">n₀</span> et une constante <span class="m">c &gt; 0</span> tels que, pour tout
+        <span class="m">n ≥ n₀</span> :</p>
+      <p class="formula">f(n) ≤ c × g(n)</p>
+      <p>Autrement dit, à partir d'un certain seuil <span class="m">n₀</span>, la fonction <span class="m">f</span> reste
+        inférieure à <span class="m">g</span>, à une constante multiplicative près : la croissance de
+        <span class="m">f</span> ne dépasse pas celle de <span class="m">g</span>.</p>
+    </div>
+    <h3>Exemples</h3>
+    <ul>
+      <li><span class="m">T(n) = 2n + 10</span> est <span class="m">O(n)</span> : pour tout <span class="m">n ≥ 10</span>,
+        <span class="m">2n + 10 ≤ 3n</span>. Avec <span class="m">n₀ = 10</span> et <span class="m">c = 3</span>, la
+        définition est vérifiée.</li>
+      <li><span class="m">k(n) = n²</span> n'est <b>pas</b> <span class="m">O(n)</span> : <span class="m">n² ≤ c·n</span>
+        revient à <span class="m">n ≤ c</span>, ce qui est faux dès que <span class="m">n</span> dépasse la constante
+        <span class="m">c</span>.</li>
+      <li><span class="m">7n − 5</span> (le maximum, exemple 2) est <span class="m">O(n)</span> ;
+        <span class="m">n(n − 1)/2</span> (les doublons, exemple 5) est <span class="m">O(n²)</span>.</li>
+    </ul>
+    <h3>Règles pratiques</h3>
+    <ul>
+      <li>Si <span class="m">T(n)</span> est un polynôme de degré <span class="m">d</span>, alors <span class="m">T(n)</span>
+        est <span class="m">O(n<sup>d</sup>)</span> : on <b>supprime les termes de degré inférieur</b> et les
+        <b>facteurs constants</b>. Ainsi <span class="m">3n² + 100n + 7</span> est <span class="m">O(n²)</span>.</li>
+      <li>On utilise la classe <b>la plus basse possible</b> : on dit « <span class="m">2n</span> est
+        <span class="m">O(n)</span> », même si « <span class="m">2n</span> est <span class="m">O(n²)</span> » est
+        techniquement vrai aussi.</li>
+      <li>On utilise l'expression <b>la plus simple</b> : « <span class="m">3n + 5</span> est
+        <span class="m">O(n)</span> » plutôt que <span class="m">O(3n)</span>.</li>
+    </ul>
+    <div class="box key">
+      <span class="lbl">Conséquence</span>
+      <p>Comme les constantes et les termes de degré inférieur disparaissent, on peut les « oublier » dès le décompte.
+        La recherche du maximum fait au plus <span class="m">7n − 5</span> opérations : on dit simplement qu'elle est en
+        <span class="m">O(n)</span>, <b>complexité linéaire</b>. C'est pourquoi, à la section 4, compter la seule
+        opération dominante suffisait.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 6 ══════════════════ -->
+  <section class="part" id="p6">
+    <h2><span class="pn">6</span> Les classes de complexité</h2>
+    <p>Les complexités s'expriment comme des <span class="m">O</span> de quelques <b>fonctions de référence</b>, ce qui
+      permet de les classer en comparant la croissance de ces fonctions. Deux algorithmes de la même classe sont
+      considérés comme d'efficacité comparable.</p>
+    <p>Les fonctions de référence les plus courantes sont : <span class="m">1</span>, <span class="m">log n</span>,
+      <span class="m">n</span>, <span class="m">n log n</span>, <span class="m">n²</span>, <span class="m">n³</span>,
+      <span class="m">2ⁿ</span> et <span class="m">n!</span>.</p>
+    <figure class="curves">
+      <svg id="curves" viewBox="0 0 640 380" role="img" aria-label="Courbes des fonctions de référence de n = 1 à n = 20"></svg>
+      <figcaption>Les fonctions de référence pour <span class="m">n</span> de 1 à 20 (axe vertical coupé à 100).
+        <span class="m">2ⁿ</span> et <span class="m">n!</span> sortent du cadre presque aussitôt.</figcaption>
+    </figure>
+    <div class="scrollx"><table class="tbl">
+      <tr><th>Notation</th><th>Nom</th><th>Exemples d'algorithmes</th></tr>
+      <tr><td class="mono">O(1)</td><td>constante</td><td class="l">accéder à <code>t[i]</code>, ajouter en fin de liste avec <code>append</code></td></tr>
+      <tr><td class="mono">O(log n)</td><td>logarithmique</td><td class="l">recherche dichotomique, nombre de chiffres de n</td></tr>
+      <tr><td class="mono">O(n)</td><td>linéaire</td><td class="l">recherche séquentielle, maximum, somme, moyenne</td></tr>
+      <tr><td class="mono">O(n log n)</td><td>quasi-linéaire</td><td class="l">tri fusion, tri de Python (<code>sorted</code>)</td></tr>
+      <tr><td class="mono">O(n²)</td><td>quadratique</td><td class="l">tris par sélection et par insertion, recherche de doublons par double boucle</td></tr>
+      <tr><td class="mono">O(n³)</td><td>cubique</td><td class="l">produit de deux matrices n × n (méthode naïve)</td></tr>
+      <tr><td class="mono">O(2ⁿ)</td><td>exponentielle</td><td class="l">essayer toutes les parties d'un ensemble (sac à dos par force brute)</td></tr>
+      <tr><td class="mono">O(n!)</td><td>factorielle</td><td class="l">essayer tous les ordres de visite (voyageur de commerce par force brute)</td></tr>
+    </table></div>
+    <p>Ces complexités sont rangées par ordre de croissance : de la plus efficace à la moins efficace.</p>
+  </section>
+
+  <!-- ══════════════════ 7 ══════════════════ -->
+  <section class="part" id="p7">
+    <h2><span class="pn">7</span> Ordres de grandeur des temps d'exécution</h2>
+    <p>Pour se faire une idée concrète, le tableau ci-dessous estime le temps d'exécution selon la classe de complexité,
+      en comptant <b>10 nanosecondes par opération</b>. Ces valeurs n'ont aucune valeur réaliste absolue (sur une vraie
+      machine, bien d'autres mécanismes entrent en jeu), mais elles donnent un ordre de grandeur utile pour comparer
+      les algorithmes entre eux.</p>
+    <div class="scrollx"><table class="tbl" id="times"></table></div>
+    <p class="note">L'âge de l'Univers est d'environ 13,8 milliards d'années.</p>
+
+    <div class="box meth">
+      <span class="lbl">La règle du doublement</span>
+      <p>Pour reconnaître une complexité « à l'usage », on <b>double la taille des données</b> et on regarde ce que
+        devient le temps de calcul :</p>
+      <div class="scrollx"><table class="tbl">
+        <tr><th>Complexité</th><th>O(1)</th><th>O(log n)</th><th>O(n)</th><th>O(n log n)</th><th>O(n²)</th><th>O(n³)</th><th>O(2ⁿ)</th></tr>
+        <tr><td>Si n double, le temps…</td><td>ne change pas</td><td>augmente d'une étape</td><td>est × 2</td><td>est un peu plus que × 2</td><td>est × 4</td><td>est × 8</td><td>est élevé au carré</td></tr>
+      </table></div>
+      <p>Un programme quadratique qui met 1 seconde pour 10 000 éléments mettra donc environ 4 secondes pour 20 000, et
+        100 secondes pour 100 000.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 8 ══════════════════ -->
+  <section class="part" id="p8">
+    <h2><span class="pn">8</span> La méthode en pratique</h2>
+    <div class="box meth">
+      <span class="lbl">Trouver la complexité d'un algorithme</span>
+      <ol>
+        <li><b>Une instruction</b> sans boucle (affectation, calcul, comparaison, <code>t[i]</code>) : <span class="m">O(1)</span>.</li>
+        <li><b>Une boucle</b> de <span class="m">n</span> tours dont le corps est en <span class="m">O(1)</span> : <span class="m">O(n)</span>.
+          Une boucle d'un nombre <b>fixe</b> de tours (<code>range(10)</code>), indépendant de <span class="m">n</span> : <span class="m">O(1)</span>.</li>
+        <li><b>Des boucles imbriquées</b> : on <b>multiplie</b> les nombres de tours. Deux boucles de <span class="m">n</span>
+          tours l'une dans l'autre : <span class="m">O(n²)</span> ; trois : <span class="m">O(n³)</span>.</li>
+        <li><b>Des blocs à la suite</b> : on <b>additionne</b>, puis on garde le plus grand. Une boucle en
+          <span class="m">O(n)</span> suivie d'une double boucle en <span class="m">O(n²)</span> : <span class="m">O(n²)</span>.</li>
+        <li><b>Une variable divisée</b> (ou multipliée) par une constante à chaque tour, jusqu'à atteindre 1 ou
+          <span class="m">n</span> : <span class="m">O(log n)</span>.</li>
+        <li><b>Un appel de fonction</b> coûte ce que coûte la fonction appelée, <b>pas</b> 1.</li>
+      </ol>
+    </div>
+    <div class="box warn">
+      <span class="lbl">Attention aux boucles cachées</span>
+      <p>Une seule ligne de Python peut cacher une boucle. Ces opérations sur une liste <code>t</code> de taille
+        <span class="m">n</span> ne sont <b>pas</b> élémentaires :</p>
+      <div class="scrollx"><table class="tbl">
+        <tr><th>Opération</th><th>Coût</th><th>Pourquoi</th></tr>
+        <tr><td class="mono">t[i], len(t), t.append(x), t.pop()</td><td class="mono">O(1)</td><td class="l">accès direct à une case, ou à la fin de la liste</td></tr>
+        <tr><td class="mono">x in t, t.index(x), t.count(x)</td><td class="mono">O(n)</td><td class="l">parcourt la liste, comme la recherche séquentielle</td></tr>
+        <tr><td class="mono">max(t), min(t), sum(t)</td><td class="mono">O(n)</td><td class="l">regarde chaque élément</td></tr>
+        <tr><td class="mono">t.insert(0, x), t.pop(0)</td><td class="mono">O(n)</td><td class="l">décale tous les éléments d'une case</td></tr>
+        <tr><td class="mono">t.copy(), t[:], t + u</td><td class="mono">O(n)</td><td class="l">recopie chaque élément</td></tr>
+        <tr><td class="mono">sorted(t), t.sort()</td><td class="mono">O(n log n)</td><td class="l">un tri efficace</td></tr>
+        <tr><td class="mono">x in d (dictionnaire)</td><td class="mono">O(1)</td><td class="l">en moyenne : le dictionnaire trouve la clé sans tout parcourir</td></tr>
+      </table></div>
+      <p>Ainsi, un <code>if x in t</code> placé dans une boucle sur <code>t</code> donne un algorithme en
+        <span class="m">O(n²)</span>, même s'il n'y a qu'une seule boucle <code>for</code> visible.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 9 ══════════════════ -->
+  <section class="part" id="p9">
+    <h2><span class="pn">9</span> À vous ! Petits exercices</h2>
+    <p>Cherchez d'abord, puis ouvrez la correction. D'autres exercices, corrigés automatiquement, sont dans le
+      <a href="exercices-complexite.html" class="lnk">TD</a>.</p>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice A.</b> Donnez la complexité en notation <span class="m">O</span> de chacune de ces fonctions :
+        <span class="m">T₁(n) = 5n + 12</span> ; <span class="m">T₂(n) = 3n² + 100n + 7</span> ;
+        <span class="m">T₃(n) = 42</span> ; <span class="m">T₄(n) = 2n log₂ n + 3n</span>.</div>
+      <details><summary>Correction</summary>
+        <p><span class="m">O(n)</span> ; <span class="m">O(n²)</span> ; <span class="m">O(1)</span> ;
+          <span class="m">O(n log n)</span>. On garde le terme qui croît le plus vite et on enlève sa constante.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice B.</b> Quelle est la complexité de ce code ?</div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+    <span class="fn">print</span>(i)
+<span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(n):
+    <span class="fn">print</span>(j)</pre>
+      <details><summary>Correction</summary>
+        <p>Les deux boucles sont <b>à la suite</b>, pas imbriquées : <span class="m">n + n = 2n</span> tours, donc
+          <span class="m">O(n)</span>. On additionne, on ne multiplie pas.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice C.</b> Et celui-ci ?</div>
+<pre class="code"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="nb">10</span>):
+        <span class="fn">print</span>(i * j)</pre>
+      <details><summary>Correction</summary>
+        <p>La boucle intérieure fait toujours 10 tours, quel que soit <span class="m">n</span> : <span class="m">10n</span>
+          tours au total, donc <span class="m">O(n)</span>. Deux boucles imbriquées ne donnent <span class="m">O(n²)</span>
+          que si <b>les deux</b> dépendent de <span class="m">n</span>.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice D.</b> Combien de tours fait cette boucle pour <span class="m">n = 100</span> ? Quelle est sa complexité ?</div>
+<pre class="code">i = <span class="nb">1</span>
+<span class="kw">while</span> i &lt; n:
+    i = i * <span class="nb">2</span></pre>
+      <details><summary>Correction</summary>
+        <p><code>i</code> prend les valeurs 1, 2, 4, 8, 16, 32, 64 puis 128 : la boucle fait <b>7 tours</b>. La variable
+          double à chaque tour : <span class="m">O(log n)</span>.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice E.</b> Quelle est la complexité de cette fonction, qui renvoie la liste des éléments de
+        <code>t</code> sans répétition ?</div>
+<pre class="code"><span class="kw">def</span> <span class="fn">sans_doublons</span>(t):
+    vus = []
+    <span class="kw">for</span> x <span class="kw">in</span> t:
+        <span class="kw">if</span> x <span class="kw">not in</span> vus:
+            vus.append(x)
+    <span class="kw">return</span> vus</pre>
+      <details><summary>Correction</summary>
+        <p>Une seule boucle visible, mais <code>x not in vus</code> parcourt la liste <code>vus</code>, qui peut contenir
+          jusqu'à <span class="m">n</span> éléments : <span class="m">O(n²)</span> dans le pire des cas (aucune
+          répétition). Avec un dictionnaire (ou un ensemble) à la place de la liste <code>vus</code>, le test devient
+          <span class="m">O(1)</span> en moyenne et la fonction passe en <span class="m">O(n)</span>.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice F.</b> Un algorithme quadratique met 3 secondes pour trier 10 000 éléments. Combien
+        de temps mettra-t-il, environ, pour 20 000 éléments ? Et pour 100 000 ?</div>
+      <details><summary>Correction</summary>
+        <p>Si <span class="m">n</span> double, le temps est multiplié par 2² = 4 : environ <b>12 secondes</b>. Si
+          <span class="m">n</span> est multiplié par 10, le temps l'est par 10² = 100 : environ <b>300 secondes</b>,
+          soit 5 minutes.</p>
+      </details>
+    </div>
+
+    <div class="mini">
+      <div class="mini-q"><b>Exercice G.</b> Pour <span class="m">n = 1 000 000</span>, l'algorithme A est en
+        <span class="m">O(n²)</span> et l'algorithme B en <span class="m">O(n log n)</span>. Lequel choisir ? Estimez
+        l'ordre de grandeur de leurs temps avec le tableau de la section 7.</div>
+      <details><summary>Correction</summary>
+        <p>B, sans hésiter : environ <span class="m">2 × 10⁷</span> opérations, soit <b>0,2 seconde</b>, contre
+          <span class="m">10¹²</span> opérations, soit environ <b>2 h 47</b>, pour A.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 10 ══════════════════ -->
+  <section class="part" id="p10">
+    <h2><span class="pn">10</span> Les limites du modèle</h2>
+    <p>Le modèle de complexité présenté ici est une <b>approximation</b> de la réalité. Il ne tient pas compte, par
+      exemple, du fait que certaines opérations dites élémentaires sont beaucoup plus coûteuses que d'autres : calculer
+      le produit de deux très grands entiers prend bien plus de temps que calculer leur somme.</p>
+    <p>De plus, un algorithme de complexité théoriquement « mauvaise » peut se révéler intéressant sur une petite
+      quantité de données, surtout si le pire des cas n'arrivera jamais dans le programme que l'on est en train d'écrire.
+      Pour trier dix éléments, le tri par insertion est très bien.</p>
+  </section>
+
+  <!-- ══════════════════ 11 ══════════════════ -->
+  <section class="part" id="p11">
+    <h2><span class="pn">11</span> Ce qu'il faut retenir</h2>
+    <div class="recap">
+      <div><b>Algorithme</b>Une suite finie d'instructions, exécutées dans un ordre déterminé, pour résoudre un problème.</div>
+      <div><b>Complexité en temps</b>Le nombre d'opérations élémentaires, en fonction de la taille n des données : T(n).</div>
+      <div><b>Pire des cas</b>On calcule le plus souvent la complexité dans le pire des cas : c'est une garantie.</div>
+      <div><b>Notation O</b>On garde le terme qui croît le plus vite, sans sa constante : 7n − 5 est O(n).</div>
+      <div><b>Classes</b>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!).</div>
+      <div><b>Boucles</b>Imbriquées : on multiplie. À la suite : on additionne et on garde la plus grande. Divisée par 2 : log n.</div>
+      <div><b>Boucles cachées</b>x in liste, max, sum, insert(0, …), copie : O(n), pas O(1).</div>
+      <div><b>Doubler n</b>Linéaire : temps × 2. Quadratique : × 4. Cubique : × 8. Logarithmique : une étape de plus.</div>
+    </div>
+    <div class="box key">
+      <span class="lbl">Ce qu'il faut savoir faire</span>
+      <p>Compter les tours de boucle d'un algorithme simple ; donner sa complexité en notation <span class="m">O</span>
+        dans le pire des cas ; reconnaître les complexités de la recherche séquentielle (linéaire), de la recherche
+        dichotomique (logarithmique) et des tris par sélection et par insertion (quadratiques) ; comparer deux algorithmes
+        qui résolvent le même problème.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="t">
+      <b>Le TD autocorrigé</b>
+      <span>De T(n) à la notation O, compter des tours de boucle, lire un algorithme, meilleur et pire cas, doubler les
+        données : chaque réponse est corrigée immédiatement.</span>
+    </div>
+    <a href="exercices-complexite.html">Faire le TD →</a>
+  </div>
+</main>
+
+<footer>Ressources pédagogiques — Lycée</footer>
+
+<script>
+(function(){
+  /* le menu des parties suit la lecture */
+  var links = [].slice.call(document.querySelectorAll('#chapnav a'));
+  var parts = links.map(function(l){ return document.querySelector(l.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 140, k = 0;
+    parts.forEach(function(p, i){ if (p && p.offsetTop <= y) k = i; });
+    links.forEach(function(l, i){ l.classList.toggle('on', i === k); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* les courbes des fonctions de référence, pour n de 1 à 20 (axe vertical coupé à YMAX) */
+  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('curves');
+  var X0 = 50, Y0 = 340, W = 470, H = 320, NMAX = 20, YMAX = 100;
+  function px(n){ return X0 + W * n / NMAX; }
+  function py(v){ return Y0 - H * v / YMAX; }
+  function mk(tag, attrs, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
+  for (var g = 0; g <= YMAX; g += 20) { mk('line', { x1: X0, y1: py(g), x2: X0 + W, y2: py(g), 'class': 'grid' }); mk('text', { x: X0 - 8, y: py(g) + 4, 'text-anchor': 'end', 'class': 'ax' }, g); }
+  for (var t = 0; t <= NMAX; t += 5) { mk('line', { x1: px(t), y1: Y0, x2: px(t), y2: Y0 - H, 'class': 'grid' }); mk('text', { x: px(t), y: Y0 + 18, 'text-anchor': 'middle', 'class': 'ax' }, t); }
+  mk('text', { x: X0 + W, y: Y0 + 34, 'text-anchor': 'end', 'class': 'ax' }, 'n');
+  function fact(n){ var r = 1; for (var i = 2; i <= n; i++) r *= i; return r; }
+  var F = [
+    { lab: '1', c: '#9aa3b5', f: function(){ return 1; } },
+    { lab: 'log n', c: '#34d399', f: function(n){ return Math.log2(n); } },
+    { lab: 'n', c: '#6c9eff', f: function(n){ return n; } },
+    { lab: 'n log n', c: '#22d3ee', f: function(n){ return n * Math.log2(n); } },
+    { lab: 'n²', c: '#ffc53d', f: function(n){ return n * n; } },
+    { lab: 'n³', c: '#ff8a3d', f: function(n){ return n * n * n; } },
+    { lab: '2ⁿ', c: '#ff4fa3', f: function(n){ return Math.pow(2, n); } },
+    { lab: 'n!', c: '#b57bff', f: fact },
+  ];
+  var used = [], enHaut = [];
+  F.forEach(function(fn){
+    var pts = [], last = null, discret = fn.lab === 'n!', pas = discret ? 1 : 0.05, prev = null;
+    // n! n'est défini que pour les entiers : on relie les points (1, 1!), (2, 2!), (3, 3!)…
+    for (var n = 1; n <= NMAX; n += pas) {
+      var v = fn.f(n);
+      if (v > YMAX) {
+        var nc = prev ? prev.n + (n - prev.n) * (YMAX - prev.v) / (v - prev.v) : n;
+        pts.push(px(nc).toFixed(1) + ',' + py(YMAX).toFixed(1)); last = { x: px(nc), y: py(YMAX) }; break;
+      }
+      pts.push(px(n).toFixed(1) + ',' + py(v).toFixed(1)); last = { x: px(n), y: py(v) }; prev = { n: n, v: v };
+      if (discret) mk('circle', { cx: px(n), cy: py(v), r: 3, fill: fn.c });
+    }
+    mk('polyline', { points: pts.join(' '), fill: 'none', stroke: fn.c, 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
+    // l'étiquette au bout de la courbe : à droite si la courbe finit à n = 20, au-dessus si elle sort par le haut
+    if (last.y <= py(YMAX) + 1) { enHaut.push({ x: last.x, fn: fn }); return; }
+    var ly = last.y + 4;
+    used.forEach(function(u){ if (Math.abs(u - ly) < 13) ly -= 13; });
+    used.push(ly);
+    mk('text', { x: last.x + 6, y: ly, style: 'fill:' + fn.c, 'class': 'fl' }, fn.lab);
+  });
+  // les étiquettes du haut, de gauche à droite, sans se chevaucher (≈ 8 px par caractère)
+  var bord = 0;
+  enHaut.sort(function(a, b){ return a.x - b.x; }).forEach(function(e){
+    var x = Math.max(e.x + 3, bord + 8);
+    mk('text', { x: x, y: py(YMAX) - 8, style: 'fill:' + e.fn.c, 'class': 'fl' }, e.fn.lab);
+    bord = x + 8 * e.fn.lab.length;
+  });
+
+  /* le tableau des temps : 10 ns par opération, pour quelques valeurs de n (calculs en logarithmes : n! et 2ⁿ débordent) */
+  var NS_PER_OP = 10, AGE_UNIVERS_S = 13.8e9 * 365.25 * 86400;
+  function lgFact(n){ var s = 0; for (var i = 2; i <= n; i++) s += Math.log10(i); return s; }
+  var CLASSES = [
+    ['O(1)', 'constante', function(){ return 0; }],
+    ['O(log n)', 'logarithmique', function(n){ return Math.log10(Math.log2(n)); }],
+    ['O(n)', 'linéaire', function(n){ return Math.log10(n); }],
+    ['O(n log n)', 'quasi-linéaire', function(n){ return Math.log10(n * Math.log2(n)); }],
+    ['O(n²)', 'quadratique', function(n){ return 2 * Math.log10(n); }],
+    ['O(n³)', 'cubique', function(n){ return 3 * Math.log10(n); }],
+    ['O(2ⁿ)', 'exponentielle', function(n){ return n * Math.log10(2); }],
+    ['O(n!)', 'factorielle', lgFact],
+  ];
+  var SIZES = [10, 100, 1000, 1000000];
+  function fmtNum(x){ return x.toLocaleString('fr-FR', { maximumFractionDigits: x < 10 ? 1 : 0 }); }
+  function duration(lgOps){
+    var lgS = lgOps + Math.log10(NS_PER_OP) - 9;
+    if (lgS > Math.log10(AGE_UNIVERS_S)) return '<span class="inf">plus que l\'âge de l\'Univers</span>';
+    var s = Math.pow(10, lgS);
+    if (s < 1e-6) return fmtNum(s * 1e9) + ' ns';
+    if (s < 1e-3) return fmtNum(s * 1e6) + ' µs';
+    if (s < 1) return fmtNum(s * 1e3) + ' ms';
+    if (s < 60) return fmtNum(s) + ' s';
+    if (s < 3600) return fmtNum(s / 60) + ' min';
+    if (s < 86400) return fmtNum(s / 3600) + ' h';
+    if (s < 365.25 * 86400) return fmtNum(s / 86400) + ' jours';
+    var y = s / (365.25 * 86400);
+    if (y < 1e6) return fmtNum(y) + ' ans';
+    return '10<sup>' + Math.floor(Math.log10(y)) + '</sup> ans';
+  }
+  var tb = document.getElementById('times');
+  var head = '<tr><th>Complexité</th><th>Nom</th>' + SIZES.map(function(n){ return '<th>n = ' + n.toLocaleString('fr-FR') + '</th>'; }).join('') + '</tr>';
+  tb.innerHTML = head + CLASSES.map(function(c){
+    return '<tr><td class="mono">' + c[0] + '</td><td>' + c[1] + '</td>' + SIZES.map(function(n){ return '<td class="mono">' + duration(c[2](n)) + '</td>'; }).join('') + '</tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
