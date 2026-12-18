@@ -110,19 +110,6 @@
   .pane.dark .card p b{color:#fff}
   .pane.dark .card .ex{color:#7fa0ff}
 
-  /* ---- la boîte en cinq étapes ---- */
-  .five{display:flex;flex:0 0 auto;flex-wrap:wrap;gap:.4rem;
-    margin:clamp(.35rem,1.1vh,.6rem) 0;align-items:stretch}
-  .fb{flex:1 1 9rem;border:1px solid rgba(0,0,0,.18);background:var(--paper-2);
-    padding:.38rem .55rem;display:flex;flex-direction:column;gap:.12rem}
-  .fb .n{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--signal-dk)}
-  .fb .t{font-size:clamp(.74rem,1.3vw,.9rem);line-height:1.3;color:#2d3a53}
-  .fb .t b{color:var(--ink)}
-  .pane.dark .fb{background:rgba(214,226,248,.05);border-color:rgba(214,226,248,.2)}
-  .pane.dark .fb .n{color:#7fa0ff}
-  .pane.dark .fb .t{color:#adb8ce} .pane.dark .fb .t b{color:#fff}
-
   /* ---- ce que les couches apprennent ---- */
   .abstr{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.5rem;
     font-family:var(--mono);font-size:clamp(.66rem,1.15vw,.78rem);color:var(--muted);
@@ -199,16 +186,107 @@
   .verdict b{color:var(--ink)}
   .pane.dark .verdict{color:#adb8ce} .pane.dark .verdict b{color:#fff}
 
-  /* ---- fonctions d'activation ---- */
-  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.8vw,1.1rem)}
-  .actc{border:1px solid rgba(0,0,0,.18);background:var(--paper-2);padding:.6rem}
-  .actc .nm{font-family:var(--display);font-size:clamp(.78rem,1.5vw,1rem);
-    line-height:1.1;margin-bottom:.15rem}
-  .actc .fm{font-family:var(--mono);font-size:.7rem;color:var(--signal-dk);margin-bottom:.4rem}
-  .actc .cv{position:relative;height:clamp(68px,11vh,100px);border:1px solid rgba(0,0,0,.12);background:#e4e9f4}
-  .actc .cv canvas{position:absolute;inset:0;width:100%;height:100%}
-  .actc p{font-size:clamp(.72rem,1.3vw,.86rem);line-height:1.45;color:#2d3a53;margin-top:.4rem}
-  .actc p b{color:var(--ink)}
+  /* ---- le neurone : schéma, calcul en direct, réglage ---- */
+  .nlay{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(.7rem,1.8vw,1.3rem);align-items:start}
+  .nlay.even{grid-template-columns:1.22fr 1fr}
+  .nbox{border:1px solid #cdd6e5;background:#fff;padding:clamp(.45rem,1.1vw,.75rem);border-radius:3px}
+  .nbox + .nbox,.nbox + .warnbox{margin-top:.55rem}
+  .nbox h4{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--signal-dk);margin-bottom:.4rem;font-weight:600}
+  .nsvg{display:block;width:100%;height:auto}
+  .nsvg text{font-family:var(--mono)}
+  .nsvg [data-g]{transition:opacity .25s}
+  .nsvg .dim{opacity:.12}
+  .nsvg .cap{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;fill:#5b6880}
+  .nsvg .nin{cursor:pointer}
+  .nsvg .nin:hover rect{stroke-width:3}
+  .nform{margin-top:.5rem;border:1px dashed rgba(11,27,59,.3);background:#fff;border-radius:3px;
+    padding:.4rem .7rem;text-align:center;font-size:clamp(.9rem,1.7vw,1.15rem)}
+  .nform .f{color:var(--green);font-weight:bold}
+  .nnote{margin-top:.45rem;font-size:clamp(.74rem,1.25vw,.88rem);line-height:1.45;color:#2d3a53}
+  .nnote b{color:var(--ink)}
+  .nnote .x{color:var(--alarm);font-weight:bold} .nnote .w{color:var(--signal-dk);font-weight:bold}
+  .nnote .b{color:#8a6b00;font-weight:bold}
+  .steps{display:grid;gap:.34rem}
+  .stp{cursor:pointer;text-align:left;display:grid;grid-template-columns:1.6rem 1fr;gap:.55rem;
+    align-items:start;border:1px solid #cdd6e5;background:#fff;padding:.4rem .6rem;border-radius:3px;
+    font-family:var(--serif);font-size:clamp(.76rem,1.3vw,.92rem);line-height:1.35;color:#2d3a53;transition:.15s}
+  .stp:hover{border-color:var(--signal)}
+  .stp .k{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:#fff;
+    font-family:var(--mono);font-size:.74rem;display:flex;align-items:center;justify-content:center}
+  .stp .v{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--signal-dk);font-weight:600}
+  .stp b{color:var(--ink)}
+  .stp.on{border-color:var(--signal);background:#eef3ff;box-shadow:inset 4px 0 0 var(--signal)}
+  .stp.on .k{background:var(--signal)}
+  .stp.all{grid-template-columns:1fr;text-align:center;font-family:var(--mono);font-size:.66rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.32rem}
+
+  .ncalc{display:flex;flex-wrap:wrap;align-items:stretch;gap:.3rem;margin-top:.45rem;
+    font-family:var(--mono);font-size:clamp(.7rem,1.15vw,.82rem)}
+  .ncalc .c{border:1px solid #cdd6e5;border-radius:3px;padding:.28rem .5rem;background:var(--paper);
+    display:flex;flex-direction:column;gap:.1rem;color:#2d3a53}
+  .ncalc .c small{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ncalc .c b{color:var(--ink)}
+  .ncalc .op{align-self:center;color:var(--muted);font-weight:bold}
+  .ncalc .c.res{border-color:var(--ink);background:#fff}
+  .ncalc .c.yes{border-color:var(--green);background:#e6f5ec} .ncalc .c.yes b{color:var(--green)}
+  .ncalc .c.no{border-color:#8492ad;background:#f1f3f7}
+  .ncalc .c.yes,.ncalc .c.no{flex:1 1 100%}
+
+  .sit{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:clamp(.7rem,1.15vw,.82rem)}
+  .sit th{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;
+    padding:.2rem .45rem;border-bottom:1px solid #cdd6e5;font-weight:500}
+  .sit td{padding:.3rem .45rem;border-bottom:1px solid #e6ebf3;color:#2d3a53;white-space:nowrap}
+  .sit tbody tr{cursor:pointer}
+  .sit tbody tr:hover td{background:#f4f7fd}
+  .sit tr.cur td{background:#eef3ff;color:var(--ink);font-weight:600}
+  .sit tr.cur td:first-child{box-shadow:inset 4px 0 0 var(--signal)}
+  .sit .y{color:var(--green);font-weight:700} .sit .n{color:#8492ad}
+  .nrule{margin-top:.4rem;font-size:clamp(.8rem,1.4vw,.96rem);line-height:1.4;color:#2d3a53}
+  .nrule b{color:var(--signal-dk)}
+  .mis{display:grid;gap:.22rem}
+  .mi{display:grid;grid-template-columns:1.3rem 1fr;gap:.45rem;align-items:start;
+    font-size:clamp(.74rem,1.25vw,.88rem);line-height:1.35;color:#2d3a53}
+  .mi i{font-style:normal;width:1.15rem;height:1.15rem;border:1.5px solid #8492ad;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.74rem;color:transparent}
+  .mi.ok i{background:var(--green);border-color:var(--green);color:#fff}
+  .mi.ok{color:var(--ink)}
+  .mi.star i{border-style:dashed;color:#8492ad}
+  .mi b{color:var(--ink)}
+  .nsl{display:grid;grid-template-columns:11.5rem 1fr 2.8rem;align-items:center;gap:.6rem;
+    margin-top:.3rem;font-family:var(--mono);font-size:.74rem}
+  .nsl label{color:#2d3a53}
+  .nsl input[type=range]{width:100%;accent-color:var(--signal)}
+  .nsl .val{text-align:right;font-weight:bold;color:var(--signal-dk)}
+
+  /* ---- fonctions d'activation : la même somme, trois réponses ---- */
+  .srow{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;
+    border:1px solid #cdd6e5;background:#fff;border-radius:3px;padding:.45rem .8rem;margin-bottom:.6rem}
+  .srow .sl2{display:grid;grid-template-columns:auto 1fr 4.2rem;gap:.8rem;align-items:center;
+    font-family:var(--mono);font-size:.76rem;color:#2d3a53}
+  .srow input[type=range]{width:100%;accent-color:var(--alarm)}
+  .srow .val{font-family:var(--display);font-size:1.25rem;color:var(--alarm);text-align:right}
+  .srow svg{display:block;width:230px;height:auto}
+  .fa3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.6vw,1rem)}
+  .fac{border:1px solid #cdd6e5;border-top:5px solid #8492ad;background:#fff;border-radius:3px;padding:.5rem .65rem}
+  .fac.now{border-top-color:var(--green)}
+  .fac .era{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fac.now .era{color:var(--green);font-weight:600}
+  .fac .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:.1rem 0 .3rem}
+  .fac .nm{font-family:var(--display);font-size:clamp(.9rem,1.7vw,1.15rem);line-height:1.1}
+  .fac .fm{font-family:var(--mono);font-size:.68rem;color:var(--signal-dk)}
+  .fac .cv{position:relative;height:clamp(84px,15.5vh,118px);border:1px solid #e1e7f0;background:var(--paper)}
+  .fac .cv canvas{position:absolute;inset:0;width:100%;height:100%}
+  .fac .ro{font-family:var(--mono);font-size:clamp(.8rem,1.4vw,.95rem);margin-top:.35rem;color:#2d3a53}
+  .fac .ro b{color:var(--alarm);font-size:1.15em}
+  .fac .ro span{color:var(--muted)}
+  .fac p{font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.42;color:#2d3a53;margin-top:.3rem}
+  .fac p b{color:var(--ink)}
+  @media (max-width:900px){
+    .nlay,.nlay.even,.fa3,.srow{grid-template-columns:1fr}
+    .nsl{grid-template-columns:1fr} .srow svg{display:none}
+  }
 
   /* ---- réseau SVG ---- */
   .netwrap{display:flex;justify-content:center;align-items:center;margin:clamp(.4rem,1.5vh,.9rem) 0}
@@ -329,9 +407,8 @@
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   @media (max-width:900px){
     .hint{display:none}
-    .c3,.c2,.acts,.exos,.lab.l12,.lab.l21{grid-template-columns:1fr}
+    .c3,.c2,.exos,.lab.l12,.lab.l21{grid-template-columns:1fr}
     .stats,.stats.s6{grid-template-columns:repeat(2,1fr)}
-    .five{display:grid;grid-template-columns:1fr 1fr}
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -366,72 +443,198 @@
     </div>
   </div>
 
-  <!-- ============ 2 · UN NEURONE, C'EST UNE FONCTION ============ -->
+  <!-- ============ 2 · UN NEURONE, C'EST UNE FONCTION — LE SCHÉMA ============ -->
   <div class="pane light pad" id="s2">
-    <div class="eyebrow" data-i18n="s2.eye">Le bouton · 1/2</div>
+    <div class="eyebrow" data-i18n="s2.eye">Le bouton · 1/4 · le schéma</div>
     <h2 class="stitle" data-i18n="s2.t">Un neurone, c'est une fonction</h2>
-    <p class="lead" data-i18n="s2.lead1">Pas une cellule, pas un cerveau&nbsp;: une <b>fonction mathématique</b> à plusieurs entrées et une sortie. Le nom vient d'une inspiration biologique de 1943 — on la mentionne une fois, puis on l'oublie, parce qu'elle n'explique rien. Une petite boîte qui fait toujours les cinq mêmes gestes&nbsp;:</p>
-
-    <div class="five">
-      <div class="fb" data-i18n="s2.fb1"><div class="n">1 · reçoit</div><div class="t">des <b>entrées</b>, qui sont des nombres</div></div>
-      <div class="fb" data-i18n="s2.fb2"><div class="n">2 · multiplie</div><div class="t">chacune par un <b>poids</b></div></div>
-      <div class="fb" data-i18n="s2.fb3"><div class="n">3 · additionne</div><div class="t">le tout, plus un <b>biais</b></div></div>
-      <div class="fb" data-i18n="s2.fb4"><div class="n">4 · décide</div><div class="t">une <b>fonction</b> tranche&nbsp;: s'active ou pas</div></div>
-      <div class="fb" data-i18n="s2.fb5"><div class="n">5 · transmet</div><div class="t">au <b>neurone suivant</b></div></div>
-    </div>
+    <p class="lead" data-i18n="s2.lead1">Pas une cellule, pas un cerveau&nbsp;: une <b>fonction mathématique</b> — des nombres entrent, un nombre sort. Voici le schéma qu'on retrouve dans tous les manuels. Il se lit de gauche à droite, en <b>cinq gestes</b>&nbsp;: cliquez sur chacun pour le repérer.</p>
 
     <div class="mid">
-      <div class="lab l12">
-        <div class="labbox">
-          <h4 data-i18n="s2.h41">Le neurone « faut-il prendre un parapluie ? »</h4>
-          <div class="toggles" id="n2tg"></div>
-          <div id="n2sl"></div>
-          <div class="read" id="n2read"></div>
-        </div>
-        <div class="labbox">
-          <h4 data-i18n="s2.h42">Ce qu'il calcule</h4>
-          <div class="eqbox eq" data-i18n="s2.eq1">
-            <div><span class="r">s</span> = <span class="w">w₁</span>·<span class="x">x₁</span> + <span class="w">w₂</span>·<span class="x">x₂</span> + <span class="b">b</span></div>
-            <div style="margin-top:.3rem">sortie = 1 si <span class="r">s</span> &gt; 0, sinon 0</div>
+      <div class="nlay">
+        <div>
+          <div class="nbox">
+            <svg class="nsvg" id="nsvg1" viewBox="0 0 760 290" role="img" aria-label="Schéma d'un neurone artificiel">
+              <defs>
+                <marker id="nahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1740b0"/></marker>
+                <marker id="nahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b1b3b"/></marker>
+                <marker id="naho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6b00"/></marker>
+              </defs>
+              <!-- 1 · les entrées -->
+              <g data-g="1">
+                <circle cx="70" cy="62" r="25" fill="#fff" stroke="#c0281a" stroke-width="2.4"/>
+                <circle cx="70" cy="145" r="25" fill="#fff" stroke="#c0281a" stroke-width="2.4"/>
+                <circle cx="70" cy="228" r="25" fill="#fff" stroke="#c0281a" stroke-width="2.4"/>
+                <text x="70" y="68" text-anchor="middle" font-size="17" font-weight="600" fill="#c0281a">x₁</text>
+                <text x="70" y="151" text-anchor="middle" font-size="17" font-weight="600" fill="#c0281a">x₂</text>
+                <text x="70" y="234" text-anchor="middle" font-size="17" font-weight="600" fill="#c0281a">x₃</text>
+                <text class="cap" x="70" y="282" text-anchor="middle" data-i18n="s2.cap1">entrées</text>
+              </g>
+              <!-- 2 · les poids -->
+              <g data-g="2">
+                <line x1="96" y1="62" x2="342" y2="122" stroke="#1740b0" stroke-width="2.2" marker-end="url(#nahb)"/>
+                <line x1="96" y1="145" x2="336" y2="145" stroke="#1740b0" stroke-width="2.2" marker-end="url(#nahb)"/>
+                <line x1="96" y1="228" x2="342" y2="168" stroke="#1740b0" stroke-width="2.2" marker-end="url(#nahb)"/>
+                <rect x="186" y="78" width="58" height="26" rx="13" fill="#eaf0ff" stroke="#1740b0" stroke-width="1.5"/>
+                <rect x="186" y="132" width="58" height="26" rx="13" fill="#eaf0ff" stroke="#1740b0" stroke-width="1.5"/>
+                <rect x="186" y="186" width="58" height="26" rx="13" fill="#eaf0ff" stroke="#1740b0" stroke-width="1.5"/>
+                <text x="215" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1740b0">× w₁</text>
+                <text x="215" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#1740b0">× w₂</text>
+                <text x="215" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="#1740b0">× w₃</text>
+                <text class="cap" x="215" y="282" text-anchor="middle" data-i18n="s2.cap2">poids</text>
+              </g>
+              <!-- 3 · la somme et le biais -->
+              <g data-g="3">
+                <rect x="358" y="10" width="64" height="30" rx="15" fill="#fff6d8" stroke="#8a6b00" stroke-width="1.6"/>
+                <text x="390" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#6b5200">+ b</text>
+                <text class="cap" x="432" y="29" data-i18n="s2.cap3b">biais</text>
+                <line x1="390" y1="40" x2="390" y2="90" stroke="#8a6b00" stroke-width="2" marker-end="url(#naho)"/>
+                <circle cx="390" cy="145" r="52" fill="#fff" stroke="#0b1b3b" stroke-width="2.6"/>
+                <text x="390" y="162" text-anchor="middle" font-size="46" fill="#0b1b3b" style="font-family:var(--serif)">Σ</text>
+                <text class="cap" x="390" y="282" text-anchor="middle" data-i18n="s2.cap3">somme pondérée</text>
+              </g>
+              <!-- 4 · la fonction d'activation -->
+              <g data-g="4">
+                <line x1="442" y1="145" x2="506" y2="145" stroke="#0b1b3b" stroke-width="2.2" marker-end="url(#nahk)"/>
+                <text x="474" y="136" text-anchor="middle" font-size="15" font-weight="600" fill="#0b1b3b">s</text>
+                <rect x="510" y="103" width="100" height="84" rx="4" fill="#e6f5ec" stroke="#0f8a4b" stroke-width="2.4"/>
+                <path d="M524,170 H560 V122 H596" fill="none" stroke="#0f8a4b" stroke-width="3" stroke-linejoin="round"/>
+                <text x="560" y="95" text-anchor="middle" font-size="17" font-weight="600" fill="#0f8a4b" font-style="italic">f</text>
+                <text class="cap" x="560" y="282" text-anchor="middle" data-i18n="s2.cap4">activation</text>
+              </g>
+              <!-- 5 · la sortie -->
+              <g data-g="5">
+                <line x1="610" y1="145" x2="668" y2="145" stroke="#0b1b3b" stroke-width="2.2" marker-end="url(#nahk)"/>
+                <circle cx="696" cy="145" r="25" fill="#0b1b3b"/>
+                <text x="696" y="151" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">y</text>
+                <path d="M722,138 L754,112 M723,145 L756,145 M722,152 L754,178" stroke="#0b1b3b" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+                <text class="cap" x="696" y="282" text-anchor="middle" data-i18n="s2.cap5">sortie</text>
+              </g>
+            </svg>
           </div>
-          <p class="verdict" data-i18n="s2.vd1" style="margin-top:.5rem">Les <b>x</b> sont les entrées — données, pas réglables. Les <b>w</b> (poids) et <b>b</b> sont les <b>paramètres</b>&nbsp;: les boutons. Un poids grand et positif, c'est «&nbsp;cette entrée compte beaucoup, dans le sens du oui&nbsp;»&nbsp;; un poids négatif pousse vers le non.</p>
-          <div class="warnbox" data-i18n="s2.wb1">
+          <div class="nform eq" data-i18n="s2.form"><span class="r">sortie y</span> = <span class="f">f</span>( <span class="w">w₁</span>·<span class="x">x₁</span> + <span class="w">w₂</span>·<span class="x">x₂</span> + <span class="w">w₃</span>·<span class="x">x₃</span> + <span class="b">b</span> )</div>
+          <p class="nnote" data-i18n="s2.note">En <span class="x">rouge</span>, les <b>entrées</b>&nbsp;: elles arrivent de l'extérieur, on ne les choisit pas. En <span class="w">bleu</span> et en <span class="b">ocre</span>, les <b>poids</b> et le <b>biais</b>&nbsp;: ce sont les <b>paramètres</b> — les fameux boutons de la séance précédente. <b>Et le cerveau&nbsp;?</b> Le dessin s'inspire d'un neurone biologique (1943)&nbsp;: des branches qui reçoivent, un corps qui additionne, un câble qui transmet. La ressemblance s'arrête là.</p>
+        </div>
+        <div class="steps" id="nsteps">
+          <button class="stp" data-k="1" data-i18n="s2.st1"><span class="k">1</span><span><span class="v">il reçoit</span>des <b>entrées</b>&nbsp;: toujours des nombres (un pixel, une note, un oui = 1, un non = 0)</span></button>
+          <button class="stp" data-k="2" data-i18n="s2.st2"><span class="k">2</span><span><span class="v">il multiplie</span>chaque entrée par son <b>poids</b>&nbsp;: l'importance qu'il lui accorde</span></button>
+          <button class="stp" data-k="3" data-i18n="s2.st3"><span class="k">3</span><span><span class="v">il additionne</span>tous ces produits, plus un nombre à lui, le <b>biais</b>. Résultat&nbsp;: la somme <b>s</b></span></button>
+          <button class="stp" data-k="4" data-i18n="s2.st4"><span class="k">4</span><span><span class="v">il décide</span>la somme passe dans une <b>fonction d'activation</b>, qui tranche</span></button>
+          <button class="stp" data-k="5" data-i18n="s2.st5"><span class="k">5</span><span><span class="v">il transmet</span>sa <b>sortie</b> devient l'entrée des neurones suivants</span></button>
+          <button class="stp all" data-k="0" data-i18n="s2.st0">◉ revoir le schéma entier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2b · LE NEURONE AU TRAVAIL ============ -->
+  <div class="pane light pad" id="s2b">
+    <div class="eyebrow" data-i18n="s2b.eye">Le bouton · 2/4 · on le fait tourner</div>
+    <h2 class="stitle" data-i18n="s2b.t">Un neurone au travail&nbsp;: faut-il un parapluie&nbsp;?</h2>
+    <p class="lead" data-i18n="s2b.lead1">Deux entrées, qui valent <b>1</b> (oui) ou <b>0</b> (non). Ce neurone donne un poids de <b>0,4</b> aux nuages et de <b>0,9</b> à la météo&nbsp;: il croit plus le bulletin que le ciel. Son biais vaut <b>−0,5</b>&nbsp;: au départ, il penche vers «&nbsp;non&nbsp;». <b>Cliquez sur les entrées</b> et suivez le calcul.</p>
+
+    <div class="mid">
+      <div class="nlay even">
+        <div class="nbox">
+          <h4 data-i18n="s2b.h1">Le calcul, en direct</h4>
+          <div id="nvA"></div>
+          <div class="ncalc" id="ncalcA"></div>
+        </div>
+        <div>
+          <div class="nbox">
+            <h4 data-i18n="s2b.h2">Les quatre situations possibles</h4>
+            <div id="nsitA"></div>
+            <p class="nrule" data-i18n="s2b.vd">Des nuages seuls apportent 0,4&nbsp;: pas assez pour compenser le biais. La météo seule apporte 0,9&nbsp;: ça suffit. <b>Les poids disent qui il écoute&nbsp;; le biais, à quel point il est difficile à convaincre.</b></p>
+          </div>
+          <div class="warnbox" data-i18n="s2b.wb">
             <div class="t">Attention, le mot « biais » a deux sens</div>
-            <p>Ici, <b>b</b> s'appelle le <b>biais</b> du neurone&nbsp;: c'est juste un nombre qu'on ajoute, qui règle à quel point le neurone est difficile à convaincre. Rien à voir avec le <b>biais</b> de la séance précédente, qui désignait un écart systématique venu des données. Deux notions, deux mondes, un seul mot — c'est l'usage, il faut vivre avec.</p>
+            <p>Ici, le <b>biais</b> est juste un nombre qu'on ajoute. Rien à voir avec le <b>biais</b> de la séance précédente, cet écart systématique venu des données. Deux notions, un seul mot — c'est l'usage.</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ============ 3 · LA FONCTION D'ACTIVATION ============ -->
-  <div class="pane light pad" id="s3">
-    <div class="eyebrow" data-i18n="s3.eye">Le bouton · 2/2</div>
-    <h2 class="stitle" data-i18n="s3.t">Et il faut écraser<br>le résultat</h2>
-    <p class="lead" data-i18n="s3.lead1">La somme pondérée <b>s</b> peut valoir n'importe quoi&nbsp;: −14, 0,003, 2 millions. On la fait donc passer dans une dernière fonction, appelée <b>fonction d'activation</b>. C'est elle qui transforme un calcul en décision.</p>
+  <!-- ============ 2c · TOURNER LES BOUTONS ============ -->
+  <div class="pane light pad" id="s2c">
+    <div class="eyebrow" data-i18n="s2c.eye">Le bouton · 3/4 · à vous de régler</div>
+    <h2 class="stitle" data-i18n="s2c.t">Changer les nombres, c'est changer la règle</h2>
+    <p class="lead" data-i18n="s2c.lead1">Mêmes entrées, même calcul. Cette fois, <b>vous réglez les trois paramètres</b> — et le neurone se met à obéir à une autre règle. Sur le schéma&nbsp;: trait épais = poids fort&nbsp;; trait orange = poids négatif, qui pousse vers «&nbsp;non&nbsp;».</p>
 
     <div class="mid">
-      <div class="acts">
-        <div class="actc">
-          <div class="nm" data-i18n="s3.nm1">Marche</div>
-          <div class="fm" data-i18n="s3.fm1">f(s) = 1 si s &gt; 0, sinon 0</div>
-          <div class="cv"><canvas id="a1"></canvas></div>
-          <p data-i18n="s3.ap1">La plus intuitive — celle qu'on vient d'utiliser. Mais elle est <b>plate partout</b>&nbsp;: elle n'a aucune pente. Retenez ce défaut, il va tout décider.</p>
+      <div class="nlay even">
+        <div class="nbox">
+          <h4 data-i18n="s2c.h1">Vos trois boutons</h4>
+          <div id="nvB"></div>
+          <div id="nslB"></div>
         </div>
-        <div class="actc">
-          <div class="nm" data-i18n="s3.nm2">Sigmoïde</div>
-          <div class="fm" data-i18n="s3.fm2">f(s) = 1 / (1 + e<sup>−s</sup>)</div>
-          <div class="cv"><canvas id="a2"></canvas></div>
-          <p data-i18n="s3.ap2">La même marche, mais adoucie&nbsp;: elle glisse de 0 à 1. Elle a <b>une pente partout</b>. Sortie lisible comme une «&nbsp;confiance&nbsp;» entre 0 et 1.</p>
-        </div>
-        <div class="actc">
-          <div class="nm" data-i18n="s3.nm3">ReLU</div>
-          <div class="fm" data-i18n="s3.fm3">f(s) = max(0, s)</div>
-          <div class="cv"><canvas id="a3"></canvas></div>
-          <p data-i18n="s3.ap3">Plus simple encore&nbsp;: négatif → 0, positif → inchangé. Pente nulle à gauche, pente 1 à droite. <b>C'est celle qu'on utilise presque partout aujourd'hui</b>, parce qu'elle coûte une comparaison.</p>
+        <div>
+          <div class="nbox">
+            <h4 data-i18n="s2c.h2">Ce qu'il décide, dans les quatre situations</h4>
+            <div id="nsitB"></div>
+            <p class="nrule" id="nruleB"></p>
+          </div>
+          <div class="nbox">
+            <h4 data-i18n="s2c.h3">Défis — trouvez les réglages</h4>
+            <div class="mis" id="nmisB"></div>
+          </div>
         </div>
       </div>
-      <p class="lead" data-i18n="s3.lead2" style="margin:0 auto;text-align:center;max-width:54.01em">Sans elle, empiler cent couches ne servirait à rien&nbsp;: une somme de sommes pondérées reste une somme pondérée, et tout reviendrait à une seule grande équation linéaire. C'est elle qui introduit la <b>non-linéarité</b> — <b>et donc la capacité du réseau à faire autre chose qu'une droite.</b></p>
+      <p class="nnote" data-i18n="s2c.lead2" style="text-align:center;max-width:62em;margin:.55rem auto 0">Vous venez de faire <b>à la main</b> ce que l'entraînement fait tout seul&nbsp;: chercher les nombres qui donnent le bon comportement. Avec trois boutons, on y arrive à l'œil. Avec mille milliards, il faut une méthode — c'est la suite de la séance.</p>
+    </div>
+  </div>
+
+  <!-- ============ 3 · LA FONCTION D'ACTIVATION ============ -->
+  <div class="pane light pad" id="s3">
+    <div class="eyebrow" data-i18n="s3.eye">Le bouton · 4/4 · la dernière étape</div>
+    <h2 class="stitle" data-i18n="s3.t">La fonction d'activation&nbsp;: une seule, à choisir</h2>
+    <p class="lead" data-i18n="s3.lead1">La somme <b>s</b> peut valoir n'importe quoi&nbsp;: −14, 0,003, 2 millions. Avant de sortir, elle passe dans la <b>fonction d'activation</b>. <b>Un neurone n'en utilise qu'une</b> — mais il en existe toute une famille, et c'est la personne qui construit le réseau qui choisit. Voici les trois à connaître&nbsp;: <b>faites varier s</b> et comparez leurs réponses.</p>
+
+    <div class="mid">
+      <div class="srow">
+        <div class="sl2">
+          <label for="fas" data-i18n="s3.sl">La somme <b>s</b> qui sort de l'addition</label>
+          <input type="range" id="fas" min="-4" max="4" step="0.1" value="1.8">
+          <span class="val" id="fasv"></span>
+        </div>
+        <svg class="nsvg" viewBox="0 0 230 50" aria-hidden="true">
+          <circle cx="12" cy="13" r="6" fill="#fff" stroke="#c0281a" stroke-width="1.5"/>
+          <circle cx="12" cy="37" r="6" fill="#fff" stroke="#c0281a" stroke-width="1.5"/>
+          <path d="M18,13 L52,22 M18,37 L52,28" stroke="#1740b0" stroke-width="1.3"/>
+          <circle cx="66" cy="25" r="14" fill="#fff" stroke="#0b1b3b" stroke-width="1.5"/>
+          <text x="66" y="30" text-anchor="middle" font-size="14" fill="#0b1b3b" style="font-family:var(--serif)">Σ</text>
+          <path d="M80,25 H102" stroke="#c0281a" stroke-width="2.2"/>
+          <text x="91" y="19" text-anchor="middle" font-size="11" font-weight="600" fill="#c0281a">s</text>
+          <rect x="102" y="9" width="40" height="32" rx="3" fill="#e6f5ec" stroke="#0f8a4b" stroke-width="2.2"/>
+          <text x="122" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="#0f8a4b" font-style="italic">f</text>
+          <path d="M142,25 H160" stroke="#0b1b3b" stroke-width="1.5"/>
+          <circle cx="168" cy="25" r="7" fill="#0b1b3b"/>
+          <text class="cap" x="122" y="50" text-anchor="middle" font-size="8" data-i18n="s3.here" style="font-size:8px">on est ici</text>
+        </svg>
+      </div>
+      <div class="fa3">
+        <div class="fac">
+          <div class="era" data-i18n="s3.era1">1957 · l'ancêtre</div>
+          <div class="hd"><div class="nm" data-i18n="s3.nm1">La marche</div><div class="fm" data-i18n="s3.fm1">1 si s &gt; 0, sinon 0</div></div>
+          <div class="cv"><canvas id="a1"></canvas></div>
+          <div class="ro" id="ro1"></div>
+          <p data-i18n="s3.ap1">Tout ou rien — c'est celle de notre parapluie. Facile à comprendre, mais <b>plate partout</b>&nbsp;: aucune pente. Retenez ce défaut, il va compter.</p>
+        </div>
+        <div class="fac">
+          <div class="era" data-i18n="s3.era2">années 1980–2010 · la classique</div>
+          <div class="hd"><div class="nm" data-i18n="s3.nm2">La sigmoïde</div><div class="fm" data-i18n="s3.fm2">1 / (1 + e<sup>−s</sup>)</div></div>
+          <div class="cv"><canvas id="a2"></canvas></div>
+          <div class="ro" id="ro2"></div>
+          <p data-i18n="s3.ap2">La même marche, adoucie&nbsp;: elle glisse de 0 à 1, avec <b>une pente partout</b>. Sa sortie se lit comme une confiance&nbsp;: 0,9 = «&nbsp;presque sûr que oui&nbsp;».</p>
+        </div>
+        <div class="fac now">
+          <div class="era" data-i18n="s3.era3">aujourd'hui · la plus courante</div>
+          <div class="hd"><div class="nm" data-i18n="s3.nm3">ReLU</div><div class="fm" data-i18n="s3.fm3">max(0, s)</div></div>
+          <div class="cv"><canvas id="a3"></canvas></div>
+          <div class="ro" id="ro3"></div>
+          <p data-i18n="s3.ap3">Négatif → 0&nbsp;; positif → inchangé. Une simple comparaison, donc très rapide&nbsp;: <b>elle, ou une de ses variantes, équipe presque tous les réseaux actuels</b>.</p>
+        </div>
+      </div>
+      <p class="nnote" data-i18n="s3.lead2" style="text-align:center;max-width:62em;margin:.55rem auto 0"><b>Et si on s'en passait&nbsp;?</b> Sans elle, cent couches de neurones se réduiraient à un seul calcul «&nbsp;poids × entrée + biais&nbsp;»&nbsp;: le réseau ne saurait tracer que des droites. C'est ce <b>coude</b> dans la courbe qui lui permet d'apprendre des formes compliquées.</p>
     </div>
   </div>
 
@@ -833,7 +1036,7 @@
     </ol>
     <div class="rc-voc">
       <div class="rc-term" data-i18n="rc.v1"><b>Poids &amp; biais</b>Les deux sortes de paramètres d'un neurone. Attention&nbsp;: «&nbsp;biais&nbsp;» a aussi un tout autre sens côté données.</div>
-      <div class="rc-term" data-i18n="rc.v2"><b>Fonction d'activation</b>Marche, sigmoïde, ReLU — ce qui transforme la somme en décision.</div>
+      <div class="rc-term" data-i18n="rc.v2"><b>Fonction d'activation</b>La dernière étape du neurone, qui transforme la somme en décision. Une seule par neurone, choisie dans une famille&nbsp;: marche, sigmoïde, ReLU…</div>
       <div class="rc-term" data-i18n="rc.v3"><b>Fonction de coût</b>Le nombre qui mesure l'erreur sur tout le corpus.</div>
       <div class="rc-term" data-i18n="rc.v4"><b>Descente de gradient</b>Avancer à l'opposé de la pente, d'un pas η, encore et encore.</div>
       <div class="rc-term" data-i18n="rc.v5"><b>Rétropropagation</b>Remonter l'erreur de la sortie vers l'entrée pour donner sa pente à chaque paramètre.</div>
@@ -869,6 +1072,8 @@
     <div class="dot" data-i="11"></div>
     <div class="dot" data-i="12"></div>
     <div class="dot" data-i="13"></div>
+    <div class="dot" data-i="14"></div>
+    <div class="dot" data-i="15"></div>
   </div>
   <button class="btn" id="next" data-i18n="hud.next">Suite ▶</button>
   <div class="hint" id="hint">↔ flèches · espace · clic</div>
@@ -883,12 +1088,36 @@ var curLang = 'fr';
 function LG(){ return curLang === 'en' ? 'en' : 'fr'; }
 var TX = {
   fr:{
-    /* scène 2 · le neurone parapluie */
+    /* scènes 2b, 2c, 3 · le neurone parapluie et les fonctions d'activation */
     n2ent:['Il y a des nuages','La météo annonce de la pluie'],
-    n2sl:['w₁ nuages','w₂ météo','b biais'],
-    n2out:'sortie',
-    n2yes:'☂ « prends ton parapluie »',
-    n2no:'☀ « laisse-le »',
+    n2th:['nuages','météo','calcul de s','sortie'],
+    n2yn:['non','oui'],
+    n2cap:'entrées · cliquez pour changer',
+    n2sum:'somme s', n2bias:'biais', n2out:'sortie',
+    n2yesS:'☂ parapluie', n2noS:'☀ pas besoin',
+    n2c:['nuages','météo','biais','somme s'],
+    n2gt:'plus grand que 0', n2le:'pas plus grand que 0',
+    n2sl:['w₁ · poids des nuages','w₂ · poids de la météo','b · biais'],
+    n2rule:'Règle obtenue&nbsp;: ',
+    rules:{
+      '0000':'il ne dit jamais «&nbsp;parapluie&nbsp;»', '1111':'il dit toujours «&nbsp;parapluie&nbsp;», quoi qu’il arrive',
+      '0111':'parapluie dès qu’un seul des deux signaux est là', '0001':'parapluie seulement si les deux signaux sont là',
+      '0011':'il n’écoute que la météo', '0101':'il n’écoute que les nuages',
+      '1010':'parapluie quand il n’y a pas de nuages', '1100':'parapluie quand la météo n’annonce pas de pluie',
+      '1000':'parapluie seulement quand il n’y a aucun signal', '1110':'parapluie tout le temps, sauf si les deux signaux sont là',
+      '0100':'parapluie seulement pour des nuages que la météo n’a pas annoncés', '0010':'parapluie seulement si la météo l’annonce sous un ciel dégagé',
+      '1011':'parapluie tout le temps, sauf pour des nuages non annoncés', '1101':'parapluie tout le temps, sauf si la météo l’annonce sous un ciel dégagé'
+    },
+    mis:[
+      ['0111','<b>Le prudent</b> — parapluie dès qu’un seul signal est là'],
+      ['0001','<b>L’exigeant</b> — seulement si les deux signaux sont là'],
+      ['0011','<b>Le fidèle de la météo</b> — il ignore complètement le ciel'],
+      ['1010','<b>L’esprit de contradiction</b> — parapluie quand il n’y a <b>pas</b> de nuages'],
+      ['0110','<b>Défi ★</b> — parapluie si un seul des deux signaux est là, mais pas les deux. Cherchez bien… on en reparle avant la fin de la séance.']
+    ],
+    faYes:'le neurone s’active', faNo:'le neurone reste éteint',
+    faConf:['presque sûr que non','plutôt non','il hésite','plutôt oui','presque sûr que oui'],
+    faZero:'négatif : ramené à 0', faPass:'positif : inchangé',
     /* scène 4 · le perceptron */
     pcAxX:'liens →', pcAxY:'capitales →',
     pcErr:'erreurs : ', pcAll:' — la droite sépare tout',
@@ -926,10 +1155,34 @@ var TX = {
   },
   en:{
     n2ent:['There are clouds','The forecast says rain'],
-    n2sl:['w₁ clouds','w₂ forecast','b bias'],
-    n2out:'output',
-    n2yes:'☂ &ldquo;take your umbrella&rdquo;',
-    n2no:'☀ &ldquo;leave it&rdquo;',
+    n2th:['clouds','forecast','computing s','output'],
+    n2yn:['no','yes'],
+    n2cap:'inputs · click to change',
+    n2sum:'sum s', n2bias:'bias', n2out:'output',
+    n2yesS:'☂ umbrella', n2noS:'☀ no need',
+    n2c:['clouds','forecast','bias','sum s'],
+    n2gt:'greater than 0', n2le:'not greater than 0',
+    n2sl:['w₁ · weight of the clouds','w₂ · weight of the forecast','b · bias'],
+    n2rule:'Rule obtained: ',
+    rules:{
+      '0000':'it never says &ldquo;umbrella&rdquo;', '1111':'it always says &ldquo;umbrella&rdquo;, whatever happens',
+      '0111':'umbrella as soon as either signal is there', '0001':'umbrella only if both signals are there',
+      '0011':'it listens to the forecast only', '0101':'it listens to the clouds only',
+      '1010':'umbrella when there are no clouds', '1100':'umbrella when the forecast does not say rain',
+      '1000':'umbrella only when there is no signal at all', '1110':'umbrella all the time, except when both signals are there',
+      '0100':'umbrella only for clouds the forecast did not announce', '0010':'umbrella only if rain is forecast under a clear sky',
+      '1011':'umbrella all the time, except for unannounced clouds', '1101':'umbrella all the time, except if rain is forecast under a clear sky'
+    },
+    mis:[
+      ['0111','<b>The cautious one</b> — umbrella as soon as a single signal is there'],
+      ['0001','<b>The demanding one</b> — only if both signals are there'],
+      ['0011','<b>The forecast believer</b> — it ignores the sky completely'],
+      ['1010','<b>The contrarian</b> — umbrella when there are <b>no</b> clouds'],
+      ['0110','<b>Challenge ★</b> — umbrella if exactly one signal is there, but not both. Look hard… we come back to it before the end of the lesson.']
+    ],
+    faYes:'the neuron fires', faNo:'the neuron stays off',
+    faConf:['almost sure it is no','rather no','it hesitates','rather yes','almost sure it is yes'],
+    faZero:'negative: brought to 0', faPass:'positive: unchanged',
     pcAxX:'links →', pcAxY:'capitals →',
     pcErr:'errors: ', pcAll:' — the line separates everything',
     pcSpam:'spam', pcHam:'normal',
@@ -965,11 +1218,11 @@ var TX = {
 /* =========================================================
    NAVIGATION
    ========================================================= */
-var panes = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s10b','s11','s12']
+var panes = ['s0','s1','s2','s2b','s2c','s3','s4','s5','s6','s7','s8','s9','s10','s10b','s11','s12']
   .map(function(id){ return document.getElementById(id); });
 var dots = [].slice.call(document.querySelectorAll('.dot'));
-var scene = 0, MAX = 13;
-var INTERACTIVE = {s2:1, s4:1, s6:1, s8:1, s11:1};
+var scene = 0, MAX = 15;
+var INTERACTIVE = {s2:1, s2b:1, s2c:1, s3:1, s4:1, s6:1, s8:1, s11:1};
 
 function render(){
   panes.forEach(function(p,i){ p.classList.toggle('on', i===scene); });
@@ -1019,96 +1272,215 @@ function f2(x){
 }
 
 /* =========================================================
-   SCÈNE 2 — le neurone « parapluie »
+   SCÈNES 2, 2b, 2c — le schéma, le neurone « parapluie », ses réglages
    ========================================================= */
-var N2 = (function(){
-  var ENT = [
-    {k:'x₁', on:true},
-    {k:'x₂', on:false}
-  ];
-  var P = { w1:1.2, w2:1.6, b:-0.5 };
-  var tg = document.getElementById('n2tg'),
-      sl = document.getElementById('n2sl'),
-      rd = document.getElementById('n2read');
+function f1(x){
+  var v = (Math.round(x*10)/10).toFixed(1);
+  if(v === '-0.0') v = '0.0';
+  if(LG() !== 'en') v = v.replace('.', ',');
+  return v.replace('-', '−');
+}
+function sg1(x){ var r = Math.round(x*10)/10; return r === 0 ? '0' : (r > 0 ? '+' : '') + f1(r); }
 
-  function drawCtrls(){
-    tg.innerHTML = ENT.map(function(e,i){
-      return '<button class="tg'+(e.on?' on':'')+'" data-i="'+i+'">'+TX[LG()].n2ent[i]+
-             '<small>'+e.k+' = '+(e.on?1:0)+'</small></button>';
-    }).join('');
-    [].slice.call(tg.querySelectorAll('.tg')).forEach(function(b){
-      b.onclick = function(){ ENT[+b.dataset.i].on = !ENT[+b.dataset.i].on; drawCtrls(); upd(); };
+var NS = (function(){
+  /* ---- scène 2 : les cinq gestes sur le schéma ---- */
+  var stepsBox = document.getElementById('nsteps'), svg1 = document.getElementById('nsvg1');
+  var curStep = 0;
+  function showStep(k){
+    curStep = k;
+    [].forEach.call(svg1.querySelectorAll('[data-g]'), function(g){
+      g.classList.toggle('dim', k > 0 && +g.dataset.g !== k);
+    });
+    [].forEach.call(stepsBox.querySelectorAll('.stp'), function(b){
+      b.classList.toggle('on', k > 0 && +b.dataset.k === k);
     });
   }
-  function slider(id,label,min,max,val){
-    return '<div class="sl"><label id="'+id+'l">'+label+'</label>'+
-      '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="0.1" value="'+val+'">'+
-      '<span class="val" id="'+id+'v">'+f2(val)+'</span></div>';
-  }
-  var SLN = TX[LG()].n2sl;
-  sl.innerHTML = slider('n2w1',SLN[0],-2,2,P.w1) +
-                 slider('n2w2',SLN[1],-2,2,P.w2) +
-                 slider('n2b',SLN[2],-2,2,P.b);
-  function refresh(){
-    var t = TX[LG()].n2sl;
-    ['n2w1','n2w2','n2b'].forEach(function(id,i){
-      document.getElementById(id+'l').textContent = t[i];
-    });
-    ['w1','w2','b'].forEach(function(k){
-      document.getElementById('n2'+k+'v').textContent = f2(P[k]);
-    });
-  }
-  ['w1','w2','b'].forEach(function(k){
-    var el = document.getElementById('n2'+k);
-    el.oninput = function(){
-      P[k] = parseFloat(el.value);
-      document.getElementById('n2'+k+'v').textContent = f2(P[k]);
-      upd();
-    };
+  [].forEach.call(stepsBox.querySelectorAll('.stp'), function(b){
+    b.onclick = function(){ var k = +b.dataset.k; showStep(k === curStep ? 0 : k); };
   });
 
-  function upd(){
-    var x1 = ENT[0].on?1:0, x2 = ENT[1].on?1:0;
-    var s = P.w1*x1 + P.w2*x2 + P.b;
-    var out = s > 0 ? 1 : 0;
-    var t = TX[LG()];
-    rd.innerHTML =
-      's = <b>'+f2(P.w1)+'</b>×'+x1+' + <b>'+f2(P.w2)+'</b>×'+x2+' + <b>'+f2(P.b)+'</b>'+
-      '<br>s = <b>'+f2(s)+'</b> &nbsp;→ '+t.n2out+' = <b>'+out+'</b>'+
-      '<br>'+(out ? '<span class="ok">'+t.n2yes+'</span>'
-                  : '<span class="ko">'+t.n2no+'</span>');
+  /* ---- scènes 2b et 2c : un neurone vivant ---- */
+  var CASES = [[0,0],[1,0],[0,1],[1,1]];
+  function Live(o){
+    var X = [1,0], P = o.P, done = {};
+    function sum(a){ return Math.round((P.w1*a[0] + P.w2*a[1] + P.b)*10)/10; }
+    function terms(a){
+      var t = [P.w1*a[0], P.w2*a[1], P.b], s = f1(t[0]);
+      for(var i=1;i<3;i++){ var r = Math.round(t[i]*10)/10; s += (r < 0 ? ' − ' : ' + ') + f1(Math.abs(r)); }
+      return s;
+    }
+    function wire(i, x1, y1, x2, y2){
+      var w = i ? P.w2 : P.w1, on = X[i];
+      var col = w < 0 ? '#d9631e' : '#1740b0';
+      var sw = (1.4 + 2.6*Math.abs(w)).toFixed(1);
+      var mx = x1 + (x2-x1)*.42, my = y1 + (y2-y1)*.42;
+      var px = x1 + (x2-x1)*.8, py = y1 + (y2-y1)*.8 + (i ? 24 : -12);
+      return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+sw+'"'+
+          ' stroke-linecap="round" opacity="'+(on ? 1 : .25)+'"'+(w === 0 ? ' stroke-dasharray="4 6"' : '')+'/>'+
+        '<rect x="'+(mx-38)+'" y="'+(my-15)+'" width="76" height="30" rx="15" fill="#fff" stroke="'+col+'" stroke-width="1.6"/>'+
+        '<text x="'+mx+'" y="'+(my+5)+'" text-anchor="middle" font-size="16" font-weight="600" fill="'+col+'">× '+f1(w)+'</text>'+
+        '<text x="'+px+'" y="'+py+'" text-anchor="middle" font-size="16" font-weight="600" fill="'+(on ? '#0b1b3b' : '#a3adc0')+'">'+sg1(w*on)+'</text>';
+    }
+    function inp(i, y0){
+      var on = X[i], t = TX[LG()];
+      return '<g class="nin" data-i="'+i+'">'+
+        '<rect x="6" y="'+y0+'" width="226" height="64" rx="5" fill="'+(on ? '#c0281a' : '#fff')+'" stroke="#c0281a" stroke-width="2"/>'+
+        '<text x="119" y="'+(y0+27)+'" text-anchor="middle" font-size="15.5" font-weight="600" fill="'+(on ? '#fff' : '#0b1b3b')+'" style="font-family:var(--serif)">'+t.n2ent[i]+'</text>'+
+        '<text x="119" y="'+(y0+49)+'" text-anchor="middle" font-size="14" fill="'+(on ? '#ffe1db' : '#c0281a')+'">x'+(i ? '₂' : '₁')+' = '+on+' · '+t.n2yn[on]+'</text></g>';
+    }
+    function drawSVG(){
+      var t = TX[LG()], s = sum(X), out = s > 0 ? 1 : 0;
+      var g = out ? '#0f8a4b' : '#8492ad';
+      o.svg.innerHTML = '<svg class="nsvg" viewBox="0 0 760 214">'+
+        '<text class="cap" x="6" y="16">'+t.n2cap+'</text>'+
+        wire(0, 232, 62, 432, 106) + wire(1, 232, 180, 432, 134) +
+        inp(0, 30) + inp(1, 148) +
+        '<rect x="418" y="3" width="124" height="30" rx="15" fill="#fff6d8" stroke="#8a6b00" stroke-width="1.6"/>'+
+        '<text x="480" y="23" text-anchor="middle" font-size="15" font-weight="600" fill="#6b5200">'+t.n2bias+' '+sg1(P.b)+'</text>'+
+        '<path d="M480,32 V62" stroke="#8a6b00" stroke-width="2"/><path d="M474,60 L486,60 L480,70 z" fill="#8a6b00"/>'+
+        '<circle cx="480" cy="120" r="50" fill="#fff" stroke="#0b1b3b" stroke-width="2.6"/>'+
+        '<text class="cap" x="480" y="103" text-anchor="middle">'+t.n2sum+'</text>'+
+        '<text x="480" y="138" text-anchor="middle" font-size="30" font-weight="600" fill="#0b1b3b">'+f1(s)+'</text>'+
+        '<path d="M530,120 H566" stroke="#0b1b3b" stroke-width="2"/><path d="M564,114 L564,126 L574,120 z" fill="#0b1b3b"/>'+
+        '<rect x="574" y="88" width="84" height="64" rx="4" fill="'+(out ? '#e6f5ec' : '#f1f3f7')+'" stroke="'+g+'" stroke-width="2.2"/>'+
+        '<text x="616" y="113" text-anchor="middle" font-size="15" fill="#0b1b3b">s &gt; 0 ?</text>'+
+        '<text x="616" y="139" text-anchor="middle" font-size="17" font-weight="600" fill="'+g+'">'+t.n2yn[out]+'</text>'+
+        '<path d="M658,120 H676" stroke="#0b1b3b" stroke-width="2"/><path d="M674,114 L674,126 L684,120 z" fill="#0b1b3b"/>'+
+        '<text class="cap" x="720" y="76" text-anchor="middle">'+t.n2out+'</text>'+
+        '<circle cx="720" cy="120" r="33" fill="'+(out ? '#0f8a4b' : '#fff')+'" stroke="'+g+'" stroke-width="2.6"/>'+
+        '<text x="720" y="131" text-anchor="middle" font-size="30" font-weight="600" fill="'+(out ? '#fff' : '#5b6880')+'">'+out+'</text>'+
+        '<text x="716" y="180" text-anchor="middle" font-size="15.5" font-weight="600" fill="'+(out ? '#0f8a4b' : '#5b6880')+'" style="font-family:var(--serif)">'+(out ? t.n2yesS : t.n2noS)+'</text>'+
+        '</svg>';
+      [].forEach.call(o.svg.querySelectorAll('.nin'), function(el){
+        el.onclick = function(){ var i = +el.dataset.i; X[i] = X[i] ? 0 : 1; draw(); };
+      });
+    }
+    function drawCalc(){
+      if(!o.calc) return;
+      var t = TX[LG()], s = sum(X), out = s > 0 ? 1 : 0;
+      o.calc.innerHTML =
+        '<div class="c"><small>'+t.n2c[0]+'</small><span>'+f1(P.w1)+' × '+X[0]+' = <b>'+sg1(P.w1*X[0])+'</b></span></div><span class="op">+</span>'+
+        '<div class="c"><small>'+t.n2c[1]+'</small><span>'+f1(P.w2)+' × '+X[1]+' = <b>'+sg1(P.w2*X[1])+'</b></span></div><span class="op">+</span>'+
+        '<div class="c"><small>'+t.n2c[2]+'</small><span><b>'+sg1(P.b)+'</b></span></div>'+
+        '<div class="c '+(out ? 'yes' : 'no')+'"><small>'+t.n2c[3]+'</small><span>= <b>'+f1(s)+'</b> · '+(out ? t.n2gt : t.n2le)+' → '+t.n2out+' <b>'+out+'</b></span></div>';
+    }
+    function key(){ return CASES.map(function(a){ return sum(a) > 0 ? 1 : 0; }).join(''); }
+    function drawTable(){
+      var t = TX[LG()];
+      var h = '<table class="sit"><thead><tr>'+t.n2th.map(function(x){ return '<th>'+x+'</th>'; }).join('')+'</tr></thead><tbody>';
+      CASES.forEach(function(a, i){
+        var s = sum(a), out = s > 0 ? 1 : 0, cur = a[0] === X[0] && a[1] === X[1];
+        h += '<tr data-i="'+i+'"'+(cur ? ' class="cur"' : '')+'><td>'+t.n2yn[a[0]]+'</td><td>'+t.n2yn[a[1]]+'</td>'+
+             '<td>'+terms(a)+' = <b>'+f1(s)+'</b></td>'+
+             '<td class="'+(out ? 'y' : 'n')+'">'+out+' · '+(out ? t.n2yesS : t.n2noS)+'</td></tr>';
+      });
+      o.sit.innerHTML = h + '</tbody></table>';
+      [].forEach.call(o.sit.querySelectorAll('tbody tr'), function(tr){
+        tr.onclick = function(){ X = CASES[+tr.dataset.i].slice(); draw(); };
+      });
+    }
+    function drawRule(){
+      if(!o.rule) return;
+      var t = TX[LG()], k = key();
+      o.rule.innerHTML = t.n2rule + '<b>' + (t.rules[k] || '—') + '</b>.';
+      if(o.mis){
+        done[k] = 1;
+        o.mis.innerHTML = t.mis.map(function(m){
+          var star = m[0] === '0110';
+          return '<div class="mi'+(star ? ' star' : (done[m[0]] ? ' ok' : ''))+'"><i>'+(star ? '?' : '✓')+'</i><span>'+m[1]+'</span></div>';
+        }).join('');
+      }
+    }
+    function drawSliders(){
+      if(!o.sl) return;
+      var t = TX[LG()], ks = ['w1','w2','b'];
+      if(!o.sl.firstChild){
+        o.sl.innerHTML = ks.map(function(k, i){
+          return '<div class="nsl"><label for="nsl'+k+'"></label>'+
+            '<input type="range" id="nsl'+k+'" min="-2" max="2" step="0.1" value="'+P[k]+'">'+
+            '<span class="val"></span></div>';
+        }).join('');
+        ks.forEach(function(k){
+          var el = document.getElementById('nsl'+k);
+          el.oninput = function(){ P[k] = parseFloat(el.value); draw(); };
+        });
+      }
+      [].forEach.call(o.sl.querySelectorAll('.nsl'), function(row, i){
+        row.querySelector('label').textContent = t.n2sl[i];
+        row.querySelector('.val').textContent = f1(P[ks[i]]);
+      });
+    }
+    function draw(){ drawSVG(); drawCalc(); drawTable(); drawRule(); drawSliders(); }
+    return { draw:draw };
   }
-  drawCtrls(); upd();
-  return { redraw:function(){ refresh(); drawCtrls(); upd(); } };
+  function $(id){ return document.getElementById(id); }
+  var A = Live({ P:{w1:.4, w2:.9, b:-.5}, svg:$('nvA'), calc:$('ncalcA'), sit:$('nsitA') });
+  var B = Live({ P:{w1:.4, w2:.9, b:-.5}, svg:$('nvB'), sit:$('nsitB'), rule:$('nruleB'), mis:$('nmisB'), sl:$('nslB') });
+  return { redraw:function(){ A.draw(); B.draw(); } };
 })();
 
 /* =========================================================
-   SCÈNE 3 — les trois fonctions d'activation
+   SCÈNE 3 — une même somme, trois fonctions d'activation
    ========================================================= */
-function drawAct(id, f, kink){
-  var cv = document.getElementById(id); if(!cv) return;
-  var o = fit(cv), ctx = o.ctx, w = o.w, h = o.h;
-  var pad = 8, x0 = pad, x1 = w-pad, y0 = pad, y1 = h-pad;
-  var X = function(s){ return x0 + (s+4)/8*(x1-x0); };      // s de -4 à 4
-  var Y = function(v){ return y1 - (v+0.25)/1.6*(y1-y0); }; // v de -0.25 à 1.35
-  ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(X(0), y0); ctx.lineTo(X(0), y1); ctx.stroke();
-  ctx.strokeStyle = '#2563f0'; ctx.lineWidth = 2.4; ctx.beginPath();
-  var started = false;
-  for(var i=0;i<=240;i++){
-    var s = -4 + 8*i/240, v = f(s);
-    if(kink && Math.abs(s) < 8/240){ ctx.stroke(); started = false; continue; }
-    var px = X(s), py = Y(Math.max(-0.25, Math.min(1.35, v)));
-    if(!started){ ctx.beginPath(); ctx.moveTo(px,py); started = true; } else ctx.lineTo(px,py);
+var FA = (function(){
+  var sl = document.getElementById('fas'), sv = document.getElementById('fasv');
+  var S = 1.8;
+  var FN = [
+    { id:'a1', ro:'ro1', f:function(s){ return s > 0 ? 1 : 0; }, lo:-0.3, hi:1.45, kink:true, dec:0 },
+    { id:'a2', ro:'ro2', f:function(s){ return 1/(1+Math.exp(-s)); }, lo:-0.3, hi:1.45, dec:2 },
+    { id:'a3', ro:'ro3', f:function(s){ return Math.max(0, s); }, lo:-0.9, hi:4.5, dec:1 }
+  ];
+  function num(v, dec){
+    if(dec === 0 || v === 0) return String(v);
+    return dec === 1 ? f1(v) : f2(v);
   }
-  ctx.stroke();
-}
-function drawActs(){
-  drawAct('a1', function(s){ return s>0?1:0; }, true);
-  drawAct('a2', function(s){ return 1/(1+Math.exp(-s)); }, false);
-  drawAct('a3', function(s){ return Math.max(0, s/3); }, false);
-}
+  function plot(d){
+    var cv = document.getElementById(d.id); if(!cv) return;
+    var o = fit(cv), ctx = o.ctx, w = o.w, h = o.h;
+    if(w < 20) return;
+    var x0 = 22, x1 = w-10, y0 = 8, y1 = h-8;
+    var X = function(s){ return x0 + (s+4)/8*(x1-x0); };
+    var Y = function(v){ return y1 - (v-d.lo)/(d.hi-d.lo)*(y1-y0); };
+    ctx.strokeStyle = 'rgba(11,27,59,.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), y0); ctx.lineTo(X(0), y1); ctx.stroke();
+    ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(x0, Y(1)); ctx.lineTo(x1, Y(1)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#5b6880'; ctx.font = '10px "IBM Plex Mono",Consolas,monospace';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText('1', x0-5, Y(1)); ctx.fillText('0', x0-5, Y(0));
+    ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText('s', x1, Y(0)+3);
+    /* la courbe */
+    ctx.strokeStyle = '#2563f0'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
+    var started = false;
+    for(var i=0;i<=320;i++){
+      var s = -4 + 8*i/320;
+      if(d.kink && Math.abs(s) < 8/320){ ctx.stroke(); started = false; continue; }
+      var px = X(s), py = Y(Math.min(d.hi, d.f(s)));
+      if(!started){ ctx.beginPath(); ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    /* le point : la somme s et ce que la fonction en fait */
+    var v = d.f(S), qx = X(S), qy = Y(Math.min(d.hi, v));
+    ctx.strokeStyle = '#c0281a'; ctx.lineWidth = 1.3; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(qx, Y(0)); ctx.lineTo(qx, qy); ctx.lineTo(X(0), qy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#c0281a'; ctx.beginPath(); ctx.arc(qx, qy, 5.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  function read(){
+    var t = TX[LG()];
+    FN.forEach(function(d, i){
+      var v = d.f(S), txt;
+      if(i === 0) txt = v ? t.faYes : t.faNo;
+      else if(i === 1) txt = t.faConf[v < .12 ? 0 : v < .4 ? 1 : v <= .6 ? 2 : v <= .88 ? 3 : 4];
+      else txt = S > 0 ? t.faPass : t.faZero;
+      document.getElementById(d.ro).innerHTML = 'f(' + f1(S) + ') = <b>' + num(v, d.dec) + '</b> <span>· ' + txt + '</span>';
+    });
+    sv.textContent = 's = ' + f1(S);
+  }
+  function draw(){ FN.forEach(plot); read(); }
+  sl.oninput = function(){ S = parseFloat(sl.value); draw(); };
+  return { redraw:draw };
+})();
 
 /* =========================================================
    SCÈNE 4 — le perceptron
@@ -1535,8 +1907,8 @@ var HX = (function(){
    REDESSIN
    ========================================================= */
 function redrawAll(){
-  drawActs();
-  N2.redraw(); PC.redraw(); GD.redraw(); HX.redraw();
+  NS.redraw(); FA.redraw();
+  PC.redraw(); GD.redraw(); HX.redraw();
   if(window.drawLLM) window.drawLLM();
   if(window.updSol) window.updSol();
 }
@@ -1576,40 +1948,56 @@ const I18N = { en: {
       `,
 
   /* --- 2 · un neurone, c'est une fonction --- */
-  's2.eye':`The knob · 1/2`,
+  's2.eye':`The knob · 1/4 · the diagram`,
   's2.t':`A neuron is a function`,
-  's2.lead1':`Not a cell, not a brain: a <b>mathematical function</b> with several inputs and one output. The name comes from a biological inspiration dating from 1943 — we mention it once, then forget it, because it explains nothing. A little box that always performs the same five actions:`,
-  's2.fb1':`<div class="n">1 · receives</div><div class="t"><b>inputs</b>, which are numbers</div>`,
-  's2.fb2':`<div class="n">2 · multiplies</div><div class="t">each one by a <b>weight</b></div>`,
-  's2.fb3':`<div class="n">3 · adds</div><div class="t">it all up, plus a <b>bias</b></div>`,
-  's2.fb4':`<div class="n">4 · decides</div><div class="t">a <b>function</b> settles it: fire or not</div>`,
-  's2.fb5':`<div class="n">5 · passes on</div><div class="t">to the <b>next neuron</b></div>`,
-  's2.h41':`The &ldquo;should I take an umbrella?&rdquo; neuron`,
-  's2.h42':`What it computes`,
-  's2.eq1':`
-            <div><span class="r">s</span> = <span class="w">w₁</span>·<span class="x">x₁</span> + <span class="w">w₂</span>·<span class="x">x₂</span> + <span class="b">b</span></div>
-            <div style="margin-top:.3rem">output = 1 if <span class="r">s</span> &gt; 0, otherwise 0</div>
-          `,
-  's2.vd1':`The <b>x</b> are the inputs — given, not adjustable. The <b>w</b> (weights) and <b>b</b> are the <b>parameters</b>: the knobs. A large positive weight means &ldquo;this input counts for a lot, towards yes&rdquo;; a negative weight pushes towards no.`,
-  's2.wb1':`
-            <div class="t">Careful: the word &ldquo;bias&rdquo; has two meanings</div>
-            <p>Here, <b>b</b> is called the neuron's <b>bias</b>: just a number that is added, setting how hard the neuron is to convince. Nothing to do with the <b>bias</b> of the previous lesson, which meant a systematic skew coming from the data. Two notions, two worlds, one word — that is the usage, and we have to live with it.</p>
+  's2.lead1':`Not a cell, not a brain: a <b>mathematical function</b> — numbers go in, one number comes out. Here is the diagram found in every textbook. It reads from left to right, in <b>five actions</b>: click each one to locate it.`,
+  's2.cap1':`inputs`, 's2.cap2':`weights`, 's2.cap3':`weighted sum`, 's2.cap3b':`bias`, 's2.cap4':`activation`, 's2.cap5':`output`,
+  's2.form':`<span class="r">output y</span> = <span class="f">f</span>( <span class="w">w₁</span>·<span class="x">x₁</span> + <span class="w">w₂</span>·<span class="x">x₂</span> + <span class="w">w₃</span>·<span class="x">x₃</span> + <span class="b">b</span> )`,
+  's2.note':`In <span class="x">red</span>, the <b>inputs</b>: they come from outside, we do not choose them. In <span class="w">blue</span> and <span class="b">ochre</span>, the <b>weights</b> and the <b>bias</b>: these are the <b>parameters</b> — the famous knobs of the previous lesson. <b>And the brain?</b> The drawing is inspired by a biological neuron (1943): branches that receive, a body that adds up, a cable that passes on. The resemblance stops there.`,
+  's2.st1':`<span class="k">1</span><span><span class="v">it receives</span><b>inputs</b>: always numbers (a pixel, a mark, a yes = 1, a no = 0)</span>`,
+  's2.st2':`<span class="k">2</span><span><span class="v">it multiplies</span>each input by its <b>weight</b>: how much importance it gives it</span>`,
+  's2.st3':`<span class="k">3</span><span><span class="v">it adds</span>all those products, plus a number of its own, the <b>bias</b>. Result: the sum <b>s</b></span>`,
+  's2.st4':`<span class="k">4</span><span><span class="v">it decides</span>the sum goes through an <b>activation function</b>, which settles it</span>`,
+  's2.st5':`<span class="k">5</span><span><span class="v">it passes on</span>its <b>output</b> becomes the input of the next neurons</span>`,
+  's2.st0':`◉ see the whole diagram again`,
+
+  's2b.eye':`The knob · 2/4 · running it`,
+  's2b.t':`A neuron at work: do I need an umbrella?`,
+  's2b.lead1':`Two inputs, worth <b>1</b> (yes) or <b>0</b> (no). This neuron gives a weight of <b>0.4</b> to the clouds and <b>0.9</b> to the forecast: it trusts the bulletin more than the sky. Its bias is <b>−0.5</b>: to begin with, it leans towards &ldquo;no&rdquo;. <b>Click the inputs</b> and follow the calculation.`,
+  's2b.h1':`The calculation, live`,
+  's2b.h2':`The four possible situations`,
+  's2b.vd':`Clouds alone bring 0.4: not enough to make up for the bias. The forecast alone brings 0.9: that is enough. <b>The weights say who it listens to; the bias, how hard it is to convince.</b>`,
+  's2b.wb':`
+            <div class="t">Careful, the word &ldquo;bias&rdquo; has two meanings</div>
+            <p>Here, the <b>bias</b> is just a number we add. Nothing to do with the <b>bias</b> of the previous lesson, that systematic gap coming from the data. Two notions, one word — that is the usage.</p>
           `,
 
-  /* --- 3 · la fonction d'activation --- */
-  's3.eye':`The knob · 2/2`,
-  's3.t':`And the result<br>must be squashed`,
-  's3.lead1':`The weighted sum <b>s</b> can be anything at all: −14, 0.003, two million. So it is passed through one last function, called the <b>activation function</b>. That is what turns a calculation into a decision.`,
-  's3.nm1':`Step`,
-  's3.fm1':`f(s) = 1 if s &gt; 0, otherwise 0`,
-  's3.ap1':`The most intuitive — the one we have just used. But it is <b>flat everywhere</b>: it has no slope at all. Remember that flaw, it decides everything.`,
-  's3.nm2':`Sigmoid`,
-  's3.fm2':`f(s) = 1 / (1 + e<sup>−s</sup>)`,
-  's3.ap2':`The same step, but smoothed out: it slides from 0 to 1. It has <b>a slope everywhere</b>. The output reads like a &ldquo;confidence&rdquo; between 0 and 1.`,
+  's2c.eye':`The knob · 3/4 · your turn to tune`,
+  's2c.t':`Change the numbers, change the rule`,
+  's2c.lead1':`Same inputs, same calculation. This time <b>you set the three parameters</b> — and the neuron starts obeying a different rule. On the diagram: thick line = strong weight; orange line = negative weight, pushing towards &ldquo;no&rdquo;.`,
+  's2c.h1':`Your three knobs`,
+  's2c.h2':`What it decides, in the four situations`,
+  's2c.h3':`Challenges — find the settings`,
+  's2c.lead2':`You have just done <b>by hand</b> what training does on its own: search for the numbers that give the right behaviour. With three knobs, you can do it by eye. With a thousand billion, you need a method — that is the rest of the lesson.`,
+
+  's3.eye':`The knob · 4/4 · the last step`,
+  's3.t':`The activation function: just one, to be chosen`,
+  's3.lead1':`The sum <b>s</b> can be anything at all: −14, 0.003, two million. Before leaving, it goes through the <b>activation function</b>. <b>A neuron uses only one</b> — but there is a whole family of them, and whoever builds the network chooses. Here are the three to know: <b>vary s</b> and compare their answers.`,
+  's3.sl':`The sum <b>s</b> coming out of the addition`,
+  's3.here':`we are here`,
+  's3.era1':`1957 · the ancestor`,
+  's3.nm1':`The step`,
+  's3.fm1':`1 if s &gt; 0, otherwise 0`,
+  's3.ap1':`All or nothing — the one our umbrella neuron uses. Easy to grasp, but <b>flat everywhere</b>: no slope at all. Remember that flaw, it will matter.`,
+  's3.era2':`1980s–2010 · the classic`,
+  's3.nm2':`The sigmoid`,
+  's3.fm2':`1 / (1 + e<sup>−s</sup>)`,
+  's3.ap2':`The same step, smoothed out: it slides from 0 to 1, with <b>a slope everywhere</b>. Its output reads like a confidence: 0.9 = &ldquo;almost sure it is yes&rdquo;.`,
+  's3.era3':`today · the most common`,
   's3.nm3':`ReLU`,
-  's3.fm3':`f(s) = max(0, s)`,
-  's3.ap3':`Simpler still: negative → 0, positive → unchanged. Zero slope on the left, slope 1 on the right. <b>This is the one used almost everywhere today</b>, because it costs a single comparison.`,
-  's3.lead2':`Without it, stacking a hundred layers would be pointless: a sum of weighted sums is still a weighted sum, and the whole thing would collapse into one big linear equation. It is what introduces <b>non-linearity</b> — <b>and hence the network's ability to do anything other than a straight line.</b>`,
+  's3.fm3':`max(0, s)`,
+  's3.ap3':`Negative → 0; positive → unchanged. A single comparison, hence very fast: <b>it, or one of its variants, powers almost every network today</b>.`,
+  's3.lead2':`<b>What if we did without it?</b> Without it, a hundred layers of neurons would collapse into a single &ldquo;weight × input + bias&rdquo; calculation: the network could only draw straight lines. It is this <b>bend</b> in the curve that lets it learn complicated shapes.`,
 
   /* --- 4 · le perceptron --- */
   's4.eye':`The adjustment · the founding experiment`,
@@ -1854,7 +2242,7 @@ const I18N = { en: {
   'rc.i5':`The slope of every knob is obtained by <b>working back from the error</b> (<span class="hl">backpropagation</span>), in a single pass for all of them.`,
   'rc.i6':`A single neuron can only draw a <b>straight line</b>. It is the stacking of <span class="hl">layers</span> that allows boundaries of any shape — and &ldquo;deep&rdquo; means nothing more than &ldquo;many layers&rdquo;.`,
   'rc.v1':`<b>Weights &amp; bias</b>The two kinds of parameter in a neuron. Careful: &ldquo;bias&rdquo; also has a quite different meaning on the data side.`,
-  'rc.v2':`<b>Activation function</b>Step, sigmoid, ReLU — what turns the sum into a decision.`,
+  'rc.v2':`<b>Activation function</b>The neuron's last step, which turns the sum into a decision. One per neuron, picked from a family: step, sigmoid, ReLU…`,
   'rc.v3':`<b>Cost function</b>The number that measures the error over the whole corpus.`,
   'rc.v4':`<b>Gradient descent</b>Moving against the slope, one step η long, over and over again.`,
   'rc.v5':`<b>Backpropagation</b>Working the error back from the output to the input, to give every parameter its slope.`,
