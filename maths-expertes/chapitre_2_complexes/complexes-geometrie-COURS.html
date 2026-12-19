@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Géométrie des nombres complexes · Terminale maths expertes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+<style>
+:root{
+  --indigo:#1E1B3A; --ink:#2D2A45; --violet:#7C4DFF; --violet-soft:#B79CFF;
+  --amber:#F0A202; --paper:#FAF8FF; --paper-dim:#EDE9F7; --muted:#9B95C4;
+  --line:rgba(183,156,255,.22); --green:#3ECF8E; --rose:#FF8CB4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--indigo);color:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:5.5vh 8vw;opacity:0;transition:opacity .4s ease}
+.slide.active{display:flex;opacity:1}
+.slide.scroll{justify-content:flex-start;overflow-y:auto}
+
+.slide.section{justify-content:center}
+.slide.section .num-big{font-family:'Fraunces';font-size:clamp(4rem,12vw,10rem);color:rgba(183,156,255,.18);line-height:.8;font-weight:600}
+.slide.section h1{margin-top:-2rem}
+
+.eyebrow{font-size:clamp(.7rem,1.05vw,.92rem);font-weight:600;color:var(--violet-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber)}
+.eyebrow.tp .dot{background:var(--green)}
+
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,5.5vw,4.6rem);line-height:1.02;letter-spacing:-.015em}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,3.3vw,2.7rem);line-height:1.1;margin-bottom:1.3rem;letter-spacing:-.01em}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.35rem);margin:0 0 .5rem;color:var(--violet-soft)}
+.lead{font-size:clamp(.95rem,1.45vw,1.28rem);line-height:1.55;max-width:64ch}
+.sm{font-size:clamp(.85rem,1.2vw,1.05rem);line-height:1.5}
+.muted{color:var(--muted)}
+.result{color:var(--amber);font-weight:600}
+.imag{color:var(--violet-soft);font-weight:600}
+.ok{color:var(--green);font-weight:600}
+
+.card{background:rgba(124,77,255,.08);border-left:3px solid var(--violet);border-radius:0 14px 14px 0;padding:1.3rem 1.6rem;max-width:66ch}
+.card.amber{background:rgba(240,162,2,.09);border-left-color:var(--amber)}
+.card.demo{background:rgba(255,255,255,.03);border-left-color:var(--muted)}
+.card.green{background:rgba(62,207,142,.08);border-left-color:var(--green)}
+.card.rose{background:rgba(255,140,180,.08);border-left-color:var(--rose)}
+.card + .card{margin-top:.9rem}
+.tag{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--violet-soft);text-transform:uppercase;display:block;margin-bottom:.45rem}
+.card.amber .tag{color:var(--amber)}
+.card.demo .tag{color:var(--muted)}
+.card.green .tag{color:var(--green)}
+.card.rose .tag{color:var(--rose)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.two-col.top{align-items:start}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+.katex{font-size:1.04em}
+[data-tex-display]{margin:.5rem 0}
+.ex{font-size:clamp(.95rem,1.4vw,1.22rem);line-height:1.9}
+ul.props,ul.list{padding:0;margin-top:.5rem}
+ul.props li,ul.list li{margin:.35rem 0;list-style:none}
+ul.props li::before{content:"• ";color:var(--violet-soft)}
+
+/* exemples row */
+.exrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:.9rem 0}
+.exrow > div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.88rem}
+.exrow > div .lb{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;display:block}
+.exrow > div .vl{font-family:'JetBrains Mono', monospace;color:var(--paper);font-size:.95rem}
+.exrow > div.hi{border-color:var(--amber)}
+.exrow > div.hi .vl{color:var(--amber)}
+
+/* code pour TP */
+pre.code{font-family:'JetBrains Mono', monospace;font-size:.84rem;line-height:1.6;background:#0c0e15;
+    border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;
+    overflow-x:auto;color:#d6dae6;white-space:pre;font-variant-ligatures:none;max-width:70ch}
+pre.code .kw{color:#c792ea} pre.code .fn{color:#82aaff} pre.code .nb{color:#f78c6c}
+pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
+
+.tp-badge{display:inline-block;background:rgba(62,207,142,.14);border:1px solid rgba(62,207,142,.4);color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:.25rem .55rem;border-radius:5px;text-transform:uppercase;margin-bottom:.8rem}
+
+/* table de calculs posés */
+.calc{font-family:'JetBrains Mono', monospace;font-size:.95rem;line-height:1.7;background:var(--ink);border-radius:10px;padding:.9rem 1.2rem;color:var(--paper);display:inline-block}
+.calc .hl{color:var(--amber);font-weight:600}
+
+.controls{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;align-items:center;background:rgba(45,42,69,.85);backdrop-filter:blur(10px);padding:.45rem .6rem;border-radius:100px;border:1px solid var(--line);z-index:50;font-size:.85rem}
+.controls button{font-family:inherit;font-size:.85rem;background:transparent;color:var(--paper);border:none;cursor:pointer;padding:.4rem .65rem;border-radius:100px;transition:background .2s}
+.controls button:hover{background:rgba(124,77,255,.25)}
+.controls .num{color:var(--muted);min-width:3.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.controls .sep{width:1px;height:1.3rem;background:var(--line)}
+.toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer;user-select:none;padding:.4rem .65rem;border-radius:100px;transition:background .2s}
+.toggle:hover{background:rgba(124,77,255,.25)}
+.toggle input{display:none}
+.toggle .track{width:32px;height:17px;border-radius:100px;background:rgba(255,255,255,.2);position:relative;transition:background .2s}
+.toggle .track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.toggle input:checked + .track{background:var(--amber)}
+.toggle input:checked + .track::after{transform:translateX(15px)}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--violet);z-index:60;transition:width .3s}
+
+@media print{
+  @page{size:A4 portrait;margin:15mm 14mm}
+  html,body{height:auto;overflow:visible;background:#fff;color:var(--ink)}
+  .controls,.progress{display:none !important}
+  .deck{position:static}
+  .slide{position:static;display:block !important;opacity:1 !important;padding:0;margin:0 0 6mm;break-inside:avoid}
+  .slide.section{margin:8mm 0 4mm;border-bottom:2px solid var(--violet);padding-bottom:2mm;break-before:page}
+  .slide.section:first-of-type{break-before:avoid}
+  .slide.section .num-big{font-size:20pt;color:var(--violet);display:inline;margin-right:3mm}
+  .slide.section h1{display:inline;font-size:19pt;margin:0}
+  .slide.cover{border-bottom:2px solid var(--violet);padding-bottom:4mm;margin-bottom:6mm;break-after:avoid;break-before:avoid}
+  .eyebrow{color:var(--violet);margin-bottom:.25rem;font-size:8pt}
+  h1{font-size:22pt;color:var(--ink)} h2{font-size:14pt;color:var(--violet);margin:0 0 2.5mm} h3{font-size:11pt;color:var(--violet)}
+  .lead,.sm,.ex{font-size:10pt;color:var(--ink);max-width:none;line-height:1.5}
+  .two-col,.grid2,.grid3{grid-template-columns:1fr;gap:0}
+  .card{background:#F4F0FF;border-left:3px solid var(--violet);color:var(--ink);max-width:none;padding:2.5mm 4mm;border-radius:0 5px 5px 0;margin-bottom:2mm}
+  .card.amber{background:#FDF6E7;border-left-color:var(--amber)}
+  .card.demo{background:#F6F6FA;border-left-color:#999}
+  .card.green{background:#E8F7F0;border-left-color:var(--green)}
+  .card.rose{background:#FDE8F0;border-left-color:var(--rose)}
+  .tag{color:var(--violet)} .card.amber .tag{color:#B8730C} .card.green .tag{color:#1F8A70} .card.rose .tag{color:#B23A48}
+  .result{color:#B8730C}
+  pre.code{background:#1a1c25;color:#f0f0f0;padding:3mm;font-size:8pt}
+  .tp-badge{background:#E8F7F0;color:#1F8A70;border:1px solid #1F8A70}
+  .exrow > div{background:#f8f8fc;border:1px solid #ddd;color:var(--ink)}
+  .exrow > div .lb{color:#777}
+  .calc{background:#f0f0f0;color:#333}
+}
+
+
+.toc{position:fixed;inset:0;margin:auto;width:min(610px,94vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;
+     background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0007}
+.toc::backdrop{background:rgba(20,18,40,.72);backdrop-filter:blur(3px)}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.35rem;margin:0}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc button,.reveal{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
+            font-family:inherit;font-size:.94rem;line-height:1.35;color:var(--paper);padding:.6rem .5rem;border-radius:9px}
+.toc li button{width:100%}
+.toc button:hover,.toc button:focus-visible,.toc button[aria-current="true"],.reveal:hover{background:rgba(124,77,255,.25)}
+.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{font-weight:bold;margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--violet-soft)}
+.toc .item-method button{color:#ffd172}
+.toc .documents{margin:.5rem 0 1rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
+body.mobile{overflow:visible;height:auto;min-height:100%;-webkit-text-size-adjust:100%}
+body.mobile .deck{position:static;inset:auto}
+body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;
+                   justify-content:flex-start;padding:1.7rem 1.15rem 1.9rem;border-bottom:1px solid var(--line);scroll-margin-top:0}
+body.mobile .slide:last-of-type{border-bottom:none;padding-bottom:6.5rem}
+body.mobile .slide.cover{padding-top:3rem;padding-bottom:2.6rem}
+body.mobile .slide.section{background:rgba(124,77,255,.09);border-bottom:none;padding:2.2rem 1.15rem 1.6rem;align-items:flex-start}
+body.mobile .slide.section .num-big{font-size:3.4rem;line-height:.8;margin-bottom:.3rem}
+body.mobile .slide.section h1{margin-top:0}
+body.mobile h1{font-size:1.95rem;line-height:1.12}
+body.mobile .slide.cover h1{font-size:2.25rem}
+body.mobile h2{font-size:1.42rem;margin-bottom:.85rem}
+body.mobile h3{font-size:1.05rem}
+body.mobile .lead{font-size:1.02rem;line-height:1.6;max-width:none}
+body.mobile .sm{font-size:.95rem;line-height:1.55}
+body.mobile .ex{font-size:1rem;line-height:1.8}
+body.mobile .eyebrow{font-size:.78rem;margin-bottom:.7rem}
+body.mobile .two-col,body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr;gap:1.3rem}
+body.mobile .card{max-width:none}
+body.mobile pre.code{max-width:none;font-size:.78rem}
+
+:root{--muted:#bbb6d5}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}
+.documents a{display:inline-flex;align-items:center;gap:.85rem;padding:.8rem 1rem;text-decoration:none;
+ color:var(--paper);border-radius:.6rem;border:1px solid #baadff77;font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--indigo)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.45rem;font-size:.89rem;color:var(--violet-soft);text-underline-offset:.25rem}
+.card p+p{margin-top:.65rem}
+.reveal{margin-top:1rem;border:1px solid var(--line);color:var(--violet-soft)}
+.table-wrap{max-width:100%;margin:.9rem 0;overflow:auto}
+.restes{border-collapse:collapse;min-width:100%;font-size:.95rem}
+.restes caption{font-size:.82rem;text-align:left;color:var(--muted);padding-bottom:.5rem}
+.restes td,.restes th{border:1px solid #b5aac658;padding:.42rem .65rem;text-align:center;white-space:nowrap;line-height:1.45}
+.restes th{background:#b79cff1a;font-weight:600}
+.restes td b,.restes .match{color:var(--amber);font-weight:700}
+.parametres{display:flex;gap:.9rem;flex-wrap:wrap}
+.parametres label{font-size:.85rem;font-weight:600;flex:1 1 8rem}
+.parametres input{font:inherit;font-size:1rem;display:block;margin-top:.4rem;background:var(--indigo);color:var(--paper);padding:.5rem .6rem;border:1px solid #b79cff88;border-radius:6px;width:100%}
+.exrow .vl{display:block}
+pre.code .cm{color:#a7aec6}
+.grid2 > .card{margin-top:0}
+.grid2 > div,.two-col > div{min-width:0}
+.katex-display{margin:.25rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.22rem 0}
+[data-tex-display]{max-width:100%}
+[data-tex]:not([data-done]){overflow-wrap:anywhere}
+.toggle input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.toggle input:focus-visible+.track{outline:2px solid var(--amber);outline-offset:3px}
+@media screen{
+  .deck{bottom:4.7rem}
+  .slide{padding:4vh 7vw;overflow:auto;justify-content:flex-start;justify-content:safe center}
+  .slide > *{flex-shrink:0;min-width:0}
+  .slide > .card{max-width:min(86ch,100%)}
+  .slide > .card.atelier{max-width:min(90ch,100%)}
+  .slide > .card .katex-display{font-size:1.1em}
+  .slide.section{justify-content:safe center}
+  .slide .two-col{gap:2rem;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)}
+  .method .card{max-width:none}
+  .method .two-col:has(.answer[hidden]){grid-template-columns:minmax(0,80ch)}
+  .method .answer[hidden]{display:none}
+  .method .reveal{color:var(--paper);border-color:#b79cff80;padding:.65rem .95rem}
+  .slide pre.code{max-width:min(95ch,100%)}
+  .controls{white-space:nowrap;bottom:.9rem}
+  .controls button:disabled{opacity:.45;cursor:default}
+  .controls #next,.controls #prev{font-size:1.45rem;line-height:1;padding:.28rem .7rem}
+  body.mobile .controls{max-width:calc(100vw - 1rem);background:var(--ink);bottom:max(.6rem,env(safe-area-inset-bottom))}
+  body.mobile #next,body.mobile #prev,body.mobile .controls .num,body.mobile .controls .sep:first-of-type{display:none}
+  body.mobile .controls .num+.sep,body.mobile #next+.sep{display:none}
+  body.mobile .slide > .card{max-width:100%}
+  body.mobile .slide .two-col{grid-template-columns:1fr;gap:1rem}
+  body.mobile .card{padding:1rem}
+  body.mobile .restes th,body.mobile .restes td{padding:.35rem .45rem}
+  body.mobile .documents{gap:.65rem}
+  body.mobile .documents a{font-size:.87rem;padding:.68rem .72rem;gap:.5rem}
+  body.mobile pre.code{max-width:100%}
+  @media(max-width:600px){
+    .controls .sep,.controls #printBtn,.controls .toggle span:last-child{display:none}
+    .controls .toggle::after{content:"Portable"}
+    .controls{gap:.1rem}
+    .controls .toggle,.controls #tocBtn,.controls #prev,.controls #next{padding:.45rem}
+    .controls .num{min-width:2.6rem}
+    .slide{padding:1.65rem 1rem}
+    .card{padding:.88rem}
+    .slide .two-col,.grid2{grid-template-columns:1fr;gap:1rem}
+    .slide .sm,.slide .lead{overflow-wrap:anywhere}
+    .slide .katex{white-space:normal}
+    .slide .katex .base{white-space:nowrap}
+    .slide [data-tex]{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%;padding-block:.15rem}
+    .slide .restes [data-tex]{padding-block:0;overflow:visible}
+  }
+}
+@media print{
+  :root{--indigo:#000;--ink:#000;--muted:#000;--paper:#fff;--amber:#000;--violet:#000;--violet-soft:#000;--green:#000;--rose:#000}
+  .reveal,.documents,.back,.toc,#atelier-plan,#racines{display:none!important}
+  .answer[hidden],body.mobile .slide{display:block!important}
+  body.mobile .slide,body.mobile .slide.section{padding:0;margin:0 0 5mm}
+  .slide.scroll{break-inside:auto;overflow:visible}
+  .slide h1,.slide h2,.slide h3,.slide.section,.tp-badge{break-after:avoid}
+  .card,.table-wrap,.exrow,pre.code{break-inside:avoid}
+  .deck .slide *:not(.katex *),body.mobile .slide.section{color:#000!important;background:none!important;border-color:#333}
+  .slide .exrow{display:grid;grid-template-columns:repeat(2,1fr)}
+  .slide pre.code,body.mobile .slide pre.code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:8pt}
+  .slide .katex-display{overflow:visible}
+  .slide .card{margin:0 0 2mm;max-width:none}
+}
+@media screen {
+  .geo-cover{display:grid;grid-template-columns: minmax(0,1.66fr) minmax(0,1fr);align-items:center;gap:3vw;max-width:88rem}
+  .geo-cover svg{display:block;width:100%;max-height:47vh}
+  .geo-cover h1{font-size:clamp(2.2rem,4.95vw,4.7rem);line-height:1.08}
+  body.mobile .geo-cover{grid-template-columns:1fr;gap:1.2rem}
+  body.mobile .geo-cover svg{max-height:32vh;max-width:25rem;justify-self:center}
+  #synthese .card{max-width:none}
+  #synthese .grid2{max-width:127ch}
+  #racines .plane-wrap{display:flex;justify-content:center;align-items:center}
+  #rootsSvg{width:min(42vw,58vh,490px);max-width:100%;height:auto;overflow:visible}
+  #rootsSvg .axis{stroke:var(--muted);stroke-width:1}
+  #rootsSvg .lbl{font-family:Inter,system-ui,sans-serif;fill:var(--paper);paint-order:stroke;stroke:var(--indigo);stroke-width:3px}
+  #rootsPas{color:var(--amber);margin-top:.45rem}
+  #rootsList{overflow-wrap:anywhere}
+  body.mobile #rootsSvg{width:min(100%,460px)}
+  .slide .katex-display>.katex{min-width:max-content}
+  .slide svg:not(.katex svg){max-width:100%}
+  @media(max-width:820px) {
+    .geo-cover{grid-template-columns:1fr}
+    .geo-cover svg{max-height:31vh}
+  }
+}
+@media print{
+  .deck .geo-cover svg{display:none}
+  .deck svg[role="img"]{max-width:80mm!important;max-height:70mm!important}
+  .deck svg[role="img"] text{fill:black!important;stroke:none!important}
+  .deck svg[role="img"] [stroke]:not([stroke="none"]){stroke:black!important}
+}
+@media screen {
+  #atelier-plan .ap-cadre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);max-width:76rem}
+  #atelier-plan figure{margin:0;min-width:0}
+  #ap-figure{display:block;width:100%;height:auto;max-height:clamp(20rem,56vh,35rem);margin:auto;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:1rem}
+  #atelier-plan .ap-reperes{text-anchor:middle;fill:var(--paper-dim);font:500 17px 'Inter',sans-serif}
+  #ap-nom{fill:var(--amber);font:italic 600 23px 'Fraunces',serif;paint-order:stroke;stroke:var(--indigo);stroke-width:4;stroke-linejoin:round}
+  #atelier-plan figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;margin-top:.85rem;font-size:clamp(.78rem,1.08vw,.95rem);font-weight:500}
+  #atelier-plan figcaption span::before{content:'';display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:currentColor;margin-right:.35rem}
+  #atelier-plan .ap-unite{color:var(--green)}
+  #atelier-plan .ap-longueur{color:var(--amber)}
+  #atelier-plan .ap-angle{color:var(--rose)}
+  #atelier-plan .ap-panneau{display:grid;gap:clamp(.65rem,1.7vh,1.1rem);min-width:0}
+  #atelier-plan .ap-lectures{font:500 clamp(1.17rem,1.85vw,1.65rem)/1.45 'Fraunces',serif;font-variant-numeric:tabular-nums}
+  #atelier-plan .ap-lectures div{display:grid;grid-template-columns:3.35em minmax(0,1fr);padding:.25em 0;border-bottom:1px solid var(--line)}
+  #atelier-plan .ap-lectures dt{text-align:right;margin-right:.45em}
+  #atelier-plan .ap-lectures dd{margin:0}
+  #atelier-plan .ap-reglages label{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(.94rem,1.18vw,1.06rem)}
+  #atelier-plan .ap-reglages output{color:var(--violet-soft);font-weight:700;font-variant-numeric:tabular-nums}
+  #atelier-plan .ap-reglages input{display:block;width:100%;accent-color:var(--violet-soft);height:1.9rem;cursor:pointer;margin:0}
+  #atelier-plan .ap-reglages input+label{margin-top:.35rem}
+  #atelier-plan .ap-choix{display:flex;gap:.45rem;flex-wrap:wrap}
+  #atelier-plan .ap-choix button{border:1px solid #b79cff77;border-radius:.5rem;background:var(--ink);font:500 1rem 'Inter',sans-serif;min-height:2.55rem;padding:.4rem .63rem;flex:1 0 auto;color:var(--paper);cursor:pointer}
+  #atelier-plan .ap-choix button[aria-pressed=true]{color:var(--indigo);background:var(--paper)}
+  #atelier-plan .ap-choix button:hover{border-color:var(--amber)}
+  #ap-note{min-height:3em}
+  body.mobile #atelier-plan .ap-cadre{grid-template-columns:minmax(0,1fr);gap:.8rem;max-width:36rem}
+  body.mobile #ap-figure{max-height:26rem}
+  @media(max-width:820px) {
+    #atelier-plan .ap-cadre{grid-template-columns:minmax(0,1fr);gap:.8rem}
+    #atelier-plan .ap-choix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    #atelier-plan .ap-choix button{min-height:2.75rem;padding-inline:.15rem}
+    #atelier-plan .ap-lectures{font-size:clamp(1.05rem,4.8vw,1.38rem)}
+    #atelier-plan figcaption{gap:.4rem .7rem}
+  }
+}
+@media print{#atelier-plan{display:none!important}}
+</style>
+</head>
+
+<body>
+<div class="progress" id="prog"></div>
+
+<main class="deck">
+
+<!-- COUVERTURE -->
+
+<section class="slide cover active" id="accueil">
+  <div class="geo-cover">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Chapitre 2 · Maths expertes · Terminale</div>
+      <h1>Géométrie des<br>nombres complexes</h1>
+      <p class="lead" style="margin-top:1.35rem;max-width:48ch">Comment reconnaître un triangle rectangle isocèle à l’aide d’un seul quotient&nbsp;?</p>
+      <p class="sm muted" style="margin-top:.85rem">Du plan complexe aux racines de l’unité · Six méthodes résolues</p>
+    </div>
+    <svg viewBox="0 0 375 320" role="img" aria-labelledby="titre-triangle">
+      <title id="titre-triangle">Le triangle de la méthode 6, de sommets A d’affixe −1−i, B d’affixe 3 et C d’affixe −2+3i.</title>
+      <defs>
+        <pattern id="quadrillage-titre" width="49" height="49" x="30" y="11" patternUnits="userSpaceOnUse">
+          <path d="M0 49V0H49" fill="none" stroke="var(--violet-soft)" stroke-opacity=".33" stroke-width="1.2"/>
+        </pattern>
+      </defs>
+      <rect x="10" y="9" width="350" height="296" fill="url(#quadrillage-titre)"/>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.4">
+        <path d="M12 207H358l-7 -4m7 4 -7 4M177 304V10l-4 7m4 -7 4 7"/>
+      </g>
+      <path d="M128 256L324 207 79 60Z" fill="rgba(183,156,255,.09)"/>
+      <path d="M79 60L324 207" fill="none" stroke="var(--violet-soft)" stroke-width="2.6"/>
+      <path d="M128 256L324 207M224 223.5l4 16" stroke="var(--amber)" stroke-width="3.7"/>
+      <path d="M128 256L79 60M95.5 160l16 -4" stroke="var(--green)" stroke-width="3.7"/>
+      <path d="M156 249L149 221 121 228" stroke="var(--paper)" stroke-width="2" fill="none"/>
+      <g fill="var(--paper)" stroke="var(--indigo)" stroke-width="2">
+        <circle cx="128" cy="256" r="5.6"/><circle cx="324" cy="207" r="5.6"/><circle cx="79" cy="60" r="5.6"/>
+      </g>
+      <g fill="var(--paper)" font-family="Fraunces,serif" font-size="24" font-style="italic">
+        <text x="109" y="284">A</text><text x="325" y="192">B</text><text x="57" y="49">C</text>
+        <text x="183" y="225" font-size="15" fill="var(--muted)">O</text>
+      </g>
+    </svg>
+  </div>
+  <div class="documents">
+    <a href="Complexes-Geometrie-Cours.pdf">Cours <span>PDF</span></a>
+    <a href="#atelier-plan">Plan complexe</a>
+    <a href="#racines">Racines de l’unité</a>
+    <a href="#synthese">L’essentiel</a>
+  </div>
+  <a class="back" href="../index.html">← Maths expertes</a>
+</section>
+
+<section class="slide section" id="plan">
+  <div class="num-big">1</div>
+  <h1>Affixes, module<br>et arguments</h1>
+</section>
+
+<section class="slide" id="affixes">
+  <div class="eyebrow"><span class="dot"></span>Le plan complexe</div>
+  <h2>Un point, un vecteur, une même affixe</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Définition</span>
+        <p class="sm">Dans un repère orthonormé direct <span data-tex>(O\,;\vec u,\vec v)</span>, on associe au point <span data-tex>M(x\,;y)</span> le nombre complexe</p>
+        <div data-tex-display>z_M=x+\mathrm i y.</div>
+        <p class="sm">C’est l’<b>affixe</b> de <span data-tex>M</span>. En sens inverse, on dit que <span data-tex>M</span> est l’<b>image</b> de ce nombre. On peut écrire <span data-tex>M(z_M)</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Affixe d’un vecteur</span>
+        <p class="sm">Si <span data-tex>\vec w=\overrightarrow{OM}</span>, alors <span data-tex>z_{\vec w}=z_M</span>. Les vecteurs de base <span data-tex>\vec u</span> et <span data-tex>\vec v</span> ont pour affixes respectives <span data-tex>1</span> et <span data-tex>\mathrm i</span>.</p>
+        <p class="sm">L’axe horizontal est l’axe des réels. L’axe vertical est celui des imaginaires purs.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-145 -160 368 218" style="display:block;width:100%;max-width:560px;margin:auto" role="img" aria-label="Dans le plan complexe, le point A a pour coordonnées −2 et 1 et le point M pour coordonnées 3 et 2. Le vecteur OM a pour affixe 3 plus 2 i.">
+        <defs><marker id="fig1-fleche-om" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3ecf8e"/></marker></defs>
+        <path stroke="currentColor" opacity=".14" fill="none" d="M-100 -144V40 M-50 -144V40 M50 -144V40 M100 -144V40 M150 -144V40 M-130 -100H206 M-130 -50H206"/>
+        <path stroke="currentColor" fill="none" d="M-130 0H205l-7 -3m7 3l-7 3 M0 40V-145l-3 7m3 -7l3 7"/>
+        <path stroke="#b79cff" stroke-dasharray="4 3" fill="none" d="M0 -100H150V0 M-100 0V-50H0"/>
+        <path stroke="#3ecf8e" stroke-width="2.1" marker-end="url(#fig1-fleche-om)" d="M0 0L150 -100"/>
+        <path stroke="#f0a202" stroke-width="2.4" fill="none" d="M0 0H50l-7 -3m7 3l-7 3 M0 0V-50l-3 7m3 -7l3 7"/>
+        <g fill="#f0a202"><circle cx="-100" cy="-50" r="3.5"/><circle cx="50" cy="0" r="3"/><circle cx="0" cy="-50" r="3"/></g>
+        <circle cx="150" cy="-100" r="3.5" fill="#3ecf8e"/>
+        <g fill="currentColor" font-size="12">
+          <text x="179" y="18">Re</text><text x="9" y="-132">Im</text><text x="-17" y="16">O</text>
+          <text x="-109" y="17">−2</text><text x="46" y="17">1</text><text x="146" y="17">3</text>
+          <text x="-18" y="-96">2i</text><text x="-11" y="-46">i</text>
+          <text x="-118" y="-61">A</text><text x="156" y="-107">M</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted">Sur la figure, <span data-tex>z_A=-2+\mathrm i</span> et <span data-tex>z_M=3+2\mathrm i</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="linearite">
+  <div class="eyebrow"><span class="dot"></span>Calcul vectoriel</div>
+  <h2>Traduire une combinaison de vecteurs</h2>
+  <div class="card">
+    <span class="tag">Linéarité</span>
+    <p class="sm">Soient <span data-tex>\vec w_1,\vec w_2</span> deux vecteurs d’affixes <span data-tex>z_1,z_2</span>. Pour tous réels <span data-tex>\lambda,\mu</span>,</p>
+    <div data-tex-display>z_{\lambda\vec w_1+\mu\vec w_2}=\lambda z_1+\mu z_2.</div>
+    <p class="sm">Deux vecteurs sont égaux si et seulement si leurs affixes sont égales.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration par les coordonnées</span>
+    <p class="sm">Écrivons <span data-tex>z_1=x_1+\mathrm i y_1</span> et <span data-tex>z_2=x_2+\mathrm i y_2</span>. Les coordonnées de la combinaison sont <span data-tex>\lambda x_1+\mu x_2</span> et <span data-tex>\lambda y_1+\mu y_2</span>. Son affixe vaut donc</p>
+    <div data-tex-display>(\lambda x_1+\mu x_2)+\mathrm i(\lambda y_1+\mu y_2)=\lambda z_1+\mu z_2.</div>
+    <p class="sm">L’égalité de deux complexes équivaut à celle de leurs parties réelles et de leurs parties imaginaires, donc ici à celle des deux couples de coordonnées.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Si <span data-tex>z_1=5+3\mathrm i</span> et <span data-tex>z_2=1-\mathrm i</span>, l’affixe de <span data-tex>5\vec w_1-\vec w_2</span> est</p>
+    <div data-tex-display>5(5+3\mathrm i)-(1-\mathrm i)=24+16\mathrm i.</div>
+  </div>
+</section>
+
+<section class="slide" id="vecteur-milieu">
+  <div class="eyebrow"><span class="dot"></span>Calcul vectoriel</div>
+  <h2>Du point de départ au point d’arrivée</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Affixe du vecteur AB</span>
+      <p class="sm">La relation de Chasles donne</p>
+      <div data-tex-display>\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}.</div>
+      <p class="sm">En passant aux affixes, on trouve</p>
+      <div data-tex-display>\boxed{z_{\overrightarrow{AB}}=z_B-z_A}.</div>
+      <p class="sm">On soustrait toujours l’affixe du départ à celle de l’arrivée.</p>
+    </div>
+    <div class="card amber">
+      <span class="tag">Affixe du milieu</span>
+      <p class="sm">Le point <span data-tex>I</span> est le milieu de <span data-tex>[AB]</span> si et seulement si</p>
+      <div data-tex-display>2\overrightarrow{AI}=\overrightarrow{AB}.</div>
+      <p class="sm">C’est équivalent à <span data-tex>2(z_I-z_A)=z_B-z_A</span>, donc à</p>
+      <div data-tex-display>\boxed{z_I=\frac{z_A+z_B}{2}}.</div>
+    </div>
+  </div>
+  <div class="card green" style="margin-top:1rem">
+    <span class="tag">Exemple</span>
+    <p class="sm">Pour <span data-tex>z_A=2-3\mathrm i</span> et <span data-tex>z_B=-1+5\mathrm i</span>, les deux calculs donnent</p>
+    <div data-tex-display>\begin{aligned}
+      z_{\overrightarrow{AB}}&amp;=(-1+5\mathrm i)-(2-3\mathrm i)=-3+8\mathrm i,\\
+      z_I&amp;=\frac{(2-3\mathrm i)+(-1+5\mathrm i)}2=\frac12+\mathrm i.
+    \end{aligned}</div>
+  </div>
+</section>
+
+<section class="slide" id="parallelogramme">
+  <div class="eyebrow"><span class="dot"></span>Une figure, deux démonstrations</div>
+  <h2>Reconnaître un parallélogramme</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Par les côtés opposés</span>
+        <p class="sm">Comparons les vecteurs <span data-tex>\overrightarrow{AB}</span> et <span data-tex>\overrightarrow{DC}</span>. Leurs affixes valent</p>
+        <div data-tex-display>\begin{aligned}
+          z_B-z_A&amp;=(4+2\mathrm i)-(1+\mathrm i)=3+\mathrm i,\\
+          z_C-z_D&amp;=(5+5\mathrm i)-(2+4\mathrm i)=3+\mathrm i.
+        \end{aligned}</div>
+        <p class="sm">Ainsi <span data-tex>\overrightarrow{AB}=\overrightarrow{DC}</span>. Le quadrilatère <span data-tex>ABCD</span> est un parallélogramme.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Par les diagonales</span>
+        <p class="sm">Les segments <span data-tex>[AC]</span> et <span data-tex>[BD]</span> ont le même milieu <span data-tex>I</span> car</p>
+        <div data-tex-display>\frac{z_A+z_C}{2}=\frac{z_B+z_D}{2}=3+3\mathrm i.</div>
+        <p class="sm">Si l’on cherche le quatrième sommet, il suffit donc de poser <span data-tex>z_D=z_A+z_C-z_B</span>.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-26 -255 304 286" style="display:block;width:100%;max-width:450px;margin:auto" role="img" aria-label="Parallélogramme ABCD. Les diagonales se coupent en I de coordonnées 3 et 3. Les flèches AB et DC ont même direction, même sens et même longueur.">
+        <defs><marker id="fig1-cotes" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3ecf8e"/></marker></defs>
+        <path stroke="currentColor" opacity=".15" fill="none" d="M44 -245V0 M88 -245V0 M132 -245V0 M176 -245V0 M220 -245V0 M0 -44H250 M0 -88H250 M0 -132H250 M0 -176H250 M0 -220H250"/>
+        <path stroke="currentColor" fill="none" d="M-10 0H252l-7 -3m7 3l-7 3 M0 13V-245l-3 7m3 -7l3 7"/>
+        <path stroke="#b79cff" stroke-width="1.7" fill="#b79cff" fill-opacity=".08" d="M44 -44L176 -88L220 -220L88 -176Z"/>
+        <path stroke="#f0a202" stroke-width="1.4" stroke-dasharray="5 3" fill="none" d="M44 -44L220 -220 M176 -88L88 -176"/>
+        <g stroke="#3ecf8e" stroke-width="2.4" marker-end="url(#fig1-cotes)">
+          <path d="M44 -44L176 -88"/><path d="M88 -176L220 -220"/>
+        </g>
+        <circle cx="132" cy="-132" r="3.5" fill="#f0a202"/>
+        <g fill="currentColor" font-size="11.5">
+          <text x="-16" y="15">O</text><text x="40" y="16">1</text><text x="-11" y="-40">i</text>
+          <text x="127" y="16">3</text><text x="-18" y="-128">3i</text><text x="216" y="16">5</text><text x="-18" y="-216">5i</text>
+          <text x="28" y="-29">A</text><text x="184" y="-79">B</text><text x="225" y="-224">C</text><text x="73" y="-181">D</text><text x="146" y="-128">I</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted"><span data-tex>A(1+\mathrm i),\quad B(4+2\mathrm i),</span><br><span data-tex>C(5+5\mathrm i),\quad D(2+4\mathrm i).</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide method" id="methode-1" data-method="1">
+  <div class="eyebrow"><span class="dot"></span>Méthode 1 sur 6</div>
+  <h2>Retrouver un point à partir d’une relation vectorielle</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Soient <span data-tex>A(5-2\mathrm i)</span>, <span data-tex>B(-1-\mathrm i)</span> et <span data-tex>C(3+4\mathrm i)</span>. Déterminer l’affixe de <span data-tex>D</span> tel que</p>
+        <div data-tex-display>\overrightarrow{AD}=3\overrightarrow{AB}-\overrightarrow{BC}.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Calculer les affixes de <span data-tex>\overrightarrow{AB}</span> et de <span data-tex>\overrightarrow{BC}</span>. Quelle différence d’affixes représente <span data-tex>\overrightarrow{AD}</span>&nbsp;?</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-1">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-1">
+      <div class="card green">
+        <span class="tag">Solution</span>
+        <p class="sm">Les deux vecteurs du membre de droite ont pour affixes</p>
+        <div data-tex-display>\begin{aligned}
+          z_B-z_A&amp;=(-1-\mathrm i)-(5-2\mathrm i)=-6+\mathrm i,\\
+          z_C-z_B&amp;=(3+4\mathrm i)-(-1-\mathrm i)=4+5\mathrm i.
+        \end{aligned}</div>
+        <p class="sm">La relation vectorielle se traduit donc par</p>
+        <div data-tex-display>\begin{aligned}
+          z_D-z_A&amp;=3(-6+\mathrm i)-(4+5\mathrm i)\\
+                 &amp;=-22-2\mathrm i.
+        \end{aligned}</div>
+        <p class="sm">Pour passer de l’affixe du vecteur à celle du point, on ajoute <span data-tex>z_A</span>.</p>
+        <div data-tex-display>z_D=(5-2\mathrm i)+(-22-2\mathrm i)=\boxed{-17-4\mathrm i}.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="module">
+  <div class="eyebrow"><span class="dot"></span>Module d’un nombre complexe</div>
+  <h2>Mesurer une distance à l’origine</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Définition et calcul</span>
+        <p class="sm">Le <b>module</b> de <span data-tex>z=x+\mathrm i y</span> est la distance de l’origine à son image <span data-tex>M</span>. Le théorème de Pythagore donne</p>
+        <div data-tex-display>\boxed{|z|=OM=\sqrt{x^2+y^2}}.</div>
+        <p class="sm">Cette distance est positive ou nulle. Elle est nulle si et seulement si <span data-tex>M=O</span>, c’est-à-dire si <span data-tex>z=0</span>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Lien avec le conjugué</span>
+        <p class="sm">En multipliant <span data-tex>z</span> par son conjugué, on obtient</p>
+        <div data-tex-display>z\bar z=(x+\mathrm i y)(x-\mathrm i y)=x^2+y^2=|z|^2.</div>
+        <p class="sm">En particulier, <span data-tex>|\bar z|=|-z|=|z|</span>. Pour <span data-tex>z\ne0</span>, on en déduit <span data-tex>\dfrac1z=\dfrac{\bar z}{|z|^2}</span>.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-54 -37 282 250" style="display:block;width:100%;max-width:455px;margin:auto" role="img" aria-label="Le point M a pour affixe 6 moins 8 i. Le triangle rectangle de côtés 6 et 8 a pour hypoténuse OM de longueur 10.">
+        <path stroke="currentColor" opacity=".14" fill="none" d="M40 -10V180 M80 -10V180 M120 -10V180 M160 -10V180 M-12 40H194 M-12 80H194 M-12 120H194 M-12 160H194"/>
+        <path stroke="currentColor" fill="none" d="M-22 0H204l-7 -3m7 3l-7 3 M0 185V-24l-3 7m3 -7l3 7"/>
+        <path d="M0 0H120V160Z" fill="#b79cff" fill-opacity=".08"/>
+        <path d="M0 160H120" stroke="#b79cff" stroke-dasharray="4 3"/>
+        <path stroke="#b79cff" fill="none" stroke-width="1.7" d="M0 0H120V160 M110 0V10H120"/>
+        <path stroke="#3ecf8e" stroke-width="2.4" d="M0 0L120 160"/>
+        <circle cx="120" cy="160" r="3.5" fill="#3ecf8e"/>
+        <g fill="currentColor" font-size="12">
+          <text x="179" y="-10">Re</text><text x="9" y="-14">Im</text><text x="-17" y="-7">O</text>
+          <text x="116" y="-8">6</text><text x="130" y="84">8</text><text x="-29" y="164">−8i</text>
+          <text x="128" y="164">M(6 − 8i)</text>
+          <text x="41" y="68" transform="rotate(53.13 41 68)">|z| = 10</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted"><span data-tex>|6-8\mathrm i|=\sqrt{6^2+(-8)^2}=10.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="module-produit">
+  <div class="eyebrow"><span class="dot"></span>Propriétés du module</div>
+  <h2>Module d’un produit, d’un quotient ou d’une puissance</h2>
+  <div class="card">
+    <span class="tag">Règles de calcul</span>
+    <p class="sm">Pour tous complexes <span data-tex>z,w</span> et tout entier relatif <span data-tex>n</span>, lorsque les expressions sont définies,</p>
+    <div data-tex-display>|zw|=|z|\,|w|,\qquad \left|\frac{z}{w}\right|=\frac{|z|}{|w|},\qquad |z^n|=|z|^n.</div>
+    <p class="sm">On exige <span data-tex>w\ne0</span> pour le quotient et <span data-tex>z\ne0</span> pour une puissance d’exposant négatif ou nul.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Comme la conjugaison respecte les produits,</p>
+    <div data-tex-display>|zw|^2=zw\overline{zw}=(z\bar z)(w\bar w)=|z|^2|w|^2.</div>
+    <p class="sm">Les modules étant positifs ou nuls, on prend la racine carrée. Si <span data-tex>w\ne0</span>, l’égalité <span data-tex>z=(z/w)w</span> donne <span data-tex>|z|=|z/w|\,|w|</span>, puis le résultat par division.</p>
+    <p class="sm">On obtient la formule des puissances en répétant celle du produit pour <span data-tex>n&gt;0</span>. Pour <span data-tex>z\ne0</span>, on utilise <span data-tex>z^0=1</span> et <span data-tex>z^{-m}=1/z^m</span> pour <span data-tex>m&gt;0</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <div data-tex-display>|(1+\mathrm i)^8|=|1+\mathrm i|^8=(\sqrt2)^8=16.</div>
+  </div>
+</section>
+
+<section class="slide" id="inegalite-triangulaire">
+  <div class="eyebrow"><span class="dot"></span>Propriétés du module</div>
+  <h2>Que se passe-t-il pour une somme&nbsp;?</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Inégalité triangulaire</span>
+        <p class="sm">Pour tous complexes <span data-tex>z,w</span>,</p>
+        <div data-tex-display>\boxed{|z+w|\le |z|+|w|}.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Démonstration géométrique</span>
+        <p class="sm">Plaçons <span data-tex>A(z)</span> et <span data-tex>B(z+w)</span>. L’affixe de <span data-tex>\overrightarrow{AB}</span> est <span data-tex>(z+w)-z=w</span>. On a donc</p>
+        <div data-tex-display>OA=|z|,\quad AB=|w|,\quad OB=|z+w|.</div>
+        <p class="sm">L’inégalité découle de <span data-tex>OB\le OA+AB</span>. Il y a égalité exactement lorsque <span data-tex>A\in[OB]</span>, extrémités comprises.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-26 -24 320 198" style="display:block;width:100%;max-width:530px;margin:auto" role="img" aria-label="Le trajet direct OB mesure 5. Le trajet passant par A mesure 3 plus 4, soit 7.">
+        <path d="M0 145H108V1Z" fill="#b79cff" fill-opacity=".09"/>
+        <path d="M0 145H108V1" stroke="#b79cff" stroke-width="2.5" fill="none"/>
+        <path d="M0 145L108 1" stroke="#3ecf8e" stroke-width="2.8"/>
+        <path d="M96 145V133H108" stroke="#b79cff" stroke-width="1.3" fill="none"/>
+        <g fill="currentColor">
+          <circle cx="0" cy="145" r="3"/><circle cx="108" cy="145" r="3"/><circle cx="108" cy="1" r="3"/>
+          <g font-size="12">
+            <text x="-18" y="157">O</text><text x="119" y="150">A(3)</text><text x="118" y="5">B(3 + 4i)</text>
+            <text x="49" y="162">3</text><text x="119" y="77">4</text><text x="38" y="68">5</text>
+            <text x="168" y="72">5 &lt; 3 + 4</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption class="sm muted">Pour <span data-tex>z=3</span> et <span data-tex>w=4\mathrm i</span>, on a<br><span data-tex>|3+4\mathrm i|=5&lt;7=|3|+|4\mathrm i|.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide method" id="methode-2" data-method="2">
+  <div class="eyebrow"><span class="dot"></span>Méthode 2 sur 6</div>
+  <h2>Calculer un module sans développer</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Déterminer les modules des trois nombres suivants.</p>
+        <div data-tex-display>\begin{aligned}
+          z_1&amp;=(3-2\mathrm i)(2+5\mathrm i),\\
+          z_2&amp;=(1-3\mathrm i)^3,\\
+          z_3&amp;=\frac{1+\mathrm i}{3-2\mathrm i}.
+        \end{aligned}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Repérer l’opération principale de chaque expression. Le module de <span data-tex>3-2\mathrm i</span> intervient deux fois.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-2">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-2">
+      <div class="card green">
+        <span class="tag">Solution</span>
+        <p class="sm">Pour le produit, on multiplie les modules des facteurs.</p>
+        <div data-tex-display>\begin{aligned}
+           |z_1|&amp;=\sqrt{3^2+(-2)^2}\,\sqrt{2^2+5^2}\\
+                &amp;=\sqrt{13}\,\sqrt{29}=\boxed{\sqrt{377}}.
+        \end{aligned}</div>
+        <p class="sm">Pour la puissance, on élève le module au cube.</p>
+        <div data-tex-display>|z_2|=\left(\sqrt{1+9}\right)^3=\boxed{10\sqrt{10}}.</div>
+        <p class="sm">Pour le quotient, on divise les modules, puis on rend le dénominateur rationnel.</p>
+        <div data-tex-display>|z_3|=\frac{\sqrt2}{\sqrt{13}}=\frac{\sqrt2\,\sqrt{13}}{13}=\boxed{\frac{\sqrt{26}}{13}}.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="argument">
+  <div class="eyebrow"><span class="dot"></span>Arguments d’un nombre complexe</div>
+  <h2>Repérer une direction par un angle orienté</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Définition</span>
+        <p class="sm">Soit <span data-tex>M</span> l’image d’un complexe <span data-tex>z\ne0</span>. Un <b>argument</b> de <span data-tex>z</span> est une mesure en radians de l’angle orienté de <span data-tex>\vec u</span> vers <span data-tex>\overrightarrow{OM}</span>.</p>
+        <div data-tex-display>\arg z\equiv(\vec u,\overrightarrow{OM})\pmod{2\pi}.</div>
+        <p class="sm">Si <span data-tex>\theta</span> est une telle mesure, les arguments sont exactement les réels <span data-tex>\theta+2k\pi</span>, avec <span data-tex>k\in\mathbb Z</span>.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Argument principal</span>
+        <p class="sm">Un seul argument appartient à <span data-tex>{]-\pi\,;\pi]}</span>. C’est l’argument principal, noté <span data-tex>\operatorname{Arg} z</span>.</p>
+        <p class="sm">Le nombre <b>zéro n’a pas d’argument</b>. Pour <span data-tex>M=O</span>, le vecteur <span data-tex>\overrightarrow{OM}</span> est nul et n’a aucune direction.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-94 -197 314 298" style="display:block;width:100%;max-width:482px;margin:auto" role="img" aria-label="Le rayon passant par M, d’affixe 3 plus 3 i, coupe le cercle unité en M prime. Il fait un angle positif de pi sur 4 avec l’axe réel.">
+        <defs><marker id="fig1-angle" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#f0a202"/></marker></defs>
+        <path stroke="currentColor" opacity=".14" fill="none" d="M-55 -185V76 M55 -185V76 M110 -185V76 M165 -185V76 M-72 -165H199 M-72 -110H199 M-72 -55H199 M-72 55H199"/>
+        <circle cx="0" cy="0" r="55" fill="none" stroke="#b79cff" stroke-width="1.7"/>
+        <path stroke="currentColor" fill="none" d="M-78 0H204l-7 -3m7 3l-7 3 M0 81V-187l-3 7m3 -7l3 7"/>
+        <path stroke="#b79cff" stroke-dasharray="4 3" fill="none" d="M0 -165H165V0"/>
+        <path stroke="#3ecf8e" stroke-width="2.2" d="M0 0L165 -165"/>
+        <path d="M28 0A28 28 0 0 0 19.799 -19.799" fill="none" stroke="#f0a202" stroke-width="1.9" marker-end="url(#fig1-angle)"/>
+        <circle cx="38.891" cy="-38.891" r="3.7" fill="#f0a202"/>
+        <circle cx="165" cy="-165" r="3.5" fill="#3ecf8e"/>
+        <g fill="currentColor" font-size="12">
+          <text x="-17" y="16">O</text><text x="52" y="16">1</text><text x="161" y="16">3</text>
+          <text x="-19" y="-161">3i</text><text x="-12" y="-51">i</text><text x="32" y="-8">θ</text>
+          <text x="46" y="-32">M′</text><text x="173" y="-169">M</text><text x="9" y="-172">Im</text><text x="187" y="17">Re</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted">Les points <span data-tex>M(3+3\mathrm i)</span> et <span data-tex>M'</span> sont sur la même demi-droite d’origine <span data-tex>O</span>. Ils ont le même argument principal <span data-tex>\theta=\pi/4</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="arguments-usuels">
+  <div class="eyebrow"><span class="dot"></span>Arguments d’un nombre complexe</div>
+  <h2>Lire les arguments sur les axes</h2>
+  <div class="card">
+    <span class="tag">Quatre directions à reconnaître</span>
+    <p class="sm">Sur chaque demi-axe, tous les points distincts de l’origine définissent la même direction et le même sens. Pour <span data-tex>r&gt;0</span>, on obtient les quatre cas suivants.</p>
+    <div class="table-wrap">
+      <table class="restes">
+        <thead><tr><th scope="col">Affixe</th><th scope="col">Position</th><th scope="col"><span data-tex>\operatorname{Arg} z</span></th><th scope="col">Exemple</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span data-tex>r</span></th><td>Axe réel positif</td><td><span data-tex>0</span></td><td><span data-tex>3</span></td></tr>
+          <tr><th scope="row"><span data-tex>\mathrm i r</span></th><td>Axe imaginaire positif</td><td><span data-tex>\pi/2</span></td><td><span data-tex>5\mathrm i/2</span></td></tr>
+          <tr><th scope="row"><span data-tex>-r</span></th><td>Axe réel négatif</td><td><span data-tex>\pi</span></td><td><span data-tex>-2</span></td></tr>
+          <tr><th scope="row"><span data-tex>-\mathrm i r</span></th><td>Axe imaginaire négatif</td><td><span data-tex>-\pi/2</span></td><td><span data-tex>-4\mathrm i</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sm">Réciproquement, chacune de ces valeurs détermine le demi-axe sur lequel se trouve le point.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Deux mesures pour une même direction</span>
+    <p class="sm">Les nombres <span data-tex>-\pi</span> et <span data-tex>\pi</span> sont des arguments de <span data-tex>-2</span>. Seul <span data-tex>\pi</span> appartient à <span data-tex>{]-\pi\,;\pi]}</span>, donc <span data-tex>\operatorname{Arg}(-2)=\pi</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Sur les bissectrices</span>
+    <p class="sm">Lorsque les deux coordonnées ont la même valeur absolue non nulle, les signes permettent de choisir le bon quadrant.</p>
+    <div data-tex-display>\operatorname{Arg}(1+\mathrm i)=\frac{\pi}{4},\qquad \operatorname{Arg}(-1+\mathrm i)=\frac{3\pi}{4}.</div>
+  </div>
+</section>
+
+<section class="slide" id="atelier-plan" aria-labelledby="ap-titre">
+  <div class="eyebrow tp"><span class="dot"></span>Atelier interactif · Plan complexe</div>
+  <h2 id="ap-titre">Déplacer un point, lire son affixe</h2>
+  <div class="ap-cadre">
+    <figure>
+      <svg id="ap-figure" viewBox="-234 -226 468 452" role="img" aria-labelledby="ap-svg-titre ap-desc">
+        <title id="ap-svg-titre">Point M dans le plan complexe orthonormé direct</title>
+        <desc id="ap-desc">Le segment OM donne le module. L’arc orienté indique l’argument principal.</desc>
+        <defs>
+          <pattern id="ap-grille" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M60 0H0V60" fill="none" stroke="var(--violet-soft)" stroke-opacity=".33" stroke-width="1.5"/>
+          </pattern>
+          <marker id="ap-pointe" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5 0 10 2.5 5Z" fill="var(--paper-dim)"/>
+          </marker>
+          <marker id="ap-fleche" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0 0L9 4.5 0 9 2 4.5Z" fill="var(--rose)"/>
+          </marker>
+        </defs>
+        <rect x="-180" y="-180" width="360" height="360" fill="url(#ap-grille)" stroke="var(--line)"/>
+        <g fill="none" stroke="var(--paper-dim)" stroke-width="1.5">
+          <path d="M-205 0H219" marker-end="url(#ap-pointe)"/>
+          <path d="M0 205V-215" marker-end="url(#ap-pointe)"/>
+          <path d="M-180 -4v8M-120 -4v8M-60 -4v8M60 -4v8M120 -4v8M180 -4v8M-4 -180h8M-4 -120h8M-4 -60h8M-4 60h8M-4 120h8M-4 180h8"/>
+        </g>
+        <g class="ap-reperes">
+          <text x="-180" y="23">−3</text><text x="-120" y="23">−2</text><text x="-60" y="23">−1</text>
+          <text x="60" y="23">1</text><text x="120" y="23">2</text><text x="180" y="23">3</text>
+          <text x="-17" y="19">O</text>
+          <text x="-17" y="-174">3</text><text x="-17" y="-114">2</text><text x="-17" y="-54">1</text>
+          <text x="-20" y="66">−1</text><text x="-20" y="126">−2</text><text x="-20" y="186">−3</text>
+          <text x="210" y="24">Re</text><text x="23" y="-201">Im</text>
+        </g>
+        <circle r="60" fill="none" stroke="var(--green)" stroke-width="2.3"/>
+        <path id="ap-proj" fill="none" stroke="var(--violet-soft)" stroke-width="2.3" stroke-dasharray="6 5"/>
+        <path id="ap-rayon" stroke="var(--amber)" stroke-width="3.6" stroke-linecap="round"/>
+        <path id="ap-prolongement" fill="none" stroke="var(--amber)" stroke-dasharray="3 3" stroke-width="1.5"/>
+        <path id="ap-arc" fill="none" stroke="var(--rose)" stroke-width="3.2"/>
+        <circle id="ap-point" cx="120" cy="-60" r="7" stroke="var(--paper)" stroke-width="2" fill="var(--amber)"/>
+        <text id="ap-nom" x="134" y="-72">M</text>
+      </svg>
+      <figcaption><span class="ap-unite">Cercle unité</span><span class="ap-longueur">Module</span><span class="ap-angle">Argument principal</span></figcaption>
+    </figure>
+    <div class="ap-panneau">
+      <dl class="ap-lectures" aria-live="polite" aria-atomic="true">
+        <div><dt><i>z</i></dt><dd id="ap-affixe"></dd></div>
+        <div class="ap-longueur"><dt>|<i>z</i>|</dt><dd id="ap-module"></dd></div>
+        <div class="ap-angle"><dt>Arg(<i>z</i>)</dt><dd id="ap-argument"></dd></div>
+      </dl>
+      <p class="sm" id="ap-aide">Déplace <i>M</i> dans le plan ou utilise les flèches du clavier sur les curseurs. Le pas est de 0,1.</p>
+      <div class="ap-reglages">
+        <label for="ap-x"><span>Partie réelle <i>x</i></span><output id="ap-reel" for="ap-x">2</output></label>
+        <input id="ap-x" type="range" min="-3" max="3" step="0.1" value="2" aria-describedby="ap-aide">
+        <label for="ap-y"><span>Partie imaginaire <i>y</i></span><output id="ap-im" for="ap-y">1</output></label>
+        <input id="ap-y" type="range" min="-3" max="3" step="0.1" value="1" aria-describedby="ap-aide">
+      </div>
+      <div class="ap-choix" role="group" aria-label="Affixes à observer">
+        <button type="button" data-ap="2,1">2 + i</button>
+        <button type="button" data-ap="1,1">1 + i</button>
+        <button type="button" data-ap="-1,-1">−1 − i</button>
+        <button type="button" data-ap="-2,0">−2</button>
+        <button type="button" data-ap="0,-1">−i</button>
+        <button type="button" data-ap="0,0">0</button>
+      </div>
+      <p class="sm muted" id="ap-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" id="formes">
+  <div class="num-big">2</div>
+  <h1>Formes trigonométrique<br>et exponentielle</h1>
+</section>
+
+<section class="slide" id="forme-trigonometrique">
+  <div class="eyebrow"><span class="dot"></span>Forme trigonométrique</div>
+  <h2>Retrouver les coordonnées à partir d’un angle</h2>
+  <div class="card">
+    <span class="tag">Définition et justification</span>
+    <p class="sm">Soit <span data-tex>z=x+\mathrm i y\ne0</span>, de module <span data-tex>r</span> et d’argument <span data-tex>\theta</span>. En divisant le vecteur <span data-tex>\overrightarrow{OM}</span> par sa norme <span data-tex>r</span>, on obtient le vecteur unitaire de même direction et de même sens. Ses coordonnées sont donc</p>
+    <div data-tex-display>\frac{x}{r}=\cos\theta,\qquad \frac{y}{r}=\sin\theta.</div>
+    <p class="sm">On en déduit une <b>forme trigonométrique</b> de <span data-tex>z</span>.</p>
+    <div data-tex-display>\boxed{z=r(\cos\theta+\mathrm i\sin\theta),\qquad r&gt;0.}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Le module de <span data-tex>1+\mathrm i</span> est <span data-tex>\sqrt 2</span>. Après division par ce module, on reconnaît les coordonnées <span data-tex>(\sqrt2/2,\sqrt2/2)</span> du point d’angle <span data-tex>\pi/4</span> sur le cercle unité.</p>
+    <div data-tex-display>1+\mathrm i=\sqrt2\left(\cos\frac{\pi}{4}+\mathrm i\sin\frac{\pi}{4}\right).</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Égalité de deux complexes non nuls</span>
+    <p class="sm">Deux points distincts de l’origine sont confondus exactement lorsqu’ils sont à la même distance de l’origine et sur la même demi-droite issue de l’origine. Pour deux écritures de paramètres <span data-tex>(r,\theta)</span> et <span data-tex>(r',\theta')</span>, on a donc</p>
+    <div data-tex-display>z=z'\ \iff\ r=r'\ \text{ et }\ \theta\equiv\theta'\pmod{2\pi}.</div>
+  </div>
+</section>
+
+<section class="slide" id="formules-addition">
+  <div class="eyebrow"><span class="dot"></span>Trigonométrie · Démonstration</div>
+  <h2>Le cosinus d’une différence</h2>
+  <div class="two-col">
+    <div>
+      <svg viewBox="0 0 360 295" role="img" aria-labelledby="trigo-fig-titre trigo-fig-legende" style="display:block;max-width:100%;width:26rem;margin:auto">
+        <title id="trigo-fig-titre">Deux rayons du cercle unité</title>
+        <desc id="trigo-fig-legende">Les points A et B du cercle unité correspondent aux angles a et b. L’angle orienté du rayon OB vers le rayon OA mesure a moins b modulo deux pi.</desc>
+        <g fill="none" stroke="currentColor">
+          <circle cx="163" cy="150" r="115" opacity=".58"/>
+          <path d="M22 150H320m-6 -4 6 4-6 4M163 283V12m-4 6 4-6 4 6" opacity=".72"/>
+          <path d="M192.7658 38.9185V150M262.5929 92.5V150" stroke-dasharray="4 4" opacity=".38"/>
+          <path d="M163 150L192.7658 38.9185m-6 8 6-8 1.2 10" stroke="var(--violet-soft)" stroke-width="2.6"/>
+          <path d="M163 150L262.5929 92.5m-10 1.3 10-1.3-6.1 8" stroke="var(--green)" stroke-width="2.6"/>
+          <path d="M190.7128 134A32 32 0 0 0 171.2822 119.0904" stroke="var(--amber)" stroke-width="2.2"/>
+          <path d="M177 118L171.2822 119.0904 175.5 124" stroke="var(--amber)" stroke-width="1.8"/>
+        </g>
+        <g font-size="16" font-family="Georgia, serif" fill="currentColor">
+          <text x="144" y="168" font-style="italic">O</text>
+          <text x="325" y="154">Re</text>
+          <text x="135" y="19">Im</text>
+          <text x="274" y="170">1</text>
+          <text x="145" y="40">i</text>
+          <text x="197" y="31" fill="var(--violet-soft)" font-style="italic">A (cos a, sin a)</text>
+          <text x="251" y="80" fill="var(--green)" font-style="italic">B</text>
+          <text x="265" y="111" fill="var(--green)" font-style="italic">(cos b, sin b)</text>
+          <text x="190" y="107" fill="var(--amber)" font-style="italic">a − b</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="card demo">
+        <span class="tag">Deux façons de calculer le produit scalaire</span>
+        <p class="sm">Sur le cercle unité, choisissons les points <span data-tex>A</span> et <span data-tex>B</span> d’angles respectifs <span data-tex>a</span> et <span data-tex>b</span>. Comme <span data-tex>OA=OB=1</span>, on a</p>
+        <div data-tex-display>\overrightarrow{OB}\cdot\overrightarrow{OA}=\cos(a-b).</div>
+        <p class="sm">Avec les coordonnées des mêmes vecteurs, il vient</p>
+        <div data-tex-display>\overrightarrow{OB}\cdot\overrightarrow{OA}=\cos b\cos a+\sin b\sin a.</div>
+      </div>
+      <div class="card">
+        <span class="tag">Formules du cosinus</span>
+        <div data-tex-display>\cos(a-b)=\cos a\cos b+\sin a\sin b.</div>
+        <p class="sm">Remplaçons <span data-tex>b</span> par <span data-tex>-b</span>. Le cosinus est pair et le sinus impair, donc</p>
+        <div data-tex-display>\cos(a+b)=\cos a\cos b-\sin a\sin b.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="formules-duplication">
+  <div class="eyebrow"><span class="dot"></span>Trigonométrie · Addition et duplication</div>
+  <h2>Du cosinus au sinus, puis à l’angle double</h2>
+  <div class="card demo">
+    <span class="tag">Formules du sinus</span>
+    <p class="sm">Écrivons le sinus comme le cosinus de l’angle complémentaire. La formule du cosinus d’une différence donne</p>
+    <div data-tex-display>\begin{aligned}
+      \sin(a+b)&amp;=\cos\left(\left(\tfrac{\pi}{2}-a\right)-b\right)\\
+      &amp;=\cos\left(\tfrac{\pi}{2}-a\right)\cos b+\sin\left(\tfrac{\pi}{2}-a\right)\sin b\\
+      &amp;=\sin a\cos b+\cos a\sin b.
+    \end{aligned}</div>
+    <p class="sm">En remplaçant <span data-tex>b</span> par <span data-tex>-b</span>, on obtient <span data-tex>\sin(a-b)=\sin a\cos b-\cos a\sin b</span>.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Duplication</span>
+    <p class="sm">Posons <span data-tex>b=a</span> dans les formules d’addition, puis utilisons <span data-tex>\cos^2a+\sin^2a=1</span>.</p>
+    <div data-tex-display>\begin{aligned}
+      \cos(2a)&amp;=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a,\\
+      \sin(2a)&amp;=2\sin a\cos a.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Une valeur exacte</span>
+    <div data-tex-display>\sin\frac{\pi}{12}=\sin\left(\frac{\pi}{4}-\frac{\pi}{6}\right)
+    =\frac{\sqrt2}{2}\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\frac12
+    =\frac{\sqrt6-\sqrt2}{4}.</div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-3" data-method="3">
+  <div class="eyebrow"><span class="dot"></span>Méthode 3 sur 6</div>
+  <h2>Passer d’une forme à l’autre</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <p class="sm"><b>1.</b> Donner la forme algébrique de</p>
+        <div data-tex-display>z=4\left(\cos\frac{2\pi}{3}+\mathrm i\sin\frac{2\pi}{3}\right).</div>
+        <p class="sm"><b>2.</b> Donner une forme trigonométrique de</p>
+        <div data-tex-display>z'=-5-5\mathrm i\sqrt3.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Dans la seconde question, diviser les deux coordonnées par le module. Dans quel quadrant le cosinus et le sinus sont-ils tous deux négatifs&nbsp;?</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-3">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-3">
+      <div class="card green">
+        <span class="tag">1. Calcul des coordonnées</span>
+        <div data-tex-display>z=4\left(-\frac12+\mathrm i\frac{\sqrt3}{2}\right)
+          =\boxed{-2+2\mathrm i\sqrt3}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2. Recherche du module et de l’angle</span>
+        <p class="sm">On a <span data-tex>|z'|=\sqrt{25+75}=10</span>. Pour un argument <span data-tex>\theta</span> de <span data-tex>z'</span>,</p>
+        <div data-tex-display>\cos\theta=-\frac12,\qquad \sin\theta=-\frac{\sqrt3}{2}.</div>
+        <p class="sm">Le point se situe dans le troisième quadrant. L’argument principal est <span data-tex>-2\pi/3</span>, ce qui donne</p>
+        <div data-tex-display>\boxed{z'=10\left(\cos\left(-\tfrac{2\pi}{3}\right)+\mathrm i\sin\left(-\tfrac{2\pi}{3}\right)\right).}</div>
+        <p class="sm">L’angle <span data-tex>4\pi/3</span> convient également.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="produit-trigonometrique">
+  <div class="eyebrow"><span class="dot"></span>Calcul en forme trigonométrique</div>
+  <h2>Pourquoi les angles s’ajoutent-ils&nbsp;?</h2>
+  <div class="card demo">
+    <span class="tag">Développer le produit</span>
+    <p class="sm">Considérons deux complexes non nuls <span data-tex>z=r(\cos a+\mathrm i\sin a)</span> et <span data-tex>z'=r'(\cos b+\mathrm i\sin b)</span>, avec <span data-tex>r,r'&gt;0</span>. En développant et en utilisant <span data-tex>\mathrm i^2=-1</span>, on obtient</p>
+    <div data-tex-display>\begin{aligned}
+      \frac{zz'}{rr'}&amp;=(\cos a+\mathrm i\sin a)(\cos b+\mathrm i\sin b)\\
+        &amp;=\underbrace{\cos a\cos b-\sin a\sin b}_{\cos(a+b)}
+        +\mathrm i\underbrace{(\sin a\cos b+\cos a\sin b)}_{\sin(a+b)}.
+    \end{aligned}</div>
+  </div>
+  <div class="card">
+    <span class="tag">Module et argument du produit</span>
+    <div data-tex-display>zz'=rr'\bigl(\cos(a+b)+\mathrm i\sin(a+b)\bigr).</div>
+    <p class="sm">Puisque <span data-tex>rr'&gt;0</span>, on lit directement le module et un argument.</p>
+    <div data-tex-display>\boxed{|zz'|=|z|\,|z'|,\qquad\arg(zz')\equiv a+b\pmod{2\pi}.}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">En élevant <span data-tex>1+\mathrm i</span> au carré, le module devient <span data-tex>(\sqrt2)^2=2</span> et l’argument double pour donner <span data-tex>\pi/2</span>. On retrouve <span data-tex>(1+\mathrm i)^2=2\mathrm i</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="calcul-arguments">
+  <div class="eyebrow"><span class="dot"></span>Arguments et opérations</div>
+  <h2>Quel angle choisir après un calcul&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Règles de calcul</span>
+    <p class="sm">Soient <span data-tex>z,z'\ne 0</span>, d’arguments respectifs <span data-tex>a,b</span>. Les angles sont donnés modulo <span data-tex>2\pi</span>.</p>
+    <div class="table-wrap">
+      <table class="restes">
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Un argument</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span data-tex>\overline z</span></th><td><span data-tex>-a</span></td><td>Symétrie par rapport à l’axe réel</td></tr>
+          <tr><th scope="row"><span data-tex>-z</span></th><td><span data-tex>a+\pi</span></td><td>Multiplication par <span data-tex>-1</span></td></tr>
+          <tr><th scope="row"><span data-tex>1/z</span></th><td><span data-tex>-a</span></td><td><span data-tex>z(1/z)=1</span></td></tr>
+          <tr><th scope="row"><span data-tex>z/z'</span></th><td><span data-tex>a-b</span></td><td><span data-tex>z/z'=z(1/z')</span></td></tr>
+          <tr><th scope="row"><span data-tex>z^n,\ n\in\mathbb Z</span></th><td><span data-tex>na</span></td><td>Produits successifs et passage à l’inverse</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Un argument ou l’argument principal&nbsp;?</span>
+    <p class="sm">Le nombre <span data-tex>-1+\mathrm i</span> a pour argument principal <span data-tex>3\pi/4</span>. Son carré admet donc <span data-tex>3\pi/2</span> comme argument. Pour revenir dans <span data-tex>]-\pi,\pi]</span>, on retranche <span data-tex>2\pi</span>.</p>
+    <div data-tex-display>\operatorname{Arg}\bigl((-1+\mathrm i)^2\bigr)=\tfrac{3\pi}{2}-2\pi=-\tfrac{\pi}{2}.</div>
+    <p class="sm">Le calcul algébrique confirme ce résultat puisque <span data-tex>(-1+\mathrm i)^2=-2\mathrm i</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="forme-exponentielle">
+  <div class="eyebrow"><span class="dot"></span>Écriture exponentielle</div>
+  <h2>L’exponentielle imaginaire</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    <p class="sm">Pour tout réel <span data-tex>\theta</span>, on pose</p>
+    <div data-tex-display>\boxed{\mathrm e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta.}</div>
+    <p class="sm">Ce nombre a pour module <span data-tex>1</span> et pour argument <span data-tex>\theta</span>. Deux angles donnent le même point du cercle unité si et seulement si leur différence est un multiple entier de <span data-tex>2\pi</span>.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Forme exponentielle d’un nombre complexe non nul</span>
+    <div data-tex-display>z=r\,\mathrm e^{\mathrm i\theta},\qquad r=|z|&gt;0,\quad\theta\equiv\arg z\pmod{2\pi}.</div>
+    <p class="sm">On lit par exemple <span data-tex>1=\mathrm e^0</span>, <span data-tex>\mathrm i=\mathrm e^{\mathrm i\pi/2}</span>, <span data-tex>-1=\mathrm e^{\mathrm i\pi}</span> et <span data-tex>-\mathrm i=\mathrm e^{-\mathrm i\pi/2}</span>. La troisième égalité donne l’identité d’Euler <span data-tex>\mathrm e^{\mathrm i\pi}+1=0</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Reconnaître le quadrant</span>
+    <div data-tex-display>\begin{aligned}
+      1+\mathrm i &amp;=\sqrt2\,\mathrm e^{\mathrm i\pi/4}, &amp; 1-\mathrm i&amp;=\sqrt2\,\mathrm e^{-\mathrm i\pi/4},\\
+      \sqrt3+\mathrm i &amp;=2\,\mathrm e^{\mathrm i\pi/6}, &amp; -\sqrt3+\mathrm i &amp;=2\,\mathrm e^{5\mathrm i\pi/6}.
+    \end{aligned}</div>
+  </div>
+</section>
+
+<section class="slide" id="calcul-exponentiel">
+  <div class="eyebrow"><span class="dot"></span>Écriture exponentielle · Propriétés</div>
+  <h2>Calculer avec la forme exponentielle</h2>
+  <div class="card demo">
+    <span class="tag">Relation fonctionnelle</span>
+    <p class="sm">La formule du produit en écriture trigonométrique, appliquée à deux nombres de module <span data-tex>1</span>, donne pour tous réels <span data-tex>a</span> et <span data-tex>b</span></p>
+    <div data-tex-display>\boxed{\mathrm e^{\mathrm ia}\mathrm e^{\mathrm ib}=\mathrm e^{\mathrm i(a+b)}.}</div>
+    <p class="sm">En choisissant <span data-tex>b=-a</span>, le produit vaut <span data-tex>1</span>. La parité du cosinus et l’imparité du sinus donnent par ailleurs <span data-tex>\overline{\mathrm e^{\mathrm ia}}=\cos a-\mathrm i\sin a</span>.</p>
+    <div data-tex-display>\frac{1}{\mathrm e^{\mathrm ia}}=\mathrm e^{-\mathrm ia}=\overline{\mathrm e^{\mathrm ia}}.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Calculs en forme exponentielle</span>
+    <p class="sm">Pour <span data-tex>z=r\mathrm e^{\mathrm ia}</span> et <span data-tex>z'=r'\mathrm e^{\mathrm ib}</span> avec <span data-tex>r,r'&gt;0</span>, ces égalités donnent</p>
+    <div data-tex-display>zz'=rr'\mathrm e^{\mathrm i(a+b)},\qquad \frac{z}{z'}=\frac r{r'}\mathrm e^{\mathrm i(a-b)},\qquad \overline z=r\mathrm e^{-\mathrm ia}.</div>
+    <p class="sm">Par récurrence pour <span data-tex>n\ge0</span>, puis par passage à l’inverse pour <span data-tex>n&lt;0</span>, on obtient</p>
+    <div data-tex-display>\boxed{z^n=r^n\mathrm e^{\mathrm ina}\quad(n\in\mathbb Z).}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <div data-tex-display>\mathrm e^{2\mathrm i\pi/3}\mathrm e^{\mathrm i\pi/4}
+      =\mathrm e^{\mathrm i(2\pi/3+\pi/4)}=\mathrm e^{11\mathrm i\pi/12}.</div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-4" data-method="4">
+  <div class="eyebrow"><span class="dot"></span>Méthode 4 sur 6</div>
+  <h2>Écrire un produit sous forme exponentielle</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Déterminer une forme exponentielle de</p>
+        <div data-tex-display>z=(-1-\mathrm i)(3+3\mathrm i\sqrt3).</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Conserver le produit. Pour chacun des facteurs, calculer le module puis chercher le point associé sur le cercle unité.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-4">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-4">
+      <div class="card green">
+        <span class="tag">Les deux facteurs</span>
+        <p class="sm">Les modules valent <span data-tex>\sqrt{1+1}=\sqrt2</span> et <span data-tex>\sqrt{9+27}=6</span>. Après division par les modules, on reconnaît les angles suivants.</p>
+        <div data-tex-display>\begin{aligned}
+          \frac{-1-\mathrm i}{\sqrt2}&amp;=-\frac{\sqrt2}{2}-\mathrm i\frac{\sqrt2}{2}
+            =\mathrm e^{-3\mathrm i\pi/4},\\
+          \frac{3+3\mathrm i\sqrt3}{6}&amp;=\frac12+\mathrm i\frac{\sqrt3}{2}
+            =\mathrm e^{\mathrm i\pi/3}.
+        \end{aligned}</div>
+      </div>
+      <div class="card green">
+        <span class="tag">Le produit</span>
+        <p class="sm">On multiplie les modules et on additionne les angles.</p>
+        <div data-tex-display>-\frac{3\pi}{4}+\frac{\pi}{3}=\frac{-9\pi+4\pi}{12}=-\frac{5\pi}{12}.</div>
+        <div data-tex-display>\boxed{z=6\sqrt2\,\mathrm e^{-5\mathrm i\pi/12}.}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="formules-euler">
+  <div class="eyebrow"><span class="dot"></span>Trigonométrie et nombres complexes</div>
+  <h2>Les deux formules d’Euler</h2>
+  <div class="card demo">
+    <span class="tag">Faire apparaître deux nombres conjugués</span>
+    <p class="sm">Pour tout réel <span data-tex>x</span>, la définition de l’exponentielle imaginaire donne</p>
+    <div data-tex-display>\begin{aligned}
+      \mathrm e^{\mathrm ix}&amp;=\cos x+\mathrm i\sin x,\\
+      \mathrm e^{-\mathrm ix}&amp;=\cos x-\mathrm i\sin x.
+    \end{aligned}</div>
+    <p class="sm">La somme des deux lignes vaut <span data-tex>2\cos x</span>. En retranchant la seconde ligne de la première, on obtient <span data-tex>2\mathrm i\sin x</span>.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Formules d’Euler</span>
+    <div data-tex-display>\boxed{\cos x=\frac{\mathrm e^{\mathrm ix}+\mathrm e^{-\mathrm ix}}{2}}
+      \qquad
+      \boxed{\sin x=\frac{\mathrm e^{\mathrm ix}-\mathrm e^{-\mathrm ix}}{2\mathrm i}}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Linéariser un carré</span>
+    <p class="sm">Linéariser consiste à écrire une expression comme combinaison linéaire de cosinus et de sinus d’angles multiples de <span data-tex>x</span>, avec éventuellement une constante.</p>
+    <div data-tex-display>\cos^2x=\frac{\mathrm e^{2\mathrm ix}+2+\mathrm e^{-2\mathrm ix}}4
+      =\frac{1+\cos(2x)}2.</div>
+    <p class="sm">Par différence, <span data-tex>\displaystyle \sin^2x=1-\cos^2x=\frac{1-\cos(2x)}2</span>. On retrouve les formules de duplication.</p>
+  </div>
+</section>
+
+<section class="slide" id="formule-moivre">
+  <div class="eyebrow"><span class="dot"></span>Trigonométrie et nombres complexes</div>
+  <h2>La formule de Moivre</h2>
+  <div class="card">
+    <span class="tag">Théorème</span>
+    <p class="sm">Pour tout réel <span data-tex>x</span> et tout entier relatif <span data-tex>n</span>,</p>
+    <div data-tex-display>\boxed{(\cos x+\mathrm i\sin x)^n=\cos(nx)+\mathrm i\sin(nx).}</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    <p class="sm">La règle des puissances établie pour la forme exponentielle s’applique au nombre de module <span data-tex>1</span> et d’argument <span data-tex>x</span>.</p>
+    <div data-tex-display>(\cos x+\mathrm i\sin x)^n
+      =\bigl(\mathrm e^{\mathrm ix}\bigr)^n
+      =\mathrm e^{\mathrm inx}
+      =\cos(nx)+\mathrm i\sin(nx).</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple · Une puissance réelle</span>
+    <p class="sm">Le nombre <span data-tex>1+\mathrm i</span> a pour module <span data-tex>\sqrt2</span> et pour argument <span data-tex>\pi/4</span>. En élevant ce nombre à la puissance huit, on obtient un argument égal à <span data-tex>2\pi</span>. Le résultat est donc un réel strictement positif.</p>
+    <div data-tex-display>(1+\mathrm i)^8=(\sqrt2)^8\mathrm e^{8\mathrm i\pi/4}
+      =16\,\mathrm e^{2\mathrm i\pi}=\boxed{16}.</div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-5" data-method="5">
+  <div class="eyebrow"><span class="dot"></span>Méthode 5 sur 6</div>
+  <h2>Linéariser le cube du cosinus</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Pour tout réel <span data-tex>x</span>, exprimer <span data-tex>\cos^3x</span> comme une combinaison linéaire de termes de la forme <span data-tex>\cos(nx)</span>, avec <span data-tex>n\in\mathbb N</span>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Poser <span data-tex>u=\mathrm e^{\mathrm ix}</span>. Que vaut <span data-tex>u^{-1}</span>&nbsp;? Développer <span data-tex>(u+u^{-1})^3</span>, puis regrouper les termes dont les exposants sont opposés.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-5">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-5">
+      <div class="card green">
+        <span class="tag">Solution</span>
+        <p class="sm">Puisque <span data-tex>u^{-1}=\mathrm e^{-\mathrm ix}</span>, la formule d’Euler donne <span data-tex>2\cos x=u+u^{-1}</span>. Élevons cette égalité au cube.</p>
+        <div data-tex-display>\begin{aligned}
+          8\cos^3x&amp;=(u+u^{-1})^3\\
+            &amp;=u^3+3u+3u^{-1}+u^{-3}\\
+            &amp;=(u^3+u^{-3})+3(u+u^{-1})\\
+            &amp;=2\cos(3x)+6\cos x.
+        \end{aligned}</div>
+        <p class="sm">En divisant par <span data-tex>8</span>, on obtient</p>
+        <div data-tex-display>\boxed{\cos^3x=\tfrac14\cos(3x)+\tfrac34\cos x.}</div>
+        <p class="sm">Pour <span data-tex>x=0</span>, les deux membres valent bien <span data-tex>1</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="linearisation-sinus">
+  <div class="eyebrow"><span class="dot"></span>Linéarisation</div>
+  <h2>Linéariser le cube du sinus</h2>
+  <div class="card">
+    <span class="tag">Point de départ</span>
+    <p class="sm">Conservons <span data-tex>u=\mathrm e^{\mathrm ix}</span>. D’après la seconde formule d’Euler, <span data-tex>2\mathrm i\sin x=u-u^{-1}</span>. Cette fois, le coefficient du cube vaut <span data-tex>(2\mathrm i)^3=-8\mathrm i</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Développer et regrouper</span>
+    <div data-tex-display>\begin{aligned}
+      -8\mathrm i\sin^3x
+        &amp;=(u-u^{-1})^3\\
+        &amp;=u^3-3u+3u^{-1}-u^{-3}\\
+        &amp;=(u^3-u^{-3})-3(u-u^{-1})\\
+        &amp;=2\mathrm i\sin(3x)-6\mathrm i\sin x.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Après division par −8i</span>
+    <div data-tex-display>\boxed{\sin^3x=\frac{3\sin x-\sin(3x)}4.}</div>
+    <p class="sm">Un moyen de vérifier le signe est de prendre <span data-tex>x=\pi/2</span>. On retrouve <span data-tex>(3-(-1))/4=1</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="triplication">
+  <div class="eyebrow"><span class="dot"></span>Application de la formule de Moivre</div>
+  <h2>Développer le cosinus et le sinus de l’angle triple</h2>
+  <div class="card demo">
+    <span class="tag">Développement d’un cube</span>
+    <p class="sm">Pour alléger le calcul, posons <span data-tex>c=\cos x</span> et <span data-tex>s=\sin x</span>. La formule de Moivre appliquée à <span data-tex>n=3</span> donne</p>
+    <div data-tex-display>\begin{aligned}
+      \cos(3x)+\mathrm i\sin(3x)
+      &amp;=(c+\mathrm i s)^3\\
+      &amp;=c^3+3\mathrm i c^2s-3cs^2-\mathrm i s^3\\
+      &amp;=(c^3-3cs^2)+\mathrm i(3c^2s-s^3).
+    \end{aligned}</div>
+  </div>
+  <div class="card">
+    <span class="tag">Identification des parties réelle et imaginaire</span>
+    <p class="sm">Utilisons <span data-tex>s^2=1-c^2</span> dans la partie réelle et <span data-tex>c^2=1-s^2</span> dans la partie imaginaire.</p>
+    <div data-tex-display>\begin{aligned}
+       \cos(3x)&amp;=c^3-3c(1-c^2)=\boxed{4\cos^3x-3\cos x},\\
+       \sin(3x)&amp;=3(1-s^2)s-s^3=\boxed{3\sin x-4\sin^3x}.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Deux usages</span>
+    <p class="sm">Moivre permet de développer les fonctions de l’angle triple. En isolant les cubes dans ces deux égalités, on retrouve les linéarisations obtenues avec Euler.</p>
+  </div>
+</section>
+
+<section class="slide section" id="applications">
+  <div class="num-big">3</div>
+  <h1>Applications<br>géométriques</h1>
+</section>
+
+<section class="slide" id="distances">
+  <div class="eyebrow"><span class="dot"></span>Longueurs</div>
+  <h2>Mesurer une distance avec un module</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Propriété</span>
+        <p class="sm">Pour deux points <span data-tex>A(a)</span> et <span data-tex>B(b)</span> du plan complexe,</p>
+        <div data-tex-display>\boxed{AB=|b-a|=|a-b|.}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Démonstration</span>
+        <p class="sm">L’affixe de <span data-tex>\overrightarrow{AB}</span> est <span data-tex>b-a</span>. Dans le repère orthonormé,</p>
+        <div data-tex-display>\begin{aligned}
+        AB^2&amp;=(x_B-x_A)^2+(y_B-y_A)^2\\
+              &amp;=|b-a|^2.
+        \end{aligned}</div>
+        <p class="sm">Les deux longueurs sont positives ou nulles. On prend donc la racine carrée des deux membres.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Exemple</span>
+        <p class="sm">Si <span data-tex>a=-1+\mathrm i</span> et <span data-tex>b=3+4\mathrm i</span>, alors</p>
+        <div data-tex-display>AB=|4+3\mathrm i|=\sqrt{4^2+3^2}=5.</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 310 252" role="img" aria-label="Dans le plan complexe, le segment AB est l’hypoténuse d’un triangle de côtés 4 et 3. Sa longueur est 5." style="width:100%;max-width:29rem;justify-self:center;display:block">
+      <path d="M37 24V226 M117 24V226 M157 24V226 M197 24V226 M237 24V226 M277 24V226 M17 33H292 M17 73H292 M17 113H292 M17 153H292" fill="none" stroke="#9B95C4" stroke-width=".7" opacity=".36"/>
+      <path d="M17 193H294M77 226V16" stroke="currentColor" opacity=".8" fill="none"/>
+      <path d="M294 193l-6-3v6zM77 16l-3 6h6z" fill="currentColor"/>
+      <path d="M37 153H197V33" fill="none" stroke="#B79CFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <path d="M186 153v-11h11" stroke="#B79CFF" stroke-width="1.4" fill="none"/>
+      <path d="M37 153L197 33" stroke="#3ECF8E" stroke-width="2.6"/>
+      <g fill="#3ECF8E"><circle cx="37" cy="153" r="3.6"/><circle cx="197" cy="33" r="3.6"/></g>
+      <g font-size="12" fill="currentColor">
+        <text x="60" y="209">O</text><text x="113" y="209">1</text><text x="83" y="149">i</text>
+        <text x="279" y="211">Re</text><text x="52" y="21">Im</text>
+        <text x="18" y="148">A</text><text x="205" y="34">B</text>
+      </g>
+      <g font-size="15" font-weight="600" fill="currentColor">
+        <text x="112" y="172">4</text><text x="206" y="98">3</text><text x="102" y="85">5</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="lieux">
+  <div class="eyebrow"><span class="dot"></span>Ensembles de points</div>
+  <h2>Cercle, médiatrice ou demi-droite&nbsp;?</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Une distance fixée</span>
+        <p class="sm">Soient <span data-tex>A(a)</span> et <span data-tex>B(b)</span> deux points distincts. Pour <span data-tex>r&gt;0</span>, les points <span data-tex>M(z)</span> tels que <span data-tex>|z-a|=r</span> vérifient exactement <span data-tex>AM=r</span>. Ils forment le <b>cercle</b> de centre <span data-tex>A</span> et de rayon <span data-tex>r</span>.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Deux distances égales</span>
+        <p class="sm">La condition <span data-tex>|z-a|=|z-b|</span> équivaut à <span data-tex>AM=BM</span>. On reconnaît la <b>médiatrice</b> de <span data-tex>[AB]</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Une direction et un sens fixés</span>
+        <p class="sm">Pour <span data-tex>z\ne a</span>, la condition <span data-tex>\arg(z-a)\equiv \theta\pmod{2\pi}</span> équivaut à <span data-tex>z=a+t\mathrm e^{\mathrm i\theta}</span> avec <span data-tex>t&gt;0</span>. On obtient la <b>demi-droite</b> issue de <span data-tex>A</span> d’angle <span data-tex>\theta</span> avec l’axe réel, <b>privée de son origine</b>.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 310 215" role="img" aria-label="Cercle de centre A, médiatrice de AB et demi-droite issue de A, privée de A, de direction thêta." style="width:100%;max-width:31rem;display:block;margin:auto">
+        <circle cx="84" cy="115" r="64" fill="#B79CFF" fill-opacity=".06" stroke="#B79CFF" stroke-width="2"/>
+        <path d="M84 115L45.6 63.8" fill="none" stroke="#B79CFF" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <path d="M84 115H252M125 110V120M211 110V120" stroke="currentColor" fill="none" stroke-width="1.3"/>
+        <path d="M168 24V197M157 115V104H168" stroke="#F0A202" fill="none" stroke-width="1.8"/>
+        <path d="M87.2 112.6L212 19M203 20L212 19L209 28" stroke="#3ECF8E" fill="none" stroke-width="2"/>
+        <path d="M112 115A28 28 0 0 0 106.4 98.2" stroke="#3ECF8E" fill="none" stroke-width="1.4"/>
+        <circle cx="84" cy="115" r="4" fill="none" stroke="#3ECF8E" stroke-width="1.8"/>
+        <circle cx="252" cy="115" r="3.5" fill="currentColor"/>
+        <g fill="currentColor" font-size="13">
+          <text x="68" y="130">A</text><text x="260" y="120">B</text>
+          <text x="51" y="98">r</text><text x="116" y="104">θ</text>
+          <text x="178" y="178" font-size="11">Médiatrice de [AB]</text>
+        </g>
+      </svg>
+      <div class="card demo">
+        <span class="tag">Attention aux signes</span>
+        <p class="sm">L’équation <span data-tex>|z-2+\mathrm i|=3</span> se réécrit <span data-tex>|z-(2-\mathrm i)|=3</span>. Le centre du cercle a donc pour affixe <span data-tex>2-\mathrm i</span> et son rayon vaut <span data-tex>3</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="mediatrice">
+  <div class="eyebrow"><span class="dot"></span>Deux démonstrations</div>
+  <h2>De la médiatrice à son équation</h2>
+  <div class="two-col">
+    <div>
+      <div class="card amber">
+        <span class="tag">Problème</span>
+        <p class="sm">Quel est l’ensemble des points <span data-tex>M(z)</span> tels que</p>
+        <div data-tex-display>|z-2\mathrm i|=|z+2|\ \text{?}</div>
+      </div>
+      <div class="card green">
+        <span class="tag">Lecture géométrique</span>
+        <p class="sm">Posons <span data-tex>A(2\mathrm i)</span> et <span data-tex>B(-2)</span>. L’égalité signifie que <span data-tex>AM=BM</span>. L’ensemble cherché est la médiatrice de <span data-tex>[AB]</span>. Elle passe par le milieu <span data-tex>I(-1+\mathrm i)</span> et par <span data-tex>O</span>, car <span data-tex>OA=OB=2</span>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Calcul en coordonnées</span>
+        <p class="sm">Posons <span data-tex>z=x+\mathrm i y</span>. Les modules étant positifs ou nuls, on peut comparer leurs carrés.</p>
+        <div data-tex-display>\begin{aligned}
+        x^2+(y-2)^2&amp;=(x+2)^2+y^2\\
+        \iff -4y+4&amp;=4x+4\\
+        \iff y&amp;=-x.
+        \end{aligned}</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 288 242" role="img" aria-label="A a pour affixe 2i et B pour affixe moins 2. La médiatrice de AB passe par O et le milieu I d’affixe moins 1 plus i." style="width:100%;max-width:26rem;justify-self:center;display:block">
+      <path d="M40 11V222M76 11V222M112 11V222M184 11V222M220 11V222M256 11V222M18 29H273M18 65H273M18 101H273M18 173H273M18 209H273" stroke="#9B95C4" stroke-width=".7" opacity=".4"/>
+      <path d="M18 137H273M148 222V11" stroke="currentColor" fill="none"/>
+      <path d="M273 137l-6-3v6zM148 11l-3 6h6z" fill="currentColor"/>
+      <path d="M76 137L148 65" stroke="#B79CFF" stroke-width="2.5"/>
+      <path d="M30 19L231 220" stroke="#3ECF8E" stroke-width="2.2"/>
+      <path d="M119 94L126 101L119 108" fill="none" stroke="#F0A202" stroke-width="1.6"/>
+      <g fill="currentColor"><circle cx="76" cy="137" r="3.5"/><circle cx="148" cy="65" r="3.5"/><circle cx="112" cy="101" r="3.5"/></g>
+      <g font-size="12" fill="currentColor">
+        <text x="128" y="155">O</text><text x="181" y="154">1</text><text x="155" y="105">i</text>
+        <text x="155" y="61">A</text><text x="61" y="129">B</text><text x="99" y="100">I</text>
+        <text x="258" y="153">Re</text><text x="155" y="18">Im</text>
+        <text x="216" y="189" font-size="14">y = −x</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="angles">
+  <div class="eyebrow"><span class="dot"></span>Angles orientés</div>
+  <h2>Dans quel sens lire le quotient&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Directions des vecteurs</span>
+    <p class="sm">Soient <span data-tex>A(a), B(b), C(c), D(d)</span> avec <span data-tex>A\ne B</span> et <span data-tex>C\ne D</span>. Le vecteur <span data-tex>\overrightarrow{AB}</span> a pour affixe <span data-tex>b-a</span>. En le reportant à l’origine du repère, on lit</p>
+    <div data-tex-display>(\vec u,\overrightarrow{AB})\equiv \arg(b-a)\pmod{2\pi}.</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration par la relation de Chasles</span>
+    <div data-tex-display>\begin{aligned}
+    (\overrightarrow{AB},\overrightarrow{CD})
+    &amp;\equiv(\vec u,\overrightarrow{CD})-(\vec u,\overrightarrow{AB})\\
+    &amp;\equiv\arg(d-c)-\arg(b-a)\\
+    &amp;\equiv\arg\!\left(\frac{d-c}{b-a}\right)\pmod{2\pi}.
+    \end{aligned}</div>
+    <p class="sm">Le vecteur d’arrivée fournit le numérateur et le vecteur de départ le dénominateur. Inverser le quotient change le signe de l’angle.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Deux vecteurs de même origine</span>
+    <p class="sm">Si <span data-tex>A\ne B</span> et <span data-tex>A\ne C</span>, le quotient <span data-tex>q=\dfrac{c-a}{b-a}</span> donne à la fois un rapport de longueurs et un angle.</p>
+    <div data-tex-display>|q|=\frac{AC}{AB},\qquad \arg(q)\equiv (\overrightarrow{AB},\overrightarrow{AC})\pmod{2\pi}.</div>
+  </div>
+</section>
+
+<section class="slide" id="quotient">
+  <div class="eyebrow"><span class="dot"></span>Alignement, parallélisme et orthogonalité</div>
+  <h2>Interpréter la valeur du quotient</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Deux directions</span>
+        <p class="sm">Pour <span data-tex>A\ne B</span> et <span data-tex>C\ne D</span>, posons <span data-tex>Q=\dfrac{d-c}{b-a}</span>.</p>
+        <ul class="props sm">
+          <li>Les droites <span data-tex>(AB)</span> et <span data-tex>(CD)</span> sont parallèles, éventuellement confondues, si et seulement si <span data-tex>Q</span> est réel. L’angle vaut alors <span data-tex>0</span> ou <span data-tex>\pi</span> modulo <span data-tex>2\pi</span>.</li>
+          <li>Elles sont perpendiculaires si et seulement si <span data-tex>Q</span> est imaginaire pur. L’angle vaut alors <span data-tex>\pm\pi/2</span> modulo <span data-tex>2\pi</span>.</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <span class="tag">Trois points distincts</span>
+        <p class="sm">Avec <span data-tex>q=\dfrac{c-a}{b-a}</span>, les points <span data-tex>A,B,C</span> sont alignés si et seulement si <span data-tex>q</span> est réel. Si <span data-tex>q&gt;0</span>, les vecteurs <span data-tex>\overrightarrow{AB}</span> et <span data-tex>\overrightarrow{AC}</span> sont de même sens. Si <span data-tex>q&lt;0</span>, ils sont de sens opposés.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="-20 -181 245 213" role="img" aria-label="Le vecteur AB de coordonnées 3 et 1 devient AC de coordonnées moins 1 et 3 par un quart de tour direct autour de A." style="max-width:21rem;width:100%;display:block;margin:0 auto .6rem">
+        <path d="M40 -170V20M80 -170V20M120 -170V20M160 -170V20M0 -40H200M0 -80H200M0 -120H200M0 -160H200" stroke="#9B95C4" stroke-width=".6" opacity=".4"/>
+        <path d="M-16 0H212M0 20V-175" stroke="currentColor" fill="none"/>
+        <polygon points="40,-40 160,-80 0,-160" fill="#3ECF8E" fill-opacity=".1" stroke="#3ECF8E" stroke-width="1.9"/>
+        <path d="M51.4 -43.8L47.6 -55.2L36.2 -51.4" fill="none" stroke="#F0A202" stroke-width="1.5"/>
+        <g fill="currentColor"><circle cx="40" cy="-40" r="3"/><circle cx="160" cy="-80" r="3"/><circle cx="0" cy="-160" r="3"/></g>
+        <g font-size="11.5" fill="currentColor"><text x="36" y="16">1</text><text x="-12" y="-36">i</text><text x="-14" y="15">O</text><text x="36" y="-24">A</text><text x="166" y="-84">B</text><text x="8" y="-164">C</text></g>
+      </svg>
+      <div class="card green">
+        <span class="tag">Exemple</span>
+        <p class="sm">Pour <span data-tex>a=1+\mathrm i</span>, <span data-tex>b=4+2\mathrm i</span> et <span data-tex>c=4\mathrm i</span>,</p>
+        <div data-tex-display>q=\frac{-1+3\mathrm i}{3+\mathrm i}=\mathrm i.</div>
+        <p class="sm">Le passage de <span data-tex>\overrightarrow{AB}</span> à <span data-tex>\overrightarrow{AC}</span> est un quart de tour direct. Les vecteurs sont orthogonaux et ont la même norme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-6" data-method="6">
+  <div class="eyebrow"><span class="dot"></span>Méthode 6 sur 6</div>
+  <h2>Déterminer la nature d’un triangle</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Les points <span data-tex>A</span>, <span data-tex>B</span> et <span data-tex>C</span> ont pour affixes respectives</p>
+        <div data-tex-display>a=-1-\mathrm i,\quad b=3,\quad c=-2+3\mathrm i.</div>
+        <p class="sm">Quelle est la nature du triangle <span data-tex>ABC</span>&nbsp;?</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Calculer <span data-tex>\dfrac{b-a}{c-a}</span>. Quel rapport de longueurs lit-on dans son module&nbsp;? Dans quel sens doit-on mesurer l’angle&nbsp;?</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-6">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-6">
+      <div class="card green">
+        <span class="tag">Solution</span>
+        <p class="sm">On a <span data-tex>b-a=4+\mathrm i</span> et <span data-tex>c-a=-1+4\mathrm i</span>. Or <span data-tex>-\mathrm i(-1+4\mathrm i)=4+\mathrm i</span>. Ainsi</p>
+        <div data-tex-display>\frac{b-a}{c-a}=\frac{4+\mathrm i}{-1+4\mathrm i}=-\mathrm i.</div>
+        <p class="sm">Le module vaut <span data-tex>1</span>, donc <span data-tex>AB/AC=1</span>. De plus,</p>
+        <div data-tex-display>(\overrightarrow{AC},\overrightarrow{AB})\equiv \arg(-\mathrm i)\equiv -\frac{\pi}{2}\pmod{2\pi}.</div>
+        <p class="sm">Le triangle <span data-tex>ABC</span> est donc <b>rectangle et isocèle en <span data-tex>A</span></b>.</p>
+        <svg viewBox="0 0 264 174" role="img" aria-label="A d’affixe moins 1 moins i, B d’affixe 3 et C d’affixe moins 2 plus 3i. Les côtés AB et AC sont égaux et perpendiculaires." style="width:100%;display:block;max-height:12rem;margin:.5rem auto 0">
+          <path d="M14 110H250M120 159V6" fill="none" stroke="currentColor" opacity=".75"/>
+          <path d="M250 110l-6-3v6zM120 6l-3 6h6z" fill="currentColor"/>
+          <path d="M68 10V149M94 10V149M146 10V149M172 10V149M198 10V149M46 32H223M46 58H223M46 84H223M46 136H223" stroke="#9B95C4" stroke-width=".65" opacity=".42"/>
+          <polygon points="94,136 198,110 68,32" stroke="#3ECF8E" stroke-width="1.8" fill="#3ECF8E" fill-opacity=".12"/>
+          <path d="M104.4 133.4L101.8 123L91.4 125.6M144.75 118L147.25 128M76 85.25L86 82.75" stroke="#F0A202" stroke-width="1.75" fill="none"/>
+          <g fill="currentColor"><circle cx="94" cy="136" r="3.3"/><circle cx="198" cy="110" r="3.3"/><circle cx="68" cy="32" r="3.3"/></g>
+          <g fill="currentColor" font-size="12"><text x="80" y="152">A</text><text x="203" y="103">B</text><text x="54" y="26">C</text><text x="104" y="104">O</text><text x="142" y="104">1</text><text x="126" y="83">i</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="transformations">
+  <div class="eyebrow"><span class="dot"></span>Transformations du plan</div>
+  <h2>Que fait la multiplication par un complexe&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Homothétie et rotation</span>
+    <p class="sm">Soit <span data-tex>\lambda=\rho\mathrm e^{\mathrm i\alpha}</span> avec <span data-tex>\rho&gt;0</span>. Considérons les points <span data-tex>M(z)</span> et <span data-tex>M'(z')</span> liés par <span data-tex>z'=\lambda z</span>. Pour <span data-tex>z\ne0</span>, les règles du produit donnent</p>
+    <div data-tex-display>OM'=\rho\,OM,\qquad(\overrightarrow{OM},\overrightarrow{OM'})\equiv \alpha\pmod{2\pi}.</div>
+    <p class="sm">On applique à <span data-tex>M</span> une homothétie de rapport <span data-tex>\rho</span>, puis une rotation d’angle <span data-tex>\alpha</span>, toutes deux de centre <span data-tex>O</span>. L’origine reste fixe.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Trois rotations de centre O</span>
+    <ul class="props sm">
+      <li><span data-tex>z'=\mathrm i z</span> donne un quart de tour dans le sens direct.</li>
+      <li><span data-tex>z'=-z</span> donne un demi-tour, autrement dit la symétrie centrale de centre <span data-tex>O</span>.</li>
+      <li><span data-tex>z'=\mathrm e^{\mathrm i\pi/3}z</span> donne une rotation d’angle <span data-tex>\pi/3</span>.</li>
+    </ul>
+  </div>
+  <div class="card amber">
+    <span class="tag">Changer de centre</span>
+    <p class="sm">La translation de vecteur d’affixe <span data-tex>-a</span> amène <span data-tex>A(a)</span> en <span data-tex>O</span>. On effectue la rotation, puis on revient par la translation de vecteur d’affixe <span data-tex>a</span>. La rotation de centre <span data-tex>A</span> et d’angle <span data-tex>\alpha</span> s’écrit donc</p>
+    <div data-tex-display>\boxed{z'=a+\mathrm e^{\mathrm i\alpha}(z-a).}</div>
+  </div>
+</section>
+
+<section class="slide" id="equilateral">
+  <div class="eyebrow"><span class="dot"></span>Application d’une rotation</div>
+  <h2>Construire un triangle équilatéral</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Caractérisation</span>
+        <p class="sm">Soient <span data-tex>A(a)</span> et <span data-tex>B(b)</span> distincts. Le triangle <span data-tex>ABC</span> est équilatéral et direct si et seulement si</p>
+        <div data-tex-display>\boxed{c-a=\mathrm e^{\mathrm i\pi/3}(b-a).}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Démonstration</span>
+        <p class="sm">Si le triangle est équilatéral et direct, alors <span data-tex>AC=AB</span> et <span data-tex>(\overrightarrow{AB},\overrightarrow{AC})\equiv \pi/3\pmod{2\pi}</span>. Le quotient <span data-tex>(c-a)/(b-a)</span> vaut donc <span data-tex>\mathrm e^{\mathrm i\pi/3}</span>.</p>
+        <p class="sm">Réciproquement, l’égalité donne <span data-tex>AC=AB</span> et cet angle orienté. Les deux autres angles du triangle isocèle mesurent chacun <span data-tex>(\pi-\pi/3)/2=\pi/3</span>. Le triangle est bien équilatéral et direct.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 310 210" role="img" aria-label="Le triangle équilatéral direct de base AB a son sommet C au-dessus de la base horizontale. L’angle en A vaut pi sur 3." style="width:100%;max-width:23rem;display:block;margin:0 auto .8rem">
+        <polygon points="58,181 252,181 155,12.991" stroke="#3ECF8E" stroke-width="2.2" stroke-linejoin="round" fill="#3ECF8E" fill-opacity=".08"/>
+        <path d="M92 181A34 34 0 0 0 75 151.556M76 157L75 151.556L81 150" fill="none" stroke="#F0A202" stroke-width="1.7"/>
+        <path d="M155 175V187M101.304 93.996L111.696 99.996M198.304 99.996L208.696 93.996" stroke="currentColor" stroke-width="1.45" fill="none"/>
+        <g fill="currentColor"><circle cx="58" cy="181" r="3.1"/><circle cx="252" cy="181" r="3.1"/><circle cx="155" cy="12.991" r="3.1"/></g>
+        <g font-size="13" fill="currentColor"><text x="43" y="196">A</text><text x="256" y="196">B</text><text x="167" y="16">C</text><text x="96" y="159">π/3</text></g>
+      </svg>
+      <div class="card green">
+        <span class="tag">Exemple</span>
+        <p class="sm">Pour <span data-tex>a=1+\mathrm i</span> et <span data-tex>b=3+\mathrm i</span>, on a <span data-tex>b-a=2</span>. Ainsi</p>
+        <div data-tex-display>c=1+\mathrm i+2\mathrm e^{\mathrm i\pi/3}=2+(1+\sqrt3)\mathrm i.</div>
+        <p class="sm">Une rotation d’angle <span data-tex>-\pi/3</span> donne l’autre sommet possible, d’affixe <span data-tex>2+(1-\sqrt3)\mathrm i</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="cercle-unite">
+  <div class="eyebrow"><span class="dot"></span>Le cercle trigonométrique</div>
+  <h2>Les complexes de module 1</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Définition</span>
+        <p class="sm">On note <span data-tex>\mathbb U</span> l’ensemble des complexes de module <span data-tex>1</span>. Leurs points images forment le cercle de centre <span data-tex>O</span> et de rayon <span data-tex>1</span>.</p>
+        <div data-tex-display>\mathbb U=\{z\in\mathbb C\mid |z|=1\}
+        =\{\mathrm e^{\mathrm i\theta}\mid\theta\in\mathbb R\}.</div>
+      </div>
+      <div class="card amber">
+        <span class="tag">Propriétés</span>
+        <p class="sm">Si <span data-tex>z,z'\in\mathbb U</span>, alors <span data-tex>zz'</span>, <span data-tex>1/z</span> et <span data-tex>z/z'</span> appartiennent aussi à <span data-tex>\mathbb U</span>. En outre,</p>
+        <div data-tex-display>\boxed{\frac1z=\overline z.}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Démonstration</span>
+        <p class="sm">Les modules de ces trois nombres valent respectivement <span data-tex>1\times1</span>, <span data-tex>1/1</span> et <span data-tex>1/1</span>. Enfin, <span data-tex>z\overline z=|z|^2=1</span> donne la dernière égalité.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="-145 -129 290 258" role="img" aria-label="Sur le cercle unité, les points d’affixes z et 1 sur z sont symétriques par rapport à l’axe réel." style="width:100%;max-width:24rem;display:block;margin:auto">
+        <circle cx="0" cy="0" r="94" fill="#B79CFF" fill-opacity=".07" stroke="#B79CFF" stroke-width="1.8"/>
+        <path d="M-125 0H128M0 121V-121" stroke="currentColor" opacity=".8"/>
+        <path d="M128 0l-6-3v6zM0 -121l-3 6h6z" fill="currentColor"/>
+        <path d="M0 0L72.008 -60.422M0 0L72.008 60.422" fill="none" stroke="#3ECF8E" stroke-width="1.6"/>
+        <path d="M72.008 -60.422V60.422" stroke="#9B95C4" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M26 0A26 26 0 0 0 19.917 -16.712M26 0A26 26 0 0 1 19.917 16.712" fill="none" stroke="#F0A202" stroke-width="1.5"/>
+        <g fill="#3ECF8E"><circle cx="72.008" cy="-60.422" r="3.3"/><circle cx="72.008" cy="60.422" r="3.3"/></g>
+        <g fill="currentColor" font-size="12">
+          <text x="99" y="15">1</text><text x="-117" y="15">−1</text><text x="7" y="-99">i</text><text x="7" y="108">−i</text>
+          <text x="-16" y="15">O</text><text x="32" y="-7">θ</text><text x="30" y="15">−θ</text>
+          <text x="78" y="-66">z</text><text x="78" y="72">1/z</text>
+        </g>
+      </svg>
+      <p class="sm muted" style="text-align:center">Sur le cercle unité, prendre l’inverse revient à prendre le symétrique par rapport à l’axe réel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="racines-unite">
+  <div class="eyebrow"><span class="dot"></span>Racines n-ièmes de l’unité</div>
+  <h2>Pourquoi y a-t-il exactement n solutions&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Définition et théorème</span>
+    <p class="sm">Pour <span data-tex>n\in\mathbb N^*</span>, les racines <span data-tex>n</span>-ièmes de l’unité sont les solutions complexes de <span data-tex>z^n=1</span>. Leur ensemble est</p>
+    <div data-tex-display>\boxed{\mathbb U_n=\left\{\mathrm e^{2\mathrm i k\pi/n}\ \big|\ k=0,1,\ldots,n-1\right\}.}</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Le nombre <span data-tex>0</span> ne convient pas. Écrivons <span data-tex>z=r\mathrm e^{\mathrm i\theta}</span> avec <span data-tex>r&gt;0</span>. En comparant les modules et les arguments, on obtient</p>
+    <div data-tex-display>\begin{aligned}
+    z^n=1 &amp;\iff r^n=1\ \text{et}\ n\theta\equiv 0\pmod{2\pi}\\
+          &amp;\iff r=1\ \text{et}\ \theta=\frac{2k\pi}{n}\quad(k\in\mathbb Z).
+    \end{aligned}</div>
+    <p class="sm">Pour <span data-tex>0\le k&lt;n</span>, ces angles sont deux à deux distincts dans <span data-tex>[0,2\pi[</span>. Ajouter <span data-tex>n</span> à <span data-tex>k</span> ajoute un tour complet. Tout autre entier <span data-tex>k</span> donne donc la même racine que son reste dans la division par <span data-tex>n</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Interprétation géométrique</span>
+    <p class="sm">Posons <span data-tex>\omega=\mathrm e^{2\mathrm i\pi/n}</span>. Les points d’affixes <span data-tex>1,\omega,\ldots,\omega^{n-1}</span> se déduisent les uns des autres par une rotation d’angle <span data-tex>2\pi/n</span> autour de <span data-tex>O</span>. Pour <span data-tex>n\ge3</span>, ils forment un polygone régulier inscrit dans le cercle unité.</p>
+  </div>
+</section>
+
+<section class="slide" id="racines">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Atelier interactif · Racines de l’unité</div>
+      <h2>Un polygone régulier<br>sur le cercle unité</h2>
+      <div class="card amber">
+        <span class="tag">Propriété</span>
+        <p class="sm">Posons <span data-tex>\omega=\mathrm{e}^{\frac{2\mathrm{i}\pi}{n}}</span>. Les racines <span data-tex>n</span>-ièmes de l'unité sont <span data-tex>1,\ \omega,\ \omega^2,\ \dots,\ \omega^{n-1}</span>. Pour <span data-tex>n\ge3</span>, leurs images sont les sommets d'un <b>polygone régulier</b> à <span data-tex>n</span> côtés inscrit dans le cercle trigonométrique, dont <span data-tex>1</span> est un sommet.</p>
+      </div>
+      <div class="card" style="margin-top:.8rem">
+        <label class="sm" for="rootsN" style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap"><span><b>n = <span id="rootsVal">5</span></b></span>
+          <input type="range" id="rootsN" min="1" max="12" value="5" step="1" style="flex:1;min-width:140px;accent-color:#F0A202"></label>
+        <p class="sm" id="rootsPas" aria-live="polite"></p>
+        <p class="sm" id="rootsList" style="margin-top:.6rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86rem;line-height:1.7"></p>
+      </div>
+      <p class="sm muted" style="margin-top:.6rem">Passer d'une racine à la suivante, c'est multiplier par <span data-tex>\omega</span>, donc tourner de <span data-tex>\tfrac{2\pi}{n}</span> autour de <span data-tex>O</span>.</p>
+    </div>
+    <div class="plane-wrap" style="flex-direction:column">
+      <svg class="plane" id="rootsSvg" viewBox="-140 -140 280 280" role="img" aria-label="Racines n-ièmes de l'unité sur le cercle trigonométrique">
+        <line class="axis ax-re" x1="-130" y1="0" x2="134" y2="0"/>
+        <line class="axis ax-im" x1="0" y1="130" x2="0" y2="-134"/>
+        <circle cx="0" cy="0" r="100" fill="none" stroke="#B79CFF" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <polygon id="rootsPoly" points="" fill="rgba(62,207,142,.14)" stroke="#3ECF8E" stroke-width="2.2" stroke-linejoin="round"/>
+        <path id="rootsArc" fill="none" stroke="var(--amber)" stroke-width="2"/>
+        <g id="rootsPts"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="racines-exemples">
+  <div class="eyebrow"><span class="dot"></span>Premiers exemples</div>
+  <h2>Les racines de l’unité à connaître</h2>
+  <div class="table-wrap" style="max-width:min(90ch,100%)">
+    <table class="restes">
+      <caption>Les racines sont rangées dans le sens direct à partir de 1.</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">Racines</th><th scope="col">Configuration</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td><span data-tex>1</span></td><td>Un seul point</td></tr>
+        <tr><th scope="row">2</th><td><span data-tex>1,\ -1</span></td><td>Extrémités d’un diamètre</td></tr>
+        <tr><th scope="row">3</th><td><span data-tex>1,\ \mathrm j,\ \mathrm j^2</span></td><td>Triangle équilatéral</td></tr>
+        <tr><th scope="row">4</th><td><span data-tex>1,\ \mathrm i,\ -1,\ -\mathrm i</span></td><td>Carré</td></tr>
+        <tr><th scope="row">6</th><td><span data-tex>1,\ -\mathrm j^2,\ \mathrm j,\ -1,\ \mathrm j^2,\ -\mathrm j</span></td><td>Hexagone régulier</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <span class="tag">Le nombre j</span>
+    <div data-tex-display>\mathrm j=\mathrm e^{2\mathrm i\pi/3}=-\frac12+\mathrm i\frac{\sqrt3}{2},
+    \qquad \mathrm j^2=\overline{\mathrm j}=-\frac12-\mathrm i\frac{\sqrt3}{2}.</div>
+    <p class="sm">On a <span data-tex>\mathrm j^3=1</span>, d’où <span data-tex>1/\mathrm j=\mathrm j^2</span>. Puisque <span data-tex>\mathrm j\ne1</span>, la factorisation</p>
+    <div data-tex-display>\mathrm j^3-1=(\mathrm j-1)(\mathrm j^2+\mathrm j+1)=0</div>
+    <p class="sm">donne <span data-tex>\boxed{1+\mathrm j+\mathrm j^2=0}</span>. Les nombres <span data-tex>\mathrm j</span> et <span data-tex>\mathrm j^2</span> sont donc les deux racines de <span data-tex>z^2+z+1=0</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="somme-et-corde">
+  <div class="eyebrow"><span class="dot"></span>Polygones réguliers</div>
+  <h2>Somme des racines et longueur d’une corde</h2>
+  <div class="card">
+    <span class="tag">Une somme géométrique</span>
+    <p class="sm">Pour <span data-tex>n\ge2</span>, posons <span data-tex>\omega=\mathrm e^{2\mathrm i\pi/n}</span>. On a <span data-tex>\omega^n=1</span> et <span data-tex>\omega\ne1</span>, donc</p>
+    <div data-tex-display>1+\omega+\cdots+\omega^{n-1}=\frac{1-\omega^n}{1-\omega}=0.</div>
+    <p class="sm">L’affixe moyenne des sommets est nulle. Leur centre de gravité est donc l’origine <span data-tex>O</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Longueur d’un côté pour n ≥ 3</span>
+    <p class="sm">Deux sommets consécutifs ont par exemple pour affixes <span data-tex>1</span> et <span data-tex>\omega</span>. Pour calculer leur distance, faisons apparaître l’angle moitié.</p>
+    <div data-tex-display>\begin{aligned}
+    \omega-1 &amp;=\mathrm e^{\mathrm i\pi/n}\left(\mathrm e^{\mathrm i\pi/n}-\mathrm e^{-\mathrm i\pi/n}\right)\\
+    &amp;=2\mathrm i\,\mathrm e^{\mathrm i\pi/n}\sin\left(\frac{\pi}{n}\right).
+    \end{aligned}</div>
+    <p class="sm">Comme <span data-tex>\sin(\pi/n)&gt;0</span>, on obtient <span data-tex>\boxed{|\omega-1|=2\sin(\pi/n)}</span>. Le côté du carré mesure <span data-tex>\sqrt2</span> et celui de l’hexagone mesure <span data-tex>1</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Lien avec les limites</span>
+    <p class="sm">Le périmètre <span data-tex>2n\sin(\pi/n)=2\pi\,\dfrac{\sin(\pi/n)}{\pi/n}</span> tend vers <span data-tex>2\pi</span> quand <span data-tex>n</span> tend vers <span data-tex>+\infty</span>. On retrouve la longueur du cercle unité.</p>
+  </div>
+</section>
+
+<section class="slide" id="equations-racines">
+  <div class="eyebrow"><span class="dot"></span>Équations et factorisation</div>
+  <h2>D’une racine connue à toutes les autres</h2>
+  <div class="card">
+    <span class="tag">Principe</span>
+    <p class="sm">Soient <span data-tex>n\in\mathbb N^*</span> et <span data-tex>a\ne0</span>. Si l’on connaît une solution <span data-tex>z_0</span> de <span data-tex>z^n=a</span>, alors <span data-tex>z_0\ne0</span> et</p>
+    <div data-tex-display>z^n=a\iff\left(\frac{z}{z_0}\right)^n=1
+    \iff z=z_0u\quad\text{avec }u\in\mathbb U_n.</div>
+  </div>
+  <div class="grid2" style="margin-top:.9rem;max-width:112ch">
+    <div class="card green">
+      <span class="tag">Résoudre z³ = 8</span>
+      <p class="sm">Comme <span data-tex>2^3=8</span>, on multiplie <span data-tex>2</span> par <span data-tex>1,\mathrm j,\mathrm j^2</span>. On trouve</p>
+      <div data-tex-display>2,\quad-1+\mathrm i\sqrt3,\quad-1-\mathrm i\sqrt3.</div>
+    </div>
+    <div class="card green">
+      <span class="tag">Résoudre z⁴ = −4</span>
+      <p class="sm">Comme <span data-tex>(1+\mathrm i)^4=(2\mathrm i)^2=-4</span>, on multiplie <span data-tex>1+\mathrm i</span> par <span data-tex>1,\mathrm i,-1,-\mathrm i</span>. On obtient</p>
+      <div data-tex-display>1+\mathrm i,\quad-1+\mathrm i,\quad-1-\mathrm i,\quad1-\mathrm i.</div>
+      <p class="sm">Les points images forment un carré de centre <span data-tex>O</span>.</p>
+    </div>
+  </div>
+  <div class="card amber" style="margin-top:.9rem">
+    <span class="tag">Retour aux polynômes</span>
+    <p class="sm">Le polynôme <span data-tex>X^n-1</span> est unitaire de degré <span data-tex>n</span> et possède <span data-tex>n</span> racines distinctes. En posant <span data-tex>\omega=\mathrm e^{2\mathrm i\pi/n}</span>, on peut donc écrire dans <span data-tex>\mathbb C[X]</span></p>
+    <div data-tex-display>X^n-1=\prod_{k=0}^{n-1}(X-\omega^k).</div>
+  </div>
+</section>
+
+<section class="slide" id="synthese">
+  <div class="eyebrow"><span class="dot"></span>Chapitre 2 · Synthèse</div>
+  <h2>L’essentiel du chapitre</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Un déplacement et une longueur</span>
+      <p class="sm">Pour passer de <span data-tex>A(a)</span> à <span data-tex>B(b)</span>, on soustrait l’affixe de départ à l’affixe d’arrivée.</p>
+      <div data-tex-display>z_{\overrightarrow{AB}}=b-a,\quad AB=|b-a|.</div>
+    </div>
+    <div class="card green">
+      <span class="tag">Un quotient, deux informations</span>
+      <p class="sm">Pour trois points distincts, poser <span data-tex>q=(c-a)/(b-a)</span>.</p>
+      <div data-tex-display>|q|=\frac{AC}{AB},\quad\arg q\equiv(\overrightarrow{AB},\overrightarrow{AC})\pmod{2\pi}.</div>
+      <p class="sm">Si <span data-tex>q=\pm\mathrm i</span>, le triangle est rectangle isocèle en <span data-tex>A</span>.</p>
+    </div>
+    <div class="card amber">
+      <span class="tag">Un angle et une puissance</span>
+      <p class="sm">Pour <span data-tex>z\ne 0</span>, écrire <span data-tex>z=r\mathrm e^{\mathrm i\theta}</span> avec <span data-tex>r=|z|</span>.</p>
+      <div data-tex-display>z^n=r^n\mathrm e^{\mathrm i n\theta},\quad n\in\mathbb Z.</div>
+      <p class="sm">Moivre permet de développer <span data-tex>\cos(nx)</span>. Les formules d’Euler permettent de linéariser <span data-tex>\cos^n x</span> pour <span data-tex>n\in\mathbb N</span>.</p>
+    </div>
+    <div class="card rose">
+      <span class="tag">Un tour en n étapes</span>
+      <p class="sm">Pour <span data-tex>n\geqslant 1</span> entier, les solutions de <span data-tex>z^n=1</span> sont</p>
+      <div data-tex-display>\mathrm e^{2\mathrm i k\pi/n},\qquad k=0,\ldots,n-1.</div>
+      <p class="sm">Dès que <span data-tex>n\geqslant 3</span>, leurs images forment un polygone régulier inscrit dans le cercle unité.</p>
+    </div>
+  </div>
+  <div class="documents">
+    <a href="Complexes-Geometrie-Cours.pdf#page=14">Fiche de synthèse <span>PDF</span></a>
+    <a href="#methode-6">Revoir le triangle</a>
+    <a href="#accueil">Début du cours</a>
+    <a href="../index.html">Maths expertes</a>
+  </div>
+  <p class="sm muted" style="margin-top:1.1rem">Progression et applications adaptées de <i>Maths expertes, Terminale</i>, LeLivreScolaire.fr, chapitre 2, p. 52 à 62.</p>
+</section>
+
+</main>
+
+<div class="controls">
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
+  <span class="sep"></span>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
+  <span class="sep"></span>
+  <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
+  <span class="sep"></span>
+  <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
+</div>
+
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Complexes-Geometrie-Cours.pdf">Cours <span>PDF</span></a>
+  </div>
+  <ol id="tocList"></ol>
+</dialog>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+function renderMath() {
+
+  if (!window.katex) {
+    document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {el.style.overflowWrap='anywhere'});
+    return;
+  }
+  document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {
+    katex.render(el.textContent, el, { displayMode:el.hasAttribute('data-tex-display'), throwOnError:false, strict:false });
+    el.dataset.done = '1';
+  });
+}
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return title.textContent.replace(/\s+/g,' ').trim();
+}
+slides.forEach((s,k) => {
+  if (!s.id) s.id = 'page-'+(k+1);
+  const li = document.createElement('li'), button = document.createElement('button');
+  const num = document.createElement('span');
+  num.className = 'tnum';
+  num.textContent = String(k+1).padStart(2,'0');
+  if (s.classList.contains('section')) li.className='part';
+  if (s.dataset.method) li.className='item-method';
+  const prefix = s.dataset.method ? 'Méthode '+s.dataset.method+' · ' : '';
+  button.append(num,document.createTextNode(prefix+heading(s)));
+  button.addEventListener('click',()=>{toc.close(); goTo(k);});
+  li.append(button);
+  tocList.append(li);
+});
+function progress() {
+  const root = document.documentElement;
+  const scrollHeight = root.scrollHeight-root.clientHeight;
+  const value = mobileToggle.checked ? (scrollHeight>0 ? root.scrollTop/scrollHeight : 1) : (current+1)/slides.length;
+  byId('prog').style.width = (100*Math.min(1,Math.max(0,value)))+'%';
+}
+function goTo(k,remember=true) {
+  current = Math.max(0,Math.min(slides.length-1,k));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  byId('cur').textContent = current+1;
+  byId('prev').disabled = current===0;
+  byId('next').disabled = current===slides.length-1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({block:'start'});
+  else target.scrollTop = 0;
+  if (remember && location.protocol!=='file:') history.replaceState(null,'','#'+target.id);
+  progress();
+}
+function fromHash() {
+  const k = slides.findIndex(s=>'#'+s.id===location.hash);
+  goTo(k<0?0:k,false);
+}
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile',value);
+  mobileToggle.checked=value;
+  if(!value) window.scrollTo(0,0);
+  goTo(k,false);
+}
+function getMobilePosition(){
+  const k=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.25);
+  return k<0?slides.length-1:k;
+}
+byId('next').onclick=()=>goTo(current+1);
+byId('prev').onclick=()=>goTo(current-1);
+byId('printBtn').onclick=()=>window.print();
+byId('tocBtn').onclick=()=>{
+  const k=mobileToggle.checked?getMobilePosition():current;
+  Array.from(tocList.children).forEach((li,n)=>li.firstChild.setAttribute('aria-current',String(k===n)));
+  toc.showModal();
+  tocList.children[k].scrollIntoView({block:'center'});
+};
+byId('closeToc').onclick=()=>toc.close();
+toc.addEventListener('click',event=>{
+  if(event.target!==toc) return;
+  const box=toc.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) toc.close();
+});
+document.addEventListener('keydown',e=>{
+  if (toc.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight*.8;
+  if (e.key==='ArrowRight') goTo(current+1);
+  else if (e.key==='ArrowLeft') goTo(current-1);
+  else if (e.key==='PageDown'||e.key===' ') {
+    if (s.scrollTop+s.clientHeight<s.scrollHeight-2) s.scrollBy(0,amount);
+    else goTo(current+1);
+  } else if (e.key==='PageUp') {
+    if (s.scrollTop>1) s.scrollBy(0,-amount);
+    else goTo(current-1);
+  } else if(e.key==='Home') goTo(0);
+  else if(e.key==='End') goTo(slides.length-1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change',()=>{manual=true;setMobile(mobileToggle.checked)});
+mq.addEventListener('change',()=>{if(!manual)setMobile(mq.matches)});
+window.addEventListener('scroll',()=>{if(mobileToggle.checked)progress()},{passive:true});
+window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.slide a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    const k=slides.findIndex(s=>s.id===link.hash.slice(1));
+    if(k<0) return;
+    event.preventDefault();
+    goTo(k);
+  });
+});
+document.querySelectorAll('.reveal').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const el=byId(button.getAttribute('aria-controls'));
+    el.hidden=!el.hidden;
+    button.setAttribute('aria-expanded',String(!el.hidden));
+    button.textContent=el.hidden?'Afficher la solution':'Masquer la solution';
+    progress();
+  });
+});
+
+;
+/* ---------- racines n-ièmes de l'unité : polygone interactif ---------- */
+(function(){
+  const svg=document.getElementById('rootsSvg'); if(!svg) return;
+  const inp=document.getElementById('rootsN'), val=document.getElementById('rootsVal'),
+        list=document.getElementById('rootsList'), poly=document.getElementById('rootsPoly'),
+        g=document.getElementById('rootsPts'), NS='http://www.w3.org/2000/svg';
+  const SUP={0:'\u2070',1:'\u00b9',2:'\u00b2',3:'\u00b3',4:'\u2074',5:'\u2075',6:'\u2076',7:'\u2077',8:'\u2078',9:'\u2079'};
+  const sup=k=>String(k).split('').map(c=>SUP[c]).join('');
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  function angle(k,n){            // écriture simplifiée de 2kπ/n
+    if(k===0) return '0';
+    const d=gcd(2*k,n), a=2*k/d, b=n/d, num=(a===1?'':a)+'\u03c0';
+    return b===1?num:num+'/'+b;
+  }
+  function draw(){
+    const n=+inp.value, pts=[]; val.textContent=n; g.innerHTML='';
+    for(let k=0;k<n;k++){
+      const t=2*Math.PI*k/n, x=100*Math.cos(t), y=-100*Math.sin(t);
+      pts.push(x.toFixed(1)+','+y.toFixed(1));
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r',k===0?5.5:4.5);
+      c.setAttribute('fill',k===0?'#F0A202':'#FAF8FF'); c.setAttribute('stroke','#3ECF8E'); c.setAttribute('stroke-width','1.5');
+      g.appendChild(c);
+      const tx=document.createElementNS(NS,'text');
+      tx.setAttribute('x',(122*Math.cos(t)).toFixed(1)); tx.setAttribute('y',(-122*Math.sin(t)+4).toFixed(1));
+      tx.setAttribute('text-anchor','middle'); tx.setAttribute('class','lbl'); tx.setAttribute('style','font-size:12px');
+      tx.textContent=k===0?'1':(k===1?'\u03c9':'\u03c9'+sup(k));
+      g.appendChild(tx);
+    }
+    poly.setAttribute('points',pts.join(' '));
+    const ang=2*Math.PI/n;
+    document.getElementById('rootsArc').setAttribute('d',n===1?'M30 0a30 30 0 1 0 -60 0a30 30 0 1 0 60 0':'M100 0L30 0A30 30 0 0 0 '+30*Math.cos(ang)+' '+(-30*Math.sin(ang))+'L'+100*Math.cos(ang)+' '+(-100*Math.sin(ang)));
+    document.getElementById('rootsPas').textContent='Angle de rotation de '+angle(1,n)+' rad'+(360%n===0?' ('+360/n+'°)':'')+' · '+(n===1?'un seul point':n===2?'deux points diamétralement opposés':n+' sommets');
+    svg.setAttribute('aria-label','Les '+n+' racines de l’unité sur le cercle unité, avec un pas de '+angle(1,n)+' radians.');
+    list.textContent='Arguments dans [0, 2π[\n'+Array.from({length:n},(_,k)=>angle(k,n)).join('  ·  ');
+    list.style.whiteSpace='pre-line';
+  }
+  inp.addEventListener('input',draw);
+  inp.addEventListener('keydown',e=>e.stopPropagation());   // les flèches règlent n, pas la diapositive
+  draw();
+})();
+
+;;(() => {
+  const section = document.getElementById('atelier-plan');
+  const el = nom => document.getElementById('ap-' + nom);
+  const plan = el('figure'), abscisse = el('x'), ordonnee = el('y');
+  const exemples = section.querySelectorAll('button[data-ap]');
+  const decimal = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 3});
+  const nombre = x => decimal.format(x).replace('-', '−');
+
+  // X et Y sont les coordonnées en dixièmes. Le calcul du radical est entier.
+  function affixe(X,Y) {
+    if (!Y) return nombre(X/10);
+    const imaginaire = (Math.abs(Y) === 10 ? '' : nombre(Math.abs(Y)/10)) + 'i';
+    if (!X) return (Y < 0 ? '−' : '') + imaginaire;
+    return nombre(X/10) + (Y < 0 ? ' − ' : ' + ') + imaginaire;
+  }
+  function moduleExact(X,Y) {
+    const n = X*X + Y*Y;
+    if (!n) return '0';
+    let p = Math.floor(Math.sqrt(n));
+    while (n % (p*p)) p--;
+    const radicande = n / (p*p);
+    if (radicande === 1) return nombre(p/10);
+    let q = 10;
+    for (const facteur of [2,5]) {
+      if (p % facteur === 0) { p /= facteur; q /= facteur; }
+    }
+    const exact = (p === 1 ? '' : p) + '√' + radicande + (q === 1 ? '' : '/' + q);
+    return exact + ' ≈ ' + nombre(Math.sqrt(n)/10);
+  }
+  function argument(X,Y) {
+    if (!X && !Y) return 'non défini';
+    if (!Y) return X < 0 ? '= π rad' : '= 0 rad';
+    const signe = Y < 0 ? '−' : '';
+    if (!X) return '= ' + signe + 'π/2 rad';
+    if (Math.abs(X) === Math.abs(Y)) return '= ' + signe + (X < 0 ? '3π/4 rad' : 'π/4 rad');
+    return '≈ ' + nombre(Math.atan2(Y,X)) + ' rad';
+  }
+  function tracer(X,Y) {
+    const x = 6*X, y = -6*Y, r = Math.hypot(x,y);
+    const theta = Y ? Math.atan2(Y,X) : X < 0 ? Math.PI : 0;
+    el('proj').setAttribute('d', X && Y ? 'M'+x+' 0V'+y+'H0' : '');
+    el('rayon').setAttribute('d', 'M0 0L'+x+' '+y);
+    const arc = el('arc');
+    const rayon = 40;
+    const finX = rayon*Math.cos(theta), finY = -rayon*Math.sin(theta);
+    arc.setAttribute('d', theta ? 'M40 0A40 40 0 0 '+(theta < 0 ? 1 : 0)+' '+finX+' '+finY : '');
+    arc.setAttribute('marker-end', Math.abs(theta) > .2 ? 'url(#ap-fleche)' : 'none');
+    el('prolongement').setAttribute('d', r > 0 && r < rayon ? 'M'+x+' '+y+'L'+finX+' '+finY : '');
+    el('point').setAttribute('cx', x);
+    el('point').setAttribute('cy', y);
+    const nom = el('nom');
+    const gauche = x < 0 || (x < 30 && y < -150);
+    const Xnom = gauche ? Math.min(-44,x-13) : x+13;
+    let Ynom = y < 24 ? Math.min(-12,y-12) : y+23;
+    if (r < 48 && !gauche) Ynom = y < 24 ? Math.min(-52,Ynom) : Math.max(66,Ynom);
+    nom.setAttribute('text-anchor', gauche ? 'end' : 'start');
+    nom.setAttribute('x', Xnom);
+    nom.setAttribute('y', Ynom);
+  }
+  function actualiser() {
+    const X = Math.round(abscisse.valueAsNumber*10);
+    const Y = Math.round(ordonnee.valueAsNumber*10);
+    const x = nombre(X/10), y = nombre(Y/10);
+    el('reel').textContent = x;
+    el('im').textContent = y;
+    abscisse.setAttribute('aria-valuetext', x);
+    ordonnee.setAttribute('aria-valuetext', y);
+    el('affixe').textContent = '= ' + affixe(X,Y);
+    el('module').textContent = '= ' + moduleExact(X,Y);
+    el('argument').textContent = argument(X,Y);
+    el('desc').textContent = 'Point M d’abscisse ' + x + ' et d’ordonnée ' + y + '. Le segment OM donne le module. ' +
+      (!X && !Y ? 'Le point M est à l’origine.' : 'L’argument principal vaut ' + argument(X,Y).replace('= ','').replace('≈ ','environ ') + '.');
+    el('note').textContent = !X && !Y
+      ? 'M est confondu avec O. Le vecteur nul n’a pas de direction, donc 0 n’a pas d’argument.'
+      : X < 0 && !Y
+        ? 'Sur le demi-axe réel négatif, on choisit π. L’angle −π donne la même direction, mais il est exclu de ]−π, π].'
+        : 'L’argument principal appartient à ]−π, π]. On obtient tous les arguments en lui ajoutant 2kπ, avec k entier.';
+    exemples.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.ap === [X/10,Y/10].join(','))));
+    tracer(X,Y);
+  }
+  function placer(x,y) {
+    abscisse.value = Math.max(-3,Math.min(3,Math.round(10*x)/10));
+    ordonnee.value = Math.max(-3,Math.min(3,Math.round(10*y)/10));
+    actualiser();
+  }
+  [abscisse,ordonnee].forEach(champ => champ.addEventListener('input',actualiser));
+  exemples.forEach(b => b.addEventListener('click',() => placer(...b.dataset.ap.split(',').map(Number))));
+  function deplacer(e) {
+    const matrice = plan.getScreenCTM();
+    if (!matrice) return;
+    const point = new DOMPoint(e.clientX,e.clientY).matrixTransform(matrice.inverse());
+    placer(point.x/60,-point.y/60);
+  }
+  plan.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    plan.setPointerCapture(e.pointerId);
+    deplacer(e);
+  });
+  plan.addEventListener('pointermove', e => {
+    if (e.isPrimary && plan.hasPointerCapture(e.pointerId)) deplacer(e);
+  });
+  actualiser();
+})();
+
+setMobile(mq.matches);
+fromHash();
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMath();
+  if(location.hash && mobileToggle.checked) document.fonts.ready.then(fromHash);
+  progress();
+});
+</script>
+</body>
+</html>
