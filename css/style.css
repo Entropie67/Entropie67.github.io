@@ -245,6 +245,23 @@ h3 {
 }
 
 .topic-title { font-weight: 500; }
+.soon {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 100px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
+  white-space: nowrap;
+}
+.topic-soon { cursor: default; }
+.topic-soon .topic-num, .topic-soon .topic-desc { opacity: 0.6; }
 
 .topic-desc {
   font-size: 0.8rem;
