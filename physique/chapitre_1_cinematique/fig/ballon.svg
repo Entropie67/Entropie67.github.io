@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="460" height="310" role="img">
+<line x1="40.0" y1="270.0" x2="423.2" y2="270.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="430.0,270.0 422.9,273.8 422.9,266.2" fill="#1f2937"/>
+<text x="436.0" y="288.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">x</text>
+<line x1="60.0" y1="286.0" x2="60.0" y2="31.8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="60.0,25.0 63.8,32.1 56.2,32.1" fill="#1f2937"/>
+<text x="46.0" y="32.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">z</text>
+<text x="48.0" y="286.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">O</text>
+<path d="M60.0 270.0 L60.1 266.3 L60.4 262.7 L60.8 259.0 L61.5 255.3 L62.3 251.7 L63.3 248.0 L64.5 244.3 L65.9 240.7 L67.4 237.0 L69.2 233.3 L71.1 229.7 L73.2 226.0 L75.5 222.3 L78.0 218.7 L80.6 215.0 L83.5 211.3 L86.5 207.7 L89.7 204.0 L93.1 200.3 L96.7 196.7 L100.4 193.0 L104.4 189.3 L108.5 185.7 L112.8 182.0 L117.3 178.3 L122.0 174.7 L126.8 171.0 L131.9 167.3 L137.1 163.7 L142.5 160.0 L148.1 156.3 L153.9 152.7 L159.8 149.0 L166.0 145.3 L172.3 141.7 L178.8 138.0 L185.5 134.3 L192.4 130.7 L199.4 127.0 L206.7 123.3 L214.1 119.7 L221.7 116.0 L229.5 112.3 L237.5 108.7 L245.6 105.0 L254.0 101.3 L262.5 97.7 L271.2 94.0 L280.1 90.3 L289.2 86.7 L298.4 83.0 L307.9 79.3 L317.5 75.7 L327.3 72.0 L337.3 68.3 L347.5 64.7 L357.8 61.0 L368.4 57.3 L379.1 53.7 L390.0 50.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="80.6" cy="215.0" r="3.2" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<circle cx="142.5" cy="160.0" r="3.2" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<circle cx="245.6" cy="105.0" r="3.2" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<line x1="186.9" y1="133.6" x2="272.8" y2="133.6" stroke="#059669" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" opacity="1"/>
+<line x1="272.8" y1="133.6" x2="272.8" y2="87.4" stroke="#059669" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" opacity="1"/>
+<line x1="186.9" y1="133.6" x2="266.0" y2="91.0" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="272.8,87.4 267.8,94.9 263.8,87.4" fill="#059669"/>
+<text x="284.8" y="83.4" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="17" text-anchor="middle" style="font-style:italic;">v</text>
+<line x1="278.7" y1="70.1" x2="290.3" y2="70.1" stroke="#059669" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M286.7 67.5 L290.3 70.1 L286.7 72.7" fill="none" stroke="#059669" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="186.9" y1="133.6" x2="241.2" y2="133.6" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="248.9,133.6 240.9,137.8 240.9,129.4" fill="#dc2626"/>
+<text x="236.9" y="155.6" fill="#dc2626" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="17" text-anchor="middle" style="font-style:italic;">a</text>
+<line x1="230.7" y1="142.3" x2="242.4" y2="142.3" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M238.8 139.7 L242.4 142.3 L238.8 144.9" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="186.9" cy="133.6" r="3.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<text x="172.9" y="125.6" fill="#2563eb" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="17" text-anchor="middle" style="font-style:italic;">M</text>
+<line x1="310.0" y1="204.0" x2="361.1" y2="204.0" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="367.0,204.0 360.8,207.3 360.8,200.7" fill="#64748b"/>
+<line x1="310.0" y1="149.0" x2="378.6" y2="149.0" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="384.5,149.0 378.3,152.3 378.3,145.7" fill="#64748b"/>
+<line x1="310.0" y1="94.0" x2="396.1" y2="94.0" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="402.0,94.0 395.8,97.3 395.8,90.7" fill="#64748b"/>
+<text x="382.0" y="258.0" fill="#64748b" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" style="">vent</text>
+<text x="210.0" y="42.0" fill="#2563eb" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle" style="">trajectoire : arc de parabole</text>
+</svg>

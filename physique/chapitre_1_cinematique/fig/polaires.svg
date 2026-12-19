@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 290" width="360" height="290" role="img">
+<line x1="40.0" y1="240.0" x2="323.2" y2="240.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="330.0,240.0 322.9,243.8 322.9,236.2" fill="#1f2937"/>
+<text x="336.0" y="258.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">x</text>
+<line x1="60.0" y1="260.0" x2="60.0" y2="31.8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="60.0,25.0 63.8,32.1 56.2,32.1" fill="#1f2937"/>
+<text x="46.0" y="32.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">y</text>
+<text x="48.0" y="256.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">O</text>
+<line x1="60.0" y1="240.0" x2="182.1" y2="94.5" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" opacity="1"/>
+<path d="M106.0 240.0 L105.9 236.7 L105.5 233.3 L104.9 230.0 L104.1 226.8 L103.0 223.6 L101.7 220.6 L100.2 217.6 L98.4 214.7 L96.5 212.0 L94.4 209.4 L92.1 207.0 L89.6 204.8" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polygon points="89.6,204.8 95.9,206.1 91.6,210.9" fill="#d97706"/>
+<text x="120.0" y="220.0" fill="#d97706" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">θ(t)</text>
+<text x="105.1" y="161.2" fill="#7c3aed" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">r(t)</text>
+<line x1="182.1" y1="94.5" x2="215.0" y2="55.2" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="219.4,50.0 217.7,57.8 212.0,53.0" fill="#d97706"/>
+<text x="231.4" y="52.0" fill="#d97706" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">u<tspan dy="4.2" font-size="10.2" style="font-style:italic">r</tspan></text>
+<line x1="223.3" y1="40.3" x2="233.6" y2="40.3" stroke="#d97706" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M230.0 37.7 L233.6 40.3 L230.0 42.9" fill="none" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="182.1" y1="94.5" x2="142.9" y2="61.5" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="137.7,57.2 145.5,58.8 140.7,64.6" fill="#d97706"/>
+<text x="123.7" y="59.2" fill="#d97706" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">u<tspan dy="4.2" font-size="10.2" style="font-style:italic">θ</tspan></text>
+<line x1="115.6" y1="47.5" x2="125.9" y2="47.5" stroke="#d97706" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M122.3 44.9 L125.9 47.5 L122.3 50.1" fill="none" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="60.0" y1="240.0" x2="99.2" y2="240.0" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="106.0,240.0 98.9,243.8 98.9,236.2" fill="#1f2937"/>
+<text x="94.0" y="262.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">u<tspan dy="3.9" font-size="9.5" style="font-style:italic">x</tspan></text>
+<line x1="86.4" y1="251.1" x2="96.0" y2="251.1" stroke="#1f2937" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M92.4 248.5 L96.0 251.1 L92.4 253.7" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="200.8" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="60.0,194.0 63.8,201.1 56.2,201.1" fill="#1f2937"/>
+<text x="42.0" y="210.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">u<tspan dy="3.9" font-size="9.5" style="font-style:italic">y</tspan></text>
+<line x1="34.4" y1="199.1" x2="44.0" y2="199.1" stroke="#1f2937" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M40.4 196.5 L44.0 199.1 L40.4 201.7" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="182.1" cy="94.5" r="3.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<text x="198.1" y="110.5" fill="#2563eb" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="17" text-anchor="middle" style="font-style:italic;">M</text>
+</svg>

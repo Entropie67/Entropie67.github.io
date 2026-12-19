@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<path d="M28.0 117.0 L29.7 114.9 L31.4 112.9 L33.2 110.9 L34.9 108.9 L36.6 107.0 L38.3 105.1 L40.0 103.3 L41.8 101.5 L43.5 99.7 L45.2 98.0 L46.9 96.3 L48.6 94.7 L50.4 93.2 L52.1 91.6 L53.8 90.2 L55.5 88.8 L57.2 87.4 L59.0 86.1 L60.7 84.9 L62.4 83.7 L64.1 82.6 L65.8 81.5 L67.6 80.5 L69.3 79.6 L71.0 78.7 L72.7 77.9 L74.4 77.1 L76.2 76.4 L77.9 75.8 L79.6 75.3 L81.3 74.8 L83.0 74.3 L84.8 74.0 L86.5 73.7 L88.2 73.4 L89.9 73.3 L91.6 73.2 L93.4 73.1 L95.1 73.2 L96.8 73.3 L98.5 73.4 L100.2 73.6 L102.0 73.9 L103.7 74.3 L105.4 74.7 L107.1 75.2 L108.8 75.7 L110.6 76.4 L112.3 77.0 L114.0 77.8 L115.7 78.6 L117.4 79.4 L119.2 80.3 L120.9 81.3 L122.6 82.3 L124.3 83.4 L126.0 84.5 L127.8 85.7 L129.5 86.9 L131.2 88.2 L132.9 89.6 L134.6 91.0 L136.4 92.4 L138.1 93.9 L139.8 95.4 L141.5 97.0 L143.2 98.6 L145.0 100.2 L146.7 101.9 L148.4 103.6 L150.1 105.4 L151.8 107.2 L153.6 109.0 L155.3 110.9 L157.0 112.7 L158.7 114.6 L160.4 116.6 L162.2 118.5 L163.9 120.5 L165.6 122.5 L167.3 124.5 L169.0 126.5 L170.8 128.5 L172.5 130.6 L174.2 132.6 L175.9 134.7 L177.6 136.8 L179.4 138.8 L181.1 140.9 L182.8 143.0 L184.5 145.0 L186.2 147.1 L188.0 149.1 L189.7 151.2 L191.4 153.2 L193.1 155.2 L194.8 157.3 L196.6 159.2 L198.3 161.2 L200.0 163.2" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="76.2" y1="76.4" x2="141.9" y2="51.3" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="149.0,48.6 143.1,55.4 140.1,47.5" fill="#059669"/>
+<text x="157.0" y="40.6" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">v(t)</text>
+<line x1="141.5" y1="97.0" x2="212.3" y2="162.3" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="217.9,167.5 209.2,165.2 215.0,159.0" fill="#059669"/>
+<text x="253.9" y="171.5" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="14" text-anchor="middle" style="font-style:italic;">v(t+Δt)</text>
+<circle cx="76.2" cy="76.4" r="3.6" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<text x="64.2" y="94.4" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="16" text-anchor="middle" style="font-style:italic;">M</text>
+<circle cx="141.5" cy="97.0" r="3.6" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<text x="155.5" y="89.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="16" text-anchor="middle" style="font-style:italic;">M′</text>
+<line x1="420.0" y1="108.0" x2="485.7" y2="82.9" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="492.9,80.1 486.9,86.9 483.9,79.0" fill="#059669"/>
+<line x1="420.0" y1="108.0" x2="490.8" y2="173.4" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="496.4,178.6 487.7,176.3 493.4,170.1" fill="#059669"/>
+<line x1="492.9" y1="80.1" x2="496.1" y2="170.9" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="496.4,178.6 491.9,170.8 500.3,170.5" fill="#dc2626"/>
+<text x="518.6" y="133.3" fill="#dc2626" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="16" text-anchor="middle" style="font-style:italic;">Δv</text>
+<text x="458.9" y="76.1" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="13" text-anchor="middle" style="font-style:italic;">v(t)</text>
+<text x="434.4" y="180.6" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="13" text-anchor="middle" style="font-style:italic;">v(t+Δt)</text>
+<circle cx="420.0" cy="108.0" r="3" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<text x="455.0" y="240.0" fill="#64748b" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" style="">vecteurs reportés à la même origine</text>
+</svg>

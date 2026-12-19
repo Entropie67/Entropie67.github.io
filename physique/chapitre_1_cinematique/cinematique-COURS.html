@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinématique du point matériel · Physique MP2I</title>
+<meta name="description" content="Cours de cinématique du point matériel : référentiel, systèmes de coordonnées, vitesse, accélération, mouvements rectilignes et circulaires. Diaporama, polycopié PDF et animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<style>
+:root{
+  --bg:#0d1512; --ink:#15211c; --accent:#34d399; --soft:#86efac; --amber:#fbbf24; --paper:#f2f8f5; --muted:#a5b8ae;
+  --line:rgba(134,239,172,.2); --rose:#fb7185; --blue:#60a5fa; --violet:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0 0 4.6rem 0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;justify-content:safe center;padding:4vh 6.5vw;overflow:auto}
+.slide.active{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide > *{flex-shrink:0;min-width:0}
+.slide.scroll{justify-content:flex-start}
+.slide.cover{background:radial-gradient(900px 520px at 85% 10%,rgba(52,211,153,.16),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(96,165,250,.1),transparent 60%)}
+.slide.section .num-big{font-family:'Fraunces',serif;font-size:clamp(4rem,12vw,10rem);color:rgba(134,239,172,.16);line-height:.8;font-weight:600}
+.slide.section h1{margin-top:-1.6rem}
+.slide.section .lead{margin-top:1.2rem;color:var(--muted)}
+
+.eyebrow{font-size:clamp(.72rem,1.05vw,.9rem);font-weight:600;color:var(--soft);margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem;letter-spacing:.02em}
+.eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber)}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.2vw,4.3rem);line-height:1.03;letter-spacing:-.015em}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.12;margin-bottom:1.1rem;letter-spacing:-.01em}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.05rem,1.6vw,1.3rem);margin:0 0 .45rem;color:var(--soft)}
+.lead{font-size:clamp(.98rem,1.4vw,1.24rem);line-height:1.55;max-width:66ch}
+.sm{font-size:clamp(.86rem,1.15vw,1.02rem);line-height:1.55}
+p + p{margin-top:.6rem}
+.muted{color:var(--muted)}
+.hl{color:var(--amber);font-weight:600}
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1rem,1.5vw,1.3rem);color:var(--soft);margin-top:1.4rem;border-left:3px solid var(--accent);padding-left:1rem;max-width:44ch}
+.quote span{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:.3rem}
+
+.card{background:rgba(52,211,153,.08);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:1.05rem 1.35rem;max-width:min(62rem,100%);line-height:1.55;font-size:clamp(.9rem,1.2vw,1.06rem)}
+.card + .card,.card + p,p + .card,.two + .card,.card + .two,.card + .anim-row{margin-top:.9rem}
+.card.amber{background:rgba(251,191,36,.09);border-left-color:var(--amber)}
+.card.demo{background:rgba(255,255,255,.035);border-left-color:var(--muted)}
+.card.blue{background:rgba(96,165,250,.09);border-left-color:var(--blue)}
+.card.rose{background:rgba(251,113,133,.09);border-left-color:var(--rose)}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.05em;color:var(--soft);text-transform:uppercase;display:block;margin-bottom:.4rem}
+.tag [data-tex]{text-transform:none}
+.grid2 + *,.grid3 + *,.tablewrap + *,figure.fig + .card,figure.fig + .grid3{margin-top:.9rem}
+.card.amber .tag{color:var(--amber)} .card.demo .tag{color:var(--muted)} .card.blue .tag{color:var(--blue)} .card.rose .tag{color:var(--rose)}
+ul.list{padding:0;margin-top:.4rem}
+ul.list li{margin:.32rem 0 .32rem 1.1rem;list-style:none;position:relative}
+ul.list li::before{content:"";position:absolute;left:-1rem;top:.62em;width:.38rem;height:.38rem;border-radius:50%;background:var(--accent)}
+ol.steps{margin:.4rem 0 0 1.3rem} ol.steps li{margin:.3rem 0}
+
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:center}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two.top{align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.grid2,.grid3,.tablewrap{max-width:min(62rem,100%)}
+.grid2 > .card,.grid3 > .card,.two .card{margin-top:0;max-width:none}
+.two .card + .card,.two .card + .anim-row,.two p + .card{margin-top:.9rem}
+
+figure.fig{background:#fff;border-radius:16px;padding:.7rem .8rem .5rem;box-shadow:0 14px 40px rgba(0,0,0,.35);margin:0 auto;max-width:100%}
+figure.fig img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+figure.fig.wide img{max-height:38vh}
+figure.fig.low img{max-height:22vh}
+figure.fig.mid img{max-height:36vh}
+figure.fig figcaption{font-size:.78rem;color:#475569;text-align:center;margin-top:.3rem;line-height:1.35}
+
+.katex{font-size:1.05em}
+[data-tex-display]{margin:.45rem 0;max-width:100%}
+.katex-display{margin:.2rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.25rem 0;font-size:1.1em}
+.boxed{display:block;border:1.5px solid var(--amber);border-radius:12px;padding:.5rem 1.1rem;margin:.55rem auto;background:rgba(251,191,36,.06);width:fit-content;max-width:100%}
+.boxed .katex-display{overflow:visible;padding:0;margin:0!important}
+.boxed .katex-display > .katex{white-space:normal}
+
+table.form{border-collapse:collapse;width:100%;font-size:clamp(.8rem,1.02vw,.95rem)}
+table.form th,table.form td{border:1px solid rgba(134,239,172,.25);padding:.55rem .7rem;text-align:left;vertical-align:middle;line-height:1.45}
+table.form thead th{background:rgba(52,211,153,.14);font-weight:700;color:var(--soft)}
+table.form tbody th{background:rgba(255,255,255,.03);font-weight:600;white-space:nowrap}
+
+/* boutons d'animation */
+.anim-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+a.anim{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:.92rem;color:#06281c;background:linear-gradient(135deg,#34d399,#6ee7b7);
+  padding:.62rem 1.05rem .62rem .8rem;border-radius:100px;box-shadow:0 8px 24px rgba(52,211,153,.25);transition:transform .15s,box-shadow .15s}
+a.anim:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(52,211,153,.4)}
+a.anim .ico{display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#06281c;color:#6ee7b7;font-size:.7rem;padding-left:.12rem}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.gallery a{display:block;text-decoration:none;color:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:rgba(255,255,255,.03);transition:all .15s}
+.gallery a:hover{border-color:var(--accent);background:rgba(52,211,153,.1);transform:translateY(-2px)}
+.gallery a b{display:block;font-family:'Fraunces',serif;font-size:1.08rem;margin-bottom:.25rem}
+.gallery a span{font-size:.82rem;color:var(--muted);line-height:1.4;display:block}
+.gallery a i{font-style:normal;color:var(--accent);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:.4rem}
+
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.documents a{display:inline-flex;align-items:center;gap:.8rem;padding:.78rem 1.05rem;text-decoration:none;color:var(--paper);border-radius:.65rem;border:1px solid rgba(134,239,172,.45);font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--bg)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.4rem;font-size:.88rem;color:var(--soft);text-underline-offset:.25rem}
+.reveal{font:inherit;font-size:.9rem;font-weight:600;margin-top:.9rem;background:transparent;border:1px solid rgba(134,239,172,.5);color:var(--paper);padding:.6rem .95rem;border-radius:10px;cursor:pointer}
+.reveal:hover{border-color:var(--amber)}
+.answer{margin-top:.9rem}
+.print-only{display:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* barre de commandes */
+.controls{position:fixed;bottom:1.1rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;align-items:center;background:rgba(21,33,28,.9);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;padding:.4rem .6rem;z-index:50;max-width:calc(100vw - 1rem)}
+.controls button{font-family:inherit;font-size:.85rem;background:transparent;color:var(--paper);border:none;cursor:pointer;padding:.4rem .65rem;border-radius:100px;white-space:nowrap}
+.controls button:hover:not(:disabled){background:rgba(52,211,153,.18)}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .num{color:var(--muted);min-width:3.4rem;text-align:center;font-variant-numeric:tabular-nums;font-size:.85rem}
+.controls .sep{width:1px;height:1.3rem;background:var(--line)}
+.toggle{display:flex;align-items:center;gap:.45rem;font-size:.82rem;cursor:pointer;padding:0 .4rem;white-space:nowrap}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .track{width:30px;height:17px;border-radius:100px;background:#3b4a43;position:relative;transition:background .2s;flex:none}
+.toggle .track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.toggle input:checked + .track{background:var(--accent)}
+.toggle input:checked + .track::after{transform:translateX(13px)}
+.toggle input:focus-visible + .track{outline:2px solid var(--amber);outline-offset:3px}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;transition:width .3s}
+
+dialog{color:var(--paper)}
+dialog::backdrop{background:rgba(5,10,8,.72);backdrop-filter:blur(3px)}
+.toc{margin:auto;width:min(92vw,34rem);max-height:82vh;overflow:auto;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0008}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.3rem;margin:0}
+.toc .title-row button,.animbox .bar button{font:inherit;font-size:.85rem;background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:8px;padding:.4rem .7rem;cursor:pointer}
+.toc ol{list-style:none}
+.toc li button{display:flex;gap:.7rem;width:100%;text-align:left;background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:.93rem;line-height:1.35;color:var(--paper);padding:.55rem .5rem;border-radius:9px}
+.toc li button:hover,.toc li button[aria-current=true]{background:rgba(52,211,153,.14)}
+.toc .tnum{color:var(--soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--soft)}
+.toc .documents{margin:.6rem 0 .8rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
+.animbox{margin:auto;width:min(96vw,1280px);height:min(92vh,820px);background:#0c1016;border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 24px 70px #000a}
+.animbox[open]{display:grid;grid-template-rows:auto 1fr}
+.animbox .bar{display:flex;align-items:center;gap:1rem;padding:.55rem .8rem;background:var(--ink);border-bottom:1px solid var(--line)}
+.animbox .bar strong{font-family:'Fraunces',serif;font-size:1.05rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.animbox .bar a{color:var(--soft);font-size:.84rem;white-space:nowrap}
+.animbox iframe{width:100%;height:100%;border:0;display:block;background:#0c1016}
+
+/* mode portable : tout le cours à la suite */
+@media screen{
+.print-only{display:none !important}
+body.mobile{overflow:visible;height:auto}
+body.mobile .deck{position:static}
+body.mobile .slide{position:static;display:flex !important;animation:none;overflow:visible;justify-content:flex-start;padding:1.7rem 1.1rem 1.9rem;border-bottom:1px solid var(--line)}
+body.mobile .slide:last-of-type{border-bottom:none;padding-bottom:6.5rem}
+body.mobile .slide.section{background:rgba(52,211,153,.08);border-bottom:none;padding:2.2rem 1.1rem 1.5rem}
+body.mobile .slide.section .num-big{font-size:3.4rem} body.mobile .slide.section h1{margin-top:0}
+body.mobile h1{font-size:1.95rem;line-height:1.12} body.mobile h2{font-size:1.4rem;margin-bottom:.85rem}
+body.mobile .two,body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr;gap:1.1rem}
+body.mobile .gallery{grid-template-columns:1fr 1fr}
+body.mobile figure.fig img{max-height:none}
+body.mobile .card{max-width:none}
+body.mobile table.form{font-size:.78rem} body.mobile .tablewrap{overflow-x:auto}
+body.mobile .controls{gap:.15rem;padding:.35rem .4rem} body.mobile .controls .sep,body.mobile #printBtn{display:none}
+body.mobile .toggle span:last-child{display:none}
+}
+
+/* ─────────── impression : le polycopié PDF ─────────── */
+@media print{
+  @page{size:A4 portrait;margin:15mm 15mm 17mm;
+    @bottom-center{content:"Cinématique du point matériel  ·  " counter(page) " / " counter(pages);font-family:Inter,sans-serif;font-size:8pt;color:#64748b}}
+  @page :first{@bottom-center{content:""}}
+  :root{--paper:#16211c;--muted:#52605a;--soft:#0f766e;--line:#cbd5d1;--amber:#b45309;--accent:#059669;--rose:#be123c;--blue:#1d4ed8;--violet:#6d28d9}
+  html,body{height:auto;overflow:visible;background:#fff;color:#16211c;font-size:10.2pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .controls,.progress,dialog,.screen-only,.back,.documents,.reveal,.eyebrow .dot{display:none !important}
+  .print-only{display:block}
+  .deck{position:static}
+  .slide{position:static;display:block !important;animation:none;padding:0;margin:0 0 6.5mm;overflow:visible}
+  .eyebrow,h2,h3,.slide > .lead,.two > div > .lead{break-after:avoid}
+  .card,.two:not(.pstack),.grid2,.grid3,figure.fig,.tablewrap,.anim-row,.slide.cover,.slide.section{break-inside:avoid}
+  .anim-row{break-before:avoid}
+  .slide.screen-only{display:none !important}
+  .slide.long{break-inside:auto}
+  .slide.cover{background:linear-gradient(135deg,#064e3b,#0f766e 70%,#0e7490);color:#fff;border-radius:4mm;padding:11mm 12mm 10mm;margin-bottom:7mm}
+  .slide.cover .eyebrow{color:#a7f3d0;font-size:9pt;margin-bottom:3mm}
+  .slide.cover h1{font-size:27pt;color:#fff}
+  .slide.cover .lead{color:#ecfdf5;font-size:11pt;margin-top:3mm;max-width:none}
+  .slide.cover .quote{color:#d1fae5;border-left-color:#6ee7b7;font-size:10.5pt;margin-top:5mm}
+  .slide.cover .quote span{color:#a7f3d0}
+  .slide.cover .print-only{font-size:8.6pt;color:#d1fae5;margin-top:5mm}
+  .slide.section{margin:9mm 0 4.5mm;border-bottom:1.4pt solid #059669;padding-bottom:2mm;break-after:avoid;display:flex !important;flex-direction:row;align-items:baseline;gap:3.5mm;flex-wrap:wrap}
+  .slide.section .num-big{font-size:21pt;color:#059669;line-height:1}
+  .slide.section h1{font-size:17pt;margin:0;color:#0f172a}
+  .slide.section .lead{flex-basis:100%;margin-top:1mm;font-size:9.5pt;color:#52605a;max-width:none}
+  #corriges{break-before:page}
+  .slide.section{justify-content:flex-start}
+  h2{font-size:12.6pt;color:#065f46;margin:0 0 2.6mm;break-after:avoid}
+  h3{font-size:10.6pt;color:#065f46;break-after:avoid}
+  .lead,.sm{font-size:10.2pt;line-height:1.5;max-width:none}
+  .card{background:#ecfdf5;border-left:2.2pt solid #059669;max-width:none;padding:2.6mm 4mm;border-radius:0 2mm 2mm 0;font-size:10pt;line-height:1.48;break-inside:avoid}
+  .card + .card,.card + p,p + .card,.two + .card,.card + .two{margin-top:2.6mm}
+  .card.amber{background:#fffbeb;border-left-color:#d97706}
+  .card.demo{background:#f6f7f8;border-left-color:#94a3b8}
+  .card.blue{background:#eff6ff;border-left-color:#2563eb}
+  .card.rose{background:#fff1f2;border-left-color:#e11d48}
+  .tag{font-size:7.6pt;margin-bottom:1mm}
+  .two,.two.even{gap:6mm;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .two.even{grid-template-columns:1fr 1fr}
+  .grid2,.grid3{gap:3mm;max-width:none}
+  .grid2 > .card,.grid3 > .card,.two > div > .card:first-child{margin-top:0}
+  .grid2 + *,.grid3 + *,.tablewrap + *,figure.fig + .card,figure.fig + .grid3{margin-top:2.6mm}
+  .two.pstack{display:block}
+  .two.pstack figure.fig{margin-top:3mm}
+  .two.pstack figure.fig img{max-height:50mm}
+  figure.fig{background:none;box-shadow:none;padding:0;border-radius:0;break-inside:avoid}
+  figure.fig img{max-height:58mm}
+  figure.fig.wide img{max-height:50mm}
+  figure.fig.big img{max-height:70mm}
+  figure.fig figcaption{font-size:8.2pt;color:#52605a;margin-top:1mm}
+  .boxed{border:1.1pt solid #d97706;background:#fffbeb;border-radius:2mm;padding:1.2mm 4mm;margin:1.8mm auto}
+  figure.fig.low img,figure.fig.mid img{max-height:46mm}
+  .katex{font-size:1.02em}
+  .katex-display{overflow:visible;padding:.6mm 0}
+  table.form{font-size:9pt}
+  table.form th,table.form td{border:.6pt solid #94a3b8;padding:1.8mm 2.4mm}
+  table.form thead th{background:#d1fae5;color:#064e3b}
+  table.form tbody th{background:#f1f5f9}
+  .anim-row{margin-top:2.4mm;break-inside:avoid}
+  a.anim{background:none;box-shadow:none;color:#065f46;font-size:8.8pt;padding:1mm 3mm 1mm 1.4mm;border:.8pt solid #059669;border-radius:20mm;gap:2mm}
+  a.anim .ico{width:4.4mm;height:4.4mm;font-size:6pt;background:#059669;color:#fff}
+  a.anim::after{content:" (en ligne)";font-weight:400;color:#52605a}
+  ul.list li::before{background:#059669}
+  .answer[hidden]{display:block !important}
+  .hl{color:#b45309}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<main class="deck">
+<section class="slide cover active">
+  <div class="eyebrow"><span class="dot"></span>Physique · MP2I · Mécanique du point · Chapitre 1</div>
+  <h1>Cinématique du point matériel</h1>
+  <p class="lead" style="margin-top:1.1rem">Décrire un mouvement sans se demander ce qui le cause : où est le point, à quelle vitesse il va, comment cette vitesse change.</p>
+  <p class="quote">« Le temps est l'image mobile de l'éternité immobile. »<span>Platon, <em>Timée</em></span></p>
+  <div class="documents">
+    <a href="Cinematique-Cours.pdf">Cours complet <span>PDF</span></a>
+    <a href="../animation/cinematique.html">Les 8 animations <span>▶</span></a>
+  </div>
+  <a class="back" href="../index.html">← Retour à la physique</a>
+  <p class="print-only">Diaporama et animations interactives : entropie67.github.io/physique</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>Objectifs</div>
+  <h2>Ce qu'il faut savoir faire à la fin du chapitre</h2>
+  <div class="two top">
+    <ul class="list lead">
+      <li>Préciser le <b>référentiel</b> d'étude et choisir un <b>système de coordonnées</b> adapté.</li>
+      <li>Exprimer la <b>position</b>, la <b>vitesse</b> et l'<b>accélération</b> en coordonnées cartésiennes et cylindriques.</li>
+      <li>Passer des <b>équations horaires</b> à l'équation de la <b>trajectoire</b>.</li>
+      <li>Dire si un mouvement est <b>uniforme</b>, <b>accéléré</b> ou <b>ralenti</b>.</li>
+      <li>Traiter les mouvements <b>rectilignes</b> et <b>circulaires</b>, et utiliser la <b>base de Frenet</b>.</li>
+    </ul>
+    <div class="card amber">
+      <span class="tag">Plan</span>
+      <ol class="steps">
+        <li>Le cadre spatio-temporel</li>
+        <li>Repérer un point dans l'espace</li>
+        <li>Vitesse et accélération</li>
+        <li>En coordonnées cartésiennes</li>
+        <li>En coordonnées cylindriques</li>
+        <li>L'essentiel</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ I ═══════════════ -->
+<section class="slide section">
+  <div class="num-big">I</div>
+  <h1>Le cadre spatio-temporel</h1>
+  <p class="lead">Avant de décrire un mouvement, il faut dire par rapport à quoi on le décrit.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>I.1 · Espace et temps</div>
+  <h2>Espace et temps en mécanique classique</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    La <b>cinématique</b> est l'étude du mouvement indépendamment de ses causes. Elle répond à la question « comment ? », pas à la question « pourquoi ? ».
+  </div>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card blue">
+      <span class="tag">L'espace</span>
+      Il est <b>euclidien</b> et à <b>trois dimensions</b> : il faut trois coordonnées pour repérer un point. Les longueurs se mesurent en <b>mètres</b>.
+    </div>
+    <div class="card blue">
+      <span class="tag">Le temps</span>
+      On choisit une origine des dates <span data-tex>t = 0</span> et on mesure les durées avec une <b>horloge</b>, en <b>secondes</b>.
+    </div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Hypothèse du temps absolu</span>
+    En mécanique classique, le temps s'écoule de la même façon pour tous les observateurs : une durée ne dépend pas de celui qui la mesure. Cette hypothèse cesse d'être valable quand les vitesses approchent celle de la lumière.
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>I.2 · Le mouvement est relatif</div>
+  <h2>Un même mouvement, deux descriptions</h2>
+  <p class="lead">Un passager lâche une bille dans un train qui roule à vitesse constante.</p>
+  <figure class="fig wide" style="margin-top:.9rem"><img src="fig/referentiel.svg" alt="La bille vue du train tombe à la verticale ; vue du quai elle décrit un arc de parabole."></figure>
+  <div class="card amber">
+    <span class="tag">À retenir</span>
+    La trajectoire et la vitesse d'un point <b>dépendent de l'observateur</b>. Parler d'un mouvement sans dire par rapport à quoi n'a pas de sens.
+  </div>
+  <div class="anim-row"><a class="anim" data-mode="referentiel" href="../animation/cinematique.html?mode=referentiel"><span class="ico">▶</span>Animation : la bille vue du train et vue du quai</a></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>I.3 · Référentiel</div>
+  <h2>Le référentiel</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    Un <b>référentiel</b> <span data-tex>\mathcal{R}</span> est un solide de référence, par rapport auquel on repère les positions, muni d'une horloge qui mesure le temps.
+  </div>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card blue">
+      <span class="tag">Référentiels usuels</span>
+      <ul class="list">
+        <li><b>terrestre</b>, ou du laboratoire : lié au sol ;</li>
+        <li><b>géocentrique</b> : centre de la Terre et étoiles lointaines ;</li>
+        <li><b>héliocentrique</b> : centre du Soleil et étoiles lointaines.</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <span class="tag">Ne pas confondre</span>
+      <b>Référentiel</b> et <b>repère</b> sont deux choses différentes. Dans un même référentiel on peut choisir plusieurs repères : cartésien, polaire… La vitesse d'un point dépend du référentiel, pas du repère dans lequel on l'écrit.
+    </div>
+  </div>
+  <p class="sm muted" style="margin-top:.9rem">On indique le référentiel en indice quand il y a un doute : <span data-tex>\vv_{/\mathcal{R}}</span>.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>I.4 · Point matériel</div>
+  <h2>Le point matériel</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    Un <b>point matériel</b> est un point géométrique <span data-tex>M</span> auquel on associe une masse <span data-tex>m</span>.
+  </div>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card amber">
+      <span class="tag">Quand peut-on l'utiliser ?</span>
+      Quand la taille de l'objet est petite devant les distances parcourues, et que sa rotation sur lui-même et ses déformations ne jouent aucun rôle dans le problème.
+    </div>
+    <div class="card blue">
+      <span class="tag">Trois degrés de liberté</span>
+      La position d'un point matériel est entièrement donnée par <b>trois coordonnées</b>. Un solide en demande six : trois pour sa position, trois pour son orientation.
+    </div>
+  </div>
+  <p class="sm muted" style="margin-top:.9rem">Un satellite sur son orbite se traite comme un point matériel. Le même satellite, quand on étudie son orientation, n'en est plus un.</p>
+</section>
+
+<!-- ═══════════════ II ═══════════════ -->
+<section class="slide section newpage">
+  <div class="num-big">II</div>
+  <h1>Repérer un point dans l'espace</h1>
+  <p class="lead">Quatre façons de donner la position d'un point, et un critère pour choisir.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.1 · Repère</div>
+  <h2>Base, repère et vecteur position</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Base</span>
+      Une <b>base</b> est un ensemble de trois vecteurs non coplanaires. Elle est <b>normée</b> si ses vecteurs sont unitaires, <b>orthonormée</b> s'ils sont en plus perpendiculaires deux à deux.
+    </div>
+    <div class="card">
+      <span class="tag">Repère</span>
+      Un <b>repère</b> est la donnée d'un point origine <span data-tex>O</span>, fixe dans le référentiel, et d'une base.
+    </div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Vecteur position</span>
+    La position du point <span data-tex>M</span> à la date <span data-tex>t</span> est donnée par le vecteur <span data-tex>\OM(t)</span>. Toute la cinématique consiste à l'exprimer, puis à le dériver.
+  </div>
+  <p class="sm muted" style="margin-top:.9rem">Dans ce cours toutes les bases sont orthonormées et directes : <span data-tex>\vec{u}_1 \wedge \vec{u}_2 = \vec{u}_3</span>.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.2 · Coordonnées cartésiennes</div>
+  <h2>Coordonnées cartésiennes <span data-tex>(x, y, z)</span></h2>
+  <div class="two">
+    <div>
+      <div class="card">
+        <span class="tag">Position</span>
+        Dans la base fixe <span data-tex>(\ux, \uy, \uz)</span> :
+        <span class="boxed" data-tex-display>\OM = x\,\ux + y\,\uy + z\,\uz</span>
+      </div>
+      <div class="card blue">
+        <span class="tag">Distance à l'origine</span>
+        <span data-tex-display>OM = \sqrt{x^2 + y^2 + z^2}</span>
+      </div>
+      <p class="sm muted" style="margin-top:.8rem">Les trois vecteurs de base ne dépendent ni du temps ni de la position de <span data-tex>M</span>. C'est ce qui rend ce système si simple à dériver.</p>
+    </div>
+    <figure class="fig"><img src="fig/cartesiennes.svg" alt="Le point M, ses projections sur les trois axes et la base cartésienne."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.3 · Coordonnées cylindriques</div>
+  <h2>Coordonnées cylindriques <span data-tex>(r, \theta, z)</span></h2>
+  <div class="two">
+    <div>
+      <p class="lead"><span data-tex>H</span> est le projeté de <span data-tex>M</span> sur le plan <span data-tex>(Oxy)</span>.</p>
+      <ul class="list lead">
+        <li><span data-tex>r = OH \geqslant 0</span> : distance à l'axe <span data-tex>(Oz)</span> ;</li>
+        <li><span data-tex>\theta = (\ux, \overrightarrow{OH}) \in [0, 2\pi[</span> ;</li>
+        <li><span data-tex>z</span> : la cote, comme en cartésiennes.</li>
+      </ul>
+      <div class="card" style="margin-top:.8rem">
+        <span class="tag">Position</span>
+        <span class="boxed" data-tex-display>\OM = r\,\ur + z\,\uz</span>
+      </div>
+      <div class="card blue">
+        <span class="tag">Lien avec les cartésiennes</span>
+        <span data-tex-display>x = r\cos\theta \qquad y = r\sin\theta \qquad r = \sqrt{x^2 + y^2}</span>
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/cylindriques.svg" alt="Coordonnées cylindriques du point M et base locale."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.3 · Cas d'un mouvement plan</div>
+  <h2>Coordonnées polaires et base mobile</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Si <span data-tex>z</span> reste constant, le mouvement est plan. Il reste deux coordonnées <span data-tex>(r, \theta)</span> : ce sont les <b>coordonnées polaires</b>, et <span data-tex>\OM = r\,\ur</span>.</p>
+      <div class="card rose" style="margin-top:.8rem">
+        <span class="tag">Attention</span>
+        L'angle <span data-tex>\theta</span> n'apparaît pas dans <span data-tex>\OM = r\,\ur</span>. Il est caché dans la direction de <span data-tex>\ur</span>.
+      </div>
+      <div class="card amber">
+        <span class="tag">Base mobile</span>
+        Les vecteurs <span data-tex>\ur</span> et <span data-tex>\ut</span> <b>tournent avec le point</b>. Ils dépendent du temps : il faudra en tenir compte en dérivant.
+      </div>
+      <div class="anim-row"><a class="anim" data-mode="coordonnees" href="../animation/cinematique.html?mode=coordonnees"><span class="ico">▶</span>Animation : déplacer M et voir tourner la base</a></div>
+    </div>
+    <figure class="fig"><img src="fig/polaires.svg" alt="Coordonnées polaires r et θ, base polaire en M."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.4 · Coordonnées sphériques</div>
+  <h2>Coordonnées sphériques <span data-tex>(r, \theta, \varphi)</span></h2>
+  <div class="two">
+    <div>
+      <ul class="list lead">
+        <li><span data-tex>r = OM \geqslant 0</span> : distance à l'origine ;</li>
+        <li><span data-tex>\theta = (\uz, \OM) \in [0, \pi]</span> : la colatitude ;</li>
+        <li><span data-tex>\varphi = (\ux, \overrightarrow{OH}) \in [0, 2\pi[</span> : la longitude.</li>
+      </ul>
+      <div class="card" style="margin-top:.8rem">
+        <span class="tag">Position</span>
+        <span class="boxed" data-tex-display>\OM = r\,\ur</span>
+      </div>
+      <div class="card rose">
+        <span class="tag">Attention aux notations</span>
+        La lettre <span data-tex>r</span> ne désigne pas la même distance qu'en cylindriques, et <span data-tex>\theta</span> ne désigne pas le même angle. À la surface de la Terre, la latitude vaut <span data-tex>90^\circ - \theta</span>.
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/spheriques.svg" alt="Coordonnées sphériques du point M et base locale."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.5 · Le long de la trajectoire</div>
+  <h2>Abscisse curviligne et base de Frenet</h2>
+  <div class="two pstack">
+    <div>
+      <p class="lead">Quand la trajectoire est connue d'avance, comme une route ou un rail, on peut repérer le point directement dessus.</p>
+      <div class="card" style="margin-top:.8rem">
+        <span class="tag">Abscisse curviligne</span>
+        On oriente la trajectoire et on y choisit une origine <span data-tex>\Omega</span>. L'<b>abscisse curviligne</b> <span data-tex>s(t)</span> est la longueur algébrique de l'arc <span data-tex>\Omega M</span>.
+      </div>
+      <div class="card amber">
+        <span class="tag">Base de Frenet <span data-tex>(\utan, \un)</span></span>
+        <ul class="list">
+          <li><span data-tex>\utan</span> est <b>tangent</b> à la trajectoire, dans le sens positif ;</li>
+          <li><span data-tex>\un</span> est <b>normal</b> à la trajectoire, dirigé vers l'intérieur du virage, c'est-à-dire vers le centre <span data-tex>C</span> du cercle osculateur de rayon <span data-tex>\rho</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/frenet.svg" alt="Abscisse curviligne, base de Frenet et cercle osculateur."><figcaption>Le cercle osculateur est le cercle qui épouse le mieux la trajectoire au voisinage de M.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.6 · Méthode</div>
+  <h2>Quel système de coordonnées choisir ?</h2>
+  <p class="lead">On choisit le système qui respecte les symétries du problème : c'est celui dans lequel le plus de coordonnées restent constantes.</p>
+  <div class="tablewrap" style="margin-top:1rem">
+  <table class="form">
+    <thead><tr><th>Situation</th><th>Système adapté</th><th>Exemples</th></tr></thead>
+    <tbody>
+      <tr><th>Aucune symétrie particulière, direction privilégiée</th><td>cartésiennes</td><td>chute libre, mouvement rectiligne, tir d'un projectile</td></tr>
+      <tr><th>Rotation autour d'un axe</th><td>cylindriques, polaires dans le plan</td><td>manège, pendule, bille dans un tube tournant</td></tr>
+      <tr><th>Symétrie autour d'un point</th><td>sphériques</td><td>point à la surface de la Terre, champ d'une charge ponctuelle</td></tr>
+      <tr><th>Trajectoire imposée</th><td>abscisse curviligne, base de Frenet</td><td>voiture sur une route, wagon de montagnes russes</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>II.7 · Trajectoire</div>
+  <h2>Équations horaires et trajectoire</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Équations horaires</span>
+      Ce sont les coordonnées du point exprimées en fonction du temps : <span data-tex>x(t)</span>, <span data-tex>y(t)</span>, <span data-tex>z(t)</span>, ou <span data-tex>r(t)</span>, <span data-tex>\theta(t)</span>…
+    </div>
+    <div class="card">
+      <span class="tag">Trajectoire</span>
+      C'est l'ensemble des positions successives du point. Son <b>équation</b> est une relation entre les coordonnées dans laquelle le temps n'apparaît plus.
+    </div>
+  </div>
+  <div class="card blue">
+    <span class="tag">Exemple : un objet lancé horizontalement depuis la hauteur <span data-tex>h</span></span>
+    Équations horaires : <span data-tex>x(t) = v_0\,t</span> et <span data-tex>y(t) = h - \tfrac12 g t^2</span>. On élimine le temps avec <span data-tex>t = x / v_0</span> :
+    <span data-tex-display>y = h - \frac{g}{2 v_0^2}\,x^2</span>
+    La trajectoire est un arc de parabole.
+  </div>
+  <p class="sm muted" style="margin-top:.8rem">La trajectoire dit par où passe le point. Elle ne dit pas à quelle date : deux mouvements différents peuvent avoir la même trajectoire.</p>
+</section>
+
+<!-- ═══════════════ III ═══════════════ -->
+<section class="slide section newpage">
+  <div class="num-big">III</div>
+  <h1>Vitesse et accélération</h1>
+  <p class="lead">Deux dérivations successives du vecteur position.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>III.1 · Vitesse</div>
+  <h2>De la vitesse moyenne à la vitesse instantanée</h2>
+  <div class="two pstack">
+    <div>
+      <p class="lead">Entre les dates <span data-tex>t</span> et <span data-tex>t + \Delta t</span>, le point passe de <span data-tex>M</span> à <span data-tex>M'</span>.</p>
+      <div class="card blue" style="margin-top:.8rem">
+        <span class="tag">Vitesse moyenne</span>
+        <span data-tex-display>\vv_{\text{moy}} = \frac{\overrightarrow{MM'}}{\Delta t} = \frac{\OM(t + \Delta t) - \OM(t)}{\Delta t}</span>
+      </div>
+      <p class="lead" style="margin-top:.8rem">Elle est portée par la corde <span data-tex>MM'</span>. Quand <span data-tex>\Delta t</span> tend vers zéro, cette corde tend vers la tangente à la trajectoire, et le quotient tend vers une dérivée.</p>
+      <div class="anim-row"><a class="anim" data-mode="vitesse" href="../animation/cinematique.html?mode=vitesse"><span class="ico">▶</span>Animation : faire tendre Δt vers zéro</a></div>
+    </div>
+    <figure class="fig"><img src="fig/vitesse.svg" alt="Les cordes MM′ se rapprochent de la tangente en M quand Δt diminue."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>III.1 · Vitesse</div>
+  <h2>Le vecteur vitesse</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    Le <b>vecteur vitesse</b> du point <span data-tex>M</span> dans le référentiel <span data-tex>\mathcal{R}</span> est la dérivée du vecteur position par rapport au temps :
+    <span class="boxed" data-tex-display>\vv = \left(\frac{\dd \OM}{\dd t}\right)_{\!\mathcal{R}}</span>
+  </div>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card amber">
+      <span class="tag">Propriétés</span>
+      <ul class="list">
+        <li>il est <b>tangent à la trajectoire</b> ;</li>
+        <li>il est dirigé dans le <b>sens du mouvement</b> ;</li>
+        <li>sa norme <span data-tex>v</span> s'exprime en <span data-tex>\text{m}\cdot\text{s}^{-1}</span>.</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <span class="tag">Ordres de grandeur</span>
+      Marche : <span data-tex>1{,}4\ \text{m}\cdot\text{s}^{-1}</span>. TGV à 320 km/h : <span data-tex>89\ \text{m}\cdot\text{s}^{-1}</span>. Son dans l'air : <span data-tex>340\ \text{m}\cdot\text{s}^{-1}</span>. Station spatiale : <span data-tex>7{,}7\ \text{km}\cdot\text{s}^{-1}</span>.
+      <br>Conversion : <span data-tex>1\ \text{m}\cdot\text{s}^{-1} = 3{,}6\ \text{km}\cdot\text{h}^{-1}</span>.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>III.2 · Accélération</div>
+  <h2>Le vecteur accélération</h2>
+  <div class="two pstack">
+    <div>
+      <div class="card blue">
+        <span class="tag">Accélération moyenne</span>
+        <span data-tex-display>\va_{\text{moy}} = \frac{\vv(t + \Delta t) - \vv(t)}{\Delta t} = \frac{\Delta \vv}{\Delta t}</span>
+      </div>
+      <div class="card">
+        <span class="tag">Définition</span>
+        Le <b>vecteur accélération</b> est la dérivée du vecteur vitesse :
+        <span class="boxed" data-tex-display>\va = \left(\frac{\dd \vv}{\dd t}\right)_{\!\mathcal{R}} = \left(\frac{\dd^2 \OM}{\dd t^2}\right)_{\!\mathcal{R}}</span>
+        Sa norme s'exprime en <span data-tex>\text{m}\cdot\text{s}^{-2}</span>.
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/acceleration.svg" alt="Construction de la variation Δv du vecteur vitesse entre deux dates."></figure>
+  </div>
+  <div class="card amber">
+    <span class="tag">À retenir</span>
+    Il y a accélération dès que le vecteur vitesse change, <b>en norme ou en direction</b>. Sur une trajectoire courbe, l'accélération est toujours dirigée vers l'intérieur du virage.
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>III.3 · Nature du mouvement</div>
+  <h2>Accéléré, ralenti ou uniforme ?</h2>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    On dérive le carré de la norme de la vitesse : <span data-tex>v^2 = \vv\cdot\vv</span>, donc
+    <span data-tex-display>\frac{\dd (v^2)}{\dd t} = 2\,\vv\cdot\frac{\dd \vv}{\dd t} = 2\,\va\cdot\vv \qquad\text{soit}\qquad \va\cdot\vv = \frac12\,\frac{\dd (v^2)}{\dd t}</span>
+  </div>
+  <figure class="fig wide low" style="margin-top:.9rem"><img src="fig/av.svg" alt="Trois situations : a·v positif, négatif, nul."></figure>
+  <div class="grid3" style="margin-top:.9rem">
+    <div class="card"><span class="tag">Accéléré</span><span data-tex>\va\cdot\vv &gt; 0</span> : la norme de la vitesse augmente.</div>
+    <div class="card rose"><span class="tag">Ralenti</span><span data-tex>\va\cdot\vv &lt; 0</span> : la norme de la vitesse diminue.</div>
+    <div class="card blue"><span class="tag">Uniforme</span><span data-tex>\va\cdot\vv = 0</span> : la norme est constante, <span data-tex>\va \perp \vv</span>.</div>
+  </div>
+  <div class="anim-row"><a class="anim" data-mode="vecteurs" href="../animation/cinematique.html?mode=vecteurs"><span class="ico">▶</span>Animation : vitesse et accélération le long d'une trajectoire</a></div>
+</section>
+
+<!-- ═══════════════ IV ═══════════════ -->
+<section class="slide section newpage">
+  <div class="num-big">IV</div>
+  <h1>En coordonnées cartésiennes</h1>
+  <p class="lead">La base est fixe : on dérive les coordonnées, et c'est tout.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>IV.1 · Expressions</div>
+  <h2>Vitesse et accélération en cartésiennes</h2>
+  <p class="lead">On part de <span data-tex>\OM = x\,\ux + y\,\uy + z\,\uz</span>. Les vecteurs de base sont constants, donc leur dérivée est nulle.</p>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card">
+      <span class="tag">Vitesse</span>
+      <span class="boxed" data-tex-display>\vv = \dot x\,\ux + \dot y\,\uy + \dot z\,\uz</span>
+      <span data-tex-display>v = \sqrt{\dot x^2 + \dot y^2 + \dot z^2}</span>
+    </div>
+    <div class="card">
+      <span class="tag">Accélération</span>
+      <span class="boxed" data-tex-display>\va = \ddot x\,\ux + \ddot y\,\uy + \ddot z\,\uz</span>
+      <span data-tex-display>a = \sqrt{\ddot x^2 + \ddot y^2 + \ddot z^2}</span>
+    </div>
+  </div>
+  <div class="card blue">
+    <span class="tag">Notation</span>
+    Le point désigne la dérivée par rapport au temps : <span data-tex>\dot x = \dfrac{\dd x}{\dd t}</span> et <span data-tex>\ddot x = \dfrac{\dd^2 x}{\dd t^2}</span>.
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>IV.2 · Application 1</div>
+  <h2>Application : le ballon-sonde</h2>
+  <div class="two top">
+    <div>
+      <div class="card blue">
+        <span class="tag">Énoncé</span>
+        On étudie le mouvement d'un ballon-sonde <span data-tex>M</span> dans le référentiel terrestre. Lâché au niveau du sol, il s'élève avec une vitesse verticale constante de norme <span data-tex>v_0</span>. Le vent lui communique un mouvement horizontal, de direction et de sens constants, tel que <span data-tex>x = z\,\dfrac{t}{\tau}</span>, où <span data-tex>\tau</span> est un temps caractéristique.
+        <ol class="steps">
+          <li>Donner les coordonnées cartésiennes <span data-tex>x(t)</span> et <span data-tex>z(t)</span> du ballon.</li>
+          <li>Donner l'expression du vecteur vitesse.</li>
+          <li>Donner l'expression du vecteur accélération.</li>
+        </ol>
+      </div>
+      <button class="reveal screen-only" type="button" aria-controls="cor1" aria-expanded="false">Afficher la correction</button>
+      <div class="anim-row" style="margin-top:.9rem"><a class="anim" data-mode="ballon" href="../animation/cinematique.html?mode=ballon"><span class="ico">▶</span>Animation : le ballon-sonde</a></div>
+    </div>
+    <figure class="fig"><img src="fig/ballon.svg" alt="Trajectoire parabolique du ballon-sonde, vitesse et accélération."></figure>
+  </div>
+  <div class="card demo answer" id="cor1" hidden data-titre="Application 1 : le ballon-sonde">
+    <span class="tag">Correction</span>
+    <p><b>1.</b> La vitesse verticale est constante et le ballon part du sol : <span data-tex>z(t) = v_0\,t</span>. On en déduit <span data-tex>x(t) = z\,\dfrac{t}{\tau} = \dfrac{v_0\,t^2}{\tau}</span>.</p>
+    <p><b>2.</b> On dérive : <span data-tex>\vv = \dfrac{2 v_0\,t}{\tau}\,\ux + v_0\,\uz</span>.</p>
+    <p><b>3.</b> On dérive encore : <span data-tex>\va = \dfrac{2 v_0}{\tau}\,\ux</span>. L'accélération est constante et horizontale.</p>
+    <p><b>Pour aller plus loin.</b> En éliminant le temps avec <span data-tex>t = z / v_0</span>, on obtient <span data-tex>x = \dfrac{z^2}{v_0\,\tau}</span> : la trajectoire est un arc de parabole d'axe <span data-tex>(Ox)</span>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>IV.3 · Mouvement rectiligne</div>
+  <h2>Mouvement rectiligne uniforme</h2>
+  <p class="lead">Un mouvement est <b>rectiligne</b> si sa trajectoire est une droite. En plaçant l'axe <span data-tex>(Ox)</span> sur cette droite, un seul paramètre suffit : <span data-tex>x(t)</span>.</p>
+  <figure class="fig wide" style="margin-top:.9rem"><img src="fig/rectiligne.svg" alt="Positions successives pour un mouvement uniforme, accéléré, ralenti."></figure>
+  <div class="card" style="margin-top:.9rem">
+    <span class="tag">Mouvement rectiligne uniforme</span>
+    Le vecteur vitesse est constant : <span data-tex>\dot x = v_0</span>, donc <span data-tex>\ddot x = 0</span>. En intégrant, avec <span data-tex>x(0) = x_0</span> :
+    <span class="boxed" data-tex-display>x(t) = v_0\,t + x_0</span>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>IV.3 · Mouvement rectiligne</div>
+  <h2>Mouvement rectiligne uniformément varié</h2>
+  <div class="two top pstack">
+    <div>
+      <div class="card">
+        <span class="tag">Accélération constante</span>
+        <span data-tex>\ddot x = a_0</span>. On intègre deux fois, avec <span data-tex>\dot x(0) = v_0</span> et <span data-tex>x(0) = x_0</span> :
+        <span data-tex-display>\dot x(t) = a_0\,t + v_0</span>
+        <span class="boxed" data-tex-display>x(t) = \tfrac12\,a_0\,t^2 + v_0\,t + x_0</span>
+      </div>
+      <div class="card amber">
+        <span class="tag">Relation sans le temps</span>
+        <span data-tex-display>v^2 - v_0^2 = 2\,a_0\,(x - x_0)</span>
+      </div>
+    </div>
+    <div>
+      <figure class="fig"><img src="fig/graphes.svg" alt="Graphes x(t) parabolique, v(t) affine et a(t) constant."></figure>
+      <div class="card blue" style="margin-top:.9rem">
+        <span class="tag">Exemple : un freinage</span>
+        Une voiture roule à 90 km/h, soit <span data-tex>25\ \text{m}\cdot\text{s}^{-1}</span>, et freine avec <span data-tex>a_0 = -5\ \text{m}\cdot\text{s}^{-2}</span>. Elle s'arrête au bout de <span data-tex>5\ \text{s}</span>, après <span data-tex>\dfrac{25^2}{2\times 5} = 62{,}5\ \text{m}</span>.
+      </div>
+    </div>
+  </div>
+  <div class="anim-row"><a class="anim" data-mode="rectiligne" href="../animation/cinematique.html?mode=rectiligne"><span class="ico">▶</span>Animation : mouvements rectilignes et leurs graphes</a></div>
+</section>
+
+<!-- ═══════════════ V ═══════════════ -->
+<section class="slide section newpage">
+  <div class="num-big">V</div>
+  <h1>En coordonnées cylindriques</h1>
+  <p class="lead">La base tourne avec le point : il faut aussi dériver les vecteurs de base.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.1 · Base mobile</div>
+  <h2>Dériver les vecteurs de la base polaire</h2>
+  <div class="two">
+    <div>
+      <div class="card">
+        <span class="tag">Dans la base cartésienne</span>
+        <span data-tex-display>\ur = \cos\theta\,\ux + \sin\theta\,\uy</span>
+        <span data-tex-display>\ut = -\sin\theta\,\ux + \cos\theta\,\uy</span>
+      </div>
+      <div class="card demo">
+        <span class="tag">Démonstration</span>
+        <span data-tex>\theta</span> dépend du temps, <span data-tex>\ux</span> et <span data-tex>\uy</span> sont fixes :
+        <span data-tex-display>\frac{\dd \ur}{\dd t} = \dot\theta\,(-\sin\theta\,\ux + \cos\theta\,\uy) = \dot\theta\,\ut</span>
+        <span data-tex-display>\frac{\dd \ut}{\dd t} = \dot\theta\,(-\cos\theta\,\ux - \sin\theta\,\uy) = -\dot\theta\,\ur</span>
+      </div>
+    </div>
+    <div>
+      <figure class="fig mid"><img src="fig/base-polaire.svg" alt="La base polaire décomposée sur la base cartésienne."></figure>
+      <div class="card amber" style="margin-top:.9rem">
+        <span class="tag">À connaître par cœur</span>
+        <span class="boxed" data-tex-display>\frac{\dd \ur}{\dd t} = \dot\theta\,\ut \qquad \frac{\dd \ut}{\dd t} = -\dot\theta\,\ur</span>
+        Dériver un vecteur unitaire qui tourne, c'est le faire pivoter d'un quart de tour et le multiplier par <span data-tex>\dot\theta</span>. Le vecteur <span data-tex>\uz</span>, lui, reste fixe.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.2 · Vitesse</div>
+  <h2>Vitesse en coordonnées cylindriques</h2>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    On dérive <span data-tex>\OM = r\,\ur + z\,\uz</span> comme un produit :
+    <span data-tex-display>\vv = \dot r\,\ur + r\,\frac{\dd \ur}{\dd t} + \dot z\,\uz = \dot r\,\ur + r\,\dot\theta\,\ut + \dot z\,\uz</span>
+  </div>
+  <div class="card amber">
+    <span class="tag">Résultat</span>
+    <span class="boxed" data-tex-display>\vv = \dot r\,\ur + r\,\dot\theta\,\ut + \dot z\,\uz</span>
+  </div>
+  <div class="grid3" style="margin-top:.9rem">
+    <div class="card blue"><span class="tag">Radiale</span><span data-tex>\dot r</span> : le point s'éloigne ou se rapproche de l'axe.</div>
+    <div class="card blue"><span class="tag">Orthoradiale</span><span data-tex>r\,\dot\theta</span> : le point tourne autour de l'axe.</div>
+    <div class="card blue"><span class="tag">Axiale</span><span data-tex>\dot z</span> : le point monte ou descend.</div>
+  </div>
+  <p class="sm muted" style="margin-top:.8rem"><span data-tex>\dot\theta</span> est la <b>vitesse angulaire</b>, en <span data-tex>\text{rad}\cdot\text{s}^{-1}</span>. Vérification d'homogénéité : <span data-tex>r\,\dot\theta</span> est bien une longueur divisée par un temps.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.3 · Accélération</div>
+  <h2>Accélération en coordonnées cylindriques</h2>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    On dérive chaque terme de la vitesse, sans oublier les vecteurs de base :
+    <span data-tex-display>\va = \underbrace{\ddot r\,\ur + \dot r\,\dot\theta\,\ut}_{\text{dérivée de }\dot r\,\ur} + \underbrace{\dot r\,\dot\theta\,\ut + r\,\ddot\theta\,\ut - r\,\dot\theta^2\,\ur}_{\text{dérivée de }r\dot\theta\,\ut} + \ddot z\,\uz</span>
+  </div>
+  <div class="card amber">
+    <span class="tag">Résultat</span>
+    <span class="boxed" data-tex-display>\va = (\ddot r - r\,\dot\theta^2)\,\ur + (r\,\ddot\theta + 2\,\dot r\,\dot\theta)\,\ut + \ddot z\,\uz</span>
+  </div>
+  <div class="grid2" style="margin-top:.9rem">
+    <div class="card rose">
+      <span class="tag">Erreur classique</span>
+      La composante radiale de l'accélération n'est pas <span data-tex>\ddot r</span>. Le terme <span data-tex>-r\,\dot\theta^2</span> existe même quand <span data-tex>r</span> est constant.
+    </div>
+    <div class="card blue">
+      <span class="tag">Forme utile</span>
+      La composante orthoradiale s'écrit aussi <span data-tex>\dfrac{1}{r}\,\dfrac{\dd (r^2\dot\theta)}{\dd t}</span>.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.4 · Application 2</div>
+  <h2>Application : l'enfant sur le manège</h2>
+  <div class="two top">
+    <div>
+      <div class="card blue">
+        <span class="tag">Énoncé</span>
+        Un enfant, assimilé à un point <span data-tex>M</span>, est assis sur un manège à la distance <span data-tex>R</span> de l'axe de rotation. Son cheval de bois oscille autour d'une hauteur moyenne <span data-tex>h_0</span>, avec une pulsation <span data-tex>4\omega_0</span> et une amplitude <span data-tex>h_1</span>. <span data-tex>\omega_0</span> est la vitesse angulaire du manège.
+        <ol class="steps">
+          <li>Donner les coordonnées cylindriques <span data-tex>r(t)</span>, <span data-tex>\theta(t)</span> et <span data-tex>z(t)</span> de l'enfant.</li>
+          <li>Donner l'expression du vecteur vitesse.</li>
+          <li>Donner l'expression du vecteur accélération.</li>
+        </ol>
+      </div>
+      <button class="reveal screen-only" type="button" aria-controls="cor2" aria-expanded="false">Afficher la correction</button>
+      <div class="anim-row" style="margin-top:.9rem"><a class="anim" data-mode="manege" href="../animation/cinematique.html?mode=manege"><span class="ico">▶</span>Animation : le manège en trois dimensions</a></div>
+    </div>
+    <figure class="fig"><img src="fig/manege.svg" alt="Trajectoire de l'enfant : un cercle qui ondule quatre fois par tour."></figure>
+  </div>
+  <div class="card demo answer" id="cor2" hidden data-titre="Application 2 : l'enfant sur le manège">
+    <span class="tag">Correction</span>
+    <p><b>1.</b> En choisissant l'origine des dates quand <span data-tex>\theta = 0</span> et que le cheval est au plus haut : <span data-tex>r(t) = R</span>, <span data-tex>\theta(t) = \omega_0\,t</span> et <span data-tex>z(t) = h_0 + h_1\cos(4\omega_0\,t)</span>.</p>
+    <p><b>2.</b> Ici <span data-tex>\dot r = 0</span>, <span data-tex>\dot\theta = \omega_0</span> et <span data-tex>\dot z = -4\omega_0 h_1 \sin(4\omega_0 t)</span>, donc <span data-tex>\vv = R\,\omega_0\,\ut - 4\,\omega_0\,h_1\sin(4\omega_0\,t)\,\uz</span>.</p>
+    <p><b>3.</b> Ici <span data-tex>\ddot r = 0</span> et <span data-tex>\ddot\theta = 0</span>, donc <span data-tex>\va = -R\,\omega_0^2\,\ur - 16\,\omega_0^2\,h_1\cos(4\omega_0\,t)\,\uz</span>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.5 · Mouvement circulaire</div>
+  <h2>Le mouvement circulaire</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Le point décrit un cercle de centre <span data-tex>O</span> et de rayon <span data-tex>R</span> : <span data-tex>r = R</span> est constant, donc <span data-tex>\dot r = \ddot r = 0</span>.</p>
+      <div class="card" style="margin-top:.8rem">
+        <span class="tag">Position, vitesse, accélération</span>
+        <span data-tex-display>\OM = R\,\ur</span>
+        <span class="boxed" data-tex-display>\vv = R\,\dot\theta\,\ut</span>
+        <span class="boxed" data-tex-display>\va = -R\,\dot\theta^2\,\ur + R\,\ddot\theta\,\ut</span>
+      </div>
+      <div class="card amber">
+        <span class="tag">Avec la vitesse <span data-tex>v = R\,\dot\theta</span></span>
+        <span data-tex-display>\va = -\frac{v^2}{R}\,\ur + \frac{\dd v}{\dd t}\,\ut</span>
+      </div>
+      <div class="anim-row"><a class="anim" data-mode="circulaire" href="../animation/cinematique.html?mode=circulaire"><span class="ico">▶</span>Animation : mouvement circulaire</a></div>
+    </div>
+    <figure class="fig big"><img src="fig/circulaire.svg" alt="Vitesse tangente au cercle, accélération décomposée en parties radiale et orthoradiale."></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.5 · Mouvement circulaire</div>
+  <h2>Deux composantes, deux rôles</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Composante radiale, ou normale</span>
+      <span data-tex-display>a_r = -R\,\dot\theta^2 = -\frac{v^2}{R}</span>
+      Toujours dirigée <b>vers le centre</b> : on la dit <b>centripète</b>. Elle fait tourner le vecteur vitesse. Elle traduit la <b>courbure</b> de la trajectoire.
+    </div>
+    <div class="card">
+      <span class="tag">Composante orthoradiale, ou tangentielle</span>
+      <span data-tex-display>a_\theta = R\,\ddot\theta = \frac{\dd v}{\dd t}</span>
+      Portée par la tangente. Elle fait varier la <b>norme</b> de la vitesse. Elle est nulle si le mouvement est uniforme.
+    </div>
+  </div>
+  <div class="card amber">
+    <span class="tag">À retenir</span>
+    La composante normale courbe la trajectoire, la composante tangentielle change l'allure. Un virage pris à vitesse constante n'a qu'une accélération normale ; une ligne droite n'a qu'une accélération tangentielle.
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.5 · Mouvement circulaire</div>
+  <h2>Le mouvement circulaire uniforme</h2>
+  <div class="two">
+    <div>
+      <div class="card amber">
+        <span class="tag">Vitesse angulaire constante</span>
+        <span data-tex>\dot\theta = \omega</span> est constante, donc <span data-tex>v = R\,\omega</span> aussi, et
+        <span class="boxed" data-tex-display>\va = -R\,\omega^2\,\ur = -\frac{v^2}{R}\,\ur</span>
+        La période vaut <span data-tex>T = \dfrac{2\pi}{\omega}</span>.
+      </div>
+      <div class="card rose">
+        <span class="tag">Attention</span>
+        <b>Uniforme ne veut pas dire sans accélération.</b> La norme de la vitesse est constante, mais sa direction change sans cesse : l'accélération n'est jamais nulle.
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/circulaire-uniforme.svg" alt="Mouvement circulaire uniforme : accélération centripète en trois positions."></figure>
+  </div>
+  <div class="card blue">
+    <span class="tag">Exemple</span>
+    Un manège de rayon <span data-tex>R = 4\ \text{m}</span> fait un tour en <span data-tex>8\ \text{s}</span> : <span data-tex>\omega = \dfrac{2\pi}{8} \approx 0{,}79\ \text{rad}\cdot\text{s}^{-1}</span>, <span data-tex>v = R\omega \approx 3{,}1\ \text{m}\cdot\text{s}^{-1}</span> et <span data-tex>a = R\omega^2 \approx 2{,}5\ \text{m}\cdot\text{s}^{-2}</span>.
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>V.6 · Trajectoire quelconque</div>
+  <h2>Mouvement courbe quelconque : la base de Frenet</h2>
+  <div class="two pstack">
+    <div>
+      <p class="lead">Au voisinage de <span data-tex>M</span>, la trajectoire se confond avec son cercle osculateur de rayon <span data-tex>\rho</span>. Les résultats du mouvement circulaire se généralisent en remplaçant <span data-tex>R</span> par <span data-tex>\rho</span>.</p>
+      <div class="card" style="margin-top:.8rem">
+        <span class="tag">Dans la base de Frenet</span>
+        <span class="boxed" data-tex-display>\vv = v\,\utan \quad\text{avec}\quad v = \frac{\dd s}{\dd t}</span>
+        <span class="boxed" data-tex-display>\va = \frac{\dd v}{\dd t}\,\utan + \frac{v^2}{\rho}\,\un</span>
+      </div>
+      <div class="card blue">
+        <span class="tag">Exemple : une voiture dans un virage</span>
+        À 90 km/h dans un virage de rayon <span data-tex>\rho = 100\ \text{m}</span>, l'accélération normale vaut <span data-tex>\dfrac{25^2}{100} = 6{,}25\ \text{m}\cdot\text{s}^{-2}</span>, soit environ <span data-tex>0{,}64\,g</span>.
+      </div>
+    </div>
+    <figure class="fig"><img src="fig/frenet-acc.svg" alt="Accélération décomposée en parties tangentielle et normale."><figcaption>En ligne droite <span data-tex>\rho</span> est infini : l'accélération normale s'annule.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══════════════ VI ═══════════════ -->
+<section class="slide section newpage">
+  <div class="num-big">VI</div>
+  <h1>L'essentiel</h1>
+  <p class="lead">Le formulaire, la méthode et les pièges.</p>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>VI.1 · Formulaire</div>
+  <h2>Position, vitesse, accélération</h2>
+  <div class="tablewrap">
+  <table class="form">
+    <thead><tr><th></th><th>Position</th><th>Vitesse</th><th>Accélération</th></tr></thead>
+    <tbody>
+      <tr><th>Cartésiennes</th>
+        <td><span data-tex>x\,\ux + y\,\uy + z\,\uz</span></td>
+        <td><span data-tex>\dot x\,\ux + \dot y\,\uy + \dot z\,\uz</span></td>
+        <td><span data-tex>\ddot x\,\ux + \ddot y\,\uy + \ddot z\,\uz</span></td></tr>
+      <tr><th>Cylindriques</th>
+        <td><span data-tex>r\,\ur + z\,\uz</span></td>
+        <td><span data-tex>\dot r\,\ur + r\dot\theta\,\ut + \dot z\,\uz</span></td>
+        <td><span data-tex>(\ddot r - r\dot\theta^2)\,\ur + (r\ddot\theta + 2\dot r\dot\theta)\,\ut + \ddot z\,\uz</span></td></tr>
+      <tr><th>Cercle de rayon <span data-tex>R</span></th>
+        <td><span data-tex>R\,\ur</span></td>
+        <td><span data-tex>R\dot\theta\,\ut</span></td>
+        <td><span data-tex>-R\dot\theta^2\,\ur + R\ddot\theta\,\ut</span></td></tr>
+      <tr><th>Frenet</th>
+        <td>abscisse <span data-tex>s(t)</span></td>
+        <td><span data-tex>v\,\utan</span>, <span data-tex>v = \dot s</span></td>
+        <td><span data-tex>\dfrac{\dd v}{\dd t}\,\utan + \dfrac{v^2}{\rho}\,\un</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid3" style="margin-top:.9rem">
+    <div class="card amber"><span class="tag">Base mobile</span><span data-tex-display>\dot{\vec u}_r = \dot\theta\,\ut \qquad \dot{\vec u}_\theta = -\dot\theta\,\ur</span></div>
+    <div class="card amber"><span class="tag">Nature du mouvement</span><span data-tex-display>\va\cdot\vv = \tfrac12\,\frac{\dd (v^2)}{\dd t}</span></div>
+    <div class="card amber"><span class="tag">Rectiligne uniformément varié</span><span data-tex-display>x = \tfrac12 a_0 t^2 + v_0 t + x_0</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>VI.2 · Méthode</div>
+  <h2>Étudier un mouvement, et éviter les pièges</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">La démarche</span>
+      <ol class="steps">
+        <li>Préciser le <b>système</b> étudié et le <b>référentiel</b>.</li>
+        <li>Choisir le <b>système de coordonnées</b> d'après les symétries, et faire un schéma avec la base.</li>
+        <li>Écrire le <b>vecteur position</b>.</li>
+        <li>Dériver une fois pour la <b>vitesse</b>, deux fois pour l'<b>accélération</b>.</li>
+        <li>Vérifier l'<b>homogénéité</b> et un cas limite simple.</li>
+      </ol>
+    </div>
+    <div class="card rose">
+      <span class="tag">Les erreurs fréquentes</span>
+      <ul class="list">
+        <li>Oublier de dériver <span data-tex>\ur</span> et <span data-tex>\ut</span>, qui dépendent du temps.</li>
+        <li>Écrire <span data-tex>\OM = r\,\ur + \theta\,\ut</span> : c'est faux, <span data-tex>\theta</span> n'est pas une longueur.</li>
+        <li>Croire qu'un mouvement uniforme a une accélération nulle.</li>
+        <li>Confondre référentiel et repère.</li>
+        <li>Mélanger les degrés et les radians dans <span data-tex>\dot\theta</span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide screen-only">
+  <div class="eyebrow"><span class="dot"></span>VI.3 · Pour voir bouger</div>
+  <h2>Les huit animations du chapitre</h2>
+  <div class="gallery">
+    <a class="g" data-mode="referentiel" href="../animation/cinematique.html?mode=referentiel"><i>Partie I</i><b>Référentiel</b><span>La bille lâchée dans un train, vue du train et vue du quai.</span></a>
+    <a class="g" data-mode="coordonnees" href="../animation/cinematique.html?mode=coordonnees"><i>Partie II</i><b>Coordonnées</b><span>Déplacer M et comparer les repérages cartésien et polaire.</span></a>
+    <a class="g" data-mode="vitesse" href="../animation/cinematique.html?mode=vitesse"><i>Partie III</i><b>Vitesse</b><span>De la corde à la tangente quand Δt tend vers zéro.</span></a>
+    <a class="g" data-mode="vecteurs" href="../animation/cinematique.html?mode=vecteurs"><i>Partie III</i><b>Vitesse et accélération</b><span>Quatre trajectoires, la base de Frenet et le cercle osculateur.</span></a>
+    <a class="g" data-mode="rectiligne" href="../animation/cinematique.html?mode=rectiligne"><i>Partie IV</i><b>Rectiligne</b><span>Uniforme ou uniformément varié, avec les trois graphes.</span></a>
+    <a class="g" data-mode="ballon" href="../animation/cinematique.html?mode=ballon"><i>Partie IV</i><b>Ballon-sonde</b><span>L'application 1 : une trajectoire parabolique.</span></a>
+    <a class="g" data-mode="circulaire" href="../animation/cinematique.html?mode=circulaire"><i>Partie V</i><b>Circulaire</b><span>Accélération centripète et composante orthoradiale.</span></a>
+    <a class="g" data-mode="manege" href="../animation/cinematique.html?mode=manege"><i>Partie V</i><b>Manège</b><span>L'application 2, en trois dimensions.</span></a>
+  </div>
+  <div class="documents">
+    <a href="Cinematique-Cours.pdf">Cours complet <span>PDF</span></a>
+    <a href="../index.html">Retour à la physique <span>←</span></a>
+  </div>
+</section>
+
+<section class="slide print-only long" id="corriges">
+  <h2>Corrigé des applications</h2>
+</section>
+</main>
+
+<div class="controls">
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
+  <span class="sep"></span>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
+  <span class="sep"></span>
+  <button id="animBtn" title="Ouvrir les animations">▶ Animations</button>
+  <span class="sep"></span>
+  <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
+  <span class="sep"></span>
+  <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
+</div>
+
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Cinematique-Cours.pdf">Cours complet <span>PDF</span></a>
+    <a href="../animation/cinematique.html">Animations <span>▶</span></a>
+  </div>
+  <ol id="tocList"></ol>
+</dialog>
+
+<dialog class="animbox" id="animBox" aria-labelledby="animTitle">
+  <div class="bar">
+    <strong id="animTitle">Animation</strong>
+    <a id="animNew" href="../animation/cinematique.html" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a>
+    <button id="closeAnim" type="button">Fermer ×</button>
+  </div>
+  <iframe id="animFrame" title="Animation de cinématique" src="about:blank" allow="fullscreen"></iframe>
+</dialog>
+
+<script>
+const SITE = 'https://entropie67.github.io/physique/';
+const slides = Array.from(document.querySelectorAll('.slide:not(.print-only)'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle'), animBox = byId('animBox');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+
+const MACROS = {
+  '\\OM': '\\overrightarrow{OM}', '\\ux': '\\vec{u}_x', '\\uy': '\\vec{u}_y', '\\uz': '\\vec{u}_z',
+  '\\ur': '\\vec{u}_r', '\\ut': '\\vec{u}_\\theta', '\\utan': '\\vec{u}_t', '\\un': '\\vec{u}_n',
+  '\\vv': '\\vec{v}', '\\va': '\\vec{a}', '\\dd': '\\mathrm{d}'
+};
+function renderMath() {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]:not([data-done]),[data-tex-display]:not([data-done])').forEach(el => {
+    katex.render(el.textContent, el, { displayMode: el.hasAttribute('data-tex-display'), throwOnError: false, strict: false, macros: MACROS });
+    el.dataset.done = '1';
+  });
+}
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('[data-tex]').forEach(m => m.remove());
+  return title.textContent.replace(/\s+/g, ' ').trim();
+}
+function buildToc() {
+  tocList.replaceChildren();
+  slides.forEach((s, k) => {
+    if (!s.id) s.id = 'page-' + (k + 1);
+    const li = document.createElement('li'), button = document.createElement('button'), num = document.createElement('span');
+    num.className = 'tnum'; num.textContent = String(k + 1).padStart(2, '0');
+    if (s.classList.contains('section')) li.className = 'part';
+    const big = s.querySelector('.num-big');
+    button.append(num, document.createTextNode((big ? big.textContent + ' · ' : '') + s.dataset.titre));
+    button.addEventListener('click', () => { toc.close(); goTo(k); });
+    li.append(button); tocList.append(li);
+  });
+}
+slides.forEach(s => { s.dataset.titre = heading(s); });
+buildToc();
+
+function progress() {
+  const root = document.documentElement, h = root.scrollHeight - root.clientHeight;
+  const value = mobileToggle.checked ? (h > 0 ? root.scrollTop / h : 1) : (current + 1) / slides.length;
+  byId('prog').style.width = (100 * Math.min(1, Math.max(0, value))) + '%';
+}
+function goTo(k, remember = true) {
+  current = Math.max(0, Math.min(slides.length - 1, k));
+  slides.forEach((s, n) => s.classList.toggle('active', n === current));
+  byId('cur').textContent = current + 1;
+  byId('prev').disabled = current === 0;
+  byId('next').disabled = current === slides.length - 1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({ block: 'start' }); else target.scrollTop = 0;
+  if (remember && location.protocol !== 'file:') history.replaceState(null, '', '#' + target.id);
+  progress();
+}
+function fromHash() { const k = slides.findIndex(s => '#' + s.id === location.hash); goTo(k < 0 ? 0 : k, false); }
+function getMobilePosition() { const k = slides.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .25); return k < 0 ? slides.length - 1 : k; }
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile', value); mobileToggle.checked = value;
+  if (!value) window.scrollTo(0, 0);
+  goTo(k, false);
+}
+
+/* ── animations : ouverture dans une fenêtre au-dessus du cours ── */
+const NOMS = { referentiel: 'Référentiel', coordonnees: 'Coordonnées', vitesse: 'Vitesse', vecteurs: 'Vitesse et accélération', rectiligne: 'Mouvement rectiligne', circulaire: 'Mouvement circulaire', ballon: 'Ballon-sonde', manege: 'Manège' };
+function openAnim(mode) {
+  const m = NOMS[mode] ? mode : 'referentiel';
+  byId('animTitle').textContent = 'Animation · ' + NOMS[m];
+  byId('animNew').href = '../animation/cinematique.html?mode=' + m;
+  byId('animFrame').src = '../animation/cinematique.html?embed=1&mode=' + m;
+  animBox.showModal();
+}
+document.querySelectorAll('a[data-mode]').forEach(a => a.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+  e.preventDefault(); openAnim(a.dataset.mode);
+}));
+byId('animBtn').onclick = () => {
+  const here = (mobileToggle.checked ? slides[getMobilePosition()] : slides[current]).querySelector('a[data-mode]');
+  openAnim(here ? here.dataset.mode : 'referentiel');
+};
+byId('closeAnim').onclick = () => animBox.close();
+animBox.addEventListener('close', () => { byId('animFrame').src = 'about:blank'; });
+
+/* ── impression : les corrigés passent en fin de document, les liens deviennent absolus ── */
+let prepared = false;
+function preparePrint() {
+  if (prepared) return; prepared = true;
+  const end = byId('corriges');
+  document.querySelectorAll('.answer').forEach(a => {
+    const h = document.createElement('h3'); h.textContent = a.dataset.titre; h.style.margin = '4mm 0 2mm';
+    a.hidden = false; end.append(h, a);
+  });
+  document.querySelectorAll('a.anim').forEach(a => { a.href = SITE + 'animation/cinematique.html?mode=' + a.dataset.mode; });
+}
+function restoreScreen() { /* après impression : on recharge pour retrouver les corrigés à leur place */ if (prepared && !PDF) location.reload(); }
+const PDF = new URLSearchParams(location.search).has('pdf');
+
+byId('next').onclick = () => goTo(current + 1);
+byId('prev').onclick = () => goTo(current - 1);
+byId('printBtn').onclick = () => { preparePrint(); window.print(); };
+window.addEventListener('beforeprint', preparePrint);
+window.addEventListener('afterprint', restoreScreen);
+byId('tocBtn').onclick = () => {
+  const k = mobileToggle.checked ? getMobilePosition() : current;
+  Array.from(tocList.children).forEach((li, n) => li.firstChild.setAttribute('aria-current', String(k === n)));
+  toc.showModal(); tocList.children[k].scrollIntoView({ block: 'center' });
+};
+byId('closeToc').onclick = () => toc.close();
+[toc, animBox].forEach(d => d.addEventListener('click', e => {
+  if (e.target !== d) return;
+  const b = d.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close();
+}));
+document.addEventListener('keydown', e => {
+  if (toc.open || animBox.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key === ' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight * .8;
+  if (e.key === 'ArrowRight') goTo(current + 1);
+  else if (e.key === 'ArrowLeft') goTo(current - 1);
+  else if (e.key === 'PageDown' || e.key === ' ') { if (s.scrollTop + s.clientHeight < s.scrollHeight - 2) s.scrollBy(0, amount); else goTo(current + 1); }
+  else if (e.key === 'PageUp') { if (s.scrollTop > 1) s.scrollBy(0, -amount); else goTo(current - 1); }
+  else if (e.key === 'Home') goTo(0);
+  else if (e.key === 'End') goTo(slides.length - 1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change', () => { manual = true; setMobile(mobileToggle.checked); });
+mq.addEventListener('change', () => { if (!manual) setMobile(mq.matches); });
+window.addEventListener('scroll', () => { if (mobileToggle.checked) progress(); }, { passive: true });
+window.addEventListener('hashchange', fromHash);
+document.querySelectorAll('.reveal').forEach(button => button.addEventListener('click', () => {
+  const el = byId(button.getAttribute('aria-controls'));
+  el.hidden = !el.hidden; button.setAttribute('aria-expanded', String(!el.hidden));
+  button.textContent = el.hidden ? 'Afficher la correction' : 'Masquer la correction';
+  if (!el.hidden) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}));
+
+window.addEventListener('DOMContentLoaded', () => { renderMath(); if (PDF) { preparePrint(); document.documentElement.dataset.ready = '1'; } });
+window.addEventListener('load', () => { renderMath(); if (PDF) preparePrint(); });
+if (mq.matches) setMobile(true); else fromHash();
+</script>
+</body>
+</html>

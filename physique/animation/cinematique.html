@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animations · Cinématique du point</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1016; --panel:#141a23; --panel2:#1a212c; --line:#2a3442; --text:#e6eaf0; --muted:#93a0b4;
+  --accent:#34d399; --pos:#60a5fa; --vit:#34d399; --acc:#fb7185; --base:#fbbf24; --aux:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+header{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:rgba(20,26,35,.9);flex-wrap:wrap}
+header .back{color:var(--muted);text-decoration:none;font-size:.85rem;white-space:nowrap}
+header .back:hover{color:var(--accent)}
+header h1{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;white-space:nowrap}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap;flex:1}
+.tabs button{font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:100px;padding:.36rem .75rem;cursor:pointer;transition:all .15s}
+.tabs button:hover{color:var(--text);border-color:#3d4a5c}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06281c}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.stage{position:relative;min-height:0;min-width:0;background:
+  radial-gradient(900px 500px at 20% 0%,rgba(52,211,153,.07),transparent 60%),
+  radial-gradient(700px 500px at 100% 100%,rgba(96,165,250,.07),transparent 60%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.badge{position:absolute;top:.8rem;right:.8rem;font-size:.82rem;font-weight:700;padding:.4rem .8rem;border-radius:100px;background:var(--panel2);border:1px solid var(--line);pointer-events:none}
+.badge[hidden]{display:none}
+.badge.acc{color:var(--vit);border-color:rgba(52,211,153,.5)}
+.badge.ral{color:var(--acc);border-color:rgba(251,113,133,.5)}
+.badge.uni{color:var(--pos);border-color:rgba(96,165,250,.5)}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:1rem 1.1rem 1.2rem;overflow-y:auto;display:flex;flex-direction:column;gap:.9rem}
+aside h2{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;line-height:1.2}
+aside .hint{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.ctrl{display:grid;gap:.7rem}
+.ctrl label{display:grid;gap:.25rem;font-size:.8rem;font-weight:600}
+.ctrl label .row{display:flex;justify-content:space-between;align-items:baseline}
+.ctrl label output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.ctrl select{font:inherit;font-size:.86rem;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem .5rem;width:100%}
+.ctrl .chk{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.84rem}
+.ctrl .chk input{accent-color:var(--accent);width:1rem;height:1rem}
+.transport{display:flex;gap:.5rem;align-items:center}
+.transport button{font:inherit;font-size:.86rem;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:.55rem .8rem;cursor:pointer}
+.transport button.main{background:var(--accent);border-color:var(--accent);color:#06281c;flex:1}
+.transport button:hover{filter:brightness(1.12)}
+.transport label{font-size:.75rem;color:var(--muted);display:grid;gap:.15rem;flex:1.2}
+.transport input{accent-color:var(--accent);width:100%}
+.read{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-size:.86rem;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem}
+.read span:nth-child(odd){color:var(--muted)}
+.read span:nth-child(even){font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:.8rem;height:.25rem;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.foot{margin-top:auto;font-size:.8rem}
+.foot a{color:var(--accent);text-underline-offset:.2rem}
+:focus-visible{outline:2px solid var(--base);outline-offset:2px}
+body.embed header .back,body.embed header h1{display:none}
+body.embed header{padding:.45rem .7rem}
+body.embed .foot{display:none}
+body.embed.solo header{display:none}
+body.embed.solo .app{grid-template-rows:1fr}
+@media (max-width:860px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  main{grid-template-columns:1fr}
+  .stage{height:62vh;min-height:330px}
+  aside{border-left:none;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="back" href="../index.html">← Physique</a>
+    <h1>Cinématique du point</h1>
+    <nav class="tabs" id="tabs" aria-label="Choix de l'animation"></nav>
+  </header>
+  <main>
+    <section class="stage" id="stage">
+      <canvas id="cv" aria-label="Animation"></canvas>
+      <div class="badge" id="badge" hidden></div>
+    </section>
+    <aside>
+      <h2 id="titre"></h2>
+      <p class="hint" id="texte"></p>
+      <div class="ctrl" id="ctrl"></div>
+      <div class="transport">
+        <button class="main" id="play" type="button">Pause</button>
+        <button id="reset" type="button" title="Revenir à t = 0">↺ Rejouer</button>
+        <label>Vitesse de lecture<input type="range" id="speed" min="0.1" max="2" step="0.1" value="1"></label>
+      </div>
+      <div class="read" id="read" aria-live="off"></div>
+      <div class="legend" id="legend"></div>
+      <p class="foot"><a href="../chapitre_1_cinematique/cinematique-COURS.html">Ouvrir le cours</a></p>
+    </aside>
+  </main>
+</div>
+
+<script id="logic">
+/* Cinématique : tout le calcul est ici, sans accès au DOM, pour pouvoir être vérifié sous Node. */
+const K = (() => {
+  const g = 9.81;
+  const sub = (a, b) => a.map((x, i) => x - b[i]);
+  const add = (a, b) => a.map((x, i) => x + b[i]);
+  const mul = (a, k) => a.map(x => x * k);
+  const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const norm = a => Math.sqrt(dot(a, a));
+  const d1 = (f, t, h = 1e-4) => mul(sub(f(t + h), f(t - h)), 1 / (2 * h));
+  const d2 = (f, t, h = 1e-3) => { const a = f(t - h), b = f(t), c = f(t + h); return a.map((_, i) => (a[i] - 2 * b[i] + c[i]) / (h * h)); };
+
+  /* Décomposition de Frenet d'un mouvement plan à partir de v et a. */
+  function frenet(p, v, a) {
+    const speed = norm(v), av = dot(a, v);
+    const at = speed > 1e-9 ? av / speed : 0;
+    const ut = speed > 1e-9 ? mul(v, 1 / speed) : [1, 0];
+    const aN = sub(a, mul(ut, at));
+    const an = norm(aN);
+    const un = an > 1e-9 ? mul(aN, 1 / an) : [0, 0];
+    const rho = an > 1e-9 ? speed * speed / an : Infinity;
+    return { p, v, a, speed, av, at, an, ut, un, rho };
+  }
+  const kin = (f, t) => frenet(f(t), d1(f, t), d2(f, t));
+
+  const traj = {
+    chute:   { nom: 'Chute libre (parabole)', f: t => [4 * t, 8 * t - 0.5 * g * t * t], T: 16 / g, view: [-0.6, 7.4, -0.5, 4.3], slow: 0.45 },
+    ellipse: { nom: 'Ellipse', f: t => [4 * Math.cos(t), 2.2 * Math.sin(t)], T: 2 * Math.PI, view: [-5.4, 5.4, -3.6, 3.6], slow: 1 },
+    spirale: { nom: 'Spirale', f: t => { const r = 0.5 + 0.38 * t, th = 1.5 * t; return [r * Math.cos(th), r * Math.sin(th)]; }, T: 9, view: [-4.9, 4.9, -4.6, 4.6], slow: 1 },
+    huit:    { nom: 'Courbe en huit', f: t => [4 * Math.sin(t), 2 * Math.sin(2 * t)], T: 2 * Math.PI, view: [-5.4, 5.4, -3.4, 3.4], slow: 1 },
+  };
+  const courbe = t => [t, 2 * Math.sin(0.9 * t)];                      // scène « vitesse »
+
+  const rect = (x0, v0, a0, t) => ({ x: x0 + v0 * t + 0.5 * a0 * t * t, v: v0 + a0 * t, a: a0 });
+
+  function circ(R, w0, al, t) {
+    const th = w0 * t + 0.5 * al * t * t, w = w0 + al * t;
+    const ur = [Math.cos(th), Math.sin(th)], ut = [-Math.sin(th), Math.cos(th)];
+    const ar = -R * w * w, ath = R * al;
+    return { th, w, ur, ut, p: mul(ur, R), v: mul(ut, R * w), ar, ath, a: add(mul(ur, ar), mul(ut, ath)) };
+  }
+
+  const ballon = (v0, tau, t) => ({ p: [v0 * t * t / tau, v0 * t], v: [2 * v0 * t / tau, v0], a: [2 * v0 / tau, 0] });
+
+  function manege(R, h0, h1, w0, t) {
+    const th = w0 * t, c = Math.cos(th), s = Math.sin(th), ph = 4 * w0 * t;
+    const vz = -4 * w0 * h1 * Math.sin(ph), az = -16 * w0 * w0 * h1 * Math.cos(ph);
+    return { th, p: [R * c, R * s, h0 + h1 * Math.cos(ph)], v: [-R * w0 * s, R * w0 * c, vz], a: [-R * w0 * w0 * c, -R * w0 * w0 * s, az],
+             vth: R * w0, vz, ar: -R * w0 * w0, az };
+  }
+
+  const bille = (V, h, t) => ({ T: Math.sqrt(2 * h / g), y: h - 0.5 * g * t * t, xTrain: 0, xQuai: V * t });
+
+  return { g, sub, add, mul, dot, norm, d1, d2, frenet, kin, traj, courbe, rect, circ, ballon, manege, bille };
+})();
+if (typeof module !== 'undefined') module.exports = K;
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const C = { pos: '#60a5fa', vit: '#34d399', acc: '#fb7185', base: '#fbbf24', aux: '#a78bfa', text: '#e6eaf0', muted: '#93a0b4', line: '#2a3442', faint: 'rgba(147,160,180,.22)', traj: '#7b8798' };
+const cv = $('cv'), ctx = cv.getContext('2d');
+let W = 300, H = 200, V = { s: 1, ox: 0, oy: 0 };
+
+const fr = (x, n = 2) => (Math.abs(x) < 0.5 * Math.pow(10, -n) ? 0 : x).toFixed(n).replace('.', ',').replace('-', '−');
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/* ── repère écran ── */
+function fit(xmin, xmax, ymin, ymax, box, pad = 26) {
+  const b = box || { x: 0, y: 0, w: W, h: H };
+  const s = Math.min((b.w - 2 * pad) / (xmax - xmin), (b.h - 2 * pad) / (ymax - ymin));
+  V = { s, ox: b.x + b.w / 2 - s * (xmin + xmax) / 2, oy: b.y + b.h / 2 + s * (ymin + ymax) / 2 };
+}
+const X = x => V.ox + V.s * x, Y = y => V.oy - V.s * y;
+
+/* ── primitives ── */
+function line(x1, y1, x2, y2, c, w = 1.5, dash) {
+  ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+}
+function arrow(x1, y1, x2, y2, c, w = 2.6, dash) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), h = Math.min(11, 4 + L * 0.3);
+  line(x1, y1, x2 - h * 0.7 * Math.cos(a), y2 - h * 0.7 * Math.sin(a), c, w, dash);
+  ctx.save(); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - h * Math.cos(a - 0.42), y2 - h * Math.sin(a - 0.42)); ctx.lineTo(x2 - h * Math.cos(a + 0.42), y2 - h * Math.sin(a + 0.42));
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function dotp(x, y, r, c, hollow) {
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+  if (hollow) { ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.stroke(); } else { ctx.fillStyle = c; ctx.fill(); }
+  ctx.restore();
+}
+function text(s, x, y, c = C.muted, size = 12.5, align = 'center', weight = 500) {
+  ctx.save(); ctx.fillStyle = c; ctx.font = `${weight} ${size}px Inter, system-ui, sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(s, x, y); ctx.restore();
+}
+/* étiquette mathématique : « v », « u_r », avec la flèche de vecteur au-dessus */
+function mlabel(s, x, y, c, vec = true, size = 17) {
+  const [b, sub] = s.split('_');
+  ctx.save(); ctx.fillStyle = c; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = `italic 600 ${size}px "Cambria Math", Cambria, Georgia, serif`;
+  const wb = ctx.measureText(b).width;
+  let ws = 0; if (sub) { ctx.font = `italic 600 ${size * 0.68}px "Cambria Math", Cambria, Georgia, serif`; ws = ctx.measureText(sub).width; }
+  const x0 = x - (wb + ws) / 2, y0 = y + size * 0.32;
+  ctx.font = `italic 600 ${size}px "Cambria Math", Cambria, Georgia, serif`; ctx.fillText(b, x0, y0);
+  if (sub) { ctx.font = `italic 600 ${size * 0.68}px "Cambria Math", Cambria, Georgia, serif`; ctx.fillText(sub, x0 + wb + 1, y0 + size * 0.25); }
+  if (vec) {
+    const ya = y0 - size * 0.82, xa = x0 - 1, xb = x0 + wb + 2;
+    ctx.strokeStyle = c; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, ya);
+    ctx.moveTo(xb - 3.5, ya - 2.6); ctx.lineTo(xb, ya); ctx.lineTo(xb - 3.5, ya + 2.6); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* vecteur en coordonnées « monde » : origine p, vecteur v, facteur d'échelle k */
+function vec(p, v, k, c, label, w = 2.8, dash, off = 16) {
+  const x1 = X(p[0]), y1 = Y(p[1]), x2 = X(p[0] + k * v[0]), y2 = Y(p[1] + k * v[1]);
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  arrow(x1, y1, x2, y2, c, w, dash);
+  if (label) mlabel(label, x2 + off * (x2 - x1) / L, y2 + off * (y2 - y1) / L, c, !label.startsWith('!'));
+}
+function poly(pts, c, w = 2, dash, close) {
+  if (pts.length < 2) return;
+  ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); if (close) ctx.closePath(); ctx.stroke(); ctx.restore();
+}
+const curveW = (f, t0, t1, n = 160) => Array.from({ length: n + 1 }, (_, i) => { const p = f(t0 + (t1 - t0) * i / n); return [X(p[0]), Y(p[1])]; });
+function niceStep(span) { const r = span / 8, e = Math.pow(10, Math.floor(Math.log10(r))), m = r / e; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e; }
+function gridAxes(xmin, xmax, ymin, ymax, xl = 'x', yl = 'y', unit = 'm') {
+  const st = niceStep(Math.max(xmax - xmin, ymax - ymin));
+  for (let x = Math.ceil(xmin / st) * st; x <= xmax + 1e-9; x += st) line(X(x), Y(ymin), X(x), Y(ymax), C.faint, 1);
+  for (let y = Math.ceil(ymin / st) * st; y <= ymax + 1e-9; y += st) line(X(xmin), Y(y), X(xmax), Y(y), C.faint, 1);
+  const ax = clamp(0, xmin, xmax), ay = clamp(0, ymin, ymax);
+  arrow(X(xmin), Y(ay), X(xmax) + 10, Y(ay), C.muted, 1.4); arrow(X(ax), Y(ymin), X(ax), Y(ymax) - 10, C.muted, 1.4);
+  mlabel(xl, X(xmax) + 6, Y(ay) + 16, C.muted, false, 15); mlabel(yl, X(ax) - 14, Y(ymax) - 6, C.muted, false, 15);
+  for (let x = Math.ceil(xmin / st) * st; x <= xmax + 1e-9; x += st) if (Math.abs(x) > 1e-9) text(fr(x, st < 1 ? 1 : 0), X(x), Y(ay) + 13, C.muted, 10.5);
+  for (let y = Math.ceil(ymin / st) * st; y <= ymax + 1e-9; y += st) if (Math.abs(y) > 1e-9) text(fr(y, st < 1 ? 1 : 0), X(ax) - 7, Y(y), C.muted, 10.5, 'right');
+  text('O', X(ax) - 9, Y(ay) + 12, C.muted, 11.5);
+  text('graduations en ' + unit, X(xmax), Y(ymax) - 9, 'rgba(147,160,180,.6)', 10, 'right');
+}
+function maxOver(fn, T, n = 240) { let m = 0; for (let i = 0; i <= n; i++) m = Math.max(m, fn(T * i / n)); return m; }
+function nature(av, a, v) {
+  if (Math.abs(av) <= 0.02 * a * v + 1e-9) return ['uni', 'Mouvement uniforme'];
+  return av > 0 ? ['acc', 'Mouvement accéléré'] : ['ral', 'Mouvement ralenti'];
+}
+
+/* ───────────────────────────── les scènes ───────────────────────────── */
+const SCENES = [];
+
+/* 1 ─ référentiel : la bille lâchée dans un train */
+SCENES.push({
+  id: 'referentiel', nom: 'Référentiel',
+  titre: 'Un même mouvement, deux trajectoires',
+  texte: 'Une bille est lâchée dans un train. Pour le passager, elle tombe à la verticale. Pour un observateur sur le quai, elle décrit un arc de parabole. Fais varier la vitesse du train, puis mets-la à zéro.',
+  ctrl: [{ k: 'V', label: 'Vitesse du train', min: 0, max: 10, step: 0.5, val: 5, unit: 'm/s' }],
+  slow: 0.35, pause: 0.5,
+  T: () => K.bille(0, 2.2, 0).T,
+  legend: [[C.pos, 'bille et positions successives'], [C.vit, 'vitesse du train']],
+  draw(t, p) {
+    const h = 2.2, T = this.T(), b = K.bille(p.V, h, t);
+    const s = Math.min(W / 15, (H / 2 - 62) / 3.3), n = 7;
+    const panel = (y0, hh, title, inTrain) => {
+      const gy = y0 + hh - 26, cx = W / 2;
+      text(title, 16, y0 + 18, C.text, 13.5, 'left', 700);
+      line(0, gy, W, gy, C.muted, 2);
+      const shift = inTrain ? -p.V * t : 0;                       // le quai recule dans le référentiel du train
+      for (let k = -40; k <= 40; k++) {
+        let wx = 2 * k + shift; const px = cx + s * wx;
+        if (px < -20 || px > W + 20) continue;
+        line(px, gy, px, gy - 0.9 * s, 'rgba(147,160,180,.55)', 2);
+        if (k % 4 === 0) {                                          // un observateur sur le quai
+          const ox = px + 0.55 * s;
+          dotp(ox, gy - 1.62 * s, 0.14 * s, C.muted); line(ox, gy - 1.48 * s, ox, gy - 0.75 * s, C.muted, 2.2);
+          line(ox, gy - 0.75 * s, ox - .2 * s, gy, C.muted, 2.2); line(ox, gy - 0.75 * s, ox + .2 * s, gy, C.muted, 2.2);
+          line(ox, gy - 1.32 * s, ox - .26 * s, gy - 0.95 * s, C.muted, 2); line(ox, gy - 1.32 * s, ox + .26 * s, gy - 0.95 * s, C.muted, 2);
+        }
+      }
+      const wx0 = inTrain ? 0 : p.V * (t - T / 2);                  // centre du wagon
+      const wc = cx + s * wx0, wl = 6.2 * s, wh = 2.75 * s, fy = gy - 0.38 * s;
+      ctx.save(); ctx.fillStyle = 'rgba(96,165,250,.07)'; ctx.strokeStyle = 'rgba(230,234,240,.75)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(wc - wl / 2, fy - wh, wl, wh, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+      dotp(wc - wl * 0.32, gy - 0.19 * s, 0.19 * s, C.muted, true); dotp(wc + wl * 0.32, gy - 0.19 * s, 0.19 * s, C.muted, true);
+      const bx = k => (inTrain ? cx : cx + s * p.V * (k - T / 2)), by = k => fy - s * (h - 0.5 * K.g * k * k);
+      const path = []; for (let i = 0; i <= 40; i++) { const k = Math.min(t, T) * i / 40; path.push([bx(k), by(k)]); }
+      poly(path, C.pos, 1.6, [5, 5]);
+      for (let i = 0; i < n; i++) { const k = T * i / (n - 1); if (k <= t + 1e-9) dotp(bx(k), by(k), 4, C.pos, true); }
+      const tt = Math.min(t, T); dotp(bx(tt), by(tt), 6.5, C.pos);
+      if (p.V > 0) {
+        if (inTrain) { arrow(cx + wl / 2 + 0.3 * s + 46, gy - 0.5 * s, cx + wl / 2 + 0.3 * s, gy - 0.5 * s, C.muted, 2); text('le quai recule', cx + wl / 2 + 0.3 * s + 54, gy - 0.5 * s, C.muted, 11.5, 'left'); }
+        else { arrow(wc - 20, fy - wh - 13, wc + 34, fy - wh - 13, C.vit, 2.4); mlabel('v_train', wc + 62, fy - wh - 15, C.vit, true, 15); }
+      }
+    };
+    panel(0, H / 2, 'Référentiel du train : trajectoire rectiligne', true);
+    line(0, H / 2, W, H / 2, C.line, 1);
+    panel(H / 2, H / 2, 'Référentiel du quai : trajectoire parabolique', false);
+  },
+  read(t, p) { const T = this.T(), tt = Math.min(t, T), b = K.bille(p.V, 2.2, tt); return [['Date t', fr(tt) + ' s'], ['Hauteur de la bille', fr(b.y) + ' m'], ['Abscisse dans le train', '0,00 m'], ['Abscisse sur le quai', fr(b.xQuai) + ' m'], ['Durée de la chute', fr(T) + ' s']]; }
+});
+
+/* 2 ─ coordonnées cartésiennes et polaires */
+SCENES.push({
+  id: 'coordonnees', nom: 'Coordonnées',
+  titre: 'Cartésiennes ou polaires',
+  texte: 'Déplace le point M à la souris ou au doigt, ou laisse-le se promener. La base cartésienne reste fixe. La base polaire tourne avec M : c\'est une base mobile.',
+  sel: [{ k: 'aff', label: 'Afficher', val: 'deux', opts: [['deux', 'Les deux repérages'], ['cart', 'Coordonnées cartésiennes'], ['pol', 'Coordonnées polaires']] }],
+  T: () => 2 * Math.PI / 0.35, loop: true,
+  legend: [[C.pos, 'vecteur position'], [C.text, 'base cartésienne fixe'], [C.base, 'base polaire mobile']],
+  init(p) { p.m = null; },
+  pos(t, p) { return p.m || [3.1 * Math.cos(0.35 * t) + 0.7 * Math.cos(1.05 * t), 2.3 * Math.sin(0.35 * t) + 0.5 * Math.sin(1.4 * t)]; },
+  drag(x, y, p) { p.m = [clamp(x, -4.8, 4.8), clamp(y, -3.3, 3.3)]; },
+  onPlay(p) { p.m = null; },
+  draw(t, p) {
+    fit(-5.2, 5.2, -3.7, 3.7); gridAxes(-5, 5, -3.5, 3.5);
+    const M = this.pos(t, p), r = Math.hypot(M[0], M[1]), th = Math.atan2(M[1], M[0]);
+    const cart = p.aff !== 'pol', pol = p.aff !== 'cart';
+    if (cart) {
+      line(X(M[0]), Y(M[1]), X(M[0]), Y(0), C.pos, 1.3, [5, 5]); line(X(M[0]), Y(M[1]), X(0), Y(M[1]), C.pos, 1.3, [5, 5]);
+      mlabel('x', X(M[0]), Y(0) + (M[1] >= 0 ? 26 : -22), C.pos, false, 15); mlabel('y', X(0) + (M[0] >= 0 ? -26 : 22), Y(M[1]), C.pos, false, 15);
+      vec([0, 0], [1, 0], 1, C.text, null); vec([0, 0], [0, 1], 1, C.text, null);
+      mlabel('u_x', X(0.55), Y(0) + 24, C.text); mlabel('u_y', X(0) - 22, Y(0.6), C.text);
+    }
+    if (pol) {
+      ctx.save(); ctx.strokeStyle = 'rgba(167,139,250,.35)'; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(X(0), Y(0), r * V.s, 0, 7); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = C.base; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(X(0), Y(0), 30, 0, -th, th > 0); ctx.stroke(); ctx.restore();
+      mlabel('θ', X(0) + 44 * Math.cos(th / 2), Y(0) - 44 * Math.sin(th / 2), C.base, false, 16);
+    }
+    arrow(X(0), Y(0), X(M[0]), Y(M[1]), C.pos, 2.8);
+    if (pol) {
+      mlabel('r', X(M[0] / 2) - 12 * Math.sin(th), Y(M[1] / 2) - 12 * Math.cos(th), C.aux, false, 16);
+      vec(M, [Math.cos(th), Math.sin(th)], 1, C.base, 'u_r'); vec(M, [-Math.sin(th), Math.cos(th)], 1, C.base, 'u_θ');
+    }
+    dotp(X(M[0]), Y(M[1]), 7, C.pos); mlabel('M', X(M[0]) + 14 * Math.sin(th) + 4, Y(M[1]) + 16 * Math.cos(th) + 6, C.pos, false, 17);
+  },
+  read(t, p) {
+    const M = this.pos(t, p), r = Math.hypot(M[0], M[1]); let th = Math.atan2(M[1], M[0]); if (th < 0) th += 2 * Math.PI;
+    return [['x', fr(M[0]) + ' m'], ['y', fr(M[1]) + ' m'], ['r = √(x² + y²)', fr(r) + ' m'], ['θ', fr(th) + ' rad, soit ' + fr(th * 180 / Math.PI, 0) + '°'],
+            ['r cos θ', fr(r * Math.cos(th)) + ' m'], ['r sin θ', fr(r * Math.sin(th)) + ' m']];
+  }
+});
+
+/* 3 ─ de la vitesse moyenne à la vitesse instantanée */
+SCENES.push({
+  id: 'vitesse', nom: 'Vitesse',
+  titre: 'De la vitesse moyenne à la vitesse instantanée',
+  texte: 'Le vecteur vitesse moyenne est porté par la corde MM′. Quand Δt diminue, M′ se rapproche de M et la corde tend vers la tangente à la trajectoire.',
+  ctrl: [{ k: 't0', label: 'Date t du point M', min: 0.4, max: 4.4, step: 0.1, val: 1.2, unit: 's' },
+         { k: 'dt', label: 'Durée Δt', min: 0.01, max: 2.5, step: 0.01, val: 2.5, unit: 's' }],
+  T: () => 9, pause: 0.25, autoKey: 'dt',
+  legend: [[C.pos, 'vitesse moyenne entre t et t + Δt'], [C.vit, 'vitesse instantanée à la date t']],
+  auto(t, p) { p.dt = 2.5 * Math.pow(0.01 / 2.5, clamp(t / 7.5, 0, 1)); },
+  draw(t, p) {
+    fit(-0.5, 7.6, -3.1, 3.6); gridAxes(-0.3, 7.4, -2.9, 3.4);
+    poly(curveW(K.courbe, 0, 7.4), C.traj, 2.2);
+    const M = K.courbe(p.t0), Mp = K.courbe(p.t0 + p.dt), v = K.d1(K.courbe, p.t0), vm = K.mul(K.sub(Mp, M), 1 / p.dt);
+    const L = 1.25;
+    line(X(M[0] - 9 * v[0]), Y(M[1] - 9 * v[1]), X(M[0] + 9 * v[0]), Y(M[1] + 9 * v[1]), 'rgba(52,211,153,.3)', 1.2, [4, 6]);
+    line(X(M[0]), Y(M[1]), X(Mp[0]), Y(Mp[1]), C.pos, 1.5, [6, 5]);
+    vec(M, v, L, C.vit, 'v');
+    vec(M, vm, L, C.pos, 'v_moy', 2.6);
+    dotp(X(Mp[0]), Y(Mp[1]), 6, C.pos, true); mlabel('M′', X(Mp[0]) + 4, Y(Mp[1]) + 22, C.pos, false, 16);
+    dotp(X(M[0]), Y(M[1]), 6.5, C.text); mlabel('M', X(M[0]) - 14, Y(M[1]) + 16, C.text, false, 17);
+  },
+  read(t, p) {
+    const M = K.courbe(p.t0), Mp = K.courbe(p.t0 + p.dt), v = K.d1(K.courbe, p.t0), vm = K.mul(K.sub(Mp, M), 1 / p.dt);
+    const ang = Math.acos(clamp(K.dot(v, vm) / (K.norm(v) * K.norm(vm)), -1, 1)) * 180 / Math.PI;
+    return [['Δt', fr(p.dt) + ' s'], ['Distance MM′', fr(K.norm(K.sub(Mp, M))) + ' m'], ['Vitesse moyenne', fr(K.norm(vm)) + ' m/s'], ['Vitesse instantanée', fr(K.norm(v)) + ' m/s'], ['Angle entre les deux', fr(ang, 1) + '°']];
+  }
+});
+
+/* 4 ─ vitesse et accélération le long d'une trajectoire */
+SCENES.push({
+  id: 'vecteurs', nom: 'Vitesse et accélération',
+  titre: 'Les vecteurs vitesse et accélération',
+  texte: 'La vitesse est tangente à la trajectoire. L\'accélération pointe vers l\'intérieur du virage. Le signe de a · v dit si le mouvement accélère ou ralentit.',
+  sel: [{ k: 'tr', label: 'Trajectoire', val: 'ellipse', opts: Object.entries(K.traj).map(([k, v]) => [k, v.nom]) }],
+  chk: [{ k: 'fre', label: 'Composantes tangentielle et normale', val: true }, { k: 'osc', label: 'Cercle osculateur', val: false }],
+  T: p => K.traj[p.tr].T, slowOf: p => K.traj[p.tr].slow, loopOf: p => p.tr !== 'chute' && p.tr !== 'spirale', pause: 0.5,
+  legend: [[C.vit, 'vitesse'], [C.acc, 'accélération'], [C.base, 'composantes de l\'accélération']],
+  draw(t, p) {
+    const tr = K.traj[p.tr], f = tr.f, T = tr.T, [a, b, c, d] = tr.view;
+    fit(a, b, c, d); gridAxes(a + 0.3, b - 0.3, c + 0.3, d - 0.3);
+    poly(curveW(f, 0, T, 260), 'rgba(123,135,152,.45)', 1.6);
+    const tt = this.loopOf(p) ? t % T : Math.min(t, T);
+    poly(curveW(f, 0, tt, 200), C.traj, 2.6);
+    for (let i = 0; i <= 24; i++) { const k = T * i / 24; if (k <= tt) { const q = f(k); dotp(X(q[0]), Y(q[1]), 3, C.muted, true); } }
+    const k = K.kin(f, tt);
+    const vmax = maxOver(u => K.norm(K.d1(f, u)), T), amax = maxOver(u => K.norm(K.d2(f, u)), T);
+    const Lw = 0.22 * (b - a), kv = Lw / vmax, ka = Lw / amax;
+    if (p.osc && isFinite(k.rho)) {
+      const cx = k.p[0] + k.rho * k.un[0], cy = k.p[1] + k.rho * k.un[1];
+      ctx.save(); ctx.strokeStyle = 'rgba(167,139,250,.6)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X(cx), Y(cy), k.rho * V.s, 0, 7); ctx.stroke(); ctx.restore();
+      dotp(X(cx), Y(cy), 3, C.aux); line(X(cx), Y(cy), X(k.p[0]), Y(k.p[1]), 'rgba(167,139,250,.5)', 1, [3, 4]);
+    }
+    if (p.fre) {
+      vec(k.p, K.mul(k.ut, k.at), ka, C.base, 'a_t', 2, [6, 4]);
+      vec(k.p, K.mul(k.un, k.an), ka, C.base, 'a_n', 2, [6, 4]);
+    }
+    vec(k.p, k.v, kv, C.vit, 'v'); vec(k.p, k.a, ka, C.acc, 'a');
+    dotp(X(k.p[0]), Y(k.p[1]), 7, C.pos);
+    this.badge = nature(k.av, K.norm(k.a), k.speed);
+  },
+  read(t, p) {
+    const tr = K.traj[p.tr], k = K.kin(tr.f, this.loopOf(p) ? t % tr.T : Math.min(t, tr.T));
+    return [['Vitesse v', fr(k.speed) + ' m/s'], ['Accélération a', fr(K.norm(k.a)) + ' m/s²'], ['Tangentielle dv/dt', fr(k.at) + ' m/s²'], ['Normale v²/ρ', fr(k.an) + ' m/s²'],
+            ['Rayon de courbure ρ', isFinite(k.rho) && k.rho < 999 ? fr(k.rho) + ' m' : 'très grand'], ['Produit a · v', fr(k.av) + ' m²/s³']];
+  }
+});
+
+/* 5 ─ mouvements rectilignes */
+SCENES.push({
+  id: 'rectiligne', nom: 'Rectiligne',
+  titre: 'Mouvement rectiligne uniforme ou uniformément varié',
+  texte: 'Règle la position initiale, la vitesse initiale et l\'accélération. Observe l\'écart entre les positions successives et les trois graphes x(t), v(t), a(t).',
+  sel: [{ k: 'pre', label: 'Exemples', val: 'acc', opts: [['uni', 'Uniforme : a₀ = 0'], ['acc', 'Uniformément accéléré'], ['ral', 'Ralenti puis demi-tour'], ['libre', 'Réglage libre']],
+          apply: { uni: { x0: -4, v0: 1.2, a0: 0 }, acc: { x0: -4, v0: 0, a0: 0.3 }, ral: { x0: -3, v0: 3, a0: -0.9 } } }],
+  ctrl: [{ k: 'x0', label: 'Position initiale x₀', min: -5, max: 5, step: 0.5, val: -4, unit: 'm' },
+         { k: 'v0', label: 'Vitesse initiale v₀', min: -4, max: 4, step: 0.1, val: 0, unit: 'm/s' },
+         { k: 'a0', label: 'Accélération a₀', min: -2, max: 2, step: 0.1, val: 0.3, unit: 'm/s²' }],
+  T: () => 8, pause: 0.6,
+  legend: [[C.pos, 'position'], [C.vit, 'vitesse'], [C.acc, 'accélération']],
+  onCtrl(p, k) { if (k !== 'pre') p.pre = 'libre'; },
+  draw(t, p) {
+    const T = 8, tt = Math.min(t, T), m = u => K.rect(p.x0, p.v0, p.a0, u), now = m(tt);
+    let xmin = 0, xmax = 0, vmin = 0, vmax = 0;
+    for (let i = 0; i <= 80; i++) { const q = m(T * i / 80); xmin = Math.min(xmin, q.x); xmax = Math.max(xmax, q.x); vmin = Math.min(vmin, q.v); vmax = Math.max(vmax, q.v); }
+    if (xmax - xmin < 1) { xmax += 1; xmin -= 1; }
+    const top = Math.max(120, H * 0.3), ay = top * 0.62, px = x => 50 + (W - 100) * (x - xmin) / (xmax - xmin);
+    arrow(24, ay, W - 20, ay, C.muted, 1.5); mlabel('x', W - 16, ay + 18, C.muted, false, 15);
+    const st = niceStep((xmax - xmin) * 1.4);
+    for (let x = Math.ceil(xmin / st) * st; x <= xmax + 1e-9; x += st) { line(px(x), ay - 5, px(x), ay + 5, C.muted, 1.3); text(fr(x, st < 1 ? 1 : 0), px(x), ay + 18, C.muted, 11); }
+    for (let k = 0; k <= tt + 1e-9; k += 0.5) dotp(px(m(k).x), ay, 4.5, C.pos, true);
+    const vabs = Math.max(Math.abs(vmin), Math.abs(vmax), 1e-9), xs = px(now.x), Lmax = Math.min(110, W * 0.16);
+    if (Math.abs(now.v) > 1e-6) { arrow(xs, ay - 22, xs + Lmax * now.v / vabs, ay - 22, C.vit, 2.8); mlabel('v', xs + Lmax * now.v / vabs + (now.v > 0 ? 14 : -14), ay - 24, C.vit); }
+    if (Math.abs(p.a0) > 1e-6) { arrow(xs, ay - 44, xs + 0.5 * Lmax * Math.sign(p.a0), ay - 44, C.acc, 2.8); mlabel('a', xs + (0.5 * Lmax + 14) * Math.sign(p.a0), ay - 46, C.acc); }
+    dotp(xs, ay, 8, C.pos);
+    text('positions relevées toutes les 0,5 s', 26, 16, C.muted, 11.5, 'left');
+    /* les trois graphes */
+    const cols = W > 620 ? 3 : 1, gh = (H - top - 16) / (cols === 3 ? 1 : 3), gw = W / cols;
+    const graphs = [['x(t)', u => m(u).x, C.pos, xmin, xmax, 'm'], ['v(t)', u => m(u).v, C.vit, vmin, vmax, 'm/s'], ['a(t)', u => m(u).a, C.acc, Math.min(0, p.a0), Math.max(0, p.a0), 'm/s²']];
+    graphs.forEach(([lab, fn, col, lo, hi, unit], i) => {
+      if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
+      const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+      const bx = (cols === 3 ? i * gw : 0) + 46, by = top + (cols === 3 ? 0 : i * gh) + 26, bw = gw - 70, bh = gh - 50;
+      const gx = u => bx + bw * u / T, gy = y => by + bh * (hi - y) / (hi - lo);
+      line(bx, gy(0), bx + bw, gy(0), C.muted, 1.2); line(bx, by - 6, bx, by + bh, C.muted, 1.2);
+      text('t', bx + bw + 9, gy(0), C.muted, 12); text(lab + ' en ' + unit, bx + 8, by - 12, col, 12.5, 'left', 700);
+      text(fr(hi - pad, 1), bx - 6, gy(hi - pad), C.muted, 10.5, 'right'); if (lo + pad < -1e-9) text(fr(lo + pad, 1), bx - 6, gy(lo + pad), C.muted, 10.5, 'right');
+      text('0', bx - 6, gy(0), C.muted, 10.5, 'right'); text('8 s', bx + bw, gy(0) + 12, C.muted, 10.5);
+      const all = [], done = []; for (let k = 0; k <= 100; k++) { const u = T * k / 100; all.push([gx(u), gy(fn(u))]); if (u <= tt) done.push([gx(u), gy(fn(u))]); }
+      poly(all, 'rgba(123,135,152,.4)', 1.4); poly(done, col, 2.8);
+      line(gx(tt), by, gx(tt), by + bh, 'rgba(230,234,240,.25)', 1, [3, 4]); dotp(gx(tt), gy(fn(tt)), 5, col);
+    });
+    this.badge = Math.abs(p.a0) < 1e-9 ? ['uni', 'Mouvement uniforme'] : Math.abs(now.v) < 1e-6 ? ['uni', 'Vitesse nulle'] : nature(now.a * now.v, Math.abs(now.a), Math.abs(now.v));
+  },
+  read(t, p) { const q = K.rect(p.x0, p.v0, p.a0, Math.min(t, 8)); return [['Date t', fr(Math.min(t, 8)) + ' s'], ['Position x', fr(q.x) + ' m'], ['Vitesse v', fr(q.v) + ' m/s'], ['Accélération a', fr(q.a) + ' m/s²']]; }
+});
+
+/* 6 ─ mouvement circulaire */
+SCENES.push({
+  id: 'circulaire', nom: 'Circulaire',
+  titre: 'Mouvement circulaire',
+  texte: 'Avec θ̈ = 0 le mouvement est uniforme : la vitesse garde sa norme, mais l\'accélération n\'est pas nulle, elle pointe vers le centre. Donne une valeur à θ̈ pour faire apparaître la composante orthoradiale.',
+  ctrl: [{ k: 'R', label: 'Rayon R', min: 1, max: 4, step: 0.5, val: 3, unit: 'm' },
+         { k: 'w0', label: 'Vitesse angulaire initiale', min: -2, max: 2, step: 0.1, val: 0.8, unit: 'rad/s' },
+         { k: 'al', label: 'Accélération angulaire θ̈', min: -0.4, max: 0.4, step: 0.05, val: 0, unit: 'rad/s²' }],
+  chk: [{ k: 'comp', label: 'Composantes radiale et orthoradiale', val: true }, { k: 'base', label: 'Base polaire', val: true }],
+  T: () => 12, loopOf: p => Math.abs(p.al) < 1e-9, pause: 0.5,
+  legend: [[C.vit, 'vitesse'], [C.acc, 'accélération'], [C.base, 'base polaire']],
+  draw(t, p) {
+    const R = p.R, T = 12, tt = this.loopOf(p) ? t : Math.min(t, T), q = K.circ(R, p.w0, p.al, tt), m = 1.95 * R;
+    fit(-m, m, -m, m); gridAxes(-m * 0.94, m * 0.94, -m * 0.94, m * 0.94);
+    ctx.save(); ctx.strokeStyle = C.traj; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(X(0), Y(0), R * V.s, 0, 7); ctx.stroke(); ctx.restore();
+    line(X(0), Y(0), X(q.p[0]), Y(q.p[1]), C.aux, 1.8);
+    const thm = ((q.th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    ctx.save(); ctx.strokeStyle = C.base; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(X(0), Y(0), 26, 0, -thm, true); ctx.stroke(); ctx.restore();
+    mlabel('θ', X(0) + 40 * Math.cos(thm / 2), Y(0) - 40 * Math.sin(thm / 2), C.base, false, 15);
+    const vmax = maxOver(u => Math.abs(R * (p.w0 + p.al * u)), T), amax = maxOver(u => K.norm(K.circ(R, p.w0, p.al, u).a), T);
+    const kv = vmax > 1e-9 ? 0.85 * R / vmax : 0, ka = amax > 1e-9 ? 0.85 * R / amax : 0;
+    if (p.base) { vec(q.p, q.ur, 0.36 * R, C.base, 'u_r', 2); vec(q.p, q.ut, 0.36 * R, C.base, 'u_θ', 2); }
+    if (p.comp && Math.abs(p.al) > 1e-9) {
+      vec(q.p, K.mul(q.ur, q.ar), ka, C.acc, null, 1.8, [6, 4]); vec(q.p, K.mul(q.ut, q.ath), ka, C.acc, null, 1.8, [6, 4]);
+    }
+    vec(q.p, q.v, kv, C.vit, 'v'); vec(q.p, q.a, ka, C.acc, 'a');
+    dotp(X(q.p[0]), Y(q.p[1]), 7, C.pos); dotp(X(0), Y(0), 3, C.muted);
+    const sp = Math.abs(R * q.w);
+    this.badge = sp < 1e-6 ? ['uni', 'Vitesse nulle'] : nature(q.ath * R * q.w, K.norm(q.a), sp);
+  },
+  read(t, p) {
+    const tt = this.loopOf(p) ? t : Math.min(t, 12), q = K.circ(p.R, p.w0, p.al, tt);
+    return [['Vitesse angulaire θ̇', fr(q.w) + ' rad/s'], ['Vitesse v = Rθ̇', fr(p.R * q.w) + ' m/s'], ['Radiale −Rθ̇² = −v²/R', fr(q.ar) + ' m/s²'], ['Orthoradiale Rθ̈', fr(q.ath) + ' m/s²'], ['Norme de l\'accélération', fr(K.norm(q.a)) + ' m/s²']];
+  }
+});
+
+/* 7 ─ application 1 : le ballon-sonde */
+SCENES.push({
+  id: 'ballon', nom: 'Ballon-sonde',
+  titre: 'Application : le ballon-sonde',
+  texte: 'Le ballon monte à vitesse verticale constante v₀. Le vent le pousse d\'autant plus qu\'il est haut. On obtient z = v₀t et x = v₀t²/τ, donc une trajectoire parabolique.',
+  ctrl: [{ k: 'v0', label: 'Vitesse verticale v₀', min: 1, max: 8, step: 0.5, val: 4, unit: 'm/s' },
+         { k: 'tau', label: 'Temps caractéristique τ', min: 5, max: 20, step: 1, val: 10, unit: 's' }],
+  T: () => 10, pause: 0.6,
+  legend: [[C.vit, 'vitesse'], [C.acc, 'accélération'], [C.aux, 'vent']],
+  draw(t, p) {
+    const T = 10, tt = Math.min(t, T), f = u => K.ballon(p.v0, p.tau, u).p, q = K.ballon(p.v0, p.tau, tt);
+    const xm = p.v0 * T * T / p.tau, zm = p.v0 * T;
+    fit(-0.08 * xm, 1.3 * xm, -0.06 * zm, 1.22 * zm, null, 34); gridAxes(0, 1.24 * xm, 0, 1.14 * zm, 'x', 'z');
+    for (let i = 1; i <= 5; i++) { const z = zm * i / 5.2, L = 0.2 * xm * i / 5; arrow(X(1.24 * xm - L), Y(z), X(1.24 * xm), Y(z), 'rgba(167,139,250,.75)', 1.8); }
+    text('vent', X(1.24 * xm) - 4, Y(zm * 5 / 5.2) - 14, C.aux, 11.5, 'right');
+    poly(curveW(f, 0, T), 'rgba(123,135,152,.45)', 1.6); poly(curveW(f, 0, tt), C.traj, 2.6);
+    for (let k = 0; k <= tt + 1e-9; k += 1) { const r = f(k); dotp(X(r[0]), Y(r[1]), 3.5, C.muted, true); }
+    const vmax = K.norm(K.ballon(p.v0, p.tau, T).v), kv = 0.3 * zm / vmax, ka = 0.2 * zm / q.a[0];
+    line(X(q.p[0]), Y(q.p[1]), X(q.p[0] + kv * q.v[0]), Y(q.p[1]), 'rgba(52,211,153,.6)', 1.4, [4, 4]);
+    line(X(q.p[0] + kv * q.v[0]), Y(q.p[1]), X(q.p[0] + kv * q.v[0]), Y(q.p[1] + kv * q.v[1]), 'rgba(52,211,153,.6)', 1.4, [4, 4]);
+    vec(q.p, q.a, ka, C.acc, 'a'); vec(q.p, q.v, kv, C.vit, 'v');
+    /* le ballon */
+    ctx.save(); ctx.fillStyle = C.pos; ctx.beginPath(); ctx.ellipse(X(q.p[0]), Y(q.p[1]) - 4, 9, 11, 0, 0, 7); ctx.fill(); ctx.restore();
+    line(X(q.p[0]), Y(q.p[1]) + 7, X(q.p[0]), Y(q.p[1]) + 17, C.pos, 1.3); ctx.fillStyle = C.pos; ctx.fillRect(X(q.p[0]) - 3, Y(q.p[1]) + 17, 6, 5);
+    this.badge = tt < 1e-6 ? ['uni', 'Départ'] : ['acc', 'Mouvement accéléré'];
+  },
+  read(t, p) {
+    const q = K.ballon(p.v0, p.tau, Math.min(t, 10));
+    return [['Date t', fr(Math.min(t, 10)) + ' s'], ['x = v₀t²/τ', fr(q.p[0], 1) + ' m'], ['z = v₀t', fr(q.p[1], 1) + ' m'], ['vₓ = 2v₀t/τ', fr(q.v[0]) + ' m/s'], ['v_z = v₀', fr(q.v[1]) + ' m/s'], ['aₓ = 2v₀/τ', fr(q.a[0]) + ' m/s²']];
+  }
+});
+
+/* 8 ─ application 2 : l'enfant sur le manège */
+SCENES.push({
+  id: 'manege', nom: 'Manège',
+  titre: 'Application : l\'enfant sur le manège',
+  texte: 'Le cheval tourne à la distance R de l\'axe et oscille quatre fois par tour autour de la hauteur h₀. En coordonnées cylindriques : r = R, θ = ω₀t, z = h₀ + h₁cos(4ω₀t).',
+  ctrl: [{ k: 'R', label: 'Distance à l\'axe R', min: 1.5, max: 4, step: 0.5, val: 3, unit: 'm' },
+         { k: 'h1', label: 'Amplitude h₁', min: 0, max: 0.6, step: 0.05, val: 0.35, unit: 'm' },
+         { k: 'w0', label: 'Vitesse angulaire ω₀', min: 0.3, max: 1.5, step: 0.1, val: 0.7, unit: 'rad/s' },
+         { k: 'az', label: 'Angle de vue', min: 0, max: 360, step: 5, val: 30, unit: '°' }],
+  T: p => 2 * Math.PI / p.w0, loop: true,
+  legend: [[C.vit, 'vitesse'], [C.acc, 'accélération'], [C.aux, 'rayon R']],
+  draw(t, p) {
+    const R = p.R, h0 = 1.4, el = 0.42, az = p.az * Math.PI / 180;
+    const pr = q => [-q[0] * Math.sin(az) + q[1] * Math.cos(az), -(q[0] * Math.cos(az) + q[1] * Math.sin(az)) * Math.sin(el) + q[2] * Math.cos(el)];
+    const pv = q => { const a = pr(q); return [X(a[0]), Y(a[1])]; };
+    const Rp = R + 0.5, zt = (h0 + p.h1) * Math.cos(el) + Rp * Math.sin(el) + 0.9;
+    fit(-Rp - 0.9, Rp + 0.9, -Rp * Math.sin(el) - 0.5, zt, null, 20);
+    const ring = (rad, z, n = 90) => Array.from({ length: n + 1 }, (_, i) => pv([rad * Math.cos(2 * Math.PI * i / n), rad * Math.sin(2 * Math.PI * i / n), z]));
+    ctx.save(); ctx.fillStyle = 'rgba(96,165,250,.07)'; ctx.beginPath(); ring(Rp, 0).forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.fill(); ctx.restore();
+    poly(ring(Rp, 0), C.muted, 1.8);
+    const q = K.manege(R, h0, p.h1, p.w0, t);
+    for (let i = 0; i < 8; i++) { const a = q.th + i * Math.PI / 4; poly([pv([0, 0, 0]), pv([Rp * Math.cos(a), Rp * Math.sin(a), 0])], 'rgba(147,160,180,.22)', 1); }
+    const O = pv([0, 0, 0]);
+    [['x', [Rp + 0.7, 0, 0]], ['y', [0, Rp + 0.7, 0]], ['z', [0, 0, h0 + p.h1 + 1.1]]].forEach(([n, e]) => { const a = pv(e); arrow(O[0], O[1], a[0], a[1], C.muted, 1.4); mlabel(n, a[0] + 10, a[1] - 8, C.muted, false, 15); });
+    poly(ring(R, 0), 'rgba(167,139,250,.45)', 1.3, [4, 5]);
+    const T = this.T(p), tr = Array.from({ length: 241 }, (_, i) => pv(K.manege(R, h0, p.h1, p.w0, T * i / 240).p));
+    poly(tr, C.traj, 2.2);
+    const M = pv(q.p), Hh = pv([q.p[0], q.p[1], 0]);
+    line(O[0], O[1], Hh[0], Hh[1], C.aux, 2); line(Hh[0], Hh[1], M[0], M[1], 'rgba(230,234,240,.7)', 2.2);
+    const vmax = Math.hypot(R * p.w0, 4 * p.w0 * p.h1), amax = Math.hypot(R * p.w0 * p.w0, 16 * p.w0 * p.w0 * p.h1);
+    const tip = (w, k) => pv([q.p[0] + k * w[0], q.p[1] + k * w[1], q.p[2] + k * w[2]]);
+    const dv = tip(q.v, 0.55 * R / vmax), da = tip(q.a, 0.55 * R / amax);
+    arrow(M[0], M[1], da[0], da[1], C.acc, 2.8); mlabel('a', da[0] + 12 * Math.sign(da[0] - M[0] || 1), da[1] - 10, C.acc);
+    arrow(M[0], M[1], dv[0], dv[1], C.vit, 2.8); mlabel('v', dv[0] + 12 * Math.sign(dv[0] - M[0] || 1), dv[1] - 10, C.vit);
+    dotp(M[0], M[1], 7, C.pos); mlabel('M', M[0] - 16, M[1] - 12, C.pos, false, 17);
+    /* encart : z en fonction du temps sur un tour */
+    const bw = Math.min(210, W * 0.34), bh = 78, bx = 16, by = 14;
+    ctx.save(); ctx.fillStyle = 'rgba(20,26,35,.82)'; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    text('z(t) sur un tour', bx + 10, by + 13, C.muted, 11, 'left');
+    const gx = u => bx + 12 + (bw - 24) * u / T, gy = z => by + bh - 12 - (bh - 38) * (z - (h0 - 0.6)) / 1.2;
+    line(bx + 12, gy(h0), bx + bw - 12, gy(h0), 'rgba(147,160,180,.4)', 1, [3, 3]);
+    poly(Array.from({ length: 121 }, (_, i) => [gx(T * i / 120), gy(h0 + p.h1 * Math.cos(4 * p.w0 * T * i / 120))]), C.pos, 2);
+    const tm = ((t % T) + T) % T; dotp(gx(tm), gy(q.p[2]), 4.5, C.pos);
+  },
+  read(t, p) {
+    const q = K.manege(p.R, 1.4, p.h1, p.w0, t); const th = ((q.th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    return [['r = R', fr(p.R) + ' m'], ['θ = ω₀t', fr(th) + ' rad'], ['z', fr(q.p[2]) + ' m'], ['v_θ = Rω₀', fr(q.vth) + ' m/s'], ['v_z', fr(q.vz) + ' m/s'], ['a_r = −Rω₀²', fr(q.ar) + ' m/s²'], ['a_z', fr(q.az) + ' m/s²']];
+  }
+});
+
+/* ───────────────────────────── interface ───────────────────────────── */
+const params = new URLSearchParams(location.search);
+const state = {}; let sc, P, t = 0, playing = true, speed = 1, last = 0, lastRead = '';
+if (params.has('embed')) document.body.classList.add('embed');
+if (params.get('embed') === 'solo') document.body.classList.add('solo');
+
+SCENES.forEach(s => {
+  const p = state[s.id] = {};
+  (s.ctrl || []).forEach(c => p[c.k] = c.val); (s.sel || []).forEach(c => p[c.k] = c.val); (s.chk || []).forEach(c => p[c.k] = c.val);
+  if (s.init) s.init(p);
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = s.nom; b.dataset.id = s.id; b.onclick = () => choose(s.id, true); $('tabs').append(b);
+});
+
+function buildControls() {
+  const box = $('ctrl'); box.replaceChildren();
+  (sc.sel || []).forEach(c => {
+    const l = document.createElement('label'), s = document.createElement('select');
+    l.append(c.label); c.opts.forEach(([v, n]) => s.add(new Option(n, v))); s.value = P[c.k]; s.dataset.k = c.k;
+    s.onchange = () => { P[c.k] = s.value; if (c.apply && c.apply[s.value]) { Object.assign(P, c.apply[s.value]); syncControls(); } t = 0; setPlaying(true); };
+    l.append(s); box.append(l);
+  });
+  (sc.ctrl || []).forEach(c => {
+    const l = document.createElement('label'), row = document.createElement('span'), out = document.createElement('output'), r = document.createElement('input');
+    row.className = 'row'; row.append(c.label, out); r.type = 'range'; r.min = c.min; r.max = c.max; r.step = c.step; r.value = P[c.k]; r.dataset.k = c.k;
+    const show = () => out.textContent = fr(+P[c.k], c.step < 0.1 ? 2 : c.step < 1 ? 1 : 0) + ' ' + c.unit;
+    r.oninput = () => { P[c.k] = +r.value; show(); if (sc.onCtrl) { sc.onCtrl(P, c.k); syncControls(); } if (sc.auto && c.k === sc.autoKey) setPlaying(false); };
+    r.show = show; show(); l.append(row, r); box.append(l);
+  });
+  (sc.chk || []).forEach(c => {
+    const l = document.createElement('label'), i = document.createElement('input'); l.className = 'chk'; i.type = 'checkbox'; i.checked = P[c.k]; i.onchange = () => P[c.k] = i.checked; l.append(i, c.label); box.append(l);
+  });
+  $('legend').innerHTML = (sc.legend || []).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+}
+function syncControls() {
+  $('ctrl').querySelectorAll('input[type=range]').forEach(r => { r.value = P[r.dataset.k]; r.show(); });
+  $('ctrl').querySelectorAll('select').forEach(s => s.value = P[s.dataset.k]);
+}
+function choose(id, push) {
+  sc = SCENES.find(s => s.id === id) || SCENES[0]; P = state[sc.id]; t = 0; lastRead = '';
+  $('titre').textContent = sc.titre; $('texte').textContent = sc.texte;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === sc.id)));
+  buildControls(); setPlaying(true);
+  if (push && location.protocol !== 'file:') { const u = new URL(location); u.searchParams.set('mode', sc.id); history.replaceState(null, '', u); }
+  document.title = sc.nom + ' · Cinématique du point';
+}
+function setPlaying(v) { playing = v; $('play').textContent = v ? 'Pause' : 'Lecture'; if (v && sc.onPlay) sc.onPlay(P); }
+$('play').onclick = () => setPlaying(!playing);
+$('reset').onclick = () => { t = 0; setPlaying(true); };
+$('speed').oninput = e => speed = +e.target.value;
+document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('button,input,select,a')) { e.preventDefault(); setPlaying(!playing); } });
+
+function resize() {
+  const r = $('stage').getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(200, r.width); H = Math.max(160, r.height); cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+new ResizeObserver(() => { resize(); render(); }).observe($('stage'));
+
+/* glisser le point M (scène « coordonnées ») */
+let dragging = false;
+const toWorld = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - V.ox) / V.s, (V.oy - (e.clientY - r.top)) / V.s]; };
+cv.addEventListener('pointerdown', e => { if (!sc.drag) return; dragging = true; cv.setPointerCapture(e.pointerId); setPlaying(false); sc.drag(...toWorld(e), P); });
+cv.addEventListener('pointermove', e => { if (dragging && sc.drag) sc.drag(...toWorld(e), P); });
+cv.addEventListener('pointerup', () => dragging = false); cv.addEventListener('pointercancel', () => dragging = false);
+
+function render() {
+  ctx.clearRect(0, 0, W, H); sc.badge = null;
+  if (sc.auto && playing) { sc.auto(t, P); syncControls(); }
+  sc.draw(t, P);
+  const b = $('badge'); if (sc.badge) { b.hidden = false; b.className = 'badge ' + sc.badge[0]; b.textContent = sc.badge[1]; } else b.hidden = true;
+  const html = sc.read(t, P).map(([a, v]) => `<span>${a}</span><span>${v}</span>`).join('');
+  if (html !== lastRead) { $('read').innerHTML = html; lastRead = html; }
+}
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  if (playing) {
+    const slow = sc.slowOf ? sc.slowOf(P) : (sc.slow || 1), T = sc.T(P), loop = sc.loopOf ? sc.loopOf(P) : sc.loop;
+    t += dt * speed * slow;
+    if (loop) { if (t > 1e4) t = 0; } else if (t > T + (sc.pause || 0.5) * 2 * slow) t = 0;
+  }
+  render(); requestAnimationFrame(frame);
+}
+choose(params.get('mode') || 'referentiel', false); resize(); requestAnimationFrame(frame);
+window.__anim = { SCENES, state, get t() { return t; }, set t(v) { t = v; }, setPlaying, render, choose };
+})();
+</script>
+</body>
+</html>

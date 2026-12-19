@@ -1,0 +1,184 @@
+</main>
+
+<div class="controls">
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
+  <span class="sep"></span>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
+  <span class="sep"></span>
+  <button id="animBtn" title="Ouvrir les animations">▶ Animations</button>
+  <span class="sep"></span>
+  <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
+  <span class="sep"></span>
+  <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
+</div>
+
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Cinematique-Cours.pdf">Cours complet <span>PDF</span></a>
+    <a href="../animation/cinematique.html">Animations <span>▶</span></a>
+  </div>
+  <ol id="tocList"></ol>
+</dialog>
+
+<dialog class="animbox" id="animBox" aria-labelledby="animTitle">
+  <div class="bar">
+    <strong id="animTitle">Animation</strong>
+    <a id="animNew" href="../animation/cinematique.html" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a>
+    <button id="closeAnim" type="button">Fermer ×</button>
+  </div>
+  <iframe id="animFrame" title="Animation de cinématique" src="about:blank" allow="fullscreen"></iframe>
+</dialog>
+
+<script>
+const SITE = 'https://entropie67.github.io/physique/';
+const slides = Array.from(document.querySelectorAll('.slide:not(.print-only)'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle'), animBox = byId('animBox');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+
+const MACROS = {
+  '\\OM': '\\overrightarrow{OM}', '\\ux': '\\vec{u}_x', '\\uy': '\\vec{u}_y', '\\uz': '\\vec{u}_z',
+  '\\ur': '\\vec{u}_r', '\\ut': '\\vec{u}_\\theta', '\\utan': '\\vec{u}_t', '\\un': '\\vec{u}_n',
+  '\\vv': '\\vec{v}', '\\va': '\\vec{a}', '\\dd': '\\mathrm{d}'
+};
+function renderMath() {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]:not([data-done]),[data-tex-display]:not([data-done])').forEach(el => {
+    katex.render(el.textContent, el, { displayMode: el.hasAttribute('data-tex-display'), throwOnError: false, strict: false, macros: MACROS });
+    el.dataset.done = '1';
+  });
+}
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('[data-tex]').forEach(m => m.remove());
+  return title.textContent.replace(/\s+/g, ' ').trim();
+}
+function buildToc() {
+  tocList.replaceChildren();
+  slides.forEach((s, k) => {
+    if (!s.id) s.id = 'page-' + (k + 1);
+    const li = document.createElement('li'), button = document.createElement('button'), num = document.createElement('span');
+    num.className = 'tnum'; num.textContent = String(k + 1).padStart(2, '0');
+    if (s.classList.contains('section')) li.className = 'part';
+    const big = s.querySelector('.num-big');
+    button.append(num, document.createTextNode((big ? big.textContent + ' · ' : '') + s.dataset.titre));
+    button.addEventListener('click', () => { toc.close(); goTo(k); });
+    li.append(button); tocList.append(li);
+  });
+}
+slides.forEach(s => { s.dataset.titre = heading(s); });
+buildToc();
+
+function progress() {
+  const root = document.documentElement, h = root.scrollHeight - root.clientHeight;
+  const value = mobileToggle.checked ? (h > 0 ? root.scrollTop / h : 1) : (current + 1) / slides.length;
+  byId('prog').style.width = (100 * Math.min(1, Math.max(0, value))) + '%';
+}
+function goTo(k, remember = true) {
+  current = Math.max(0, Math.min(slides.length - 1, k));
+  slides.forEach((s, n) => s.classList.toggle('active', n === current));
+  byId('cur').textContent = current + 1;
+  byId('prev').disabled = current === 0;
+  byId('next').disabled = current === slides.length - 1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({ block: 'start' }); else target.scrollTop = 0;
+  if (remember && location.protocol !== 'file:') history.replaceState(null, '', '#' + target.id);
+  progress();
+}
+function fromHash() { const k = slides.findIndex(s => '#' + s.id === location.hash); goTo(k < 0 ? 0 : k, false); }
+function getMobilePosition() { const k = slides.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .25); return k < 0 ? slides.length - 1 : k; }
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile', value); mobileToggle.checked = value;
+  if (!value) window.scrollTo(0, 0);
+  goTo(k, false);
+}
+
+/* ── animations : ouverture dans une fenêtre au-dessus du cours ── */
+const NOMS = { referentiel: 'Référentiel', coordonnees: 'Coordonnées', vitesse: 'Vitesse', vecteurs: 'Vitesse et accélération', rectiligne: 'Mouvement rectiligne', circulaire: 'Mouvement circulaire', ballon: 'Ballon-sonde', manege: 'Manège' };
+function openAnim(mode) {
+  const m = NOMS[mode] ? mode : 'referentiel';
+  byId('animTitle').textContent = 'Animation · ' + NOMS[m];
+  byId('animNew').href = '../animation/cinematique.html?mode=' + m;
+  byId('animFrame').src = '../animation/cinematique.html?embed=1&mode=' + m;
+  animBox.showModal();
+}
+document.querySelectorAll('a[data-mode]').forEach(a => a.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+  e.preventDefault(); openAnim(a.dataset.mode);
+}));
+byId('animBtn').onclick = () => {
+  const here = (mobileToggle.checked ? slides[getMobilePosition()] : slides[current]).querySelector('a[data-mode]');
+  openAnim(here ? here.dataset.mode : 'referentiel');
+};
+byId('closeAnim').onclick = () => animBox.close();
+animBox.addEventListener('close', () => { byId('animFrame').src = 'about:blank'; });
+
+/* ── impression : les corrigés passent en fin de document, les liens deviennent absolus ── */
+let prepared = false;
+function preparePrint() {
+  if (prepared) return; prepared = true;
+  const end = byId('corriges');
+  document.querySelectorAll('.answer').forEach(a => {
+    const h = document.createElement('h3'); h.textContent = a.dataset.titre; h.style.margin = '4mm 0 2mm';
+    a.hidden = false; end.append(h, a);
+  });
+  document.querySelectorAll('a.anim').forEach(a => { a.href = SITE + 'animation/cinematique.html?mode=' + a.dataset.mode; });
+}
+function restoreScreen() { /* après impression : on recharge pour retrouver les corrigés à leur place */ if (prepared && !PDF) location.reload(); }
+const PDF = new URLSearchParams(location.search).has('pdf');
+
+byId('next').onclick = () => goTo(current + 1);
+byId('prev').onclick = () => goTo(current - 1);
+byId('printBtn').onclick = () => { preparePrint(); window.print(); };
+window.addEventListener('beforeprint', preparePrint);
+window.addEventListener('afterprint', restoreScreen);
+byId('tocBtn').onclick = () => {
+  const k = mobileToggle.checked ? getMobilePosition() : current;
+  Array.from(tocList.children).forEach((li, n) => li.firstChild.setAttribute('aria-current', String(k === n)));
+  toc.showModal(); tocList.children[k].scrollIntoView({ block: 'center' });
+};
+byId('closeToc').onclick = () => toc.close();
+[toc, animBox].forEach(d => d.addEventListener('click', e => {
+  if (e.target !== d) return;
+  const b = d.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close();
+}));
+document.addEventListener('keydown', e => {
+  if (toc.open || animBox.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key === ' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight * .8;
+  if (e.key === 'ArrowRight') goTo(current + 1);
+  else if (e.key === 'ArrowLeft') goTo(current - 1);
+  else if (e.key === 'PageDown' || e.key === ' ') { if (s.scrollTop + s.clientHeight < s.scrollHeight - 2) s.scrollBy(0, amount); else goTo(current + 1); }
+  else if (e.key === 'PageUp') { if (s.scrollTop > 1) s.scrollBy(0, -amount); else goTo(current - 1); }
+  else if (e.key === 'Home') goTo(0);
+  else if (e.key === 'End') goTo(slides.length - 1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change', () => { manual = true; setMobile(mobileToggle.checked); });
+mq.addEventListener('change', () => { if (!manual) setMobile(mq.matches); });
+window.addEventListener('scroll', () => { if (mobileToggle.checked) progress(); }, { passive: true });
+window.addEventListener('hashchange', fromHash);
+document.querySelectorAll('.reveal').forEach(button => button.addEventListener('click', () => {
+  const el = byId(button.getAttribute('aria-controls'));
+  el.hidden = !el.hidden; button.setAttribute('aria-expanded', String(!el.hidden));
+  button.textContent = el.hidden ? 'Afficher la correction' : 'Masquer la correction';
+  if (!el.hidden) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}));
+
+window.addEventListener('DOMContentLoaded', () => { renderMath(); if (PDF) { preparePrint(); document.documentElement.dataset.ready = '1'; } });
+window.addEventListener('load', () => { renderMath(); if (PDF) preparePrint(); });
+if (mq.matches) setMobile(true); else fromHash();
+</script>
+</body>
+</html>

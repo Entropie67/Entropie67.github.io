@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" role="img">
+<circle cx="180.0" cy="165.0" r="108.0" fill="none" stroke="#64748b" stroke-width="2" opacity="1"/>
+<circle cx="180.0" cy="165.0" r="3" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<text x="192.0" y="181.0" fill="#1f2937" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">O</text>
+<line x1="180.0" y1="165.0" x2="268.5" y2="103.1" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="1"/>
+<line x1="268.5" y1="103.1" x2="230.4" y2="48.7" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="226.0,42.4 234.0,46.5 227.1,51.4" fill="#059669"/>
+<line x1="268.5" y1="103.1" x2="228.9" y2="130.8" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="222.6,135.2 226.7,127.2 231.5,134.1" fill="#dc2626"/>
+<circle cx="268.5" cy="103.1" r="3.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<text x="281.6" y="98.9" fill="#2563eb" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">M<tspan dy="4.2" font-size="10.2" style="font-style:italic">1</tspan></text>
+<line x1="180.0" y1="165.0" x2="82.1" y2="119.4" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="1"/>
+<line x1="82.1" y1="119.4" x2="54.1" y2="179.5" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="50.8,186.4 50.4,177.4 58.0,181.0" fill="#059669"/>
+<line x1="82.1" y1="119.4" x2="125.9" y2="139.8" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="132.9,143.0 123.9,143.5 127.5,135.8" fill="#dc2626"/>
+<circle cx="82.1" cy="119.4" r="3.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<text x="67.6" y="117.6" fill="#2563eb" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">M<tspan dy="4.2" font-size="10.2" style="font-style:italic">2</tspan></text>
+<line x1="180.0" y1="165.0" x2="189.4" y2="272.6" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="1"/>
+<line x1="189.4" y1="272.6" x2="255.5" y2="266.8" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="263.1,266.1 255.6,271.0 254.8,262.6" fill="#059669"/>
+<line x1="189.4" y1="272.6" x2="185.2" y2="224.4" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="184.5,216.8 189.4,224.4 181.0,225.1" fill="#dc2626"/>
+<circle cx="189.4" cy="272.6" r="3.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<text x="190.8" y="293.5" fill="#2563eb" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="15" text-anchor="middle" style="font-style:italic;">M<tspan dy="4.2" font-size="10.2" style="font-style:italic">3</tspan></text>
+<text x="206.5" y="43.1" fill="#059669" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="16" text-anchor="middle" style="font-style:italic;">v</text>
+<line x1="200.7" y1="30.6" x2="211.7" y2="30.6" stroke="#059669" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M208.1 28.0 L211.7 30.6 L208.1 33.2" fill="none" stroke="#059669" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="224.0" y="121.0" fill="#dc2626" font-family="'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif" font-size="16" text-anchor="middle" style="font-style:italic;">a</text>
+<line x1="218.2" y1="108.5" x2="229.2" y2="108.5" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round" opacity="1"/>
+<path d="M225.6 105.9 L229.2 108.5 L225.6 111.1" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="180.0" y="312.0" fill="#64748b" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle" style="">même norme de vitesse, accélération vers le centre</text>
+</svg>

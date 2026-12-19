@@ -280,6 +280,7 @@ h3 {
 }
 .topic-docs a span { font-size: 0.66rem; letter-spacing: 0.04em; opacity: 0.65; }
 .topic-docs a:hover { border-color: var(--accent-maths); color: var(--accent-maths); }
+.topic-docs-physique a:hover { border-color: var(--accent-physique); color: var(--accent-physique); }
 
 .tag {
   font-size: 0.7rem;
