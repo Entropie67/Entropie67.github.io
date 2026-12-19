@@ -231,9 +231,11 @@ body.mobile svg.g{width:100%;max-width:none}
       <div class="card amber" style="margin-top:.9rem">
         <span class="tag">Vocabulaire</span>
         <ul class="props sm">
+          <li>• l'<b>ordre</b> d'un graphe est son nombre de sommets ;</li>
           <li>• deux sommets reliés par une arête sont <b>adjacents</b> ;</li>
           <li>• le <b>degré</b> d'un sommet est le nombre d'arêtes qui le touchent ;</li>
-          <li>• un graphe est <b>simple</b> s'il n'a ni boucle ni arête multiple.</li>
+          <li>• un graphe est <b>simple</b> s'il n'a ni boucle ni arête multiple ;</li>
+          <li>• un graphe simple est <b>complet</b> si tous ses sommets sont deux à deux adjacents.</li>
         </ul>
       </div>
     </div>
@@ -288,6 +290,40 @@ body.mobile svg.g{width:100%;max-width:none}
     <div class="card amber">
       <span class="tag">Distance</span>
       <p class="sm">La <b>distance</b> entre deux sommets est la longueur de la plus courte chaîne qui les relie (si elle existe).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Quand le sens compte</div>
+      <h2>Graphes orientés</h2>
+      <div class="card">
+        <span class="tag">Définition</span>
+        <p class="sm">Dans un <b>graphe orienté</b>, chaque arête a un sens : on l'appelle un <b>arc</b>, noté <span data-tex>i\to j</span>, d'<b>origine</b> <span data-tex>i</span> et d'<b>extrémité</b> <span data-tex>j</span>. L'arc <span data-tex>i\to j</span> peut exister sans l'arc <span data-tex>j\to i</span>.</p>
+      </div>
+      <div class="card amber" style="margin-top:.8rem">
+        <span class="tag">Vocabulaire</span>
+        <ul class="props sm">
+          <li>• un <b>chemin</b> est une suite d'arcs consécutifs, chacun parcouru dans son sens ; sa <b>longueur</b> est son nombre d'arcs ;</li>
+          <li>• un <b>circuit</b> est un chemin qui revient à son point de départ ;</li>
+          <li>• dans un graphe orienté <b>pondéré</b>, chaque arc porte un nombre : une distance, un coût ou une probabilité (graphe <b>probabiliste</b> d'une chaîne de Markov, voir le chapitre « Matrices »).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g-wrap">
+      <svg class="g" viewBox="0 0 260 200" style="width:min(30vw,360px)">
+        <defs><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B79CFF"/></marker></defs>
+        <line class="edge" style="marker-end:url(#arrO)" x1="77" y1="50" x2="181" y2="50"/>
+        <line class="edge" style="marker-end:url(#arrO)" x1="190.9" y1="64.3" x2="140.2" y2="144"/>
+        <path class="edge" style="marker-end:url(#arrO)" d="M116,150 Q66,120 55,69"/>
+        <path class="edge" style="marker-end:url(#arrO)" d="M74,60 Q124,90 131,141"/>
+        <g class="node"><circle cx="60" cy="50" r="17"/><text x="60" y="50">1</text></g>
+        <g class="node"><circle cx="200" cy="50" r="17"/><text x="200" y="50">2</text></g>
+        <g class="node"><circle cx="130" cy="160" r="17"/><text x="130" y="160">3</text></g>
+      </svg>
+      <p class="sm muted" style="text-align:center;margin-top:.4rem">Quatre arcs : 1→2, 2→3, 3→1 et 1→3. Le chemin 1→2→3→1 est un circuit de longueur 3 ; il n'y a aucun arc de 2 vers 1.</p>
     </div>
   </div>
 </section>
@@ -376,6 +412,30 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node src"><circle cx="180" cy="140" r="17"/><text x="180" y="140">4</text></g>
       </svg>
       <p class="sm muted" style="text-align:center;margin-top:.4rem">Un chemin 1→2→4 de longueur 2 (en orange).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>Le cas orienté</div>
+  <h2>Matrice d'adjacence<br>d'un graphe orienté</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card">
+        <span class="tag">Ce qui change</span>
+        <p class="sm">Le coefficient <span data-tex>M_{i,j}</span> compte les arcs <b>de <span data-tex>i</span> vers <span data-tex>j</span></b> : on lit l'origine en ligne et l'extrémité en colonne. La matrice n'est en général <b>plus symétrique</b>.</p>
+        <p class="sm" style="margin-top:.4rem">Le théorème reste vrai : <span data-tex>(M^k)_{i,j}</span> est le nombre de <b>chemins</b> de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
+      </div>
+      <div class="card green" style="margin-top:.8rem">
+        <span class="tag">Lecture</span>
+        <p class="sm"><span data-tex>(M^2)_{1,3}=1</span> : un seul chemin de longueur 2 de 1 à 3, à savoir 1→2→3. <span data-tex>(M^2)_{2,2}=0</span> : aucun chemin de longueur 2 ne ramène de 2 à 2. La somme de tous les coefficients de <span data-tex>M^2</span> vaut 5 : le graphe contient 5 chemins de longueur 2.</p>
+      </div>
+    </div>
+    <div>
+      <p class="sm">Pour le graphe orienté de la partie 1 (arcs 1→2, 2→3, 3→1, 1→3) :</p>
+      <div data-tex-display>M=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}</div>
+      <div data-tex-display>M^2=\begin{pmatrix}1&0&\htmlClass{result-tex}{1}\\1&0&0\\0&1&1\end{pmatrix}</div>
+      <p class="sm muted" style="margin-top:.4rem">La ligne 2 de <span data-tex>M</span> ne contient qu'un 1 : du sommet 2 ne part qu'un arc. La colonne 2 ne contient qu'un 1 : un seul arc y arrive.</p>
     </div>
   </div>
 </section>
@@ -727,7 +787,7 @@ body.mobile svg.g{width:100%;max-width:none}
     <span class="tag">À retenir</span>
     <ul class="props sm">
       <li>• Dijkstra nécessite des <b>poids positifs</b> (ou nuls). Avec des poids négatifs, il peut faire des erreurs ; on utilise alors d'autres algorithmes (Bellman–Ford).</li>
-      <li>• En pratique, Dijkstra sert dans les GPS, les routeurs internet (algorithme OSPF), les jeux vidéo…</li>
+      <li>• En pratique, Dijkstra sert dans les GPS, les routeurs internet (protocole OSPF), les jeux vidéo…</li>
     </ul>
   </div>
 </section>
@@ -752,7 +812,7 @@ body.mobile svg.g{width:100%;max-width:none}
   <div class="card demo" style="margin-top:1rem">
     <span class="tag">Correspondances</span>
     <ul class="props sm">
-      <li>• Les <b>parcours DFS/BFS</b> généralisent les parcours eulériens : ils visitent les sommets (pas les arêtes) et terminent toujours.</li>
+      <li>• Les <b>parcours DFS/BFS</b> visitent chaque <b>sommet</b> accessible une fois (et non chaque arête, comme un parcours eulérien) ; ils existent pour tout graphe.</li>
       <li>• <b>Dijkstra</b> s'implémente efficacement avec une <b>file de priorité</b> (tas binaire) : voir §6 du chapitre NSI.</li>
       <li>• La <b>coloration</b> et la plupart des problèmes d'optimisation sur les graphes sont <b>NP-difficiles</b> : on y revient en algorithmique avancée.</li>
     </ul>
@@ -766,11 +826,11 @@ body.mobile svg.g{width:100%;max-width:none}
   <div class="grid2">
     <div class="card">
       <span class="tag">Vocabulaire</span>
-      <p class="sm">Sommets, arêtes, degré, chaîne, cycle, connexité. Somme des degrés = <span data-tex>2|A|</span>. Nombre de sommets de degré impair est pair.</p>
+      <p class="sm">Ordre, sommets, arêtes, degré, graphe complet, chaîne, cycle, connexité. Graphe orienté : arcs, chemins, circuits. Somme des degrés = <span data-tex>2|A|</span> ; le nombre de sommets de degré impair est pair.</p>
     </div>
     <div class="card">
       <span class="tag">Matrice d'adjacence</span>
-      <p class="sm"><span data-tex>M_{i,j}=1</span> si arête, sinon 0. Symétrique pour un graphe non orienté. <span data-tex>(M^k)_{i,j}</span> = nombre de chaînes de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
+      <p class="sm"><span data-tex>M_{i,j}=1</span> s'il y a une arête (ou un arc de <span data-tex>i</span> vers <span data-tex>j</span>), sinon 0. Symétrique pour un graphe non orienté. <span data-tex>(M^k)_{i,j}</span> = nombre de chaînes (ou de chemins) de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
     </div>
     <div class="card amber">
       <span class="tag">Coloration</span>

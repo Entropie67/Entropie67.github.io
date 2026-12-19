@@ -249,7 +249,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
   <div class="card demo" style="margin-top:.9rem">
     <span class="tag">Démonstration</span>
-    <p class="sm">Soit <span data-tex>n \geq 2</span>. L'ensemble des diviseurs de <span data-tex>n</span> supérieurs ou égaux à 2 est non vide (il contient <span data-tex>n</span>) et est une partie non vide de <span data-tex>\mathbb{N}</span> : il admet un <b>plus petit élément</b>, notons-le <span data-tex>p</span>.</p>
+    <p class="sm">Soit <span data-tex>n \geq 2</span>. L'ensemble des diviseurs de <span data-tex>n</span> supérieurs ou égaux à 2 est une partie de <span data-tex>\mathbb{N}</span> non vide (elle contient <span data-tex>n</span>) : il admet un <b>plus petit élément</b>, notons-le <span data-tex>p</span>.</p>
     <p class="sm" style="margin-top:.4rem">Montrons que <span data-tex>p</span> est premier. Si <span data-tex>p</span> admettait un diviseur <span data-tex>d</span> avec <span data-tex>1 &lt; d &lt; p</span>, alors <span data-tex>d</span> serait aussi un diviseur de <span data-tex>n</span> (par transitivité) supérieur ou égal à 2, et strictement plus petit que <span data-tex>p</span> — ce qui contredit la minimalité de <span data-tex>p</span>. Donc <span data-tex>p</span> n'a aucun diviseur autre que 1 et lui-même : <span data-tex>p</span> est premier. ■</p>
   </div>
 </section>
@@ -279,6 +279,27 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 </section>
 
 <section class="slide">
+  <div class="eyebrow"><span class="dot"></span>Pourquoi la décomposition est unique</div>
+  <h2>Un nombre premier qui divise un produit</h2>
+  <div class="card">
+    <span class="tag">Propriété (lemme d'Euclide)</span>
+    <p class="sm">Soit <span data-tex>p</span> un nombre premier et <span data-tex>a</span>, <span data-tex>b</span> deux entiers. Si <span data-tex>p</span> divise le produit <span data-tex>ab</span>, alors <span data-tex>p</span> divise <span data-tex>a</span> <b>ou</b> <span data-tex>p</span> divise <span data-tex>b</span>.</p>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Les seuls diviseurs positifs de <span data-tex>p</span> sont 1 et <span data-tex>p</span>, donc <span data-tex>\mathrm{pgcd}(p,a)</span> vaut 1 ou <span data-tex>p</span>. S'il vaut <span data-tex>p</span>, alors <span data-tex>p\mid a</span>. S'il vaut 1, <span data-tex>p</span> est premier avec <span data-tex>a</span> et divise <span data-tex>ab</span> : le théorème de Gauss donne <span data-tex>p\mid b</span>. ■</p>
+  </div>
+  <div class="card amber" style="margin-top:.8rem">
+    <span class="tag">Conséquences</span>
+    <ul class="props sm">
+      <li>Si un nombre premier divise un produit de nombres premiers, il est égal à l'un d'eux : c'est ce qui rend la décomposition <b>unique</b>.</li>
+      <li>C'est faux pour un entier composé : 6 divise <span data-tex>4\times 9</span>, mais ne divise ni 4 ni 9.</li>
+      <li>Un nombre premier <span data-tex>p</span> est premier avec tout entier qu'il ne divise pas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide scroll">
   <div class="eyebrow"><span class="dot"></span>En pratique</div>
   <h2>Comment décomposer<br>à la main</h2>
   <div class="card amber">
@@ -298,7 +319,8 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   <div class="card green" style="margin-top:.8rem">
     <span class="tag">Applications immédiates</span>
     <ul class="props sm">
-      <li>Le <b>nombre de diviseurs</b> de <span data-tex>n = p_1^{\alpha_1}\cdots p_k^{\alpha_k}</span> est <span data-tex>(\alpha_1 + 1)(\alpha_2+1)\cdots(\alpha_k+1)</span>. Pour <span data-tex>360 = 2^3\cdot 3^2\cdot 5</span> : <span data-tex>4\times 3\times 2 = 24</span> diviseurs.</li>
+      <li>Les <b>diviseurs positifs</b> de <span data-tex>n = p_1^{\alpha_1}\cdots p_k^{\alpha_k}</span> sont les entiers <span data-tex>p_1^{\beta_1}\cdots p_k^{\beta_k}</span> avec <span data-tex>0\le\beta_i\le\alpha_i</span>. On les énumère avec un arbre.</li>
+      <li>Il y en a donc <span data-tex>(\alpha_1 + 1)(\alpha_2+1)\cdots(\alpha_k+1)</span>. Pour <span data-tex>360 = 2^3\cdot 3^2\cdot 5</span> : <span data-tex>4\times 3\times 2 = 24</span> diviseurs.</li>
       <li>Le <b>PGCD</b> de deux entiers décomposés est le produit des facteurs communs avec le plus petit exposant ; le <b>PPCM</b> avec le plus grand.</li>
     </ul>
   </div>
@@ -343,7 +365,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     <div><span class="lb">p=5, a=2</span><span class="vl">2⁵ = 32 ≡ 2 (5)</span><span class="muted">2⁴ = 16 ≡ 1 (5)</span></div>
     <div><span class="lb">p=7, a=3</span><span class="vl">3⁶ = 729 ≡ 1 (7)</span><span class="muted">729 = 104×7 + 1</span></div>
     <div><span class="lb">p=11, a=5</span><span class="vl">5¹⁰ ≡ 1 (11)</span></div>
-    <div class="hi"><span class="lb">attention</span><span class="vl">4 non premier</span><span class="muted">3⁴ = 81 ≡ 1 (4) mais ce n'est pas Fermat</span></div>
+    <div class="hi"><span class="lb">attention</span><span class="vl">4 non premier</span><span class="muted">3³ = 27 ≡ 3 (4), pas 1 : p doit être premier</span></div>
   </div>
 </section>
 
@@ -372,7 +394,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
     </ul>
     <p class="sm" style="margin-top:.4rem">Ces <span data-tex>p-1</span> entiers forment donc une permutation de <span data-tex>\{1, 2, \ldots, p-1\}</span> modulo <span data-tex>p</span>. Leur produit vaut :</p>
     <div data-tex-display>a \cdot 2a \cdots (p-1)a = a^{p-1} \cdot (p-1)! \equiv 1 \cdot 2 \cdots (p-1) = (p-1)! \pmod p</div>
-    <p class="sm">Comme <span data-tex>(p-1)!</span> est premier avec <span data-tex>p</span>, on simplifie : <span data-tex>a^{p-1} \equiv 1 \pmod p</span>. ■</p>
+    <p class="sm">Comme <span data-tex>(p-1)!</span> est premier avec <span data-tex>p</span>, on simplifie : <span data-tex>a^{p-1} \equiv 1 \pmod p</span>. En multipliant par <span data-tex>a</span> : <span data-tex>a^p\equiv a \pmod p</span>. Cette dernière congruence reste vraie si <span data-tex>p</span> divise <span data-tex>a</span>, car les deux membres sont alors congrus à 0. ■</p>
   </div>
 </section>
 
@@ -464,10 +486,10 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 
   <h3 style="margin-top:1rem">1. Principe</h3>
   <div class="card">
-    <span class="tag">Les trois clés</span>
+    <span class="tag">Fabriquer les clés</span>
     <ol class="props sm">
       <li>Choisir deux grands nombres premiers <span data-tex>p</span> et <span data-tex>q</span>, calculer <span data-tex>n = p \times q</span>.</li>
-      <li>Calculer <span data-tex>\varphi(n) = (p-1)(q-1)</span> (indicatrice d'Euler : nombre d'entiers premiers avec <span data-tex>n</span>).</li>
+      <li>Calculer <span data-tex>\varphi(n) = (p-1)(q-1)</span> (indicatrice d'Euler : nombre d'entiers entre 1 et <span data-tex>n</span> premiers avec <span data-tex>n</span>).</li>
       <li>Choisir un entier <span data-tex>e</span> premier avec <span data-tex>\varphi(n)</span> (clé publique de chiffrement).</li>
       <li>Calculer <span data-tex>d</span>, l'inverse de <span data-tex>e</span> modulo <span data-tex>\varphi(n)</span>, par Bézout (clé privée de déchiffrement).</li>
     </ol>
@@ -562,7 +584,7 @@ m          <span class="cm"># → 65  ✓</span></pre>
     </div>
     <div class="card amber">
       <span class="tag">Décomposition</span>
-      <p class="sm">Tout <span data-tex>n\geq 2</span> s'écrit <b>uniquement</b> <span data-tex>p_1^{\alpha_1}\cdots p_k^{\alpha_k}</span>. Donne le nombre de diviseurs, le PGCD, le PPCM.</p>
+      <p class="sm">Tout <span data-tex>n\geq 2</span> s'écrit <b>de façon unique</b> <span data-tex>p_1^{\alpha_1}\cdots p_k^{\alpha_k}</span>. Donne les diviseurs, leur nombre, le PGCD, le PPCM. Si <span data-tex>p</span> premier divise <span data-tex>ab</span>, il divise <span data-tex>a</span> ou <span data-tex>b</span>.</p>
     </div>
     <div class="card amber">
       <span class="tag">Fermat</span>

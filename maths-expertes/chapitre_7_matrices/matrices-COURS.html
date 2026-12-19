@@ -159,7 +159,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 <section class="slide cover active">
   <div class="eyebrow"><span class="dot"></span>Chapitre 7 · Maths expertes · Terminale</div>
   <h1>Matrices</h1>
-  <p class="lead" style="margin-top:1rem">Un <b>tableau de nombres</b> qu'on sait additionner, multiplier et élever à une puissance. Les matrices permettent de condenser des systèmes linéaires, d'étudier des suites couplées, d'écrire les transformations géométriques et de modéliser des phénomènes évolutifs (chaînes de Markov, graphes orientés).</p>
+  <p class="lead" style="margin-top:1rem">Un <b>tableau de nombres</b> qu'on sait additionner, multiplier et élever à une puissance. Les matrices permettent de condenser des systèmes linéaires, d'étudier des suites couplées, d'écrire les transformations géométriques et de modéliser des phénomènes évolutifs (suites de matrices, chaînes de Markov).</p>
 </section>
 
 <!-- ============ §1 DÉFINITION ============ -->
@@ -387,6 +387,26 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Une première application</div>
+  <h2>Matrices et transformations<br>du plan</h2>
+  <div class="card">
+    <span class="tag">Principe</span>
+    <p class="sm">Dans un repère orthonormé, on range les coordonnées d'un point <span data-tex>M(x\,;y)</span> dans une colonne. Une matrice carrée <span data-tex>A</span> d'ordre 2 lui associe le point <span data-tex>M'(x'\,;y')</span> défini par :</p>
+    <div data-tex-display>\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}</div>
+  </div>
+  <div class="exrow">
+    <div><span class="lb">symétrie d'axe (Ox)</span><span data-tex>\begin{pmatrix}1&0\\0&-1\end{pmatrix}</span></div>
+    <div><span class="lb">symétrie de centre O</span><span data-tex>\begin{pmatrix}-1&0\\0&-1\end{pmatrix}</span></div>
+    <div><span class="lb">homothétie (O, k)</span><span data-tex>\begin{pmatrix}k&0\\0&k\end{pmatrix}</span></div>
+    <div class="hi"><span class="lb">rotation (O, θ)</span><span data-tex>\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}</span></div>
+  </div>
+  <div class="card green" style="margin-top:.5rem">
+    <span class="tag">Composer, c'est multiplier</span>
+    <p class="sm">Appliquer la transformation de matrice <span data-tex>A</span> puis celle de matrice <span data-tex>B</span> revient à appliquer celle de matrice <span data-tex>BA</span>. Exemple : le quart de tour direct a pour matrice <span data-tex>R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}</span>, et <span data-tex>R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}</span> : deux quarts de tour font un demi-tour.</p>
+  </div>
+</section>
+
 <!-- ============ §4 PUISSANCES ============ -->
 <section class="slide section">
   <div class="num-big">4</div>
@@ -429,6 +449,25 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Quand l'énoncé fournit P et D</div>
+  <h2>Puissances avec A = PDP<sup>−1</sup></h2>
+  <div class="card amber">
+    <span class="tag">Propriété</span>
+    <p class="sm">Si <span data-tex>A=PDP^{-1}</span> avec <span data-tex>P</span> inversible, alors pour tout entier naturel <span data-tex>n</span> : <span data-tex>A^n=PD^nP^{-1}</span>. Si <span data-tex>D</span> est diagonale, <span data-tex>D^n</span> s'écrit immédiatement.</p>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration par récurrence</span>
+    <p class="sm">Pour <span data-tex>n=0</span> : <span data-tex>PD^0P^{-1}=PP^{-1}=I=A^0</span>. Si <span data-tex>A^n=PD^nP^{-1}</span>, alors <span data-tex>A^{n+1}=A^nA=PD^n\,(P^{-1}P)\,DP^{-1}=PD^{n+1}P^{-1}</span>. ■</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemple</span>
+    <p class="sm"><span data-tex>A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}</span>, <span data-tex>P=\begin{pmatrix}1&2\\1&1\end{pmatrix}</span>, <span data-tex>D=\begin{pmatrix}2&0\\0&3\end{pmatrix}</span>. On vérifie que <span data-tex>AP=PD</span> et que <span data-tex>P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}</span>. Alors :</p>
+    <div data-tex-display>A^n=P\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}P^{-1}=\begin{pmatrix}2\times3^n-2^n & 2^{n+1}-2\times3^n\\ 3^n-2^n & 2^{n+1}-3^n\end{pmatrix}</div>
+    <p class="sm">Contrôle pour <span data-tex>n=1</span> : on retrouve bien <span data-tex>A</span>.</p>
+  </div>
+</section>
+
 <!-- ============ §5 INVERSE ============ -->
 <section class="slide section">
   <div class="num-big">5</div>
@@ -447,6 +486,28 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   <div class="card amber" style="margin-top:.8rem">
     <span class="tag">Attention — toutes les matrices n'ont pas d'inverse</span>
     <p class="sm">Même carrée, une matrice peut ne pas être inversible. On dit alors qu'elle est <b>singulière</b>. L'analogie avec les réels : seul <span data-tex>0</span> n'a pas d'inverse ; côté matrices, c'est tout un ensemble de matrices (celles dont le déterminant est nul).</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Règles de calcul</div>
+  <h2>Propriétés de l'inverse</h2>
+  <div class="card">
+    <span class="tag">Propriétés</span>
+    <ul class="props sm">
+      <li><b>Une seule vérification suffit</b> (admis) : si <span data-tex>A</span> et <span data-tex>B</span> sont carrées d'ordre <span data-tex>n</span> et <span data-tex>AB=I_n</span>, alors <span data-tex>BA=I_n</span> ; <span data-tex>A</span> est inversible et <span data-tex>A^{-1}=B</span>.</li>
+      <li>Si <span data-tex>A</span> est inversible, <span data-tex>A^{-1}</span> l'est aussi et <span data-tex>(A^{-1})^{-1}=A</span>.</li>
+      <li>Si <span data-tex>A</span> et <span data-tex>B</span> sont inversibles, <span data-tex>AB</span> l'est aussi et <span data-tex>(AB)^{-1}=B^{-1}A^{-1}</span> (attention à l'ordre).</li>
+    </ul>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstrations</span>
+    <p class="sm"><b>Unicité.</b> Si <span data-tex>B</span> et <span data-tex>C</span> sont deux inverses de <span data-tex>A</span> : <span data-tex>B=BI_n=B(AC)=(BA)C=I_nC=C</span>.</p>
+    <p class="sm" style="margin-top:.3rem"><b>Produit.</b> <span data-tex>(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I_n</span>. ■</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Méthode — inverse à partir d'une relation</span>
+    <p class="sm">Si <span data-tex>A^2-3A+2I=0</span>, alors <span data-tex>A(3I-A)=2I</span>, donc <span data-tex>A\times\tfrac12(3I-A)=I</span> : <span data-tex>A</span> est inversible et <span data-tex>A^{-1}=\tfrac12(3I-A)</span>. Pour une matrice d'ordre 3 sans relation fournie, on utilise la calculatrice.</p>
   </div>
 </section>
 
@@ -543,6 +604,28 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   </div>
 </section>
 
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Avec un second membre</div>
+  <h2>Suites U<sub>n+1</sub> = AU<sub>n</sub> + B</h2>
+  <div class="card amber">
+    <span class="tag">Méthode — chercher l'état stable</span>
+    <ol class="props sm">
+      <li><b>1.</b> Chercher une matrice colonne <b>constante</b> <span data-tex>S</span> telle que <span data-tex>S=AS+B</span>, c'est-à-dire <span data-tex>(I-A)S=B</span>. Si <span data-tex>I-A</span> est inversible : <span data-tex>S=(I-A)^{-1}B</span>.</li>
+      <li><b>2.</b> Poser <span data-tex>V_n=U_n-S</span>. Par soustraction, <span data-tex>V_{n+1}=AU_n+B-(AS+B)=AV_n</span>, donc <span data-tex>V_n=A^nV_0</span>.</li>
+      <li><b>3.</b> Conclure : <span data-tex>U_n=A^n(U_0-S)+S</span>.</li>
+    </ol>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemple</span>
+    <p class="sm"><span data-tex>A=\begin{pmatrix}0{,}6&0{,}2\\0{,}1&0{,}7\end{pmatrix}</span> et <span data-tex>B=\begin{pmatrix}10\\20\end{pmatrix}</span>. Alors <span data-tex>I-A=\begin{pmatrix}0{,}4&-0{,}2\\-0{,}1&0{,}3\end{pmatrix}</span>, de déterminant <span data-tex>0{,}1</span>, et <span data-tex>(I-A)^{-1}=\begin{pmatrix}3&2\\1&4\end{pmatrix}</span>.</p>
+    <p class="sm" style="margin-top:.3rem">D'où <span data-tex>S=\begin{pmatrix}3&2\\1&4\end{pmatrix}\begin{pmatrix}10\\20\end{pmatrix}=\begin{pmatrix}70\\90\end{pmatrix}</span>. On vérifie : <span data-tex>AS+B=\begin{pmatrix}42+18+10\\7+63+20\end{pmatrix}=S</span>. ✓</p>
+  </div>
+  <div class="card" style="margin-top:.8rem">
+    <span class="tag">Convergence</span>
+    <p class="sm">Si les coefficients de <span data-tex>A^n</span> tendent vers 0 quand <span data-tex>n</span> tend vers <span data-tex>+\infty</span>, alors <span data-tex>(U_n)</span> converge vers l'état stable <span data-tex>S</span>, quel que soit <span data-tex>U_0</span>. C'est le cas dans l'exemple.</p>
+  </div>
+</section>
+
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Suite récurrente d'ordre 2</div>
   <h2>Fibonacci en matrice</h2>
@@ -562,35 +645,113 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
 </section>
 
 <section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Matrices stochastiques</div>
-  <h2>Modéliser des évolutions<br>probabilistes</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Une <b>matrice stochastique</b> est une matrice carrée dont tous les coefficients sont dans <span data-tex>[0, 1]</span> et dont <b>chaque colonne somme à 1</b>. Elle modélise les probabilités de passage entre <span data-tex>n</span> états.</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple — mobilité ville / campagne</span>
-    <p class="sm">Chaque année, 20 % des citadins partent à la campagne et 10 % des ruraux viennent en ville. Posons <span data-tex>p_n</span> la proportion de citadins et <span data-tex>q_n</span> celle de ruraux. Alors :</p>
-    <div data-tex-display>\begin{pmatrix}p_{n+1}\\q_{n+1}\end{pmatrix} = \begin{pmatrix}0{,}8 & 0{,}1\\0{,}2 & 0{,}9\end{pmatrix}\begin{pmatrix}p_n\\q_n\end{pmatrix}</div>
-    <p class="sm">La matrice <span data-tex>M</span> a des colonnes qui somment à 1 : <span data-tex>0{,}8 + 0{,}2 = 1</span> et <span data-tex>0{,}1 + 0{,}9 = 1</span>. ✓</p>
+  <div class="two-col top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Modéliser une évolution aléatoire</div>
+      <h2>États, transitions,<br>graphe probabiliste</h2>
+      <div class="card">
+        <span class="tag">Définition</span>
+        <p class="sm">Une <b>chaîne de Markov</b> décrit un système qui, à chaque étape, se trouve dans l'un de deux ou trois <b>états</b>, et passe de l'un à l'autre avec des probabilités qui ne dépendent <b>que de l'état présent</b>, pas du passé.</p>
+        <p class="sm" style="margin-top:.4rem">On la représente par un <b>graphe probabiliste</b> : un graphe orienté pondéré dont les sommets sont les états, et où l'arc de <span data-tex>i</span> vers <span data-tex>j</span> porte la probabilité de passer de <span data-tex>i</span> à <span data-tex>j</span>. La <b>somme des poids des arcs issus d'un même sommet vaut 1</b>.</p>
+      </div>
+      <div class="card green" style="margin-top:.8rem">
+        <span class="tag">Exemple — ville / campagne</span>
+        <p class="sm">Chaque année, 20&nbsp;% des citadins partent à la campagne et 10&nbsp;% des ruraux viennent en ville. Deux états : <b>V</b> (ville) et <b>C</b> (campagne).</p>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <svg viewBox="0 0 360 190" style="width:min(40vw,430px);height:auto;overflow:visible" role="img" aria-label="Graphe probabiliste à deux états V et C">
+        <defs><marker id="mk" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#B79CFF"/></marker></defs>
+        <path d="M118,78 Q180,38 242,78" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
+        <path d="M242,112 Q180,152 118,112" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
+        <path d="M72,80 C28,40 28,150 72,110" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
+        <path d="M288,80 C332,40 332,150 288,110" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
+        <circle cx="95" cy="95" r="26" fill="#2D2A45" stroke="#F0A202" stroke-width="2.5"/>
+        <circle cx="265" cy="95" r="26" fill="#2D2A45" stroke="#3ECF8E" stroke-width="2.5"/>
+        <text x="95" y="101" text-anchor="middle" font-family="Fraunces,serif" font-size="20" font-weight="600" fill="#FAF8FF">V</text>
+        <text x="265" y="101" text-anchor="middle" font-family="Fraunces,serif" font-size="20" font-weight="600" fill="#FAF8FF">C</text>
+        <text x="180" y="48" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,2</text>
+        <text x="180" y="158" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,1</text>
+        <text x="22" y="100" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,8</text>
+        <text x="338" y="100" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,9</text>
+      </svg>
+      <p class="sm muted" style="margin-top:.4rem">De V partent 0,8 + 0,2 = 1 ; de C partent 0,1 + 0,9 = 1.</p>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>État stable</div>
-  <h2>Un équilibre à long terme</h2>
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>La matrice associée</div>
+  <h2>Matrice de transition</h2>
   <div class="card">
-    <span class="tag">Idée</span>
-    <p class="sm">Un <b>état stable</b> (ou invariant) est une colonne de probabilités <span data-tex>\pi</span> telle que <span data-tex>M\,\pi = \pi</span>. L'état ne change plus d'une étape à l'autre.</p>
+    <span class="tag">Définition</span>
+    <p class="sm">Les états étant numérotés, la <b>matrice de transition</b> est la matrice carrée <span data-tex>P=(p_{i,j})</span> où <span data-tex>p_{i,j}</span> est la <b>probabilité de passer de l'état <span data-tex>i</span> à l'état <span data-tex>j</span></b>. Tous ses coefficients sont dans <span data-tex>[0\,;1]</span> et la somme de <b>chaque ligne</b> vaut 1 : on dit que <span data-tex>P</span> est une matrice <b>stochastique</b>.</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemple (états dans l'ordre V, C)</span>
+    <div data-tex-display>P=\begin{pmatrix}0{,}8 & 0{,}2\\ 0{,}1 & 0{,}9\end{pmatrix}\qquad\begin{array}{l}\text{ligne 1 : depuis V, vers V puis vers C}\\ \text{ligne 2 : depuis C, vers V puis vers C}\end{array}</div>
+    <p class="sm">On lit la ligne de l'état de <b>départ</b> et la colonne de l'état d'<b>arrivée</b> : <span data-tex>p_{1,2}=0{,}2</span> est la probabilité de passer de la ville à la campagne.</p>
+  </div>
+  <div class="card amber" style="margin-top:.8rem">
+    <span class="tag">Distribution</span>
+    <p class="sm">L'état du système à l'étape <span data-tex>n</span> est décrit par une <b>matrice ligne</b> <span data-tex>\pi_n</span> : la liste des probabilités d'être dans chaque état. Ses coefficients sont positifs et de somme 1. <span data-tex>\pi_0</span> est la <b>distribution initiale</b>. Ici <span data-tex>\pi_n=\begin{pmatrix}v_n & c_n\end{pmatrix}</span>.</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Faire évoluer la distribution</div>
+  <h2>D'une étape à la suivante</h2>
+  <div class="card">
+    <span class="tag">Propriété</span>
+    <p class="sm">Pour tout entier naturel <span data-tex>n</span> :</p>
+    <div data-tex-display>\pi_{n+1}=\pi_n\,P\qquad\text{et donc}\qquad \pi_n=\pi_0\,P^{\,n}</div>
+    <p class="sm">La matrice ligne se place <b>à gauche</b> de <span data-tex>P</span>. De plus, le coefficient <span data-tex>(i,j)</span> de <span data-tex>P^{\,n}</span> est la probabilité de passer de l'état <span data-tex>i</span> à l'état <span data-tex>j</span> en exactement <span data-tex>n</span> transitions.</p>
   </div>
   <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Résolution pour l'exemple</span>
-    <p class="sm">On cherche <span data-tex>\pi = \begin{pmatrix}p\\q\end{pmatrix}</span> avec <span data-tex>p + q = 1</span> et <span data-tex>M\pi = \pi</span>. La première ligne donne <span data-tex>0{,}8p + 0{,}1q = p</span>, soit <span data-tex>0{,}1q = 0{,}2p</span>, soit <span data-tex>q = 2p</span>. Avec <span data-tex>p + q = 1</span> : <span data-tex>3p = 1</span>, d'où <span data-tex>p = \tfrac13</span>, <span data-tex>q = \tfrac23</span>.</p>
-    <p class="sm">À long terme, un tiers de la population vit en ville et deux tiers à la campagne, <b>indépendamment des proportions initiales</b>.</p>
+    <span class="tag">Pourquoi — formule des probabilités totales</span>
+    <p class="sm">Être en ville à l'étape <span data-tex>n+1</span>, c'est y être resté ou y être arrivé : <span data-tex>v_{n+1}=0{,}8\,v_n+0{,}1\,c_n</span>. De même <span data-tex>c_{n+1}=0{,}2\,v_n+0{,}9\,c_n</span>. C'est exactement le produit <span data-tex>\begin{pmatrix}v_n & c_n\end{pmatrix}P</span>.</p>
   </div>
-  <div class="card rose" style="margin-top:.8rem">
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemple</span>
+    <p class="sm">Au départ, la population est répartie à parts égales : <span data-tex>\pi_0=\begin{pmatrix}0{,}5 & 0{,}5\end{pmatrix}</span>.</p>
+    <div data-tex-display>\pi_1=\pi_0P=\begin{pmatrix}0{,}45 & 0{,}55\end{pmatrix}\qquad \pi_2=\pi_1P=\begin{pmatrix}0{,}415 & 0{,}585\end{pmatrix}</div>
+    <p class="sm">Avec <span data-tex>P^2=\begin{pmatrix}0{,}66 & 0{,}34\\ 0{,}17 & 0{,}83\end{pmatrix}</span>, un citadin a une probabilité 0,34 d'être à la campagne deux ans plus tard.</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>À long terme</div>
+  <h2>Distribution invariante</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    <p class="sm">Une distribution <span data-tex>\pi</span> est <b>invariante</b> (on dit aussi état stable) lorsque <span data-tex>\pi P=\pi</span> : si le système suit cette distribution, il la conserve à toutes les étapes suivantes.</p>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Recherche pour l'exemple</span>
+    <p class="sm">On cherche <span data-tex>\pi=\begin{pmatrix}v & c\end{pmatrix}</span> avec <span data-tex>v+c=1</span> et <span data-tex>\pi P=\pi</span>. La première colonne donne <span data-tex>0{,}8v+0{,}1c=v</span>, soit <span data-tex>c=2v</span>. Avec <span data-tex>v+c=1</span> : <span data-tex>v=\tfrac13</span> et <span data-tex>c=\tfrac23</span>.</p>
+    <p class="sm" style="margin-top:.3rem">Vérification : <span data-tex>\begin{pmatrix}\tfrac13 & \tfrac23\end{pmatrix}P=\begin{pmatrix}\tfrac{0{,}8+0{,}2}{3} & \tfrac{0{,}2+1{,}8}{3}\end{pmatrix}=\begin{pmatrix}\tfrac13 & \tfrac23\end{pmatrix}</span>. ✓</p>
+  </div>
+  <div class="card amber" style="margin-top:.8rem">
+    <span class="tag">Propriété (admise) — convergence</span>
+    <p class="sm">Pour une chaîne à deux ou trois états dont la matrice de transition <b>ne contient aucun 0</b>, il existe une <b>unique</b> distribution invariante <span data-tex>\pi</span>, et la suite <span data-tex>(\pi_n)</span> converge vers <span data-tex>\pi</span> <b>quelle que soit la distribution initiale</b>.</p>
+    <p class="sm" style="margin-top:.3rem">Ici : à long terme, un tiers de la population vit en ville et deux tiers à la campagne.</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Deux précautions</div>
+  <h2>Ce qu'il ne faut pas confondre</h2>
+  <div class="card rose">
+    <span class="tag">Ligne à gauche, pas colonne à droite</span>
+    <p class="sm">Le programme de terminale écrit les distributions en <b>lignes</b> : <span data-tex>\pi_{n+1}=\pi_nP</span>, avec des <b>lignes</b> de <span data-tex>P</span> de somme 1. Certains ouvrages (et beaucoup de sujets de physique ou d'économie) utilisent des <b>colonnes</b> : <span data-tex>X_{n+1}=MX_n</span>, où <span data-tex>M</span> est la matrice <b>transposée</b> de <span data-tex>P</span> et où ce sont les colonnes qui somment à 1. Les deux écritures décrivent la même chaîne ; il faut seulement lire l'énoncé.</p>
+  </div>
+  <div class="card amber" style="margin-top:.8rem">
+    <span class="tag">Une matrice avec des 0 peut ne pas converger</span>
+    <p class="sm">Pour <span data-tex>P=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}</span> (on change d'état à chaque étape), <span data-tex>\pi_0=\begin{pmatrix}1 & 0\end{pmatrix}</span> donne <span data-tex>\pi_1=\begin{pmatrix}0 & 1\end{pmatrix}</span>, <span data-tex>\pi_2=\begin{pmatrix}1 & 0\end{pmatrix}</span>… La suite oscille, alors que <span data-tex>\begin{pmatrix}0{,}5 & 0{,}5\end{pmatrix}</span> est invariante.</p>
+  </div>
+  <div class="card" style="margin-top:.8rem">
     <span class="tag">Pour aller plus loin</span>
-    <p class="sm">Si tous les coefficients de <span data-tex>M</span> sont strictement positifs, la suite <span data-tex>M^n X_0</span> converge toujours vers l'état stable, quel que soit <span data-tex>X_0</span>. C'est le <b>théorème de Perron–Frobenius</b>, à la base de <code>PageRank</code> de Google.</p>
+    <p class="sm">Le résultat de convergence est un cas particulier du <b>théorème de Perron–Frobenius</b>. C'est lui qui fait fonctionner l'algorithme <code>PageRank</code> : le classement d'une page web est sa probabilité dans la distribution invariante d'un « surfeur aléatoire ».</p>
   </div>
 </section>
 
@@ -637,6 +798,15 @@ X = np.linalg.<span class="fn">solve</span>(A, Bp)
 <span class="fn">fibo</span>(<span class="nb">10</span>)      <span class="cm"># → 55</span>
 <span class="fn">fibo</span>(<span class="nb">50</span>)      <span class="cm"># → 12586269025</span></pre>
   </div>
+
+  <div class="card green" style="margin-top:.9rem">
+    <span class="tag">Exemple — chaîne de Markov ville / campagne</span>
+<pre class="code" style="margin:.4rem 0 0">P = np.<span class="fn">array</span>([[<span class="nb">0.8</span>, <span class="nb">0.2</span>], [<span class="nb">0.1</span>, <span class="nb">0.9</span>]])
+pi0 = np.<span class="fn">array</span>([<span class="nb">0.5</span>, <span class="nb">0.5</span>])            <span class="cm"># matrice ligne</span>
+
+pi0 @ P                              <span class="cm"># → [0.45 0.55]</span>
+pi0 @ np.linalg.<span class="fn">matrix_power</span>(P, <span class="nb">20</span>)  <span class="cm"># → [0.3335 0.6665]  proche de (1/3, 2/3)</span></pre>
+  </div>
 </section>
 
 <!-- ============ L'ESSENTIEL ============ -->
@@ -658,7 +828,7 @@ X = np.linalg.<span class="fn">solve</span>(A, Bp)
     </div>
     <div class="card amber">
       <span class="tag">Puissance</span>
-      <p class="sm"><span data-tex>A^0 = I_n</span>, <span data-tex>A^{k+1} = A^k A</span>. Conjecturer puis récurrence.</p>
+      <p class="sm"><span data-tex>A^0 = I_n</span>, <span data-tex>A^{k+1} = A^k A</span>. Conjecturer puis récurrence, ou <span data-tex>A^n=PD^nP^{-1}</span>.</p>
     </div>
     <div class="card green">
       <span class="tag">Inverse 2×2</span>
@@ -670,11 +840,11 @@ X = np.linalg.<span class="fn">solve</span>(A, Bp)
     </div>
     <div class="card rose">
       <span class="tag">Suites couplées</span>
-      <p class="sm"><span data-tex>X_{n+1} = AX_n</span> → <span data-tex>X_n = A^n X_0</span>. Fibonacci : <span data-tex>A = \begin{pmatrix}1&1\\1&0\end{pmatrix}</span>.</p>
+      <p class="sm"><span data-tex>X_{n+1} = AX_n</span> → <span data-tex>X_n = A^n X_0</span>. Avec second membre : état stable <span data-tex>S=AS+B</span>, puis <span data-tex>U_n=A^n(U_0-S)+S</span>.</p>
     </div>
     <div class="card rose">
       <span class="tag">Chaînes de Markov</span>
-      <p class="sm">Matrices stochastiques (colonnes qui somment à 1). État stable : solution de <span data-tex>M\pi = \pi</span>.</p>
+      <p class="sm">Matrice de transition <span data-tex>P</span> (lignes de somme 1), distribution ligne <span data-tex>\pi_{n+1}=\pi_nP</span>, <span data-tex>\pi_n=\pi_0P^n</span>. Distribution invariante : <span data-tex>\pi P=\pi</span>.</p>
     </div>
   </div>
 </section>

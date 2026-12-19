@@ -250,7 +250,7 @@ body.mobile svg.plane{width:100%;max-width:none}
   </div>
 </section>
 
-<section class="slide">
+<section class="slide scroll">
   <div class="eyebrow"><span class="dot"></span>Opérations</div>
   <h2>Le module se comporte<br>comme la valeur absolue</h2>
   <div class="card amber">
@@ -266,7 +266,7 @@ body.mobile svg.plane{width:100%;max-width:none}
   </div>
   <div class="card rose" style="margin-top:.8rem">
     <span class="tag">Inégalité triangulaire</span>
-    <p class="sm">Pour tous <span data-tex>z, z'</span> : <span data-tex>|z + z'| \leq |z| + |z'|</span>, avec égalité si et seulement si l'un est un multiple positif de l'autre. Interprétation : la longueur d'un côté d'un triangle n'excède jamais la somme des deux autres.</p>
+    <p class="sm">Pour tous <span data-tex>z, z'</span> : <span data-tex>|z + z'| \leq |z| + |z'|</span>, avec égalité si et seulement si l'un des deux est le produit de l'autre par un réel positif ou nul (vecteurs de même sens). Interprétation : la longueur d'un côté d'un triangle n'excède jamais la somme des deux autres.</p>
   </div>
 </section>
 
@@ -396,6 +396,31 @@ body.mobile svg.plane{width:100%;max-width:none}
   </div>
 </section>
 
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Rappel de trigonométrie</div>
+  <h2>Formules d'addition<br>et de duplication</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Addition</span>
+      <p class="sm">Pour tous réels <span data-tex>a</span> et <span data-tex>b</span> :</p>
+      <div data-tex-display>\cos(a+b)=\cos a\cos b-\sin a\sin b</div>
+      <div data-tex-display>\cos(a-b)=\cos a\cos b+\sin a\sin b</div>
+      <div data-tex-display>\sin(a+b)=\sin a\cos b+\cos a\sin b</div>
+      <div data-tex-display>\sin(a-b)=\sin a\cos b-\cos a\sin b</div>
+    </div>
+    <div class="card amber">
+      <span class="tag">Duplication (b = a)</span>
+      <div data-tex-display>\cos(2a)=\cos^2a-\sin^2a</div>
+      <div data-tex-display>\cos(2a)=2\cos^2a-1=1-2\sin^2a</div>
+      <div data-tex-display>\sin(2a)=2\sin a\cos a</div>
+    </div>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration — par le produit scalaire</span>
+    <p class="sm">Dans un repère orthonormé, les vecteurs <span data-tex>\vec u(\cos a\,;\sin a)</span> et <span data-tex>\vec v(\cos b\,;\sin b)</span> sont de norme 1 et forment un angle <span data-tex>a-b</span>. On calcule leur produit scalaire de deux façons : <span data-tex>\vec u\cdot\vec v=1\times1\times\cos(a-b)</span> et <span data-tex>\vec u\cdot\vec v=\cos a\cos b+\sin a\sin b</span>. On en déduit <span data-tex>\cos(a-b)</span>, puis <span data-tex>\cos(a+b)</span> en remplaçant <span data-tex>b</span> par <span data-tex>-b</span>, et les formules du sinus avec <span data-tex>\sin x=\cos\!\left(\tfrac{\pi}{2}-x\right)</span>. ■</p>
+  </div>
+</section>
+
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Le miracle de la forme trigo</div>
   <h2>Multiplier,<br>c'est multiplier les modules<br>et additionner les arguments</h2>
@@ -463,10 +488,10 @@ body.mobile svg.plane{width:100%;max-width:none}
 </section>
 
 <section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Formule de De Moivre</div>
+  <div class="eyebrow"><span class="dot"></span>Formule de Moivre</div>
   <h2>Une puissance se calcule<br>sans développer</h2>
   <div class="card amber">
-    <span class="tag">Formule de De Moivre</span>
+    <span class="tag">Formule de Moivre</span>
     <p class="sm">Pour tout <span data-tex>\theta\in\mathbb{R}</span> et tout <span data-tex>n\in\mathbb{Z}</span> :</p>
     <div data-tex-display>\boxed{\,\bigl(\cos\theta + \mathrm{i}\sin\theta\bigr)^n = \cos(n\theta) + \mathrm{i}\sin(n\theta)\,}</div>
     <p class="sm">C'est juste <span data-tex>(\mathrm{e}^{\mathrm{i}\theta})^n = \mathrm{e}^{\mathrm{i}n\theta}</span> écrit sous forme trigonométrique.</p>
@@ -562,15 +587,15 @@ body.mobile svg.plane{width:100%;max-width:none}
 
 <section class="slide">
   <div class="eyebrow"><span class="dot"></span>Application 3</div>
-  <h2>Retrouver les formules<br>d'addition</h2>
+  <h2>Exprimer cos(3θ) et sin(3θ)</h2>
   <div class="card">
-    <span class="tag">De De Moivre à cos(3θ)</span>
-    <p class="sm">On applique <span data-tex>(cos\theta + \mathrm{i}\sin\theta)^3 = \cos(3\theta) + \mathrm{i}\sin(3\theta)</span>. On développe le cube :</p>
+    <span class="tag">De la formule de Moivre à cos(3θ)</span>
+    <p class="sm">On applique <span data-tex>(\cos\theta + \mathrm{i}\sin\theta)^3 = \cos(3\theta) + \mathrm{i}\sin(3\theta)</span>. On développe le cube :</p>
     <div data-tex-display>(\cos\theta + \mathrm{i}\sin\theta)^3 = \cos^3\theta + 3\mathrm{i}\cos^2\theta\sin\theta - 3\cos\theta\sin^2\theta - \mathrm{i}\sin^3\theta</div>
     <p class="sm">On identifie parties réelle et imaginaire :</p>
     <div data-tex-display>\cos(3\theta) = \cos^3\theta - 3\cos\theta\sin^2\theta</div>
     <div data-tex-display>\sin(3\theta) = 3\cos^2\theta\sin\theta - \sin^3\theta</div>
-    <p class="sm">Avec <span data-tex>\sin^2\theta = 1 - \cos^2\theta</span>, on retrouve les formules classiques <span data-tex>\cos(3\theta) = 4\cos^3\theta - 3\cos\theta</span> et <span data-tex>\sin(3\theta) = 3\sin\theta - 4\sin^3\theta</span>.</p>
+    <p class="sm">Avec <span data-tex>\sin^2\theta = 1 - \cos^2\theta</span>, on obtient les formules de triplication <span data-tex>\cos(3\theta) = 4\cos^3\theta - 3\cos\theta</span> et <span data-tex>\sin(3\theta) = 3\sin\theta - 4\sin^3\theta</span>.</p>
   </div>
 </section>
 
@@ -615,7 +640,7 @@ body.mobile svg.plane{width:100%;max-width:none}
   </div>
   <div class="card rose" style="margin-top:.8rem">
     <span class="tag">À retenir</span>
-    <p class="sm">Les complexes transforment les problèmes de <b>géométrie plane</b> en calculs algébriques : angles → arguments, longueurs → modules, translations → additions, rotations ↔ multiplications. C'est la grande force du chapitre.</p>
+    <p class="sm">Les complexes transforment les problèmes de <b>géométrie plane</b> en calculs algébriques : angles → arguments, longueurs → modules, translations → additions, rotations ↔ multiplications. Le chapitre suivant, <a href="complexes-geometrie-racines-COURS.html" style="color:var(--rose);text-decoration:underline">« Géométrie et racines n-ièmes de l'unité »</a>, exploite systématiquement ce dictionnaire.</p>
   </div>
 </section>
 
@@ -641,7 +666,7 @@ body.mobile svg.plane{width:100%;max-width:none}
       <p class="sm"><span data-tex>z = r\,\mathrm{e}^{\mathrm{i}\theta}</span>. Produit : <span data-tex>r r'\,\mathrm{e}^{\mathrm{i}(\theta+\theta')}</span>. Puissance : <span data-tex>r^n\,\mathrm{e}^{\mathrm{i}n\theta}</span>.</p>
     </div>
     <div class="card green">
-      <span class="tag">De Moivre</span>
+      <span class="tag">Moivre</span>
       <p class="sm"><span data-tex>(\cos\theta + \mathrm{i}\sin\theta)^n = \cos(n\theta) + \mathrm{i}\sin(n\theta)</span>.</p>
     </div>
     <div class="card green">

@@ -25,6 +25,13 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--indigo);color:var
 .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:5.5vh 8vw;opacity:0;transition:opacity .4s ease}
 .slide.active{display:flex;opacity:1}
 .slide.scroll{justify-content:flex-start;overflow-y:auto}
+.card.green{background:rgba(62,207,142,.08);border-left-color:var(--green)}
+.card.green .tag{color:var(--green)}
+.pascal{border-collapse:collapse;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92rem;margin:.4rem auto 0}
+.pascal td{padding:.12rem .55rem;text-align:center;color:var(--paper)}
+.pascal td.n{color:var(--muted);font-size:.78rem;padding-right:1rem}
+.pascal tr.hi td{color:var(--amber);font-weight:600}
+@media print{.card.green{background:#E8F7F0;border-left-color:var(--green)} .card.green .tag{color:#1F8A70} .pascal td{color:var(--ink)} .pascal tr.hi td{color:#B8730C}}
 
 /* section divider slides */
 .slide.section{justify-content:center}
@@ -338,6 +345,7 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
     <p class="sm"><span data-tex>x=\operatorname{Re}(z)</span> : <span class="blank">partie réelle</span> · <span data-tex>y=\operatorname{Im}(z)</span> : <span class="blank">partie imaginaire</span> (un réel !). Si <span data-tex>x=0</span> : <span class="blank">imaginaire pur</span> ; si <span data-tex>y=0</span> : <span class="blank">réel</span>.</p>
     <p class="hint-print">partie réelle · partie imaginaire · imaginaire pur · réel</p>
   </div>
+  <p class="sm muted" style="margin-top:.8rem;max-width:66ch"><b class="imag">Attention :</b> il n'y a pas d'ordre dans <span data-tex>\mathbb{C}</span>. Un complexe non réel n'est ni positif ni négatif, et l'on n'écrit jamais d'inégalité entre deux complexes.</p>
 </section>
 
 <!-- 1.2 unicité — égalité -->
@@ -402,6 +410,57 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
   <p class="sm muted" style="margin-top:1rem">La dernière est la clé pour diviser : le produit d'un complexe par son conjugué est un <span class="result">réel positif</span>.</p>
 </section>
 
+<!-- 2 binôme de Newton -->
+<section class="slide">
+  <div class="two-col top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Au-delà du carré</div>
+      <h2>La formule du binôme<br>de Newton</h2>
+      <div class="card amber">
+        <span class="tag">Théorème</span>
+        <p class="sm">Pour tous complexes <span data-tex>u</span> et <span data-tex>v</span> et tout entier naturel <span data-tex>n</span> :</p>
+        <div data-tex-display>(u+v)^n=\sum_{k=0}^{n}\binom{n}{k}\,u^{\,n-k}\,v^{k}</div>
+        <p class="sm">Les coefficients binomiaux <span data-tex>\binom{n}{k}</span> sont ceux du cours de dénombrement ; on les lit dans le <b>triangle de Pascal</b>.</p>
+      </div>
+      <div class="card green" style="margin-top:.8rem">
+        <span class="tag">Exemples</span>
+        <p class="sm"><span data-tex>(1+2\mathrm{i})^3=1+3(2\mathrm{i})+3(2\mathrm{i})^2+(2\mathrm{i})^3=1+6\mathrm{i}-12-8\mathrm{i}=\htmlClass{result-tex}{-11-2\mathrm{i}}</span></p>
+        <p class="sm" style="margin-top:.4rem"><span data-tex>(1+\mathrm{i})^4=1+4\mathrm{i}+6\mathrm{i}^2+4\mathrm{i}^3+\mathrm{i}^4=1+4\mathrm{i}-6-4\mathrm{i}+1=\htmlClass{result-tex}{-4}</span></p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <span class="tag">Triangle de Pascal</span>
+        <table class="pascal">
+          <tr><td class="n">n = 0</td><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="n">n = 1</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="n">n = 2</td><td>1</td><td>2</td><td>1</td><td></td><td></td><td></td></tr>
+          <tr class="hi"><td class="n">n = 3</td><td>1</td><td>3</td><td>3</td><td>1</td><td></td><td></td></tr>
+          <tr class="hi"><td class="n">n = 4</td><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td><td></td></tr>
+          <tr><td class="n">n = 5</td><td>1</td><td>5</td><td>10</td><td>10</td><td>5</td><td>1</td></tr>
+        </table>
+        <p class="sm" style="margin-top:.7rem">Chaque coefficient est la somme des deux coefficients situés au-dessus de lui (relation de Pascal) :</p>
+        <div data-tex-display>\binom{n+1}{k}=\binom{n}{k}+\binom{n}{k-1}</div>
+      </div>
+      <p class="sm muted" style="margin-top:.8rem">Penser à réduire les puissances de <span data-tex>\mathrm{i}</span> : <span data-tex>\mathrm{i}^2=-1</span>, <span data-tex>\mathrm{i}^3=-\mathrm{i}</span>, <span data-tex>\mathrm{i}^4=1</span>, puis le cycle recommence.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Démonstration exigible</div>
+  <h2>Le binôme par récurrence</h2>
+  <div class="card demo" style="max-width:78ch">
+    <span class="tag">Démonstration</span>
+    <p class="sm"><b>Initialisation.</b> Pour <span data-tex>n=0</span> : <span data-tex>(u+v)^0=1</span> et <span data-tex>\binom00u^0v^0=1</span> (avec la convention <span data-tex>0^0=1</span>).</p>
+    <p class="sm" style="margin-top:.5rem"><b>Hérédité.</b> Supposons la formule vraie au rang <span data-tex>n</span>. Alors :</p>
+    <div data-tex-display>(u+v)^{n+1}=(u+v)\sum_{k=0}^{n}\binom nk u^{n-k}v^k=\sum_{k=0}^{n}\binom nk u^{n+1-k}v^k+\sum_{k=0}^{n}\binom nk u^{n-k}v^{k+1}</div>
+    <p class="sm">Dans la seconde somme, on remplace <span data-tex>k+1</span> par <span data-tex>k</span> : elle devient <span data-tex>\sum_{k=1}^{n+1}\binom{n}{k-1}u^{n+1-k}v^{k}</span>. On isole les termes <span data-tex>u^{n+1}</span> et <span data-tex>v^{n+1}</span>, puis on regroupe :</p>
+    <div data-tex-display>(u+v)^{n+1}=u^{n+1}+\sum_{k=1}^{n}\left[\binom nk+\binom n{k-1}\right]u^{n+1-k}v^k+v^{n+1}</div>
+    <p class="sm">La relation de Pascal donne <span data-tex>\binom nk+\binom n{k-1}=\binom{n+1}{k}</span>, et <span data-tex>\binom{n+1}{0}=\binom{n+1}{n+1}=1</span> : c'est la formule au rang <span data-tex>n+1</span>. ■</p>
+  </div>
+</section>
+
 <!-- ===== §3 SECTION ===== -->
 <section class="slide section">
   <div class="num-big">3</div>
@@ -457,11 +516,30 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
       <ul class="props sm">
         <li>• <span data-tex>\overline{z+z'} = \bar z+\bar z'</span></li>
         <li>• <span data-tex>\overline{z\times z'} = \bar z\times\bar z'</span></li>
-        <li>• <span data-tex>\overline{\left(\tfrac{z}{z'}\right)} = \tfrac{\bar z}{\bar z'}</span></li>
-        <li>• <span data-tex>\overline{z^n} = (\bar z)^n</span></li>
+        <li>• <span data-tex>\overline{\left(\tfrac{z}{z'}\right)} = \tfrac{\bar z}{\bar z'}</span> <span data-tex>(z'\neq0)</span></li>
+        <li>• <span data-tex>\overline{z^n} = (\bar z)^n</span> <span data-tex>(n\in\mathbb{N})</span></li>
         <li>• <span data-tex>\overline{kz}=k\bar z</span> <span data-tex>(k\in\mathbb{R})</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- 3 démonstrations conjugué -->
+<section class="slide">
+  <div class="eyebrow"><span class="dot"></span>Démonstrations exigibles</div>
+  <h2>Conjugué d'un produit,<br>d'un inverse, d'une puissance</h2>
+  <div class="card demo">
+    <span class="tag">Produit</span>
+    <p class="sm">Avec <span data-tex>z=x+\mathrm{i}y</span> et <span data-tex>z'=x'+\mathrm{i}y'</span> : <span data-tex>zz'=(xx'-yy')+\mathrm{i}(xy'+yx')</span>, donc <span data-tex>\overline{zz'}=(xx'-yy')-\mathrm{i}(xy'+yx')</span>.</p>
+    <p class="sm">Par ailleurs <span data-tex>\bar z\,\bar z'=(x-\mathrm{i}y)(x'-\mathrm{i}y')=(xx'-yy')-\mathrm{i}(xy'+yx')</span>. Les deux expressions sont égales. ■</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Inverse (z ≠ 0)</span>
+    <p class="sm">On conjugue l'égalité <span data-tex>z\times\tfrac1z=1</span> : d'après la règle du produit, <span data-tex>\bar z\times\overline{\left(\tfrac1z\right)}=\bar 1=1</span>. Donc <span data-tex>\overline{\left(\tfrac1z\right)}=\tfrac1{\bar z}</span>. Le quotient s'en déduit : <span data-tex>\tfrac{z}{z'}=z\times\tfrac1{z'}</span>. ■</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Puissance — par récurrence</span>
+    <p class="sm">Pour <span data-tex>n=0</span> : <span data-tex>\overline{z^0}=\bar1=1=(\bar z)^0</span>. Si <span data-tex>\overline{z^n}=(\bar z)^n</span>, alors <span data-tex>\overline{z^{n+1}}=\overline{z^n\times z}=\overline{z^n}\times\bar z=(\bar z)^n\times\bar z=(\bar z)^{n+1}</span>. ■</p>
   </div>
 </section>
 
@@ -536,6 +614,27 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
   </div>
 </section>
 
+<!-- 4 somme, produit, factorisation -->
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Après la résolution</div>
+  <h2>Somme, produit et factorisation</h2>
+  <div class="card amber">
+    <span class="tag">Propriété</span>
+    <p class="sm">Soient <span data-tex>z_1</span> et <span data-tex>z_2</span> les racines dans <span data-tex>\mathbb{C}</span> de <span data-tex>az^2+bz+c</span> (éventuellement égales si <span data-tex>\Delta=0</span>). Alors :</p>
+    <div data-tex-display>z_1+z_2=-\frac ba\qquad z_1z_2=\frac ca\qquad az^2+bz+c=a\,(z-z_1)(z-z_2)</div>
+    <p class="sm">Dans <span data-tex>\mathbb{C}</span>, tout trinôme à coefficients réels se factorise, même quand <span data-tex>\Delta&lt;0</span>.</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemple</span>
+    <p class="sm"><span data-tex>z^2-4z+13</span> : <span data-tex>\Delta=16-52=-36=(6\mathrm{i})^2</span>, donc <span data-tex>z_1=2-3\mathrm{i}</span> et <span data-tex>z_2=2+3\mathrm{i}</span>.</p>
+    <p class="sm" style="margin-top:.3rem">Contrôle : <span data-tex>z_1+z_2=4</span> ✓ et <span data-tex>z_1z_2=4+9=13</span> ✓. Factorisation : <span data-tex>z^2-4z+13=(z-2+3\mathrm{i})(z-2-3\mathrm{i})</span>.</p>
+  </div>
+  <div class="card" style="margin-top:.8rem">
+    <span class="tag">Cas particulier — l'équation z² = a (a réel)</span>
+    <p class="sm">Si <span data-tex>a&gt;0</span> : <span data-tex>z=\pm\sqrt a</span>. Si <span data-tex>a=0</span> : <span data-tex>z=0</span>. Si <span data-tex>a&lt;0</span> : <span data-tex>z=\pm\,\mathrm{i}\sqrt{-a}</span>. Par exemple <span data-tex>z^2=-9</span> a pour solutions <span data-tex>3\mathrm{i}</span> et <span data-tex>-3\mathrm{i}</span>.</p>
+  </div>
+</section>
+
 <!-- ===== §5 SECTION ===== -->
 <section class="slide section">
   <div class="num-big">5</div>
@@ -568,6 +667,26 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
     <span class="tag">Identité (télescopage)</span>
     <div data-tex-display>z^n-a^n=(z-a)\sum_{k=0}^{n-1} z^{\,n-1-k}a^{k}</div>
     <p class="sm">En développant, tous les termes se simplifient deux à deux sauf <span data-tex>z^n</span> et <span data-tex>-a^n</span>. C'est cette identité qui fonde la propriété « une racine → un facteur ».</p>
+  </div>
+</section>
+
+<!-- 5 démonstrations -->
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Démonstrations exigibles</div>
+  <h2>Pourquoi une racine donne un facteur</h2>
+  <div class="card demo" style="max-width:76ch">
+    <span class="tag">Si P(a) = 0, alors P se factorise par z − a</span>
+    <p class="sm">Écrivons <span data-tex>P(z)=\sum_{k=0}^{n}\alpha_kz^k</span>. Comme <span data-tex>P(a)=0</span> :</p>
+    <div data-tex-display>P(z)=P(z)-P(a)=\sum_{k=1}^{n}\alpha_k\,(z^k-a^k)</div>
+    <p class="sm">D'après l'identité précédente, chaque <span data-tex>z^k-a^k</span> est le produit de <span data-tex>z-a</span> par un polynôme de degré <span data-tex>k-1</span>. On met <span data-tex>z-a</span> en facteur dans la somme : <span data-tex>P(z)=(z-a)\,Q(z)</span> avec <span data-tex>Q</span> de degré <span data-tex>n-1</span>. La réciproque est immédiate. ■</p>
+  </div>
+  <div class="card demo" style="max-width:76ch">
+    <span class="tag">Un polynôme de degré n a au plus n racines — par récurrence</span>
+    <p class="sm">Un polynôme de degré 0 est une constante non nulle : il n'a aucune racine. Supposons la propriété vraie au degré <span data-tex>n</span> et soit <span data-tex>P</span> de degré <span data-tex>n+1</span>. Si <span data-tex>P</span> n'a pas de racine, c'est terminé. Sinon, pour une racine <span data-tex>a</span>, <span data-tex>P(z)=(z-a)Q(z)</span> avec <span data-tex>Q</span> de degré <span data-tex>n</span> ; toute autre racine de <span data-tex>P</span> annule <span data-tex>Q</span>, qui en a au plus <span data-tex>n</span>. Donc <span data-tex>P</span> a au plus <span data-tex>n+1</span> racines. ■</p>
+  </div>
+  <div class="card green" style="max-width:76ch">
+    <span class="tag">Méthode — degré 3 avec une racine connue</span>
+    <p class="sm"><span data-tex>P(z)=z^3-3z^2+4z-2</span> et <span data-tex>P(1)=0</span>. On cherche <span data-tex>P(z)=(z-1)(z^2+bz+c)</span> : en développant et en identifiant, <span data-tex>b=-2</span> et <span data-tex>c=2</span>. Puis <span data-tex>z^2-2z+2=0</span> donne <span data-tex>z=1\pm\mathrm{i}</span>. Les racines sont <span data-tex>1</span>, <span data-tex>1+\mathrm{i}</span> et <span data-tex>1-\mathrm{i}</span>.</p>
   </div>
 </section>
 
@@ -608,9 +727,13 @@ body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:non
       <span class="tag">Conjugué</span>
       <p class="sm"><span data-tex>\bar z=x-\mathrm{i}y</span>. Sert à l'inverse et au quotient (expression conjuguée).</p>
     </div>
+    <div class="card">
+      <span class="tag">Binôme de Newton</span>
+      <p class="sm"><span data-tex>(u+v)^n=\sum_{k=0}^{n}\binom nk u^{n-k}v^k</span>, coefficients lus dans le triangle de Pascal.</p>
+    </div>
     <div class="card amber">
       <span class="tag">Second degré</span>
-      <p class="sm"><span data-tex>\Delta<0</span> : deux racines conjuguées <span data-tex>\tfrac{-b\pm\mathrm{i}\sqrt{-\Delta}}{2a}</span>.</p>
+      <p class="sm"><span data-tex>\Delta<0</span> : deux racines conjuguées <span data-tex>\tfrac{-b\pm\mathrm{i}\sqrt{-\Delta}}{2a}</span>. Toujours : <span data-tex>az^2+bz+c=a(z-z_1)(z-z_2)</span>.</p>
     </div>
     <div class="card amber">
       <span class="tag">Polynômes</span>

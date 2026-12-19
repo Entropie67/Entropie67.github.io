@@ -164,7 +164,7 @@ body.mobile pre.code{max-width:none;font-size:.78rem}
   <div class="card">
     <span class="tag">Définition</span>
     <p class="sm">Soient <span data-tex>a</span> et <span data-tex>b</span> deux entiers naturels non tous deux nuls. Le <b>PGCD</b> de <span data-tex>a</span> et <span data-tex>b</span>, noté <span data-tex>\mathrm{pgcd}(a,b)</span>, est le <b>plus grand entier</b> qui divise à la fois <span data-tex>a</span> et <span data-tex>b</span>.</p>
-    <p class="sm" style="margin-top:.4rem">Par convention, <span data-tex>\mathrm{pgcd}(a,0) = a</span> pour tout <span data-tex>a\in\mathbb{N}^*</span>.</p>
+    <p class="sm" style="margin-top:.4rem">Comme tout entier divise 0, <span data-tex>\mathrm{pgcd}(a,0) = a</span> pour tout <span data-tex>a\in\mathbb{N}^*</span>. Pour des entiers relatifs, on pose <span data-tex>\mathrm{pgcd}(a,b) = \mathrm{pgcd}(|a|,|b|)</span> : le signe ne change pas les diviseurs.</p>
   </div>
   <div class="exrow">
     <div><span class="lb">pgcd(12, 18)</span><span class="vl">6</span><span class="muted">div. communs : 1, 2, 3, 6</span></div>
@@ -260,17 +260,37 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
   </div>
   <div class="exrow">
     <div><span class="lb">pgcd(12, 18)</span><span class="vl">= 6</span><span class="muted">(−1)×12 + 1×18</span></div>
-    <div><span class="lb">pgcd(126, 35)</span><span class="vl">= 7</span><span class="muted">(−3)×35 + 1×126 ✗</span></div>
-    <div><span class="lb">pgcd(126, 35)</span><span class="vl">= 7</span><span class="muted">(−2)×35 + 1×126 − 2×35 ? essayez</span></div>
+    <div><span class="lb">pgcd(126, 35)</span><span class="vl">= 7</span><span class="muted">2×126 + (−7)×35</span></div>
+    <div><span class="lb">pgcd(126, 35)</span><span class="vl">= 7</span><span class="muted">(−3)×126 + 11×35 : autre couple</span></div>
+    <div><span class="lb">pgcd(1071, 462)</span><span class="vl">= 21</span><span class="muted">(−3)×1071 + 7×462</span></div>
   </div>
   <div class="card amber" style="margin-top:.5rem">
     <span class="tag">À trouver avec Euclide étendu</span>
-    <p class="sm">Pour obtenir <span data-tex>(u, v)</span>, on remonte les divisions de l'algorithme d'Euclide, en exprimant chaque reste comme combinaison des précédents. C'est l'<b>algorithme d'Euclide étendu</b> : voir le TP du chapitre 5.</p>
+    <p class="sm">Pour obtenir <span data-tex>(u, v)</span>, on remonte les divisions de l'algorithme d'Euclide, en exprimant chaque reste comme combinaison des précédents. C'est l'<b>algorithme d'Euclide étendu</b>, programmé dans le TP « RSA » du chapitre sur les nombres premiers.</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Démonstration</div>
+  <h2>Pourquoi un tel couple existe</h2>
+  <div class="card demo">
+    <span class="tag">Démonstration du théorème de Bézout</span>
+    <p class="sm">On suppose <span data-tex>a</span> et <span data-tex>b</span> non tous deux nuls. Soit <span data-tex>E</span> l'ensemble des entiers <b>strictement positifs</b> de la forme <span data-tex>au + bv</span> avec <span data-tex>u,v\in\mathbb{Z}</span>. Il contient <span data-tex>|a|</span> ou <span data-tex>|b|</span> : c'est une partie non vide de <span data-tex>\mathbb{N}</span>, qui admet donc un plus petit élément <span data-tex>m = au_0 + bv_0</span>.</p>
+    <ul class="props sm">
+      <li><b><span data-tex>m</span> divise <span data-tex>a</span>.</b> La division euclidienne donne <span data-tex>a = mq + r</span> avec <span data-tex>0\le r&lt;m</span>. Alors <span data-tex>r = a - mq = a(1-u_0q) + b(-v_0q)</span> est encore de la forme <span data-tex>au+bv</span>. S'il était strictement positif, il serait dans <span data-tex>E</span> et plus petit que <span data-tex>m</span> : impossible. Donc <span data-tex>r=0</span>.</li>
+      <li>De même, <b><span data-tex>m</span> divise <span data-tex>b</span></b> : c'est un diviseur commun, donc <span data-tex>m\le d</span>.</li>
+      <li>Enfin <span data-tex>d</span> divise <span data-tex>a</span> et <span data-tex>b</span>, donc divise <span data-tex>au_0+bv_0 = m</span> : ainsi <span data-tex>d\le m</span>.</li>
+    </ul>
+    <p class="sm">Finalement <span data-tex>m = d</span>, et <span data-tex>d = au_0+bv_0</span>. ■</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Conséquence — les diviseurs communs</span>
+    <p class="sm">Les diviseurs communs à <span data-tex>a</span> et <span data-tex>b</span> sont exactement les <b>diviseurs de leur PGCD</b>. En effet, un diviseur commun divise <span data-tex>au+bv=d</span> ; réciproquement un diviseur de <span data-tex>d</span> divise <span data-tex>a</span> et <span data-tex>b</span> par transitivité.</p>
   </div>
 </section>
 
 <section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Démonstration</div>
+  <div class="eyebrow"><span class="dot"></span>Méthode</div>
   <h2>L'exemple pgcd(126, 35) remonté</h2>
   <div class="card demo">
     <span class="tag">Pas à pas</span>
@@ -285,7 +305,7 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
   </div>
 </section>
 
-<section class="slide">
+<section class="slide scroll">
   <div class="eyebrow"><span class="dot"></span>Nombres premiers entre eux</div>
   <h2>Quand le PGCD vaut 1</h2>
   <div class="card">
@@ -296,6 +316,11 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
     <span class="tag">Théorème de Bézout — version « premiers entre eux »</span>
     <p class="sm"><span data-tex>a</span> et <span data-tex>b</span> sont premiers entre eux <b>si et seulement si</b> il existe <span data-tex>u, v\in\mathbb{Z}</span> tels que :</p>
     <div data-tex-display>a\,u + b\,v = 1</div>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration et conséquence</span>
+    <p class="sm">Sens direct : c'est le théorème de Bézout avec <span data-tex>d=1</span>. Réciproque : si <span data-tex>au+bv=1</span>, tout diviseur commun positif de <span data-tex>a</span> et <span data-tex>b</span> divise 1, donc vaut 1. <b>Attention</b> : cette réciproque n'est vraie que pour 1 (<span data-tex>au+bv=6</span> prouve seulement que le PGCD divise 6).</p>
+    <p class="sm" style="margin-top:.4rem">Si <span data-tex>d=\mathrm{pgcd}(a,b)</span>, on peut écrire <span data-tex>a=da'</span> et <span data-tex>b=db'</span> avec <span data-tex>a'</span> et <span data-tex>b'</span> <b>premiers entre eux</b> : il suffit de diviser <span data-tex>au+bv=d</span> par <span data-tex>d</span>.</p>
   </div>
   <div class="exrow">
     <div><span class="lb">7 et 11</span><span class="vl">pgcd = 1</span><span class="muted">(−3)×7 + 2×11 = 1</span></div>
@@ -310,8 +335,8 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
   <h2>Inverse modulaire</h2>
   <div class="card green">
     <span class="tag">Propriété</span>
-    <p class="sm">Si <span data-tex>a</span> et <span data-tex>n</span> sont <b>premiers entre eux</b>, alors il existe un entier <span data-tex>u</span> tel que <span data-tex>a\,u \equiv 1 \pmod n</span>. Un tel <span data-tex>u</span> est appelé <b>inverse de <span data-tex>a</span> modulo <span data-tex>n</span></b>.</p>
-    <p class="sm" style="margin-top:.4rem">C'est précisément l'entier <span data-tex>u</span> du couple de Bézout <span data-tex>au + nv = 1</span>, pris modulo <span data-tex>n</span>.</p>
+    <p class="sm">Soit <span data-tex>n\ge2</span>. L'entier <span data-tex>a</span> admet un <b>inverse modulo <span data-tex>n</span></b>, c'est-à-dire un entier <span data-tex>u</span> tel que <span data-tex>a\,u \equiv 1 \pmod n</span>, <b>si et seulement si</b> <span data-tex>a</span> et <span data-tex>n</span> sont premiers entre eux.</p>
+    <p class="sm" style="margin-top:.4rem">En effet, <span data-tex>au\equiv1\pmod n</span> signifie qu'il existe <span data-tex>v</span> tel que <span data-tex>au+nv=1</span> : c'est une relation de Bézout. L'inverse est l'entier <span data-tex>u</span> de ce couple, pris modulo <span data-tex>n</span>.</p>
   </div>
   <div class="card demo" style="margin-top:.9rem">
     <span class="tag">Exemple — inverse de 7 modulo 26</span>
@@ -331,13 +356,54 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
   <h2>Le théorème qui divise les divisibilités</h2>
   <div class="card">
     <span class="tag">Théorème de Gauss</span>
-    <p class="sm">Soient <span data-tex>a</span>, <span data-tex>b</span>, <span data-tex>c</span> trois entiers. Si <span data-tex>a</span> divise le produit <span data-tex>bc</span> <b>et</b> que <span data-tex>a</span> est premier avec <span data-tex>b</span>, alors :</p>
+    <p class="sm">Soient <span data-tex>a</span>, <span data-tex>b</span>, <span data-tex>c</span> trois entiers relatifs non nuls. Si <span data-tex>a</span> divise le produit <span data-tex>bc</span> <b>et</b> que <span data-tex>a</span> est premier avec <span data-tex>b</span>, alors :</p>
     <div data-tex-display>a \mid c</div>
     <p class="sm">« Si <span data-tex>a</span> divise un produit mais ignore l'un des facteurs, c'est qu'il divise l'autre. »</p>
   </div>
   <div class="card demo" style="margin-top:.8rem">
     <span class="tag">Démonstration</span>
     <p class="sm">Par Bézout, il existe <span data-tex>u,v\in\mathbb{Z}</span> tels que <span data-tex>a u + b v = 1</span>. En multipliant par <span data-tex>c</span> : <span data-tex>a u c + b c v = c</span>. Or <span data-tex>a</span> divise <span data-tex>auc</span> (évidence) et <span data-tex>a</span> divise <span data-tex>bc</span> par hypothèse, donc <span data-tex>a</span> divise <span data-tex>bcv</span>. Par combinaison linéaire, <span data-tex>a</span> divise la somme <span data-tex>auc + bcv = c</span>. ■</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Corollaire</div>
+  <h2>Divisible par deux entiers premiers entre eux</h2>
+  <div class="card">
+    <span class="tag">Corollaire du théorème de Gauss</span>
+    <p class="sm">Soient <span data-tex>a</span>, <span data-tex>b</span>, <span data-tex>c</span> trois entiers non nuls. Si <span data-tex>b</span> et <span data-tex>c</span> divisent <span data-tex>a</span> et sont <b>premiers entre eux</b>, alors leur produit divise <span data-tex>a</span> :</p>
+    <div data-tex-display>b \mid a,\quad c \mid a,\quad \mathrm{pgcd}(b,c)=1 \ \Longrightarrow\ bc \mid a</div>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Écrivons <span data-tex>a = bk</span>. Comme <span data-tex>c</span> divise <span data-tex>bk</span> et est premier avec <span data-tex>b</span>, le théorème de Gauss donne <span data-tex>c \mid k</span> : <span data-tex>k = ck'</span>, d'où <span data-tex>a = bc\,k'</span>. ■</p>
+  </div>
+  <div class="card green" style="margin-top:.8rem">
+    <span class="tag">Exemples</span>
+    <p class="sm">Un entier divisible par 4 et par 9 est divisible par 36. Le produit <span data-tex>n(n+1)(n+2)</span> est divisible par 2 et par 3, donc par 6.</p>
+    <p class="sm" style="margin-top:.4rem"><b>Attention :</b> sans l'hypothèse « premiers entre eux », c'est faux : 12 est divisible par 4 et par 6, mais pas par 24.</p>
+  </div>
+</section>
+
+<section class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Avant de résoudre</div>
+  <h2>L'équation ax + by = c a-t-elle des solutions&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Propriété</span>
+    <p class="sm">Soient <span data-tex>a</span> et <span data-tex>b</span> deux entiers non nuls, <span data-tex>d=\mathrm{pgcd}(a,b)</span> et <span data-tex>c\in\mathbb{Z}</span>. L'équation <span data-tex>ax+by=c</span>, d'inconnues entières <span data-tex>x</span> et <span data-tex>y</span>, admet des solutions <b>si et seulement si <span data-tex>d</span> divise <span data-tex>c</span></b>.</p>
+  </div>
+  <div class="card demo" style="margin-top:.8rem">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Si <span data-tex>(x,y)</span> est solution, <span data-tex>d</span> divise <span data-tex>a</span> et <span data-tex>b</span>, donc divise <span data-tex>ax+by=c</span>. Réciproquement, si <span data-tex>c=dk</span>, on multiplie par <span data-tex>k</span> une relation de Bézout <span data-tex>au+bv=d</span> : <span data-tex>a(uk)+b(vk)=c</span>. ■</p>
+  </div>
+  <div class="exrow">
+    <div><span class="lb">6x + 15y = 9</span><span class="vl">des solutions</span><span class="muted">pgcd = 3 divise 9 ; ex. (−1 ; 1)</span></div>
+    <div class="hi"><span class="lb">6x + 15y = 7</span><span class="vl">aucune</span><span class="muted">3 ne divise pas 7</span></div>
+    <div><span class="lb">7x + 11y = c</span><span class="vl">toujours</span><span class="muted">pgcd = 1 divise tout c</span></div>
+  </div>
+  <div class="card amber" style="margin-top:.5rem">
+    <span class="tag">Méthode générale</span>
+    <p class="sm">1. Vérifier que <span data-tex>d\mid c</span> et diviser l'équation par <span data-tex>d</span> : les nouveaux coefficients sont premiers entre eux. 2. Trouver une solution particulière (Bézout). 3. Soustraire, puis appliquer le théorème de Gauss pour obtenir toutes les solutions.</p>
   </div>
 </section>
 
@@ -353,7 +419,8 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
     <ul class="props sm">
       <li><b>Solution particulière</b> : <span data-tex>\mathrm{pgcd}(7,11) = 1</span>, donc il existe des solutions. Essayons : <span data-tex>7\times (-3) + 11 \times 2 = -21 + 22 = 1</span>. ✓ Donc <span data-tex>(x_0,y_0)=(-3,2)</span> convient.</li>
       <li><b>Solutions générales</b> : soit <span data-tex>(x,y)</span> une autre solution. Par soustraction : <span data-tex>7(x+3) = -11(y-2)</span>, donc <span data-tex>7 \mid 11(y-2)</span>. Comme <span data-tex>7</span> et <span data-tex>11</span> sont premiers entre eux, Gauss donne <span data-tex>7 \mid y-2</span>, soit <span data-tex>y = 2 + 7k</span>, puis <span data-tex>x = -3 - 11k</span>.</li>
-      <li><b>Ensemble des solutions</b> : <span data-tex>(x,y) = (-3 - 11k,\ 2 + 7k)</span> pour tout <span data-tex>k\in\mathbb{Z}</span>.</li>
+      <li><b>Réciproque</b> : pour tout <span data-tex>k\in\mathbb{Z}</span>, <span data-tex>7(-3-11k)+11(2+7k) = -21+22 = 1</span>. ✓</li>
+      <li><b>Ensemble des solutions</b> : les couples <span data-tex>(x,y) = (-3 - 11k,\ 2 + 7k)</span>, <span data-tex>k\in\mathbb{Z}</span>.</li>
     </ul>
   </div>
 </section>
@@ -429,17 +496,17 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
 
   <h3>3. Mise à l'essai</h3>
 <pre class="code"><span class="fn">chiffrer</span>(<span class="st">"MATHS"</span>, <span class="nb">7</span>, <span class="nb">3</span>)
-<span class="cm"># → "FZHMM"</span>
+<span class="cm"># → "JDGAZ"</span>
 
-<span class="fn">dechiffrer</span>(<span class="st">"FZHMM"</span>, <span class="nb">7</span>, <span class="nb">3</span>)
+<span class="fn">dechiffrer</span>(<span class="st">"JDGAZ"</span>, <span class="nb">7</span>, <span class="nb">3</span>)
 <span class="cm"># → "MATHS"</span>
 
 <span class="fn">chiffrer</span>(<span class="st">"BONJOUR LE MONDE"</span>, <span class="nb">5</span>, <span class="nb">8</span>)
-<span class="cm"># → "RUXFUYH BG EUXZG"</span></pre>
+<span class="cm"># → "NAVBAEP LC QAVXC"</span></pre>
 
   <div class="card green" style="margin-top:1rem">
     <span class="tag">Pourquoi ça marche</span>
-    <p class="sm">Chiffrer, c'est <span data-tex>y = ax + b</span>. Déchiffrer, c'est inverser : <span data-tex>x = a^{-1}(y - b)</span>, où <span data-tex>a^{-1}</span> est l'inverse modulaire de <span data-tex>a</span> modulo 26. Cette inverse existe si et seulement si <span data-tex>a</span> et 26 sont premiers entre eux. Il y a donc <span data-tex>\varphi(26) = 12</span> valeurs de <span data-tex>a</span> valides : 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25.</p>
+    <p class="sm">Chiffrer, c'est <span data-tex>y = ax + b</span>. Déchiffrer, c'est inverser : <span data-tex>x = a^{-1}(y - b)</span>, où <span data-tex>a^{-1}</span> est l'inverse modulaire de <span data-tex>a</span> modulo 26. Cet inverse existe si et seulement si <span data-tex>a</span> et 26 sont premiers entre eux. Il y a donc <span data-tex>\varphi(26) = 12</span> valeurs de <span data-tex>a</span> valides : 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25.</p>
   </div>
   <div class="card rose" style="margin-top:.8rem">
     <span class="tag">Pour aller plus loin</span>
@@ -477,13 +544,17 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
 <pre class="code"><span class="fn">jour_semaine</span>(<span class="nb">14</span>, <span class="nb">7</span>, <span class="nb">1789</span>)       <span class="cm"># → "mardi"   prise de la Bastille</span>
 <span class="fn">jour_semaine</span>(<span class="nb">11</span>, <span class="nb">11</span>, <span class="nb">1918</span>)      <span class="cm"># → "lundi"   armistice</span>
 <span class="fn">jour_semaine</span>(<span class="nb">21</span>, <span class="nb">7</span>, <span class="nb">1969</span>)       <span class="cm"># → "lundi"   premier pas sur la Lune</span>
-<span class="fn">jour_semaine</span>(<span class="nb">1</span>, <span class="nb">1</span>, <span class="nb">2000</span>)        <span class="cm"># → "samedi"  début du millénaire</span>
+<span class="fn">jour_semaine</span>(<span class="nb">1</span>, <span class="nb">1</span>, <span class="nb">2000</span>)        <span class="cm"># → "samedi"  passage à l'an 2000</span>
 <span class="fn">jour_semaine</span>(<span class="nb">25</span>, <span class="nb">12</span>, <span class="nb">2026</span>)      <span class="cm"># → "vendredi"</span></pre>
 
   <h3>4. Vérification</h3>
 <pre class="code"><span class="kw">import</span> datetime
+SEMAINE = [<span class="st">"lundi"</span>, <span class="st">"mardi"</span>, <span class="st">"mercredi"</span>, <span class="st">"jeudi"</span>,
+           <span class="st">"vendredi"</span>, <span class="st">"samedi"</span>, <span class="st">"dimanche"</span>]
+
 <span class="kw">def</span> <span class="fn">verifier</span>(j, m, a):
-    attendu = datetime.<span class="fn">date</span>(a, m, j).<span class="fn">strftime</span>(<span class="st">"%A"</span>).<span class="fn">lower</span>()
+    <span class="cm"># weekday() renvoie 0 pour lundi, …, 6 pour dimanche</span>
+    attendu = SEMAINE[datetime.<span class="fn">date</span>(a, m, j).<span class="fn">weekday</span>()]
     trouve = <span class="fn">jour_semaine</span>(j, m, a)
     <span class="kw">return</span> trouve == attendu <span class="kw">or</span> <span class="fn">print</span>(j, m, a, trouve, attendu)
 
@@ -521,15 +592,15 @@ pgcd(14, 7)    → 14  = 7  × 2 + 0
     </div>
     <div class="card amber">
       <span class="tag">Inverse modulaire</span>
-      <p class="sm">Si <span data-tex>a \wedge n = 1</span>, il existe <span data-tex>u</span> tel que <span data-tex>au \equiv 1 \pmod n</span>. C'est le <span data-tex>u</span> de Bézout.</p>
+      <p class="sm"><span data-tex>a</span> est inversible modulo <span data-tex>n</span> ⟺ <span data-tex>a \wedge n = 1</span>. L'inverse est le <span data-tex>u</span> de Bézout : <span data-tex>au \equiv 1 \pmod n</span>.</p>
     </div>
     <div class="card green">
       <span class="tag">Gauss</span>
-      <p class="sm">Si <span data-tex>a \mid bc</span> et <span data-tex>a \wedge b = 1</span>, alors <span data-tex>a \mid c</span>. Permet de résoudre les équations diophantiennes <span data-tex>ax + by = c</span>.</p>
+      <p class="sm">Si <span data-tex>a \mid bc</span> et <span data-tex>a \wedge b = 1</span>, alors <span data-tex>a \mid c</span>. Corollaire : si <span data-tex>b\mid a</span>, <span data-tex>c\mid a</span> et <span data-tex>b\wedge c=1</span>, alors <span data-tex>bc\mid a</span>. L'équation <span data-tex>ax + by = c</span> a des solutions ⟺ <span data-tex>\mathrm{pgcd}(a,b)\mid c</span>.</p>
     </div>
     <div class="card green">
       <span class="tag">TP Python</span>
-      <p class="sm">Chiffrement affine : <span data-tex>y = (ax+b)\bmod 26</span>, invertible ssi <span data-tex>a\wedge 26 = 1</span>. Calendrier : la formule de Zeller donne le jour de la semaine mod 7.</p>
+      <p class="sm">Chiffrement affine : <span data-tex>y = (ax+b)\bmod 26</span>, inversible ssi <span data-tex>a\wedge 26 = 1</span>. Calendrier : la formule de Zeller donne le jour de la semaine mod 7.</p>
     </div>
   </div>
 </section>

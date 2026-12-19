@@ -252,6 +252,35 @@ h3 {
   margin-top: 0.15rem;
 }
 
+/* documents à télécharger sous une entrée de la liste (fiche d'exercices, corrigé…) */
+.topic-docs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin: 0.3rem 0 0.25rem calc(1rem + 13px);
+  padding: 0.4rem 0 0.4rem calc(15px + 0.75rem - 2px);
+  border-left: 2px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.topic-docs .topic-docs-label { margin-right: 0.3rem; }
+.topic-docs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s;
+}
+.topic-docs a span { font-size: 0.66rem; letter-spacing: 0.04em; opacity: 0.65; }
+.topic-docs a:hover { border-color: var(--accent-maths); color: var(--accent-maths); }
+
 .tag {
   font-size: 0.7rem;
   padding: 0.15rem 0.5rem;
