@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graphes · Terminale maths expertes</title>
+<title>Graphes – Approfondissement · Chapitre 6 bis · Terminale maths expertes</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 
@@ -67,7 +67,7 @@ ul.props li,ul.list li{margin:.35rem 0;list-style:none}
 .g-wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3rem}
 svg.g{width:min(42vw,520px);height:auto;overflow:visible}
 svg.g .edge{stroke:var(--violet-soft);stroke-width:2;fill:none;stroke-linecap:round}
-svg.g .edge.d{marker-end:url(#arr)}
+
 svg.g .edge.hi{stroke:var(--amber);stroke-width:3}
 svg.g .edge.dim{stroke:var(--muted);stroke-width:1.4;opacity:.5}
 svg.g .wlab{font-family:'JetBrains Mono', monospace;font-size:12px;fill:var(--amber);font-weight:600}
@@ -121,12 +121,6 @@ svg.g .euler{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round;o
 
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--violet);z-index:60;transition:width .3s}
 
-.cta-nsi{background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.4);border-radius:14px;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem;max-width:68ch}
-.cta-nsi .ct{flex:1 1 240px}
-.cta-nsi .ct b{display:block;color:var(--green);margin-bottom:.25rem}
-.cta-nsi a{flex:none;background:var(--green);color:#06281c;font-weight:600;text-decoration:none;padding:.55rem 1rem;border-radius:8px;font-size:.9rem}
-.cta-nsi a:hover{filter:brightness(1.08)}
-
 @media print{
   @page{size:A4 portrait;margin:15mm 14mm}
   html,body{height:auto;overflow:visible;background:#fff;color:var(--ink)}
@@ -153,26 +147,24 @@ svg.g .euler{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round;o
   .mat td{color:var(--ink)} .mat .bar{background:var(--ink)}
   .ptable th,.ptable td{color:var(--ink)}
   .concrete > div{border:1px solid #ccc;background:#fafafa}
-  .cta-nsi{background:#E8F7F0;border-color:#1F8A70}
-  .cta-nsi .ct b{color:#1F8A70}
-  .cta-nsi a{background:#1F8A70;color:#fff;padding:1mm 3mm;border-radius:3px}
+
 }
 
-/* ================= SOMMAIRE ================= */
-.toc-back{position:fixed;inset:0;background:rgba(20,18,40,.62);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
-.toc-back.open{opacity:1;pointer-events:auto}
-.toc{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(430px,92vw);max-height:76vh;overflow-y:auto;
-     background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.1rem 1.2rem;
-     opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.toc.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.toc h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;color:var(--violet-soft);margin-bottom:.6rem;padding-left:.5rem}
+.toc{position:fixed;inset:0;margin:auto;width:min(610px,94vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;
+     background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0007}
+.toc::backdrop{background:rgba(20,18,40,.72);backdrop-filter:blur(3px)}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.35rem;margin:0}
 .toc ol{list-style:none;padding:0;margin:0}
-.toc button{width:100%;display:flex;gap:.75rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
-            font-family:inherit;font-size:.97rem;line-height:1.35;color:var(--paper);padding:.62rem .55rem;border-radius:9px;transition:background .18s}
-.toc button:hover,.toc button:focus-visible{background:rgba(124,77,255,.22);outline:none}
-.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.8rem;min-width:1.1rem;flex:none}
-
-/* ================= MODE PORTABLE ================= */
+.toc button{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
+            font-family:inherit;font-size:.94rem;line-height:1.35;color:var(--paper);padding:.6rem .5rem;border-radius:9px}
+.toc li button{width:100%}
+.toc button:hover,.toc button:focus-visible,.toc button[aria-current="true"]{background:rgba(124,77,255,.25)}
+.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{font-weight:bold;margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--violet-soft)}
+.toc .documents{margin:.5rem 0 1rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
 body.mobile{overflow:visible;height:auto;min-height:100%;-webkit-text-size-adjust:100%}
 body.mobile .deck{position:static;inset:auto}
 body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;
@@ -191,38 +183,200 @@ body.mobile .sm{font-size:.95rem;line-height:1.55}
 body.mobile .ex{font-size:1rem;line-height:1.8}
 body.mobile .eyebrow{font-size:.78rem;margin-bottom:.7rem}
 body.mobile .two-col,body.mobile .grid2,body.mobile .grid2.three,body.mobile .concrete{grid-template-columns:1fr;gap:1.3rem}
-body.mobile .card,body.mobile .cta-nsi{max-width:none}
-body.mobile svg.g{width:100%;max-width:none}
+body.mobile .card{max-width:none}
+
+:root{--muted:#bbb6d5}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}
+.documents a{display:inline-flex;align-items:center;gap:.85rem;padding:.8rem 1rem;text-decoration:none;
+ color:var(--paper);border-radius:.6rem;border:1px solid #baadff77;font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--indigo)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.45rem;font-size:.89rem;color:var(--violet-soft);text-underline-offset:.25rem}
+.card p+p{margin-top:.65rem}
+.grid2 > .card{margin-top:0}
+.grid2 > div,.two-col > div{min-width:0}
+.katex-display{margin:.25rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.22rem 0}
+[data-tex-display]{max-width:100%}
+[data-tex]:not([data-done]){overflow-wrap:anywhere}
+.toggle input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.toggle input:focus-visible+.track{outline:2px solid var(--amber);outline-offset:3px}
+@media screen{
+  .deck{bottom:4.7rem}
+  .slide{padding:4vh 7vw;overflow:auto;justify-content:flex-start;justify-content:safe center}
+  .slide > *{flex-shrink:0;min-width:0}
+  .slide > .card{max-width:min(86ch,100%)}
+  .slide > .card .katex-display{font-size:1.1em}
+  .slide.section{justify-content:safe center}
+  .slide .two-col{gap:2rem;grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)}
+  .controls{white-space:nowrap;bottom:.9rem}
+  .controls button:disabled{opacity:.45;cursor:default}
+  .controls #next,.controls #prev{font-size:1.45rem;line-height:1;padding:.28rem .7rem}
+  body.mobile .controls{max-width:calc(100vw - 1rem);background:var(--ink);bottom:max(.6rem,env(safe-area-inset-bottom))}
+  body.mobile #next,body.mobile #prev,body.mobile .controls .num,body.mobile .controls .sep:first-of-type{display:none}
+  body.mobile .controls .num+.sep,body.mobile #next+.sep{display:none}
+  body.mobile .slide > .card{max-width:100%}
+  body.mobile .slide .two-col{grid-template-columns:1fr;gap:1rem}
+  body.mobile .card{padding:1rem}
+  body.mobile .documents{gap:.65rem}
+  body.mobile .documents a{font-size:.87rem;padding:.68rem .72rem;gap:.5rem}
+  @media(max-width:600px){
+    .controls .sep,.controls #printBtn,.controls .toggle span:last-child{display:none}
+    .controls .toggle::after{content:"Portable"}
+    .controls{gap:.1rem}
+    .controls .toggle,.controls #tocBtn,.controls #prev,.controls #next{padding:.45rem}
+    .controls .num{min-width:2.6rem}
+    .slide{padding:1.65rem 1rem}
+    .card{padding:.88rem}
+    .slide .two-col,.grid2{grid-template-columns:1fr;gap:1rem}
+    .slide .sm,.slide .lead{overflow-wrap:anywhere}
+    .slide .katex{white-space:normal}
+    .slide .katex .base{white-space:nowrap}
+    .slide [data-tex]{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%;padding-block:.15rem}
+  }
+}
+@media print{
+  :root{--indigo:#000;--ink:#000;--muted:#000;--paper:#fff;--amber:#000;--violet:#000;--violet-soft:#000;--green:#000;--rose:#000}
+  .documents,.back,.toc{display:none!important}
+  body.mobile .slide,body.mobile .slide.section{padding:0;margin:0 0 5mm}
+  .slide.scroll{break-inside:auto;overflow:visible}
+  .deck .slide *:not(.katex *),body.mobile .slide.section{color:#000!important;background:none!important;border-color:#333}
+  .slide .katex-display{overflow:visible}
+  .slide .card{margin:0 0 2mm;max-width:none}
+}
+
+.graph-cover{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:3vw}
+.graph-cover svg.g{width:100%;max-height:45vh}
+.graph-cover h1{font-size:clamp(2rem,4.95vw,4.4rem)}
+.graph-cover .lead{margin:1.35rem 0 .95rem;max-width:45ch}
+.graph-cover .sm{max-width:60ch}
+.chapter-links{display:flex;gap:.8rem 2rem;align-items:baseline;flex-wrap:wrap;margin-top:1.35rem}
+.chapter-links .back{margin-top:0}
+svg.g{max-width:100%}
+ol.props,ul.props{list-style-position:outside;padding-left:1.3rem}
+ol.props li,ul.props li{margin:.45rem 0;list-style-type:disc}
+ol.props li{list-style-type:decimal}
+ol.props li::marker,ul.props li::marker{font-weight:bold;color:var(--violet-soft)}
+.table-wrap{max-width:100%;overflow:auto}
+.slide .katex-display>.katex{min-width:max-content}
+#atelier-dijkstra .ptable{width:100%;margin:0 auto 1rem}
+#atelier-dijkstra .ptable td{height:2.24rem}
+#atelier-dijkstra .ptable td:first-child{width:5.5rem}
+#atelier-dijkstra .ptable tr.current-step{background-color:#b79cff22}
+@media screen{
+  #atelier-dijkstra .ptable tr.future-step td{color:transparent!important;background:none;user-select:none}
+  #atelier-dijkstra .ptable tr.future-step{background:rgba(255,255,255,.018)}
+}
+#atelier-dijkstra [data-node].done circle{fill:#116449;stroke:var(--green)}
+#atelier-dijkstra [data-node].src circle{stroke:var(--amber)}
+#atelier-dijkstra .dj-key{max-width:45ch;text-align:center}
+.dj-actions{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.86rem}
+.dj-actions button{cursor:pointer;background:var(--paper);color:var(--indigo);font:inherit;font-weight:600;border-radius:8px;padding:.65rem .82rem;border:1px solid var(--line)}
+.dj-actions button:first-child{background:var(--ink);color:var(--paper)}
+.dj-actions button:disabled{opacity:.5;cursor:default}
+#dj-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+#dj-info{margin-top:1rem;min-height:8.5rem;max-width:none;padding:1rem 1.1rem}
+@media screen{
+  .slide.scroll{justify-content:safe center}
+  .slide.section .eyebrow{margin-bottom:1.85rem}
+  .slide [data-tex-display] .katex-display{padding:.32em 0}
+  .concrete{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .concrete p{font-size:clamp(.89rem,1.12vw,1.01rem)}
+  body.mobile svg.g{width:100%!important;max-width:425px}
+  body.mobile .graph-cover{grid-template-columns:1fr;gap:1.15rem}
+  body.mobile .graph-cover svg.g{max-height:27vh}
+  body.mobile .slide.cover h1{font-size:min(9vw,2.4rem)}
+  body.mobile .slide.section .eyebrow{margin-bottom:.8rem}
+  body.mobile .slide .grid2.three svg.g{max-width:205px}
+}
+@media screen and (max-width:820px){
+  .graph-cover,.slide .two-col,.grid2.three,.concrete{grid-template-columns:1fr;gap:1.15rem}
+  .graph-cover svg.g{max-height:27vh}
+  .slide.cover h1{font-size:min(9vw,2.4rem)}
+  .ptable th,.ptable td{padding:.32rem .28rem}
+  #atelier-dijkstra .ptable td:first-child{width:4rem}
+  .dj-actions{font-size:.77rem}
+  .dj-actions button{padding:.64rem .5rem}
+  #dj-info{min-height:9.5rem}
+}
+@media print{
+  .graph-cover{display:block}
+  .graph-cover svg,.chapter-links,.dj-actions,.dj-key,#dj-info{display:none!important}
+  .graph-cover h1{font-size:20pt}
+  .slide svg.g{width:70mm!important;max-height:57mm}
+  .slide svg.g .edge{stroke:#000}
+  .slide svg.g .edge.dim{opacity:.65;stroke-width:1}
+  .slide svg.g .node circle{fill:white;stroke:black}
+  .slide svg.g .node text,.slide svg.g .wlab,marker path{fill:black}
+  .slide svg.g .node.c1 circle{fill:#ccc}
+  .slide svg.g .node.c3 circle{fill:#333}
+  .slide svg.g .node.c3 text{fill:white}
+  .slide #dj-count,dialog{display:none!important}
+  #atelier-dijkstra .ptable tr.future-step td{color:black!important}
+  #atelier-dijkstra [data-node].done circle{fill:white;stroke:black}
+  #atelier-dijkstra .ptable td{height:auto}
+  .concrete,.grid2.three{grid-template-columns:1fr 1fr}
+  .grid2.three .g-wrap svg.g{width:38mm!important}
+  body.mobile .deck{min-height:0}
+}
 </style>
 </head>
-
 <body>
 <div class="progress" id="prog"></div>
-
-<div class="deck">
-
-<!-- ============ COUVERTURE ============ -->
-<section class="slide cover active">
-  <div class="eyebrow"><span class="dot"></span>Chapitre 7 · Maths expertes · Terminale</div>
-  <h1>Graphes</h1>
-  <p class="lead" style="margin-top:1rem">Du dessin au théorème : vocabulaire, matrice d'adjacence et comptage de chemins, coloration (nombre chromatique, Welsh–Powell), parcours eulériens, puis le plus court chemin avec Dijkstra.</p>
-  <div class="cta-nsi">
-    <div class="ct"><b>Pour aller plus loin</b>Structures Python, parcours en profondeur et en largeur, complexité et animations interactives : voir le chapitre NSI « Structures de données ».</div>
-    <a href="../../nsi/terminale/chapitre_structures/cours-structures.html">Voir côté NSI →</a>
+<main class="deck">
+<section id="accueil" class="slide cover active">
+  <div class="graph-cover">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Chapitre 6 bis · Maths expertes · Terminale</div>
+      <h1>Graphes – Approfondissement</h1>
+      <p class="lead">Deux trajets de A à E empruntent chacun deux arêtes. Comment choisir le moins coûteux&nbsp;?</p>
+      <p class="sm muted">Après les rappels du chapitre 6, on apprend à colorer un graphe, à parcourir toutes ses arêtes et à minimiser le coût d’un trajet.</p>
+    </div>
+    <svg class="g" role="img" aria-label="Deux trajets de deux arêtes relient A et E, par B ou par D." viewBox="15 0 310 225">
+        <line class="edge" x1="60" y1="50" x2="200" y2="50"/>
+        <line class="edge" x1="60" y1="50" x2="60" y2="170"/>
+        <line class="edge" x1="200" y1="50" x2="280" y2="110"/>
+        <line class="edge" x1="60" y1="170" x2="180" y2="190"/>
+        <line class="edge" x1="200" y1="50" x2="180" y2="190"/>
+        <line class="edge" x1="280" y1="110" x2="180" y2="190"/>
+        <text class="wlab" x="125" y="42">7</text>
+        <text class="wlab" x="35" y="115">2</text>
+        <text class="wlab" x="255" y="78">3</text>
+        <text class="wlab" x="110" y="195">5</text>
+        <text class="wlab" x="205" y="130">4</text>
+        <text class="wlab" x="245" y="160">6</text>
+        <g class="node src"><circle cx="60" cy="50" r="18"/><text x="60" y="50">A</text></g>
+        <g class="node"><circle cx="200" cy="50" r="18"/><text x="200" y="50">B</text></g>
+        <g class="node"><circle cx="280" cy="110" r="18"/><text x="280" y="110">C</text></g>
+        <g class="node"><circle cx="60" cy="170" r="18"/><text x="60" y="170">D</text></g>
+        <g class="node src"><circle cx="180" cy="190" r="18"/><text x="180" y="190">E</text></g>
+      </svg>
+  </div>
+  <div class="documents">
+    <a href="#coloration">Coloration</a>
+    <a href="#euler">Parcours eulériens</a>
+    <a href="#atelier-dijkstra">Dijkstra <span>Pas à pas</span></a>
+    <a href="#parcours">Largeur et profondeur</a>
+    <a href="#synthese">L’essentiel</a>
+  </div>
+  <div class="chapter-links">
+    <a class="back" href="../index.html">← Maths expertes</a>
+    <a class="back" href="../chapitre_7_matrices/matrices-COURS.html">Chapitre 6 · Calcul matriciel et applications aux graphes</a>
   </div>
 </section>
 
-<!-- ============ §1 VOCABULAIRE ============ -->
-<section class="slide section">
+<section id="rappels" class="slide section">
+  <div class="eyebrow"><span class="dot"></span>Rappels du chapitre 6</div>
   <div class="num-big">1</div>
-  <h1>Vocabulaire<br>d'un graphe</h1>
+  <h1>Sommets, arêtes<br>et chemins</h1>
 </section>
 
-<section class="slide">
+<section id="vocabulaire" class="slide">
   <div class="two-col">
     <div>
       <div class="eyebrow"><span class="dot"></span>Définition</div>
-      <h2>Un graphe,<br>c'est une relation dessinée</h2>
+      <h2>Sommets et arêtes</h2>
       <div class="card">
         <span class="tag">Définition</span>
         <p class="sm">Un <b>graphe</b> est un couple <span data-tex>G=(S,A)</span> où <span data-tex>S</span> est un ensemble fini de <b>sommets</b> et <span data-tex>A</span> un ensemble d'<b>arêtes</b>, chaque arête reliant deux sommets.</p>
@@ -231,17 +385,17 @@ body.mobile svg.g{width:100%;max-width:none}
       <div class="card amber" style="margin-top:.9rem">
         <span class="tag">Vocabulaire</span>
         <ul class="props sm">
-          <li>• l'<b>ordre</b> d'un graphe est son nombre de sommets ;</li>
-          <li>• deux sommets reliés par une arête sont <b>adjacents</b> ;</li>
-          <li>• le <b>degré</b> d'un sommet est le nombre d'arêtes qui le touchent ;</li>
-          <li>• un graphe est <b>simple</b> s'il n'a ni boucle ni arête multiple ;</li>
-          <li>• un graphe simple est <b>complet</b> si tous ses sommets sont deux à deux adjacents.</li>
+          <li>L’<b>ordre</b> est le nombre de sommets.</li>
+          <li>Deux sommets reliés par une arête sont <b>adjacents</b>.</li>
+          <li>Le <b>degré</b> est le nombre d’arêtes incidentes au sommet. Une boucle compte deux fois.</li>
+          <li>Un graphe <b>simple</b> n’a ni boucle ni arête multiple.</li>
+          <li>Il est <b>complet</b> si ses sommets sont deux à deux adjacents.</li>
         </ul>
       </div>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 320 230">
-        <defs><marker id="arr" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--violet-soft)"/></marker></defs>
+      <svg class="g" role="img" aria-label="Graphe à quatre sommets. Les arêtes sont AB, AC, BC, BD et CD." viewBox="0 0 320 230">
+        
         <line class="edge" x1="60" y1="50" x2="200" y2="50"/>
         <line class="edge" x1="60" y1="50" x2="60" y2="170"/>
         <line class="edge" x1="200" y1="50" x2="260" y2="170"/>
@@ -252,36 +406,41 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="60" cy="170" r="18"/><text x="60" y="170">C</text></g>
         <g class="node"><circle cx="260" cy="170" r="18"/><text x="260" y="170">D</text></g>
       </svg>
+      <p class="sm muted" style="text-align:center;margin-top:.4rem">L’ordre vaut 4. Les degrés de A, B, C et D valent respectivement 2, 3, 3 et 2. A et D ne sont pas adjacents.</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="degres" class="slide">
   <div class="eyebrow"><span class="dot"></span>Degré, somme des degrés</div>
-  <h2>Un invariant à retenir</h2>
+  <h2>La somme des degrés</h2>
   <div class="card">
     <span class="tag">Propriété (poignées de main)</span>
-    <p class="sm">Dans un graphe simple non orienté, la somme des degrés des sommets est égale à <span class="result">deux fois le nombre d'arêtes</span> :</p>
+    <p class="sm">Dans un graphe non orienté, la somme des degrés des sommets est égale à <span class="result">deux fois le nombre d’arêtes</span>.</p>
     <div data-tex-display>\sum_{s\in S} \deg(s) = 2\,|A|</div>
-    <p class="sm">Chaque arête contribue <span data-tex>+1</span> au degré de ses deux extrémités.</p>
+    <p class="sm">Chaque arête contribue <span data-tex>+1</span> au degré de chacune de ses deux extrémités. Pour une boucle, ces deux contributions s’ajoutent au même sommet.</p>
   </div>
   <div class="card amber" style="margin-top:.9rem">
     <span class="tag">Corollaire</span>
-    <p class="sm">Dans tout graphe, le nombre de sommets de degré <b>impair</b> est pair. Un petit groupe où chacun a serré un nombre impair de mains compte toujours un nombre pair de membres.</p>
+    <p class="sm">Dans tout graphe, le nombre de sommets de degré <b>impair</b> est pair. En effet, une somme paire d’entiers contient un nombre pair de termes impairs.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Vérification</span>
+    <p class="sm">Dans le graphe précédent, <span data-tex>2+3+3+2=10=2\times 5</span>. Seuls B et C ont un degré impair.</p>
   </div>
 </section>
 
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Encore quelques mots</div>
+<section id="connexite" class="slide">
+  <div class="eyebrow"><span class="dot"></span>Dans un graphe non orienté</div>
   <h2>Chaîne, cycle, connexité</h2>
   <div class="grid2">
     <div class="card">
       <span class="tag">Chaîne et longueur</span>
-      <p class="sm">Une <b>chaîne</b> est une suite d'arêtes consécutives : <span data-tex>s_0 - s_1 - s_2 - \cdots - s_k</span>. Sa <b>longueur</b> est le nombre d'arêtes <span data-tex>k</span>.</p>
+      <p class="sm">Dans une <b>chaîne</b> <span data-tex>s_0 - s_1 - \cdots - s_k</span>, une arête relie chaque sommet au suivant. On peut réutiliser des arêtes ou des sommets. La <b>longueur</b> vaut <span data-tex>k</span>, le nombre d’arêtes parcourues.</p>
     </div>
     <div class="card">
       <span class="tag">Cycle</span>
-      <p class="sm">Un <b>cycle</b> est une chaîne qui revient à son point de départ, sans répéter d'arête. Un triangle est le plus petit cycle d'un graphe simple.</p>
+      <p class="sm">Un <b>cycle</b> est une chaîne de longueur non nulle qui revient à son point de départ, sans répéter d'arête. Un triangle est le plus petit cycle d'un graphe simple.</p>
     </div>
     <div class="card amber">
       <span class="tag">Connexité</span>
@@ -289,31 +448,31 @@ body.mobile svg.g{width:100%;max-width:none}
     </div>
     <div class="card amber">
       <span class="tag">Distance</span>
-      <p class="sm">La <b>distance</b> entre deux sommets est la longueur de la plus courte chaîne qui les relie (si elle existe).</p>
+      <p class="sm">La <b>distance</b> dans un graphe non pondéré entre deux sommets est la longueur de la plus courte chaîne qui les relie (si elle existe).</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="orientation" class="slide">
   <div class="two-col">
     <div>
       <div class="eyebrow"><span class="dot"></span>Quand le sens compte</div>
       <h2>Graphes orientés</h2>
       <div class="card">
         <span class="tag">Définition</span>
-        <p class="sm">Dans un <b>graphe orienté</b>, chaque arête a un sens : on l'appelle un <b>arc</b>, noté <span data-tex>i\to j</span>, d'<b>origine</b> <span data-tex>i</span> et d'<b>extrémité</b> <span data-tex>j</span>. L'arc <span data-tex>i\to j</span> peut exister sans l'arc <span data-tex>j\to i</span>.</p>
+        <p class="sm">Dans un <b>graphe orienté</b>, un <b>arc</b> <span data-tex>i\to j</span> a pour origine <span data-tex>i</span> et pour extrémité <span data-tex>j</span>. Il peut exister sans l’arc <span data-tex>j\to i</span>.</p>
       </div>
       <div class="card amber" style="margin-top:.8rem">
         <span class="tag">Vocabulaire</span>
         <ul class="props sm">
-          <li>• un <b>chemin</b> est une suite d'arcs consécutifs, chacun parcouru dans son sens ; sa <b>longueur</b> est son nombre d'arcs ;</li>
-          <li>• un <b>circuit</b> est un chemin qui revient à son point de départ ;</li>
-          <li>• dans un graphe orienté <b>pondéré</b>, chaque arc porte un nombre : une distance, un coût ou une probabilité (graphe <b>probabiliste</b> d'une chaîne de Markov, voir le chapitre « Matrices »).</li>
+          <li>Un <b>chemin</b> suit des arcs consécutifs dans leur sens. Sa longueur est le nombre d’arcs parcourus.</li>
+          <li>Un <b>circuit</b> est un chemin de longueur non nulle qui revient à son point de départ.</li>
+          <li>Dans un <b>graphe pondéré</b>, chaque arc porte un poids, par exemple un coût ou une probabilité de transition.</li>
         </ul>
       </div>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 260 200" style="width:min(30vw,360px)">
+      <svg class="g" role="img" aria-label="Graphe orienté de sommets 1, 2, 3 et de quatre arcs." viewBox="0 0 260 200" style="width:min(30vw,360px)">
         <defs><marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B79CFF"/></marker></defs>
         <line class="edge" style="marker-end:url(#arrO)" x1="77" y1="50" x2="181" y2="50"/>
         <line class="edge" style="marker-end:url(#arrO)" x1="190.9" y1="64.3" x2="140.2" y2="144"/>
@@ -323,26 +482,26 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="200" cy="50" r="17"/><text x="200" y="50">2</text></g>
         <g class="node"><circle cx="130" cy="160" r="17"/><text x="130" y="160">3</text></g>
       </svg>
-      <p class="sm muted" style="text-align:center;margin-top:.4rem">Quatre arcs : 1→2, 2→3, 3→1 et 1→3. Le chemin 1→2→3→1 est un circuit de longueur 3 ; il n'y a aucun arc de 2 vers 1.</p>
+      <p class="sm muted" style="text-align:center;margin-top:.4rem">Les arcs sont 1→2, 2→3, 3→1 et 1→3. Le chemin 1→2→3→1 est un circuit de longueur 3. Aucun arc ne mène directement de 2 à 1.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ §2 MATRICE ============ -->
-<section class="slide section">
+<section id="adjacence" class="slide section">
+  <div class="eyebrow"><span class="dot"></span>Rappels du chapitre 6</div>
   <div class="num-big">2</div>
   <h1>Matrice<br>d'adjacence</h1>
 </section>
 
-<section class="slide">
+<section id="matrice" class="slide">
   <div class="two-col">
     <div>
       <div class="eyebrow"><span class="dot"></span>Définition</div>
-      <h2>Ranger un graphe<br>dans un tableau</h2>
+      <h2>Du graphe à sa matrice</h2>
       <div class="card">
         <span class="tag">Définition</span>
-        <p class="sm">Pour un graphe à <span data-tex>n</span> sommets numérotés <span data-tex>1,2,\dots,n</span>, la <b>matrice d'adjacence</b> est la matrice <span data-tex>M\in\mathcal M_n(\mathbb{R})</span> dont le coefficient à la ligne <span data-tex>i</span> et colonne <span data-tex>j</span> vaut :</p>
-        <div data-tex-display>M_{i,j}=\begin{cases}1&\text{s'il existe une arête de }i\text{ vers }j,\\ 0&\text{sinon.}\end{cases}</div>
+        <p class="sm">On numérote les sommets de 1 à <span data-tex>n</span>. Dans la <b>matrice d’adjacence</b> <span data-tex>M</span> d’ordre <span data-tex>n</span>, le coefficient <span data-tex>M_{i,j}</span> compte les arêtes reliant <span data-tex>i</span> et <span data-tex>j</span>. Pour un graphe simple,</p>
+        <div data-tex-display>M_{i,j}=\begin{cases}1&\text{si } i \text{ et } j \text{ sont adjacents,}\\ 0&\text{sinon.}\end{cases}</div>
       </div>
       <div class="card amber" style="margin-top:.8rem">
         <span class="tag">Propriété</span>
@@ -350,7 +509,7 @@ body.mobile svg.g{width:100%;max-width:none}
       </div>
     </div>
     <div class="g-wrap" style="flex-direction:column;gap:1rem">
-      <svg class="g" viewBox="0 0 240 190" style="width:min(28vw,320px)">
+      <svg class="g" role="img" aria-label="Graphe complet à quatre sommets privé de l’arête entre 2 et 3." viewBox="0 0 240 190" style="width:min(28vw,320px)">
         <line class="edge" x1="60" y1="40" x2="180" y2="40"/>
         <line class="edge" x1="60" y1="40" x2="60" y2="140"/>
         <line class="edge" x1="180" y1="40" x2="180" y2="140"/>
@@ -373,34 +532,34 @@ body.mobile svg.g{width:100%;max-width:none}
   </div>
 </section>
 
-<section class="slide">
+<section id="puissances" class="slide">
   <div class="eyebrow"><span class="dot"></span>Le résultat central</div>
   <h2>Compter les chaînes<br>avec les puissances de M</h2>
   <div class="card">
     <span class="tag">Théorème</span>
-    <p class="sm">Soit <span data-tex>M</span> la matrice d'adjacence d'un graphe à <span data-tex>n</span> sommets. Pour tout entier <span data-tex>k\geq 1</span>, le coefficient <span data-tex>(M^k)_{i,j}</span> est égal au <b>nombre de chaînes de longueur <span data-tex>k</span></b> allant du sommet <span data-tex>i</span> au sommet <span data-tex>j</span>.</p>
+    <p class="sm">Soit <span data-tex>M</span> la matrice d'adjacence d'un graphe non orienté à <span data-tex>n</span> sommets. Pour tout entier <span data-tex>k\geq 1</span>, le coefficient <span data-tex>(M^k)_{i,j}</span> est égal au <b>nombre de chaînes de longueur <span data-tex>k</span></b> allant du sommet <span data-tex>i</span> au sommet <span data-tex>j</span>. Les répétitions sont autorisées.</p>
   </div>
   <div class="card demo" style="margin-top:.8rem">
     <span class="tag">Démonstration — par récurrence sur k</span>
-    <p class="sm"><b>Initialisation.</b> Pour <span data-tex>k=1</span>, <span data-tex>M_{i,j}</span> compte les chaînes de longueur 1 de <span data-tex>i</span> à <span data-tex>j</span> : exactement les arêtes.</p>
-    <p class="sm" style="margin-top:.4rem"><b>Hérédité.</b> On suppose la propriété vraie au rang <span data-tex>k</span>. Comme <span data-tex>M^{k+1}=M^k\times M</span> :</p>
+    <p class="sm"><b>Initialisation.</b> Pour <span data-tex>k=1</span>, <span data-tex>M_{i,j}</span> compte les chaînes de longueur 1 de <span data-tex>i</span> à <span data-tex>j</span>, c’est-à-dire les arêtes.</p>
+    <p class="sm" style="margin-top:.4rem"><b>Hérédité.</b> On suppose la propriété vraie au rang <span data-tex>k</span>. L’égalité <span data-tex>M^{k+1}=M^k M</span> donne</p>
     <div data-tex-display>(M^{k+1})_{i,j}=\sum_{\ell=1}^{n}(M^k)_{i,\ell}\,M_{\ell,j}</div>
-    <p class="sm">À <span data-tex>\ell</span> fixé, <span data-tex>(M^k)_{i,\ell}\,M_{\ell,j}</span> compte les chaînes de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>\ell</span>, suivies de l'arête <span data-tex>\ell\to j</span> : c'est le nombre de chaînes de longueur <span data-tex>k+1</span> de <span data-tex>i</span> à <span data-tex>j</span> dont l'avant-dernier sommet est <span data-tex>\ell</span>. En sommant sur <span data-tex>\ell</span>, on obtient toutes les chaînes de longueur <span data-tex>k+1</span>.</p>
+    <p class="sm">Pour un avant-dernier sommet <span data-tex>\ell</span> donné, on choisit une chaîne de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>\ell</span>, puis une arête de <span data-tex>\ell</span> à <span data-tex>j</span>. Le produit compte exactement ces choix. La somme compte ainsi chaque chaîne de longueur <span data-tex>k+1</span> une fois et une seule.</p>
   </div>
 </section>
 
-<section class="slide">
+<section id="exemple-carre" class="slide">
   <div class="eyebrow"><span class="dot"></span>Un exemple à la main</div>
   <h2>Chaînes de longueur 2 dans le graphe précédent</h2>
   <div class="two-col top">
     <div>
-      <p class="sm">On calcule <span data-tex>M^2</span> pour le graphe ci-contre :</p>
+      <p class="sm">On calcule <span data-tex>M^2</span> pour le graphe ci-contre.</p>
       <div data-tex-display>M=\begin{pmatrix}0&1&1&1\\1&0&0&1\\1&0&0&1\\1&1&1&0\end{pmatrix}</div>
-      <div data-tex-display>M^2=\begin{pmatrix}\htmlClass{result-tex}{3}&1&1&2\\1&2&2&1\\1&2&2&1\\2&1&1&3\end{pmatrix}</div>
-      <p class="sm" style="margin-top:.5rem">Lecture : il y a <span class="result">3</span> chaînes de longueur 2 du sommet 1 à lui-même (1→2→1, 1→3→1, 1→4→1), et <span class="result">2</span> chaînes de longueur 2 de 1 à 4.</p>
+      <div data-tex-display>M^2=\begin{pmatrix}3&1&1&2\\1&2&2&1\\1&2&2&1\\2&1&1&3\end{pmatrix}</div>
+      <p class="sm" style="margin-top:.5rem">Il y a <span class="result">3</span> chaînes de longueur 2 du sommet 1 à lui-même (1→2→1, 1→3→1, 1→4→1), et <span class="result">2</span> chaînes de longueur 2 de 1 à 4.</p>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 240 190">
+      <svg class="g" role="img" aria-label="Chaîne de 1 à 4 passant par 2." viewBox="0 0 240 190">
         <line class="edge hi" x1="60" y1="40" x2="180" y2="40"/>
         <line class="edge dim" x1="60" y1="40" x2="60" y2="140"/>
         <line class="edge hi" x1="180" y1="40" x2="180" y2="140"/>
@@ -411,45 +570,44 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="60" cy="140" r="17"/><text x="60" y="140">3</text></g>
         <g class="node src"><circle cx="180" cy="140" r="17"/><text x="180" y="140">4</text></g>
       </svg>
-      <p class="sm muted" style="text-align:center;margin-top:.4rem">Un chemin 1→2→4 de longueur 2 (en orange).</p>
+      <p class="sm muted" style="text-align:center;margin-top:.4rem">La chaîne 1–2–4 est tracée en orange. L’autre chaîne de longueur 2 est 1–3–4.</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="matrice-orientee" class="slide">
   <div class="eyebrow"><span class="dot"></span>Le cas orienté</div>
   <h2>Matrice d'adjacence<br>d'un graphe orienté</h2>
   <div class="two-col top">
     <div>
       <div class="card">
         <span class="tag">Ce qui change</span>
-        <p class="sm">Le coefficient <span data-tex>M_{i,j}</span> compte les arcs <b>de <span data-tex>i</span> vers <span data-tex>j</span></b> : on lit l'origine en ligne et l'extrémité en colonne. La matrice n'est en général <b>plus symétrique</b>.</p>
-        <p class="sm" style="margin-top:.4rem">Le théorème reste vrai : <span data-tex>(M^k)_{i,j}</span> est le nombre de <b>chemins</b> de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
+        <p class="sm">Le coefficient <span data-tex>M_{i,j}</span> compte les arcs <b>de <span data-tex>i</span> vers <span data-tex>j</span></b>. On lit l'origine en ligne et l'extrémité en colonne. La matrice n'est en général <b>plus symétrique</b>.</p>
+        <p class="sm" style="margin-top:.4rem">Le théorème reste vrai. <span data-tex>(M^k)_{i,j}</span> est le nombre de <b>chemins</b> de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
       </div>
       <div class="card green" style="margin-top:.8rem">
         <span class="tag">Lecture</span>
-        <p class="sm"><span data-tex>(M^2)_{1,3}=1</span> : un seul chemin de longueur 2 de 1 à 3, à savoir 1→2→3. <span data-tex>(M^2)_{2,2}=0</span> : aucun chemin de longueur 2 ne ramène de 2 à 2. La somme de tous les coefficients de <span data-tex>M^2</span> vaut 5 : le graphe contient 5 chemins de longueur 2.</p>
+        <p class="sm">L’unique chemin de longueur 2 de 1 à 3 est 1→2→3. Ainsi <span data-tex>(M^2)_{1,3}=1</span>. Aucun ne ramène de 2 à 2, donc <span data-tex>(M^2)_{2,2}=0</span>. En additionnant toutes les entrées de <span data-tex>M^2</span>, on dénombre 5 chemins de longueur 2.</p>
       </div>
     </div>
     <div>
-      <p class="sm">Pour le graphe orienté de la partie 1 (arcs 1→2, 2→3, 3→1, 1→3) :</p>
+      <p class="sm">Le graphe de la première partie a pour arcs 1→2, 2→3, 3→1 et 1→3.</p>
       <div data-tex-display>M=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}</div>
-      <div data-tex-display>M^2=\begin{pmatrix}1&0&\htmlClass{result-tex}{1}\\1&0&0\\0&1&1\end{pmatrix}</div>
-      <p class="sm muted" style="margin-top:.4rem">La ligne 2 de <span data-tex>M</span> ne contient qu'un 1 : du sommet 2 ne part qu'un arc. La colonne 2 ne contient qu'un 1 : un seul arc y arrive.</p>
+      <div data-tex-display>M^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}</div>
+      <p class="sm muted" style="margin-top:.4rem">La somme de la deuxième ligne de <span data-tex>M</span> vaut 1, tout comme celle de sa deuxième colonne. Le sommet 2 a un seul arc sortant et un seul arc entrant.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ §3 COLORATION ============ -->
-<section class="slide section">
+<section id="coloration" class="slide section">
   <div class="num-big">3</div>
   <h1>Coloration<br>de graphes</h1>
 </section>
 
-<section class="slide">
+<section id="couleurs" class="slide">
   <div class="two-col">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Définition</div>
+      <div class="eyebrow"><span class="dot"></span>Graphes simples non orientés</div>
       <h2>Colorer sans conflit</h2>
       <div class="card">
         <span class="tag">Définition</span>
@@ -461,7 +619,7 @@ body.mobile svg.g{width:100%;max-width:none}
       </div>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 300 220">
+      <svg class="g" role="img" aria-label="Coloration en trois groupes. A seul, B avec E, C avec D." viewBox="0 0 300 220">
         <line class="edge" x1="150" y1="30" x2="60" y2="100"/>
         <line class="edge" x1="150" y1="30" x2="240" y2="100"/>
         <line class="edge" x1="60" y1="100" x2="240" y2="100"/>
@@ -479,93 +637,91 @@ body.mobile svg.g{width:100%;max-width:none}
   </div>
 </section>
 
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Deux bornes à savoir</div>
-  <h2>Encadrement de <span data-tex>\chi(G)</span></h2>
+<section id="bornes" class="slide">
+  <div class="eyebrow"><span class="dot"></span>Deux bornes pour le nombre chromatique</div>
+  <h2>Encadrer le nombre chromatique</h2>
   <div class="card">
     <span class="tag">Minoration</span>
-    <p class="sm">Si <span data-tex>G</span> contient un sous-graphe complet (clique) de <span data-tex>p</span> sommets, alors ces <span data-tex>p</span> sommets sont deux à deux adjacents et nécessitent <span data-tex>p</span> couleurs distinctes :</p>
+    <p class="sm">Si <span data-tex>G</span> contient un sous-graphe complet (clique) de <span data-tex>p</span> sommets, alors ces <span data-tex>p</span> sommets sont deux à deux adjacents et nécessitent <span data-tex>p</span> couleurs distinctes. Ainsi,</p>
     <div data-tex-display>\chi(G) \ \geq\ \omega(G)</div>
     <p class="sm">où <span data-tex>\omega(G)</span> est la taille de la plus grande clique.</p>
   </div>
   <div class="card amber" style="margin-top:.8rem">
     <span class="tag">Majoration</span>
-    <p class="sm">Soit <span data-tex>\Delta(G)</span> le <b>degré maximum</b> des sommets. En colorant les sommets un par un, chaque sommet a au plus <span data-tex>\Delta(G)</span> voisins déjà colorés et peut toujours prendre une couleur « libre » parmi <span data-tex>\Delta(G)+1</span> :</p>
+    <p class="sm">Soit <span data-tex>\Delta(G)</span> le <b>degré maximum</b> des sommets. En colorant les sommets un par un, chaque sommet a au plus <span data-tex>\Delta(G)</span> voisins déjà colorés et peut toujours prendre une couleur « libre » parmi <span data-tex>\Delta(G)+1</span>.</p>
     <div data-tex-display>\chi(G) \ \leq\ \Delta(G) + 1</div>
-    <p class="sm">(cette borne est serrée pour un graphe complet ou un cycle impair.)</p>
+    <p class="sm">La borne est atteinte pour tout graphe complet et tout cycle impair.</p>
   </div>
 </section>
 
-<section class="slide">
+<section id="welsh-powell" class="slide">
   <div class="eyebrow"><span class="dot"></span>Un algorithme glouton</div>
   <h2>Welsh–Powell</h2>
   <div class="card">
     <span class="tag">Principe</span>
     <ol class="props sm">
-      <li><b>1.</b> Ranger les sommets par <b>degré décroissant</b> ;</li>
-      <li><b>2.</b> Prendre une première couleur. L'attribuer au premier sommet non colorié, puis à chaque sommet suivant <b>non adjacent</b> à un déjà colorié de cette couleur ;</li>
-      <li><b>3.</b> Prendre une nouvelle couleur et recommencer, jusqu'à ce que tout soit colorié.</li>
+      <li>Ranger les sommets par <b>degré décroissant</b>. Choisir un ordre en cas d’égalité.</li>
+      <li>Prendre une nouvelle couleur et parcourir la liste dans cet ordre. Colorier chaque sommet encore libre dès qu’<b>aucun de ses voisins</b> ne porte cette couleur.</li>
+      <li>Recommencer l’étape 2 jusqu’à ce que tous les sommets soient coloriés.</li>
     </ol>
   </div>
   <div class="card demo" style="margin-top:.8rem">
     <span class="tag">Remarque</span>
-    <p class="sm">L'algorithme donne <b>une</b> coloration propre, pas forcément celle de nombre chromatique minimum. Il majore <span data-tex>\chi(G)</span> et sert dans la pratique : affectation de fréquences, planning d'examens, allocation de registres…</p>
+    <p class="sm">Une coloration obtenue avec <span data-tex>k</span> couleurs prouve que <span data-tex>\chi(G)\leq k</span>. Pour conclure à l’égalité, on peut chercher une clique de <span data-tex>k</span> sommets. L’ordre choisi en cas d’égalité peut influer sur le résultat.</p>
   </div>
 </section>
 
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Pourquoi c'est important</div>
-  <h2>Six situations<br>que la coloration résout</h2>
+<section id="applications" class="slide scroll">
+  <div class="eyebrow"><span class="dot"></span>Applications</div>
+  <h2>Six problèmes de coloration</h2>
   <div class="concrete">
     <div>
       <h3>Carte de géographie</h3>
-      <p>Colorier les pays d'une carte de sorte que deux pays voisins aient des couleurs différentes : c'est le célèbre <b>théorème des quatre couleurs</b> (démontré en 1976), qui dit que 4 couleurs suffisent pour n'importe quelle carte planaire.</p>
+      <p>Deux régions sont voisines si elles ont une frontière commune de longueur non nulle. Le <b>théorème des quatre couleurs</b> garantit que quatre couleurs suffisent sur une carte plane à régions connexes.</p>
     </div>
     <div>
       <h3>Planning d'examens</h3>
-      <p>Chaque <b>sommet</b> est une matière ; une <b>arête</b> entre deux matières s'il existe un élève qui passe les deux. Une coloration propre donne un planning : les matières de même couleur passent en même temps. <span class="result">χ(G) = nombre de créneaux</span> nécessaire.</p>
+      <p>Deux matières sont reliées si un élève doit passer les deux. Les matières de même couleur peuvent partager un créneau. Le minimum de créneaux vaut <span data-tex>\chi(G)</span>.</p>
     </div>
     <div>
       <h3>Fréquences radio</h3>
-      <p>Chaque antenne est un sommet ; une arête relie deux antennes assez proches pour interférer. Une coloration = une affectation de fréquences sans interférence ; χ(G) = nombre minimum de fréquences.</p>
+      <p>On relie deux antennes susceptibles d’interférer sur la même fréquence. Une couleur par fréquence permet de modéliser cette contrainte.</p>
     </div>
     <div>
       <h3>Attribution de salles</h3>
-      <p>Les activités sont les sommets ; une arête relie deux activités qui se chevauchent dans le temps. χ(G) donne le nombre minimum de salles pour tout accueillir en même temps.</p>
+      <p>Deux activités sont reliées si leurs horaires se chevauchent. Si les salles sont interchangeables, le nombre minimal de salles est <span data-tex>\chi(G)</span>.</p>
     </div>
     <div>
       <h3>Sudoku</h3>
-      <p>Un sudoku classique se modélise par un graphe à 81 sommets, chaque case reliée aux cases qui lui interdisent la même valeur. Résoudre le sudoku, c'est trouver une coloration propre avec 9 couleurs — et ces 9 sont le nombre chromatique.</p>
+      <p>Les 81 cases sont les sommets. On relie deux cases distinctes d’une même ligne, colonne ou région. Il faut prolonger la coloration donnée en utilisant les neuf chiffres.</p>
     </div>
     <div>
       <h3>Compilateur et registres</h3>
-      <p>Dans un compilateur, chaque variable est un sommet ; deux variables sont reliées si leurs durées de vie se chevauchent. Les colorier avec <span data-tex>k</span> couleurs, c'est allouer <span data-tex>k</span> registres processeur sans conflit.</p>
+      <p>On relie les variables dont les durées de vie se chevauchent. Chaque couleur représente un registre que plusieurs variables peuvent utiliser à des instants différents.</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="examens" class="slide">
   <div class="eyebrow"><span class="dot"></span>Un exemple complet</div>
   <h2>Planning des examens</h2>
   <div class="two-col top">
     <div>
-      <p class="sm">Cinq matières ; une arête relie deux matières qui ont au moins un étudiant en commun :</p>
-      <ul class="props sm" style="margin-top:.4rem">
-        <li>• M (maths), P (physique) et I (info) sont suivies ensemble par les scientifiques : arêtes M–P, P–I, M–I ;</li>
-        <li>• P et C (chimie) partagent des étudiants : arête P–C ;</li>
-        <li>• C et B (biologie) aussi : arête C–B ;</li>
-        <li>• B n'a aucun étudiant en commun avec M, P ni I.</li>
+      <p class="sm">Cinq épreuves sont prévues. On relie deux matières si au moins un élève passe les deux.</p>
+      <ul class="props sm">
+        <li>Les mathématiques (M), la physique (P) et l’informatique (I) sont en conflit deux à deux.</li>
+        <li>La chimie (C) a des élèves en commun avec la physique et la biologie (B). Il n’y a pas d’autre conflit.</li>
       </ul>
-      <p class="sm" style="margin-top:.6rem">Welsh–Powell. Degrés : P = 3, M = 2, I = 2, C = 2, B = 1 ; on traite donc P, M, I, C, B :</p>
-      <ul class="props sm" style="margin-top:.3rem">
-        <li>— couleur <b style="color:#B23A48">1</b> : P, puis B (le seul sommet non adjacent à P) ;</li>
-        <li>— couleur <b style="color:#1F8A70">2</b> : M, puis C (non adjacent à M) ;</li>
-        <li>— couleur <b style="color:#345995">3</b> : I.</li>
+      <p class="sm" style="margin-top:.75rem">On applique <b>Welsh–Powell</b> dans l’ordre P, M, I, C, B, de degrés respectifs 3, 2, 2, 2 et 1.</p>
+      <ul class="props sm">
+        <li><b style="color:var(--rose)">Créneau 1</b> · P et B.</li>
+        <li><b style="color:var(--green)">Créneau 2</b> · M et C.</li>
+        <li><b style="color:var(--blue)">Créneau 3</b> · I seul.</li>
       </ul>
-      <p class="sm" style="margin-top:.5rem"><span class="result">Trois créneaux</span> suffisent : {P, B} | {M, C} | {I}. Et on ne peut pas faire mieux : M, P, I forment un triangle, donc <span data-tex>\chi(G) = 3</span>.</p>
+      <p class="sm" style="margin-top:.65rem"><span class="result">Trois créneaux</span> suffisent et le triangle M–P–I en impose au moins trois. Donc <span data-tex>\chi(G)=3</span>.</p>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 300 230">
+      <svg class="g" role="img" aria-label="Graphe des conflits. Les arêtes sont MP, PI, MI, PC et CB." viewBox="0 0 300 230">
         <line class="edge" x1="150" y1="35" x2="60" y2="100"/>
         <line class="edge" x1="150" y1="35" x2="100" y2="200"/>
         <line class="edge" x1="60" y1="100" x2="100" y2="200"/>
@@ -581,26 +737,25 @@ body.mobile svg.g{width:100%;max-width:none}
   </div>
 </section>
 
-<!-- ============ §4 EULER ============ -->
-<section class="slide section">
+<section id="euler" class="slide section">
   <div class="num-big">4</div>
   <h1>Parcours<br>eulériens</h1>
 </section>
 
-<section class="slide">
+<section id="ponts" class="slide">
   <div class="eyebrow"><span class="dot"></span>Les ponts de Königsberg</div>
   <h2>Peut-on dessiner tout d'une traite ?</h2>
   <div class="two-col top">
     <div>
       <p class="sm">La ville de Königsberg (aujourd'hui Kaliningrad) comptait sept ponts. Les habitants cherchaient une promenade qui traverse <b>chaque pont une et une seule fois</b> et revienne au point de départ.</p>
-      <p class="sm" style="margin-top:.6rem">En 1735, Euler montre que c'est impossible — et fonde la théorie des graphes au passage. Il modélise les quatre rives par quatre sommets et les ponts par des arêtes.</p>
+      <p class="sm" style="margin-top:.6rem">Euler représente les deux rives et les deux îles par quatre sommets. Chacun des sept ponts donne une arête. Deux sommets peuvent ainsi être reliés plusieurs fois.</p>
       <div class="card amber" style="margin-top:.9rem">
         <span class="tag">Observation d'Euler</span>
-        <p class="sm">Dans une telle promenade, chaque sommet est <b>traversé</b> : à chaque passage on y entre par une arête et on en sort par une autre. Les arêtes incidentes doivent donc s'apparier, et le degré du sommet doit être <b>pair</b>. Or à Königsberg, tous les sommets ont un degré impair : impossible.</p>
+        <p class="sm">À chaque entrée sur une terre doit correspondre une sortie, y compris au point de départ pour un trajet fermé. Les arêtes doivent donc s’apparier à chaque sommet. Les quatre degrés sont impairs, ce qui exclut un tel retour.</p>
       </div>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 300 220">
+      <svg class="g" role="img" aria-label="Les sept ponts de Königsberg, dont deux arêtes AC et deux arêtes BC." viewBox="0 0 300 220">
         <path class="edge" d="M 150 30 Q 110 60 120 110"/>
         <path class="edge" d="M 150 30 Q 165 75 120 110"/>
         <path class="edge" d="M 150 190 Q 110 160 120 110"/>
@@ -613,37 +768,37 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="250" cy="110" r="17"/><text x="250" y="110">D</text></g>
         <g class="node"><circle cx="150" cy="190" r="17"/><text x="150" y="190">B</text></g>
       </svg>
-      <p class="sm muted" style="text-align:center;margin-top:.4rem">Les quatre rives (A : rive nord, B : rive sud, C : l'île, D : la rive est) et les sept ponts. Degrés : A = 3, B = 3, C = 5, D = 3 — tous impairs.</p>
+      <p class="sm muted" style="text-align:center;margin-top:.4rem">A et B représentent les deux rives, C et D les deux îles. Leurs degrés respectifs valent 3, 3, 5 et 3.</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="critere" class="slide">
   <div class="eyebrow"><span class="dot"></span>Définitions</div>
   <h2>Chaîne et cycle eulériens</h2>
   <div class="card">
     <span class="tag">Définitions</span>
     <ul class="props sm">
-      <li>• Une <b>chaîne eulérienne</b> parcourt <b>chaque arête du graphe exactement une fois</b> ;</li>
-      <li>• un <b>cycle eulérien</b> est une chaîne eulérienne qui revient à son sommet de départ.</li>
+      <li>Une <b>chaîne eulérienne</b> parcourt <b>chaque arête exactement une fois</b>. Un sommet peut être visité plusieurs fois.</li>
+      <li>Un <b>cycle eulérien</b> est une chaîne eulérienne qui revient à son sommet de départ.</li>
     </ul>
   </div>
   <div class="card amber" style="margin-top:.8rem">
     <span class="tag">Théorème d'Euler</span>
-    <p class="sm">Soit <span data-tex>G</span> un graphe connexe. Alors :</p>
+    <p class="sm">On suppose le graphe <span data-tex>G</span> <b>non orienté et connexe</b>, avec au moins une arête.</p>
     <ul class="props sm" style="margin-top:.4rem">
-      <li>• <span data-tex>G</span> admet un <b>cycle</b> eulérien si et seulement si <b>tous</b> ses sommets ont un degré pair ;</li>
-      <li>• <span data-tex>G</span> admet une <b>chaîne</b> eulérienne (non fermée) si et seulement s'il a <b>exactement deux</b> sommets de degré impair. La chaîne commence à l'un et finit à l'autre.</li>
+      <li><span data-tex>G</span> admet un <b>cycle</b> eulérien si et seulement si <b>tous</b> ses sommets ont un degré pair.</li>
+      <li><span data-tex>G</span> admet une <b>chaîne</b> eulérienne (non fermée) si et seulement s'il a <b>exactement deux</b> sommets de degré impair. La chaîne commence à l'un et finit à l'autre.</li>
     </ul>
   </div>
 </section>
 
-<section class="slide">
+<section id="exemples-euler" class="slide">
   <div class="eyebrow"><span class="dot"></span>Trois graphes, trois cas</div>
   <h2>À vérifier d'un coup d'œil</h2>
   <div class="grid2 three">
     <div class="g-wrap" style="flex-direction:column">
-      <svg class="g" viewBox="0 0 160 160" style="width:min(16vw,220px)">
+      <svg class="g" role="img" aria-label="Triangle ABC." viewBox="0 0 160 160" style="width:min(16vw,220px)">
         <line class="edge" x1="80" y1="30" x2="30" y2="110"/>
         <line class="edge" x1="80" y1="30" x2="130" y2="110"/>
         <line class="edge" x1="30" y1="110" x2="130" y2="110"/>
@@ -654,7 +809,7 @@ body.mobile svg.g{width:100%;max-width:none}
       <p class="sm" style="text-align:center"><b style="color:var(--green)">Cycle eulérien</b><br>Tous les degrés valent 2.</p>
     </div>
     <div class="g-wrap" style="flex-direction:column">
-      <svg class="g" viewBox="0 0 180 160" style="width:min(16vw,220px)">
+      <svg class="g" role="img" aria-label="Losange ABCD avec une diagonale BD." viewBox="0 0 180 160" style="width:min(16vw,220px)">
         <line class="edge" x1="30" y1="80" x2="90" y2="30"/>
         <line class="edge" x1="90" y1="30" x2="150" y2="80"/>
         <line class="edge" x1="30" y1="80" x2="90" y2="130"/>
@@ -665,10 +820,10 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="150" cy="80" r="16"/><text x="150" y="80">C</text></g>
         <g class="node"><circle cx="90" cy="130" r="16"/><text x="90" y="130">D</text></g>
       </svg>
-      <p class="sm" style="text-align:center"><b style="color:var(--amber)">Chaîne eulérienne</b><br>Deux degrés impairs (B et D) : chaîne B→…→D.</p>
+      <p class="sm" style="text-align:center"><b style="color:var(--amber)">Chaîne eulérienne ouverte</b><br>Seuls B et D sont de degré impair.<br>B–A–D–B–C–D convient.</p>
     </div>
     <div class="g-wrap" style="flex-direction:column">
-      <svg class="g" viewBox="0 0 180 160" style="width:min(16vw,220px)">
+      <svg class="g" role="img" aria-label="Graphe complet à quatre sommets." viewBox="0 0 180 160" style="width:min(16vw,220px)">
         <line class="edge" x1="30" y1="40" x2="150" y2="40"/>
         <line class="edge" x1="30" y1="40" x2="30" y2="120"/>
         <line class="edge" x1="150" y1="40" x2="150" y2="120"/>
@@ -680,44 +835,51 @@ body.mobile svg.g{width:100%;max-width:none}
         <g class="node"><circle cx="30" cy="120" r="16"/><text x="30" y="120">C</text></g>
         <g class="node"><circle cx="150" cy="120" r="16"/><text x="150" y="120">D</text></g>
       </svg>
-      <p class="sm" style="text-align:center"><b style="color:#B23A48">Ni l'un ni l'autre</b><br>Quatre sommets de degré 3 : impossible.</p>
+      <p class="sm" style="text-align:center"><b style="color:var(--rose)">Aucun parcours eulérien</b><br>Les quatre sommets sont de degré 3.</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="trace" class="slide">
   <div class="eyebrow"><span class="dot"></span>Application</div>
   <h2>Dessiner d'un seul trait</h2>
-  <p class="lead">« Dessiner une figure sans lever le crayon et sans repasser sur un trait » revient à chercher une chaîne eulérienne dans le graphe où les sommets sont les intersections et les arêtes les traits. Le théorème d'Euler donne la réponse <b>en un coup d'œil</b> : il suffit de compter les sommets de degré impair.</p>
+  <p class="lead">On choisit les extrémités et les intersections où l’on peut changer de direction comme sommets. Chaque trait entre deux de ces points est une arête. On vérifie d’abord que <b>tous les traits sont reliés</b>, puis on compte les sommets de degré impair.</p>
   <div class="card amber" style="margin-top:.9rem">
     <span class="tag">À retenir</span>
     <ul class="props sm">
-      <li>• <b>0</b> sommet de degré impair : on peut le faire, en revenant au départ ;</li>
-      <li>• <b>2</b> sommets de degré impair : on peut le faire, en commençant à l'un et en finissant à l'autre ;</li>
-      <li>• <b>plus</b> de 2 : impossible.</li>
+      <li>Avec <b>zéro</b> sommet de degré impair, on peut revenir au départ.</li>
+      <li>Avec <b>deux</b> sommets de degré impair, on commence à l’un et on termine à l’autre.</li>
+      <li>Avec <b>plus de deux</b> sommets de degré impair, le tracé est impossible.</li>
     </ul>
+  </div>
+  <div class="card green">
+    <span class="tag">Retour aux sept ponts</span>
+    <p class="sm">Même en renonçant à revenir au point de départ, il reste quatre sommets de degré impair. On ne peut donc pas franchir les sept ponts exactement une fois.</p>
   </div>
 </section>
 
-<!-- ============ §5 DIJKSTRA ============ -->
-<section class="slide section">
+<section id="dijkstra" class="slide section">
   <div class="num-big">5</div>
-  <h1>Dijkstra :<br>plus court chemin</h1>
+  <h1>Plus courts chemins<br>avec Dijkstra</h1>
 </section>
 
-<section class="slide">
+<section id="poids" class="slide">
   <div class="two-col">
     <div>
       <div class="eyebrow"><span class="dot"></span>Graphes pondérés</div>
       <h2>Des arêtes avec un coût</h2>
       <div class="card">
         <span class="tag">Définition</span>
-        <p class="sm">Un <b>graphe pondéré</b> est un graphe où chaque arête <span data-tex>(i,j)</span> porte un nombre <span data-tex>p(i,j)\geq 0</span>, son <b>poids</b> (durée, distance, coût…).</p>
-        <p class="sm" style="margin-top:.5rem">La <b>longueur</b> d'une chaîne est la somme des poids des arêtes qui la composent. Un <b>plus court chemin</b> de <span data-tex>s</span> à <span data-tex>t</span> est une chaîne de <span data-tex>s</span> à <span data-tex>t</span> de longueur minimale.</p>
+        <p class="sm">Dans un <b>graphe pondéré</b>, on associe à chaque arête un nombre réel, son <b>poids</b>. Pour l’algorithme de Dijkstra, on suppose que tous les poids vérifient <span data-tex>p(i,j)\geq 0</span>.</p>
+        <p class="sm" style="margin-top:.5rem">La <b>longueur</b> d’une chaîne compte ses arêtes. Son <b>coût</b> additionne leurs poids. Un plus court chemin au sens des poids minimise ce coût.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Deux trajets de longueur 2</span>
+        <p class="sm">A–D–E coûte 2 + 5 = 7, tandis que A–B–E coûte 7 + 4 = 11. Reste à vérifier qu’aucun autre trajet ne coûte moins de 7.</p>
       </div>
     </div>
     <div class="g-wrap">
-      <svg class="g" viewBox="0 0 320 220">
+      <svg class="g" role="img" aria-label="Poids des arêtes. AB vaut 7, AD 2, BC 3, DE 5, BE 4 et EC 6." viewBox="0 0 320 220">
         <line class="edge" x1="60" y1="50" x2="200" y2="50"/>
         <line class="edge" x1="60" y1="50" x2="60" y2="170"/>
         <line class="edge" x1="200" y1="50" x2="280" y2="110"/>
@@ -740,215 +902,380 @@ body.mobile svg.g{width:100%;max-width:none}
   </div>
 </section>
 
-<section class="slide">
+<section id="algorithme" class="slide">
   <div class="eyebrow"><span class="dot"></span>L'idée de Dijkstra (1959)</div>
   <h2>Avancer sommet par sommet,<br>du plus proche au plus lointain</h2>
   <div class="card">
     <span class="tag">Algorithme</span>
     <ol class="props sm">
-      <li><b>1.</b> Mettre une distance 0 au sommet de départ, <span data-tex>+\infty</span> ailleurs. Aucun sommet n'est encore <b>fixé</b>.</li>
-      <li><b>2.</b> Choisir le sommet non fixé de plus petite distance ; le marquer fixé.</li>
-      <li><b>3.</b> Pour chacun de ses voisins non fixés, améliorer sa distance : si « distance du sommet fixé » + « poids de l'arête » est plus petit que sa distance actuelle, la remplacer.</li>
-      <li><b>4.</b> Reprendre au 2 tant qu'il reste des sommets non fixés.</li>
+      <li>Écrire <span data-tex>d(A)=0</span> au sommet de départ et <span data-tex>d(v)=+\infty</span> ailleurs. Aucun sommet n’est encore <b>fixé</b>.</li>
+      <li>Parmi les sommets non fixés de distance finie, en choisir un de distance minimale, noté <span data-tex>u</span>. Le fixer.</li>
+      <li>Pour chaque voisin non fixé <span data-tex>v</span>, comparer <span data-tex>d(v)</span> à <span data-tex>d(u)+p(u,v)</span>. Si la seconde valeur est plus petite, la retenir et noter <span data-tex>u</span> comme prédécesseur de <span data-tex>v</span>.</li>
+      <li>Reprendre à l’étape 2 s’il reste un sommet non fixé de distance finie. Les sommets de distance infinie sont inaccessibles.</li>
     </ol>
   </div>
   <div class="card amber" style="margin-top:.8rem">
     <span class="tag">Pourquoi ça marche</span>
-    <p class="sm">Les poids étant positifs, le sommet de plus petite distance <b>non fixé</b> ne peut plus être amélioré par un autre chemin : y passer d'abord par un troisième sommet non fixé coûterait au moins autant que la distance actuelle. Sa distance est donc définitive.</p>
+    <p class="sm">Une fois A fixé, considérons un trajet de A à <span data-tex>u</span>. Soit <span data-tex>v</span> son premier sommet non fixé. Le préfixe jusqu’à <span data-tex>v</span> coûte au moins <span data-tex>d(v)</span>, car son prédécesseur a déjà été traité. Or <span data-tex>d(v)\ge d(u)</span> par le choix de <span data-tex>u</span>. Les poids sont positifs ou nuls, donc la suite du trajet ne peut pas réduire ce coût.</p>
   </div>
 </section>
 
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Déroulement sur le graphe précédent</div>
+<section id="atelier-dijkstra" class="slide">
+  <div class="eyebrow"><span class="dot"></span>Atelier interactif · Plus courts chemins</div>
   <h2>Dijkstra depuis A</h2>
-  <p class="sm" style="margin-bottom:.6rem">Chaque ligne du tableau donne les distances après avoir fixé un sommet (en gras à gauche). Un <span data-tex>\infty</span> signifie « pas encore atteint ».</p>
-  <table class="ptable">
-    <tr><th>fixé</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <div class="two-col">
+    <div class="g-wrap">
+      <svg class="g" role="img" aria-label="Poids des arêtes. AB vaut 7, AD 2, BC 3, DE 5, BE 4 et EC 6." viewBox="0 0 320 220">
+        <line data-edge="AB" class="edge" x1="60" y1="50" x2="200" y2="50"/>
+        <line data-edge="AD" class="edge" x1="60" y1="50" x2="60" y2="170"/>
+        <line data-edge="BC" class="edge" x1="200" y1="50" x2="280" y2="110"/>
+        <line data-edge="DE" class="edge" x1="60" y1="170" x2="180" y2="190"/>
+        <line data-edge="BE" class="edge" x1="200" y1="50" x2="180" y2="190"/>
+        <line data-edge="CE" class="edge" x1="280" y1="110" x2="180" y2="190"/>
+        <text class="wlab" x="125" y="42">7</text>
+        <text class="wlab" x="35" y="115">2</text>
+        <text class="wlab" x="255" y="78">3</text>
+        <text class="wlab" x="110" y="195">5</text>
+        <text class="wlab" x="205" y="130">4</text>
+        <text class="wlab" x="245" y="160">6</text>
+        <g data-node="A" class="node"><circle cx="60" cy="50" r="18"/><text x="60" y="50">A</text></g>
+        <g data-node="B" class="node"><circle cx="200" cy="50" r="18"/><text x="200" y="50">B</text></g>
+        <g data-node="C" class="node"><circle cx="280" cy="110" r="18"/><text x="280" y="110">C</text></g>
+        <g data-node="D" class="node"><circle cx="60" cy="170" r="18"/><text x="60" y="170">D</text></g>
+        <g data-node="E" class="node"><circle cx="180" cy="190" r="18"/><text x="180" y="190">E</text></g>
+      </svg>
+      <p class="sm muted dj-key">Les sommets fixés apparaissent en vert. Le dernier sommet fixé est cerclé d’orange.</p>
+    </div>
+    <div>
+      <div class="table-wrap"><table class="ptable" aria-label="Distances depuis A après chaque étape">
+    <thead><tr><th>fixé</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+    <tbody>
+    <tr><td>Début</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
     <tr><td class="hi">A (0)</td><td class="ok">0</td><td>7</td><td class="inf">∞</td><td>2</td><td class="inf">∞</td></tr>
     <tr><td class="hi">D (2)</td><td class="ok">0</td><td>7</td><td class="inf">∞</td><td class="ok">2</td><td>7</td></tr>
     <tr><td class="hi">B (7)</td><td class="ok">0</td><td class="ok">7</td><td>10</td><td class="ok">2</td><td>7</td></tr>
     <tr><td class="hi">E (7)</td><td class="ok">0</td><td class="ok">7</td><td>10</td><td class="ok">2</td><td class="ok">7</td></tr>
     <tr><td class="hi">C (10)</td><td class="ok">0</td><td class="ok">7</td><td class="ok">10</td><td class="ok">2</td><td class="ok">7</td></tr>
-  </table>
-  <div class="card green" style="max-width:60ch;margin-top:.6rem">
-    <span class="tag">Lecture</span>
-    <p class="sm">La distance de A à chaque sommet se lit dans la dernière ligne. En particulier <span data-tex>d(A,E)=7</span>, atteinte par le chemin A→D→E (poids 2 + 5) ; l'autre route A→B→E coûte 7 + 4 = 11, plus cher. De même <span data-tex>d(A,C)=10</span> par A→B→C (7 + 3), alors que A→D→E→C coûterait 2 + 5 + 6 = 13.</p>
+  </tbody></table></div>
+      <div class="dj-actions">
+        <button type="button" id="dj-prev">← Retour</button>
+        <span id="dj-count"></span>
+        <button type="button" id="dj-next">Étape suivante →</button>
+      </div>
+      <p class="card sm green" id="dj-info" aria-live="polite">La dernière ligne donne les distances minimales depuis A. B et E sont à égalité après le traitement de D.</p>
+    </div>
   </div>
 </section>
 
-<section class="slide">
+<section id="predecesseurs" class="slide">
   <div class="eyebrow"><span class="dot"></span>Et pour reconstruire le chemin ?</div>
   <h2>Garder le prédécesseur</h2>
   <div class="card">
     <span class="tag">Technique</span>
-    <p class="sm">Pour chaque sommet, on retient à chaque amélioration le <b>prédécesseur</b> qui a servi à l'améliorer. Une fois Dijkstra terminé, on remonte depuis le sommet d'arrivée, de prédécesseur en prédécesseur, pour reconstituer le chemin complet.</p>
+    <p class="sm">Lorsqu’une distance diminue, on mémorise le sommet qui permet cette amélioration. Pour retrouver un trajet de coût minimal, on remonte depuis l’arrivée jusqu’au départ, puis on inverse l’ordre obtenu.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Retour au problème initial</span>
+    <p class="sm">E a pour prédécesseur D, lui-même atteint depuis A. La chaîne A–D–E est donc optimale et son coût vaut <b>2 + 5 = 7</b>.</p>
+    <p class="sm">De même, A–B–C coûte <b>7 + 3 = 10</b>, au lieu de 2 + 5 + 6 = 13 pour A–D–E–C.</p>
   </div>
   <div class="card amber" style="margin-top:.8rem">
     <span class="tag">À retenir</span>
     <ul class="props sm">
-      <li>• Dijkstra nécessite des <b>poids positifs</b> (ou nuls). Avec des poids négatifs, il peut faire des erreurs ; on utilise alors d'autres algorithmes (Bellman–Ford).</li>
-      <li>• En pratique, Dijkstra sert dans les GPS, les routeurs internet (protocole OSPF), les jeux vidéo…</li>
+      <li>Dijkstra convient pour des <b>poids positifs ou nuls</b>. En présence de poids négatifs, on peut étudier le problème avec l’algorithme de Bellman–Ford.</li>
+      <li>En pratique, Dijkstra sert dans les GPS, les routeurs internet (protocole OSPF), les jeux vidéo…</li>
     </ul>
   </div>
 </section>
 
-<!-- ============ §6 POUR ALLER PLUS LOIN ============ -->
-<section class="slide section">
+<section id="parcours" class="slide section">
   <div class="num-big">6</div>
-  <h1>Pour aller<br>plus loin</h1>
+  <h1>Explorer les sommets<br>d’un graphe</h1>
 </section>
 
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Côté NSI</div>
-  <h2>Les graphes vus par l'informaticien</h2>
-  <p class="lead">En maths expertes, un graphe est un objet mathématique qu'on étudie avec des matrices et des théorèmes. En NSI, un graphe est une structure de données qu'on <b>stocke en mémoire</b> et qu'on parcourt avec des algorithmes.</p>
-  <div class="cta-nsi">
-    <div class="ct">
-      <b>Chapitre NSI « Structures de données »</b>
-      Deux représentations (matrice et dictionnaire d'adjacence), parcours en profondeur (DFS, avec une pile) et en largeur (BFS, avec une file), complexité en O(n + m), implémentation Python, animation « labyrinthe » à exécuter pas à pas.
+<section id="largeur-profondeur" class="slide">
+  <div class="eyebrow"><span class="dot"></span>Explorer tous les sommets accessibles</div>
+  <h2>Parcours en largeur et en profondeur</h2>
+  <div class="two-col">
+    <div class="g-wrap">
+      <svg class="g" role="img" aria-label="Arêtes du graphe non pondéré. AB, AD, BC, DE, BE et CE." viewBox="0 0 320 220">
+        <line class="edge" x1="60" y1="50" x2="200" y2="50"/>
+        <line class="edge" x1="60" y1="50" x2="60" y2="170"/>
+        <line class="edge" x1="200" y1="50" x2="280" y2="110"/>
+        <line class="edge" x1="60" y1="170" x2="180" y2="190"/>
+        <line class="edge" x1="200" y1="50" x2="180" y2="190"/>
+        <line class="edge" x1="280" y1="110" x2="180" y2="190"/>
+        <g class="node src"><circle cx="60" cy="50" r="18"/><text x="60" y="50">A</text></g>
+        <g class="node"><circle cx="200" cy="50" r="18"/><text x="200" y="50">B</text></g>
+        <g class="node"><circle cx="280" cy="110" r="18"/><text x="280" y="110">C</text></g>
+        <g class="node"><circle cx="60" cy="170" r="18"/><text x="60" y="170">D</text></g>
+        <g class="node"><circle cx="180" cy="190" r="18"/><text x="180" y="190">E</text></g>
+      </svg>
+      <p class="sm muted">On reprend le graphe précédent sans les poids. On part de A et on examine les voisins dans l’ordre alphabétique.</p>
     </div>
-    <a href="../../nsi/terminale/chapitre_structures/cours-structures.html#p7">Voir le chapitre →</a>
-  </div>
-  <div class="card demo" style="margin-top:1rem">
-    <span class="tag">Correspondances</span>
-    <ul class="props sm">
-      <li>• Les <b>parcours DFS/BFS</b> visitent chaque <b>sommet</b> accessible une fois (et non chaque arête, comme un parcours eulérien) ; ils existent pour tout graphe.</li>
-      <li>• <b>Dijkstra</b> s'implémente efficacement avec une <b>file de priorité</b> (tas binaire) : voir §6 du chapitre NSI.</li>
-      <li>• La <b>coloration</b> et la plupart des problèmes d'optimisation sur les graphes sont <b>NP-difficiles</b> : on y revient en algorithmique avancée.</li>
-    </ul>
+    <div>
+      <div class="card">
+        <span class="tag">En largeur · BFS</span>
+        <p class="sm">On marque A et on l’insère dans une file. On retire le premier sommet entré, puis on marque et on ajoute en fin de file chacun de ses voisins encore inconnus. On continue jusqu’à vider la file.</p>
+        <p class="sm"><b>Ordre de découverte</b> &nbsp; A, B, D, C, E.</p>
+        <p class="sm">Les distances en nombre d’arêtes sont 0 pour A, 1 pour B et D, 2 pour C et E.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">En profondeur · DFS</span>
+        <p class="sm">On empile et on marque chaque sommet découvert, puis on suit son premier voisin non marqué. Quand il n’en reste aucun, on dépile le sommet courant et on revient au précédent pour poursuivre l’exploration.</p>
+        <p class="sm"><b>Ordre de découverte</b> &nbsp; A, B, C, E, D.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ L'ESSENTIEL ============ -->
-<section class="slide scroll">
+<section id="listes" class="slide">
+  <div class="eyebrow"><span class="dot"></span>Deux représentations du même graphe</div>
+  <h2>Comment retrouver les voisins&nbsp;?</h2>
+  <div class="two-col">
+    <div class="card">
+      <span class="tag">Listes d’adjacence</span>
+      <table class="ptable" aria-label="Voisins des cinq sommets">
+        <tr><th>Sommet</th><th>Voisins</th></tr>
+        <tr><td>A</td><td>B, D</td></tr>
+        <tr><td>B</td><td>A, C, E</td></tr>
+        <tr><td>C</td><td>B, E</td></tr>
+        <tr><td>D</td><td>A, E</td></tr>
+        <tr><td>E</td><td>B, C, D</td></tr>
+      </table>
+      <p class="sm">On compte 12 entrées pour 6 arêtes. Chaque arête apparaît dans les listes de ses deux extrémités.</p>
+    </div>
+    <div>
+      <div class="card amber">
+        <span class="tag">Listes ou matrice&nbsp;?</span>
+        <p class="sm">Pour explorer un graphe simple connexe à <span data-tex>n</span> sommets et <span data-tex>m</span> arêtes, on traite chaque sommet une fois et on lit <span data-tex>2m</span> entrées de listes. En largeur comme en profondeur, le temps de parcours est en <span data-tex>O(n+m)</span>.</p>
+        <p class="sm">Avec une matrice d’adjacence, lire chaque ligne complète demande au total <span data-tex>n^2</span> lectures.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Et si les coûts varient&nbsp;?</span>
+        <p class="sm">En largeur, on découvre E depuis B avant de traiter D. Or le trajet le moins coûteux passe par D. Pour choisir le sommet de distance provisoire minimale, Dijkstra peut utiliser une <b>file de priorité</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="synthese" class="slide">
   <div class="eyebrow"><span class="dot"></span>Fiche de révision</div>
-  <h2>L'essentiel du chapitre</h2>
+  <h2>Quelle méthode choisir&nbsp;?</h2>
   <div class="grid2">
     <div class="card">
-      <span class="tag">Vocabulaire</span>
-      <p class="sm">Ordre, sommets, arêtes, degré, graphe complet, chaîne, cycle, connexité. Graphe orienté : arcs, chemins, circuits. Somme des degrés = <span data-tex>2|A|</span> ; le nombre de sommets de degré impair est pair.</p>
+      <span class="tag">Contrôler les degrés</span>
+      <p class="sm">Dans un graphe non orienté, la somme des degrés vaut le double du nombre d’arêtes. Le nombre de sommets de degré impair est pair.</p>
     </div>
     <div class="card">
-      <span class="tag">Matrice d'adjacence</span>
-      <p class="sm"><span data-tex>M_{i,j}=1</span> s'il y a une arête (ou un arc de <span data-tex>i</span> vers <span data-tex>j</span>), sinon 0. Symétrique pour un graphe non orienté. <span data-tex>(M^k)_{i,j}</span> = nombre de chaînes (ou de chemins) de longueur <span data-tex>k</span> de <span data-tex>i</span> à <span data-tex>j</span>.</p>
+      <span class="tag">Compter des trajets de longueur fixée</span>
+      <p class="sm">Pour la matrice d’adjacence <span data-tex>M</span>, <span data-tex>(M^k)_{i,j}</span> compte les chaînes ou chemins de longueur <span data-tex>k</span> qui vont de <span data-tex>i</span> à <span data-tex>j</span>. Les répétitions sont autorisées.</p>
     </div>
     <div class="card amber">
-      <span class="tag">Coloration</span>
-      <p class="sm"><span data-tex>\chi(G)\geq\omega(G)</span> (clique maximale) et <span data-tex>\chi(G)\leq\Delta(G)+1</span>. Welsh–Powell : glouton par degré décroissant. Planning, fréquences, salles.</p>
+      <span class="tag">Éviter des conflits</span>
+      <p class="sm">Une clique de taille <span data-tex>p</span> et une coloration propre à <span data-tex>q</span> couleurs donnent <span data-tex>p\leq \chi(G)\leq q</span>. Welsh–Powell traite les sommets par degré décroissant.</p>
     </div>
     <div class="card amber">
-      <span class="tag">Parcours eulérien</span>
-      <p class="sm">Cycle eulérien ⟺ tous les sommets ont un degré pair. Chaîne eulérienne non fermée ⟺ exactement 2 sommets de degré impair.</p>
+      <span class="tag">Parcourir chaque arête une fois</span>
+      <p class="sm">Dans un graphe non orienté connexe, il faut et il suffit d’avoir zéro sommet de degré impair pour un cycle eulérien, deux pour une chaîne eulérienne ouverte.</p>
     </div>
     <div class="card green">
-      <span class="tag">Dijkstra</span>
-      <p class="sm">Plus court chemin dans un graphe à poids positifs. Fixer les sommets du plus proche au plus lointain, améliorer les voisins non fixés.</p>
+      <span class="tag">Minimiser un coût</span>
+      <p class="sm">Pour des poids positifs ou nuls, Dijkstra fixe chaque distance minimale dans l’ordre croissant. Les prédécesseurs permettent de reconstruire un trajet optimal.</p>
     </div>
     <div class="card green">
-      <span class="tag">Côté NSI</span>
-      <p class="sm">Pour l'implémentation Python, les représentations, DFS/BFS et la complexité : <a href="../../nsi/terminale/chapitre_structures/cours-structures.html#p7" style="color:var(--green);text-decoration:underline">chapitre « Structures de données »</a>.</p>
+      <span class="tag">Explorer les sommets accessibles</span>
+      <p class="sm">Le parcours en largeur donne les distances en nombre d’arêtes. Le parcours en profondeur explore une branche avant de revenir sur ses pas.</p>
     </div>
   </div>
+  <div class="chapter-links"><a class="back" href="#accueil">↑ Début du cours</a><a class="back" href="../index.html">← Maths expertes</a></div>
 </section>
-
-</div>
+</main>
 
 <div class="controls">
-  <button id="prev">‹</button>
-  <span class="num"><span id="cur">1</span>/<span id="tot">1</span></span>
-  <button id="next">›</button>
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
   <span class="sep"></span>
-  <button id="tocBtn" title="Aller à une partie">Sommaire</button>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
   <span class="sep"></span>
   <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
   <span class="sep"></span>
   <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
 </div>
 
-<div class="toc-back" id="tocBack"></div>
-<nav class="toc" id="toc" aria-label="Sommaire du chapitre" aria-hidden="true">
-  <h4>Sommaire</h4>
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="../index.html">← Maths expertes</a>
+    <a href="../chapitre_7_matrices/matrices-COURS.html">Chapitre 6 · Calcul matriciel</a>
+  </div>
   <ol id="tocList"></ol>
-</nav>
+</dialog>
 
 <script>
-function renderMath(){
-  document.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-  document.querySelectorAll('[data-tex-display]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{displayMode:true,throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-}
-window.addEventListener('load',()=>setTimeout(renderMath,150));
+const slides = Array.from(document.querySelectorAll('.slide'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+function renderMath() {
 
-const slides=[...document.querySelectorAll('.slide')];let i=0;
-const cur=document.getElementById('cur'),tot=document.getElementById('tot'),prog=document.getElementById('prog');
-tot.textContent=slides.length;
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));cur.textContent=i+1;prog.style.width=((i+1)/slides.length*100)+'%';if(slides[i].scrollTop!==undefined)slides[i].scrollTop=0;}
-document.getElementById('next').onclick=()=>show(i+1);
-document.getElementById('prev').onclick=()=>show(i-1);
-document.addEventListener('keydown',e=>{if(document.body.classList.contains('mobile'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
-document.getElementById('printBtn').onclick=()=>window.print();
-
-const toc=document.getElementById('toc'),tocBack=document.getElementById('tocBack'),tocList=document.getElementById('tocList');
-function titleOf(h){
-  if(!h)return'Partie';
-  const c=h.cloneNode(true);
-  c.querySelectorAll('br').forEach(b=>b.replaceWith(document.createTextNode(' ')));
-  return c.textContent.replace(/\s+/g,' ').trim();
-}
-(function buildToc(){
-  const entries=[{n:'↑',t:'Début du cours',k:0}];
-  slides.forEach((s,k)=>{
-    if(!s.classList.contains('section'))return;
-    const num=s.querySelector('.num-big');
-    entries.push({n:num?num.textContent.trim():'',t:titleOf(s.querySelector('h1')),k});
-  });
-  entries.forEach(e=>{
-    const li=document.createElement('li'),b=document.createElement('button');
-    b.dataset.i=e.k;
-    const sp=document.createElement('span');sp.className='tnum';sp.textContent=e.n;
-    b.append(sp,document.createTextNode(e.t));
-    li.append(b);tocList.append(li);
-  });
-})();
-function openToc(o){toc.classList.toggle('open',o);tocBack.classList.toggle('open',o);toc.setAttribute('aria-hidden',String(!o));}
-document.getElementById('tocBtn').onclick=()=>openToc(!toc.classList.contains('open'));
-tocBack.onclick=()=>openToc(false);
-tocList.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const n=+b.dataset.i;openToc(false);
-  if(document.body.classList.contains('mobile')){
-    if(n===0)window.scrollTo({top:0,behavior:'smooth'});
-    else slides[n].scrollIntoView({behavior:'smooth',block:'start'});
-  }else show(n);
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openToc(false)});
-
-const mobileToggle=document.getElementById('mobileToggle');
-const mq=window.matchMedia('(max-width: 820px)');
-let manual=false;
-function scrollProg(){
-  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-  prog.style.width=(max>4?Math.min(100,h.scrollTop/max*100):100)+'%';
-}
-function setMobile(on){
-  document.body.classList.toggle('mobile',on);
-  mobileToggle.checked=on;
-  openToc(false);
-  if(on){
-    requestAnimationFrame(()=>{
-      if(i>0)slides[i].scrollIntoView({block:'start'});
-      scrollProg();
-    });
-  }else{
-    window.scrollTo(0,0);
-    show(i);
+  if (!window.katex) {
+    document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {el.style.overflowWrap='anywhere'});
+    return;
   }
+  document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {
+    katex.render(el.textContent, el, { displayMode:el.hasAttribute('data-tex-display'), throwOnError:false, strict:false });
+    el.dataset.done = '1';
+  });
 }
-mobileToggle.addEventListener('change',e=>{manual=true;setMobile(e.target.checked)});
-mq.addEventListener('change',e=>{if(!manual)setMobile(e.matches)});
-window.addEventListener('scroll',()=>{if(document.body.classList.contains('mobile'))scrollProg()},{passive:true});
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return title.textContent.replace(/\s+/g,' ').trim();
+}
+slides.forEach((s,k) => {
+  if (!s.id) s.id = 'page-'+(k+1);
+  const li = document.createElement('li'), button = document.createElement('button');
+  const num = document.createElement('span');
+  num.className = 'tnum';
+  num.textContent = String(k+1).padStart(2,'0');
+  if (s.classList.contains('section')) li.className='part';
+  const prefix = (s.id==='rappels'||s.id==='adjacence') ? 'Rappel · ' : '';
+  button.append(num,document.createTextNode(prefix+heading(s)));
+  button.addEventListener('click',()=>{toc.close(); goTo(k);});
+  li.append(button);
+  tocList.append(li);
+});
+function progress() {
+  const root = document.documentElement;
+  const scrollHeight = root.scrollHeight-root.clientHeight;
+  const value = mobileToggle.checked ? (scrollHeight>0 ? root.scrollTop/scrollHeight : 1) : (current+1)/slides.length;
+  byId('prog').style.width = (100*Math.min(1,Math.max(0,value)))+'%';
+}
+function goTo(k,remember=true) {
+  current = Math.max(0,Math.min(slides.length-1,k));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  byId('cur').textContent = current+1;
+  byId('prev').disabled = current===0;
+  byId('next').disabled = current===slides.length-1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({block:'start'});
+  else target.scrollTop = 0;
+  if (remember && location.protocol!=='file:') history.replaceState(null,'','#'+target.id);
+  progress();
+}
+function fromHash() {
+  const k = slides.findIndex(s=>'#'+s.id===location.hash);
+  goTo(k<0?0:k,false);
+}
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile',value);
+  mobileToggle.checked=value;
+  if(!value) window.scrollTo(0,0);
+  goTo(k,false);
+}
+function getMobilePosition(){
+  const k=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.25);
+  return k<0?slides.length-1:k;
+}
+byId('next').onclick=()=>goTo(current+1);
+byId('prev').onclick=()=>goTo(current-1);
+byId('printBtn').onclick=()=>window.print();
+byId('tocBtn').onclick=()=>{
+  const k=mobileToggle.checked?getMobilePosition():current;
+  Array.from(tocList.children).forEach((li,n)=>li.firstChild.setAttribute('aria-current',String(k===n)));
+  toc.showModal();
+  tocList.children[k].scrollIntoView({block:'center'});
+};
+byId('closeToc').onclick=()=>toc.close();
+toc.addEventListener('click',event=>{
+  if(event.target!==toc) return;
+  const box=toc.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) toc.close();
+});
+document.addEventListener('keydown',e=>{
+  if (toc.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight*.8;
+  if (e.key==='ArrowRight') goTo(current+1);
+  else if (e.key==='ArrowLeft') goTo(current-1);
+  else if (e.key==='PageDown'||e.key===' ') {
+    if (s.scrollTop+s.clientHeight<s.scrollHeight-2) s.scrollBy(0,amount);
+    else goTo(current+1);
+  } else if (e.key==='PageUp') {
+    if (s.scrollTop>1) s.scrollBy(0,-amount);
+    else goTo(current-1);
+  } else if(e.key==='Home') goTo(0);
+  else if(e.key==='End') goTo(slides.length-1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change',()=>{manual=true;setMobile(mobileToggle.checked)});
+mq.addEventListener('change',()=>{if(!manual)setMobile(mq.matches)});
+window.addEventListener('scroll',()=>{if(mobileToggle.checked)progress()},{passive:true});
+window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.slide a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    const k=slides.findIndex(s=>s.id===link.hash.slice(1));
+    if(k<0) return;
+    event.preventDefault();
+    goTo(k);
+  });
+});
 
-show(0);
+/* Le graphe du cours et ses distances depuis A. */
+(()=>{
+  const workshop=byId('atelier-dijkstra');
+  const rows=Array.from(workshop.querySelectorAll('tbody tr'));
+  const prev=byId('dj-prev'), next=byId('dj-next');
+  const steps=[
+    ['', [], 'Seul le sommet de départ A a une distance finie. Le symbole ∞ signifie qu’aucun trajet n’a encore été trouvé.'],
+    ['A', ['AB','AD'], 'On fixe A. Ses voisins B et D reçoivent respectivement 7 et 2. Le plus proche est D.'],
+    ['D', ['AD','DE'], 'Depuis D, on atteint E au coût 2 + 5 = 7. B et E sont à égalité. On choisit B dans l’ordre alphabétique.'],
+    ['B', ['AB','BC'], 'B donne un premier trajet vers C de coût 7 + 3 = 10. Passer par B pour atteindre E coûterait 7 + 4 = 11. On garde 7.'],
+    ['E', ['AD','DE','CE'], 'Le trajet A–D–E–C coûte 7 + 6 = 13. Il n’améliore pas la distance de C, qui reste égale à 10.'],
+    ['C', ['AB','BC','AD','DE'], 'Toutes les distances sont fixées. Les arêtes en orange forment un arbre de plus courts chemins depuis A. E est à distance 7 par D et C à distance 10 par B.']
+  ];
+  let step=0;
+  function refresh(){
+    const [active,edges,explanation]=steps[step];
+    const done=steps.slice(1,step+1).map(s=>s[0]);
+    rows.forEach((row,n)=>{
+      row.classList.toggle('future-step',n>step);
+      row.setAttribute('aria-hidden',String(n>step));
+      row.classList.toggle('current-step',n===step);
+    });
+    workshop.querySelectorAll('[data-node]').forEach(node=>{
+      node.classList.toggle('src',node.dataset.node===active);
+      node.classList.toggle('done',done.includes(node.dataset.node));
+    });
+    workshop.querySelectorAll('[data-edge]').forEach(edge=>{
+      edge.classList.toggle('hi',edges.includes(edge.dataset.edge));
+    });
+    byId('dj-info').textContent=explanation;
+    byId('dj-count').textContent=step+' / '+(steps.length-1);
+    prev.disabled=step===0;
+    next.textContent=step===steps.length-1?'Recommencer':'Étape suivante →';
+  }
+  prev.addEventListener('click',()=>{step=Math.max(0,step-1);refresh()});
+  next.addEventListener('click',()=>{step=(step+1)%steps.length;refresh()});
+  refresh();
+})();
 setMobile(mq.matches);
+fromHash();
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMath();
+  if(location.hash && mobileToggle.checked) document.fonts.ready.then(fromHash);
+  progress();
+});
 </script>
 </body>
 </html>

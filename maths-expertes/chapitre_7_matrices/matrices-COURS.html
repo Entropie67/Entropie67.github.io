@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matrices · Terminale maths expertes</title>
+<title>Calcul matriciel et applications aux graphes · Terminale maths expertes</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +20,20 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--indigo);color:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+
 .deck{position:fixed;inset:0}
 .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:5.5vh 8vw;opacity:0;transition:opacity .4s ease}
 .slide.active{display:flex;opacity:1}
 .slide.scroll{justify-content:flex-start;overflow-y:auto}
+
 .slide.section{justify-content:center}
 .slide.section .num-big{font-family:'Fraunces';font-size:clamp(4rem,12vw,10rem);color:rgba(183,156,255,.18);line-height:.8;font-weight:600}
 .slide.section h1{margin-top:-2rem}
+
 .eyebrow{font-size:clamp(.7rem,1.05vw,.92rem);font-weight:600;color:var(--violet-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
 .eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber)}
+.eyebrow.tp .dot{background:var(--green)}
+
 h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,5.5vw,4.6rem);line-height:1.02;letter-spacing:-.015em}
 h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,3.3vw,2.7rem);line-height:1.1;margin-bottom:1.3rem;letter-spacing:-.01em}
 h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.35rem);margin:0 0 .5rem;color:var(--violet-soft)}
@@ -36,7 +41,9 @@ h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.3
 .sm{font-size:clamp(.85rem,1.2vw,1.05rem);line-height:1.5}
 .muted{color:var(--muted)}
 .result{color:var(--amber);font-weight:600}
+.imag{color:var(--violet-soft);font-weight:600}
 .ok{color:var(--green);font-weight:600}
+
 .card{background:rgba(124,77,255,.08);border-left:3px solid var(--violet);border-radius:0 14px 14px 0;padding:1.3rem 1.6rem;max-width:66ch}
 .card.amber{background:rgba(240,162,2,.09);border-left-color:var(--amber)}
 .card.demo{background:rgba(255,255,255,.03);border-left-color:var(--muted)}
@@ -48,9 +55,12 @@ h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.3
 .card.demo .tag{color:var(--muted)}
 .card.green .tag{color:var(--green)}
 .card.rose .tag{color:var(--rose)}
+
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
 .two-col.top{align-items:start}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
 .katex{font-size:1.04em}
 [data-tex-display]{margin:.5rem 0}
 .ex{font-size:clamp(.95rem,1.4vw,1.22rem);line-height:1.9}
@@ -58,6 +68,7 @@ ul.props,ul.list{padding:0;margin-top:.5rem}
 ul.props li,ul.list li{margin:.35rem 0;list-style:none}
 ul.props li::before{content:"• ";color:var(--violet-soft)}
 
+/* exemples row */
 .exrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:.9rem 0}
 .exrow > div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.88rem}
 .exrow > div .lb{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;display:block}
@@ -65,21 +76,18 @@ ul.props li::before{content:"• ";color:var(--violet-soft)}
 .exrow > div.hi{border-color:var(--amber)}
 .exrow > div.hi .vl{color:var(--amber)}
 
-/* matrices visuelles */
-.mat{display:inline-grid;gap:.2rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);margin:.3rem;font-family:'JetBrains Mono', monospace;font-size:.95rem;line-height:1;position:relative}
-.mat .cell{min-width:1.8em;text-align:center;padding:.25rem}
-.mat .cell.hi{color:var(--amber);font-weight:600;background:rgba(240,162,2,.1);border-radius:4px}
-.mat .cell.hr{color:var(--green);font-weight:600;background:rgba(62,207,142,.08);border-radius:4px}
-.mat::before,.mat::after{content:"";position:absolute;top:4px;bottom:4px;width:6px;border:1px solid var(--paper);border-top-left-radius:3px;border-bottom-left-radius:3px}
-.mat::before{left:0;border-right:none}
-.mat::after{right:0;border-left:none;border-top-left-radius:0;border-bottom-left-radius:0;border-top-right-radius:3px;border-bottom-right-radius:3px}
-.mat-wrap{display:flex;justify-content:center;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.9rem 0}
-.mat-wrap .op{font-family:'JetBrains Mono', monospace;font-size:1.3rem;color:var(--amber);font-weight:700}
-
-/* code pour python */
-pre.code{font-family:'JetBrains Mono', monospace;font-size:.84rem;line-height:1.6;background:#0c0e15;border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;overflow-x:auto;color:#d6dae6;white-space:pre;font-variant-ligatures:none;max-width:70ch}
+/* code pour TP */
+pre.code{font-family:'JetBrains Mono', monospace;font-size:.84rem;line-height:1.6;background:#0c0e15;
+    border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;
+    overflow-x:auto;color:#d6dae6;white-space:pre;font-variant-ligatures:none;max-width:70ch}
 pre.code .kw{color:#c792ea} pre.code .fn{color:#82aaff} pre.code .nb{color:#f78c6c}
 pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
+
+.tp-badge{display:inline-block;background:rgba(62,207,142,.14);border:1px solid rgba(62,207,142,.4);color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:.25rem .55rem;border-radius:5px;text-transform:uppercase;margin-bottom:.8rem}
+
+/* table de calculs posés */
+.calc{font-family:'JetBrains Mono', monospace;font-size:.95rem;line-height:1.7;background:var(--ink);border-radius:10px;padding:.9rem 1.2rem;color:var(--paper);display:inline-block}
+.calc .hl{color:var(--amber);font-weight:600}
 
 .controls{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;align-items:center;background:rgba(45,42,69,.85);backdrop-filter:blur(10px);padding:.45rem .6rem;border-radius:100px;border:1px solid var(--line);z-index:50;font-size:.85rem}
 .controls button{font-family:inherit;font-size:.85rem;background:transparent;color:var(--paper);border:none;cursor:pointer;padding:.4rem .65rem;border-radius:100px;transition:background .2s}
@@ -93,6 +101,7 @@ pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
 .toggle .track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--paper);transition:transform .2s}
 .toggle input:checked + .track{background:var(--amber)}
 .toggle input:checked + .track::after{transform:translateX(15px)}
+
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--violet);z-index:60;transition:width .3s}
 
 @media print{
@@ -105,34 +114,46 @@ pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
   .slide.section:first-of-type{break-before:avoid}
   .slide.section .num-big{font-size:20pt;color:var(--violet);display:inline;margin-right:3mm}
   .slide.section h1{display:inline;font-size:19pt;margin:0}
-  .slide.cover{border-bottom:2px solid var(--violet);padding-bottom:4mm;margin-bottom:6mm}
+  .slide.cover{border-bottom:2px solid var(--violet);padding-bottom:4mm;margin-bottom:6mm;break-after:avoid;break-before:avoid}
   .eyebrow{color:var(--violet);margin-bottom:.25rem;font-size:8pt}
   h1{font-size:22pt;color:var(--ink)} h2{font-size:14pt;color:var(--violet);margin:0 0 2.5mm} h3{font-size:11pt;color:var(--violet)}
   .lead,.sm,.ex{font-size:10pt;color:var(--ink);max-width:none;line-height:1.5}
-  .two-col,.grid2{grid-template-columns:1fr;gap:0}
+  .two-col,.grid2,.grid3{grid-template-columns:1fr;gap:0}
   .card{background:#F4F0FF;border-left:3px solid var(--violet);color:var(--ink);max-width:none;padding:2.5mm 4mm;border-radius:0 5px 5px 0;margin-bottom:2mm}
   .card.amber{background:#FDF6E7;border-left-color:var(--amber)}
-  .card.green{background:#E8F7F0;border-left-color:var(--green)}
   .card.demo{background:#F6F6FA;border-left-color:#999}
+  .card.green{background:#E8F7F0;border-left-color:var(--green)}
   .card.rose{background:#FDE8F0;border-left-color:var(--rose)}
-  .tag{color:var(--violet)} .card.amber .tag{color:#B8730C} .card.green .tag{color:#1F8A70}
-  .exrow > div{background:#f8f8fc;border:1px solid #ddd;color:var(--ink)}
+  .tag{color:var(--violet)} .card.amber .tag{color:#B8730C} .card.green .tag{color:#1F8A70} .card.rose .tag{color:#B23A48}
+  .result{color:#B8730C}
   pre.code{background:#1a1c25;color:#f0f0f0;padding:3mm;font-size:8pt}
-  .mat{background:#f8f8fc;color:var(--ink);border:1px solid #ddd}
-  .mat::before,.mat::after{border-color:var(--ink)}
+  .tp-badge{background:#E8F7F0;color:#1F8A70;border:1px solid #1F8A70}
+  .exrow > div{background:#f8f8fc;border:1px solid #ddd;color:var(--ink)}
+  .exrow > div .lb{color:#777}
+  .calc{background:#f0f0f0;color:#333}
 }
-.toc-back{position:fixed;inset:0;background:rgba(20,18,40,.62);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
-.toc-back.open{opacity:1;pointer-events:auto}
-.toc{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(430px,92vw);max-height:76vh;overflow-y:auto;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.1rem 1.2rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.toc.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.toc h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;color:var(--violet-soft);margin-bottom:.6rem;padding-left:.5rem}
+
+
+.toc{position:fixed;inset:0;margin:auto;width:min(610px,94vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;
+     background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0007}
+.toc::backdrop{background:rgba(20,18,40,.72);backdrop-filter:blur(3px)}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.35rem;margin:0}
 .toc ol{list-style:none;padding:0;margin:0}
-.toc button{width:100%;display:flex;gap:.75rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:.97rem;line-height:1.35;color:var(--paper);padding:.62rem .55rem;border-radius:9px;transition:background .18s}
-.toc button:hover,.toc button:focus-visible{background:rgba(124,77,255,.22);outline:none}
-.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.8rem;min-width:1.1rem;flex:none}
+.toc button,.reveal{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
+            font-family:inherit;font-size:.94rem;line-height:1.35;color:var(--paper);padding:.6rem .5rem;border-radius:9px}
+.toc li button{width:100%}
+.toc button:hover,.toc button:focus-visible,.toc button[aria-current="true"],.reveal:hover{background:rgba(124,77,255,.25)}
+.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{font-weight:bold;margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--violet-soft)}
+.toc .item-method button{color:#ffd172}
+.toc .documents{margin:.5rem 0 1rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
 body.mobile{overflow:visible;height:auto;min-height:100%;-webkit-text-size-adjust:100%}
 body.mobile .deck{position:static;inset:auto}
-body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;justify-content:flex-start;padding:1.7rem 1.15rem 1.9rem;border-bottom:1px solid var(--line);scroll-margin-top:0}
+body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;
+                   justify-content:flex-start;padding:1.7rem 1.15rem 1.9rem;border-bottom:1px solid var(--line);scroll-margin-top:0}
 body.mobile .slide:last-of-type{border-bottom:none;padding-bottom:6.5rem}
 body.mobile .slide.cover{padding-top:3rem;padding-bottom:2.6rem}
 body.mobile .slide.section{background:rgba(124,77,255,.09);border-bottom:none;padding:2.2rem 1.15rem 1.6rem;align-items:flex-start}
@@ -146,763 +167,1907 @@ body.mobile .lead{font-size:1.02rem;line-height:1.6;max-width:none}
 body.mobile .sm{font-size:.95rem;line-height:1.55}
 body.mobile .ex{font-size:1rem;line-height:1.8}
 body.mobile .eyebrow{font-size:.78rem;margin-bottom:.7rem}
-body.mobile .two-col,body.mobile .grid2{grid-template-columns:1fr;gap:1.3rem}
+body.mobile .two-col,body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr;gap:1.3rem}
 body.mobile .card{max-width:none}
 body.mobile pre.code{max-width:none;font-size:.78rem}
+
+:root{--muted:#bbb6d5}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}
+.documents a{display:inline-flex;align-items:center;gap:.85rem;padding:.8rem 1rem;text-decoration:none;
+ color:var(--paper);border-radius:.6rem;border:1px solid #baadff77;font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--indigo)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.45rem;font-size:.89rem;color:var(--violet-soft);text-underline-offset:.25rem}
+.card p+p{margin-top:.65rem}
+.reveal{margin-top:1rem;border:1px solid var(--line);color:var(--violet-soft)}
+.table-wrap{max-width:100%;margin:.9rem 0;overflow:auto}
+.restes{border-collapse:collapse;min-width:100%;font-size:.95rem}
+.restes caption{font-size:.82rem;text-align:left;color:var(--muted);padding-bottom:.5rem}
+.restes td,.restes th{border:1px solid #b5aac658;padding:.42rem .65rem;text-align:center;white-space:nowrap;line-height:1.45}
+.restes th{background:#b79cff1a;font-weight:600}
+.restes td b,.restes .match{color:var(--amber);font-weight:700}
+.parametres{display:flex;gap:.9rem;flex-wrap:wrap}
+.parametres label{font-size:.85rem;font-weight:600;flex:1 1 8rem}
+.parametres input{font:inherit;font-size:1rem;display:block;margin-top:.4rem;background:var(--indigo);color:var(--paper);padding:.5rem .6rem;border:1px solid #b79cff88;border-radius:6px;width:100%}
+.exrow .vl{display:block}
+pre.code .cm{color:#a7aec6}
+.grid2 > .card{margin-top:0}
+.grid2 > div,.two-col > div{min-width:0}
+.katex-display{margin:.25rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.22rem 0}
+[data-tex-display]{max-width:100%}
+[data-tex]:not([data-done]){overflow-wrap:anywhere}
+.toggle input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.toggle input:focus-visible+.track{outline:2px solid var(--amber);outline-offset:3px}
+@media screen{
+  .deck{bottom:4.7rem}
+  .slide{padding:4vh 7vw;overflow:auto;justify-content:flex-start;justify-content:safe center}
+  .slide > *{flex-shrink:0;min-width:0}
+  .slide > .card{max-width:min(86ch,100%)}
+  .slide > .card.atelier{max-width:min(90ch,100%)}
+  .slide > .card .katex-display{font-size:1.1em}
+  .slide.section{justify-content:safe center}
+  .slide .two-col{gap:2rem;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)}
+  .method .card{max-width:none}
+  .method .two-col:has(.answer[hidden]){grid-template-columns:minmax(0,80ch)}
+  .method .answer[hidden]{display:none}
+  .method .reveal{color:var(--paper);border-color:#b79cff80;padding:.65rem .95rem}
+  .slide pre.code{max-width:min(95ch,100%)}
+  .controls{white-space:nowrap;bottom:.9rem}
+  .controls button:disabled{opacity:.45;cursor:default}
+  .controls #next,.controls #prev{font-size:1.45rem;line-height:1;padding:.28rem .7rem}
+  body.mobile .controls{max-width:calc(100vw - 1rem);background:var(--ink);bottom:max(.6rem,env(safe-area-inset-bottom))}
+  body.mobile #next,body.mobile #prev,body.mobile .controls .num,body.mobile .controls .sep:first-of-type{display:none}
+  body.mobile .controls .num+.sep,body.mobile #next+.sep{display:none}
+  body.mobile .slide > .card{max-width:100%}
+  body.mobile .slide .two-col{grid-template-columns:1fr;gap:1rem}
+  body.mobile .card{padding:1rem}
+  body.mobile .restes th,body.mobile .restes td{padding:.35rem .45rem}
+  body.mobile .documents{gap:.65rem}
+  body.mobile .documents a{font-size:.87rem;padding:.68rem .72rem;gap:.5rem}
+  body.mobile pre.code{max-width:100%}
+  @media(max-width:600px){
+    .controls .sep,.controls #printBtn,.controls .toggle span:last-child{display:none}
+    .controls .toggle::after{content:"Portable"}
+    .controls{gap:.1rem}
+    .controls .toggle,.controls #tocBtn,.controls #prev,.controls #next{padding:.45rem}
+    .controls .num{min-width:2.6rem}
+    .slide{padding:1.65rem 1rem}
+    .card{padding:.88rem}
+    .slide .two-col,.grid2{grid-template-columns:1fr;gap:1rem}
+    .slide .sm,.slide .lead{overflow-wrap:anywhere}
+    .slide .katex{white-space:normal}
+    .slide .katex .base{white-space:nowrap}
+    .slide [data-tex]{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%;padding-block:.15rem}
+    .slide .restes [data-tex]{padding-block:0;overflow:visible}
+  }
+}
+@media print{
+  :root{--indigo:#000;--ink:#000;--muted:#000;--paper:#fff;--amber:#000;--violet:#000;--violet-soft:#000;--green:#000;--rose:#000}
+  .reveal,.documents,.back,.toc,#atelier-produit,#atelier-graphe{display:none!important}
+  .answer[hidden],body.mobile .slide{display:block!important}
+  body.mobile .slide,body.mobile .slide.section{padding:0;margin:0 0 5mm}
+  .slide.scroll{break-inside:auto;overflow:visible}
+  .slide h1,.slide h2,.slide h3,.slide.section,.tp-badge{break-after:avoid}
+  .card,.table-wrap,.exrow,pre.code{break-inside:avoid}
+  .deck .slide *:not(.katex *),body.mobile .slide.section{color:#000!important;background:none!important;border-color:#333}
+  .slide .exrow{display:grid;grid-template-columns:repeat(2,1fr)}
+  .slide pre.code,body.mobile .slide pre.code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:8pt}
+  .slide .katex-display{overflow:visible}
+  .slide .card{margin:0 0 2mm;max-width:none}
+}
+@media screen {
+  .mat-cover{display:grid;grid-template-columns: minmax(0,1.66fr) minmax(0,1fr);align-items:center;gap:3vw;max-width:88rem}
+  .mat-cover svg{display:block;width:100%;max-height:47vh}
+  .mat-cover h1{font-size:clamp(2.2rem,4.95vw,4.7rem);line-height:1.08}
+  body.mobile .mat-cover{grid-template-columns:1fr;gap:1.2rem}
+  body.mobile .mat-cover svg{max-height:32vh;max-width:25rem;justify-self:center}
+  #synthese .card{max-width:none}
+  #synthese .grid2{max-width:127ch}
+
+  .mat-signature{display:flex;align-items:baseline;gap:.9rem 2rem;flex-wrap:wrap;font-size:.81rem;color:var(--muted);margin-top:1.35rem}
+  .mat-signature .back{margin-top:0}
+  .slide .katex-display>.katex{min-width:max-content}
+  .slide svg[role="img"]{max-width:100%}
+  @media(max-width:820px) {
+    .mat-cover{grid-template-columns:1fr}
+    .mat-cover svg{max-height:31vh}
+  }
+}
+@media print{
+  .deck .mat-cover svg,.mat-signature{display:none}
+  .deck svg[role="img"]{max-width:80mm!important;max-height:70mm!important}
+  .deck svg[role="img"] text{fill:black!important;stroke:none!important}
+  .deck svg[role="img"] [stroke]:not([stroke="none"]){stroke:black!important}
+}
+
+@media screen {
+ .mat-cover{grid-template-columns:minmax(0,1.43fr) minmax(0,1fr)}
+ .mat-cover h1{font-size:clamp(2rem,4.7vw,4.5rem)}
+ #numpy .card{max-width:none}
+ #numpy pre.code{font-size:clamp(.8rem,1.18vw,1.07rem);line-height:1.55;padding:1rem;margin:.75rem 0;max-width:100%;overflow-x:auto}
+ .slide .grid2>.card{max-width:100%;min-width:0}
+ .two-col>figure,.grid2>figure{min-width:0}
+}
+@media print{body.mobile #atelier-produit,body.mobile #atelier-graphe{display:none!important}}
+@media screen {
+  #atelier-produit{--ap-taille:clamp(1.25rem,min(2.2vw,3.8vh),2.15rem);--ap-cote:clamp(2.8rem,min(5.2vw,7.1vh),4.6rem)}
+  #atelier-produit .ap-cadre{max-width:79rem;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.65rem,2.4vh,1.8rem)}
+  #atelier-produit .ap-entete,#ap-actions,#atelier-produit .ap-options{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  #atelier-produit .ap-entete{gap:.65rem 1.65rem}
+  #atelier-produit button{font:600 clamp(.82rem,1.1vw,1.02rem)/1.3 Inter,sans-serif;cursor:pointer;min-height:2.72rem;padding:.45rem 1rem;border-radius:.5rem;border:1px solid #b79cff77;background:var(--ink);color:var(--paper)}
+  #atelier-produit button:enabled:hover{border-color:var(--amber)}
+  #atelier-produit button:disabled{opacity:.52;cursor:default}
+  #atelier-produit .ap-options button[aria-pressed=true],#atelier-produit #ap-suite{background:var(--paper);color:var(--indigo)}
+  #ap-consigne{color:var(--paper-dim)}
+  #atelier-produit .ap-matrices{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1vw;align-items:center;justify-items:center;min-height:calc(3 * var(--ap-cote) + 3.2rem)}
+  #atelier-produit .ap-signe{font:400 calc(1.25 * var(--ap-taille))/1 KaTeX_Main,'Times New Roman',serif;color:var(--muted);padding-bottom:2.7rem}
+  #atelier-produit .ap-tableau{position:relative;display:grid;grid-template-columns:repeat(var(--ap-col),var(--ap-cote));padding:.2rem .78rem;justify-content:center;align-content:center}
+  #atelier-produit .ap-tableau::before,#atelier-produit .ap-tableau::after{content:"";position:absolute;inset-block:0;width:1em;border:2px solid currentColor}
+  #atelier-produit .ap-tableau::before{left:0;border-radius:100% 0 0 100% / 50%;border-right:none}
+  #atelier-produit .ap-tableau::after{right:0;border-radius:0 100% 100% 0 / 50%;border-left:none}
+  #atelier-produit .ap-tableau::before,#atelier-produit .ap-tableau::after{pointer-events:none}
+  #atelier-produit .ap-tableau>span,#atelier-produit .ap-tableau>button{display:grid;place-items:center;white-space:nowrap;min-height:0;height:var(--ap-cote);font:400 var(--ap-taille)/1 KaTeX_Main,'Times New Roman',serif;padding:0}
+  #ap-gauche .ap-actif{background:#b79cff26;color:#d0bbff;box-shadow:inset 0 -2px var(--violet-soft)}
+  #ap-droite .ap-actif{background:#f0a2021f;color:#ffd172;box-shadow:inset 2px 0 var(--amber)}
+  #atelier-produit #ap-produit button{margin:2px;height:calc(var(--ap-cote) - 4px);color:var(--muted);border:1px dashed #b79cff77}
+  #atelier-produit #ap-produit button.ap-connu{color:var(--paper);border-color:transparent;background:none}
+  #atelier-produit #ap-produit button[aria-pressed=true]{border:2px solid var(--green);background:#3ecf8e20;color:#77efb8}
+  #atelier-produit #ap-produit button:hover{border-color:var(--amber)}
+  #atelier-produit .ap-format{text-align:center;font-size:clamp(.88rem,1.22vw,1.16rem);color:var(--muted);margin-top:.8rem;line-height:1.75rem}
+  #atelier-produit .ap-format i{color:var(--paper);font:italic 1.32em KaTeX_Math,'Times New Roman',serif;margin-right:.65rem}
+  #atelier-produit .ap-format b,#ap-calcul strong{color:var(--green)}
+  #atelier-produit.ap-impossible .ap-format b,#atelier-produit.ap-impossible #ap-egal,#atelier-produit .ap-erreur{color:var(--rose)}
+  #atelier-produit .ap-erreur{font-size:clamp(1rem,1.6vw,1.5rem);font-weight:600;line-height:1.35;text-align:center}
+  #atelier-produit.ap-impossible #ap-produit{padding-bottom:2.7rem}
+  #atelier-produit .ap-detail{border-top:1px solid var(--line);padding-top:clamp(.65rem,1.8vh,1.35rem)}
+  #ap-lecture{display:grid;gap:.55rem;text-align:center}
+  #ap-calcul{font:400 clamp(1.2rem,min(2.2vw,3.65vh),2.2rem)/1.4 KaTeX_Main,'Times New Roman',serif;min-height:1.85em}
+  #ap-calcul>span{display:inline-block;white-space:nowrap}
+  #ap-calcul sub{font-size:.68em}
+  #ap-calcul i{font-family:KaTeX_Math,'Times New Roman',serif}
+  #atelier-produit .ap-lig{color:#d0bbff}
+  #atelier-produit .ap-col{color:#ffd172}
+  #ap-calcul em{font-style:normal}
+  #ap-actions{justify-content:center;margin-top:clamp(.6rem,1.6vh,1.3rem)}
+  #ap-actions[hidden]{display:none}
+  #atelier-produit.ap-impossible #ap-calcul{font:400 clamp(1rem,1.4vw,1.23rem)/1.55 Inter,sans-serif}
+  @media(max-width:740px) {
+    #atelier-produit{--ap-cote:clamp(1.95rem,9.7vw,2.9rem);--ap-taille:clamp(1.05rem,5vw,1.4rem)}
+    #atelier-produit .ap-matrices{grid-template-columns:1fr auto 1fr;gap:.9rem 0}
+    #atelier-produit #ap-egal{display:none}
+    #ap-produit{grid-column:1/-1;--ap-cote:3rem}
+    #atelier-produit.ap-impossible #ap-produit{padding-bottom:0}
+    #atelier-produit .ap-signe{padding-bottom:2rem}
+    #atelier-produit .ap-tableau{padding-inline:.6rem}
+    #atelier-produit .ap-format{margin-top:.3rem}
+    #atelier-produit .ap-cadre{gap:1rem}
+    #atelier-produit button{min-height:2.75rem;padding-inline:.6rem}
+    #atelier-produit .ap-options{width:100%}
+    #atelier-produit .ap-options button{flex:1}
+    #ap-calcul{font-size:clamp(1.03rem,4.6vw,1.5rem)}
+    #ap-actions button{flex:1 0 auto}
+    #atelier-produit #ap-suite{flex-basis:100%}
+  }
+}
+@media print{body .deck #atelier-produit{display:none!important}}
+@media screen {
+  #atelier-graphe .ag-cadre{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);max-width:81rem}
+  #atelier-graphe .ag-gauche,#atelier-graphe .ag-droite{display:grid;min-width:0;gap:clamp(.65rem,1.8vh,1.1rem)}
+  #atelier-graphe .ag-reglages{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(.6rem,1.3vw,1.25rem)}
+  #atelier-graphe .ag-reglages label{display:grid;align-content:space-between;gap:.45rem;font-size:clamp(.9rem,1.23vw,1.07rem);font-weight:500;min-width:0}
+  #atelier-graphe button,#atelier-graphe select{border:1px solid #b79cff77;border-radius:.5rem;background:var(--ink);font:600 clamp(.9rem,1.23vw,1.07rem) 'Inter',sans-serif;min-height:2.55rem;padding:.4rem .7rem;color:var(--paper);cursor:pointer}
+  #atelier-graphe select{min-width:4rem;font-size:1.05rem}
+  #atelier-graphe select:focus-visible,#atelier-graphe button:hover{border-color:var(--paper)}
+  #atelier-graphe label[for="ag-source"],#ag-source{color:var(--violet-soft)}
+  #atelier-graphe label[for="ag-cible"],#ag-cible{color:var(--amber)}
+  #ag-valeur{float:right;color:var(--green);font-weight:700}
+  #ag-k{width:100%;height:2.55rem;accent-color:var(--green);cursor:pointer}
+  #atelier-graphe figure{margin:0;min-width:0;background:#ffffff06;border:1px solid var(--line);border-radius:1rem}
+  #ag-dessin{display:block;width:100%;height:auto;max-height:34vh;font:600 23px 'Inter',sans-serif;text-anchor:middle}
+  #ag-arcs text{font:700 17px 'Inter',sans-serif;fill:var(--indigo)}
+  #ag-parcours{border-top:1px solid var(--line);padding:.6rem .45rem;text-align:center;min-height:3.25rem;display:grid;align-content:center}
+  #ag-parcours strong{font:600 clamp(.97rem,1.6vw,1.35rem)/1.4 'Inter',sans-serif;color:var(--green);letter-spacing:.015em}
+  #atelier-graphe .ag-exemples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  #atelier-graphe .ag-exemples span{display:inline-block;font-weight:400;font-size:.92em;white-space:nowrap;margin-inline:.25em}
+  #atelier-graphe .ag-exemples button[aria-pressed=true]{color:var(--indigo);background:var(--paper)}
+  #atelier-graphe .ag-droite{justify-items:center;text-align:center}
+  #ag-consigne{color:var(--paper-dim)}
+  #ag-matrice{border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:clamp(1rem,1.5vw,1.32rem);font-variant-numeric:tabular-nums}
+  #ag-matrice th{width:clamp(2.3rem,5.25vh,3.55rem);height:2rem;color:var(--muted);font-weight:600}
+  #ag-matrice #ag-puissance{color:var(--paper);font:500 1.17em 'Fraunces',serif}
+  #ag-matrice #ag-puissance sup{font-size:.7em}
+  #ag-matrice .ag-dep{color:var(--violet-soft)}
+  #ag-matrice .ag-arr{color:var(--amber)}
+  #ag-matrice td button{display:block;width:100%;min-height:0;aspect-ratio:1;font-size:inherit;font-weight:500;background:rgba(255,255,255,.035);border:1px solid transparent;border-radius:.32rem;padding:0}
+  #ag-matrice tr.ag-ligne td button{background:#b79cff26}
+  #ag-matrice td.ag-colonne button{background:#f0a20224}
+  #ag-matrice tr td button[aria-pressed=true]{color:var(--indigo);background:var(--green);font-weight:700}
+  #ag-matrice td button:hover{border-color:var(--paper)}
+  #atelier-graphe .ag-lecture{width:100%;padding-top:.6rem;border-top:1px solid var(--line)}
+  #ag-coeff{font:500 clamp(1.2rem,1.95vw,1.6rem)/1.3 'Fraunces',serif}
+  #ag-coeff sub{font-size:.75em}
+  #ag-coeff b{color:var(--green)}
+  #ag-bilan{margin-top:.3rem}
+  #ag-feuilleter:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.85rem}
+  #ag-feuilleter button{min-width:2.75rem;font-size:1.2rem}
+  body.mobile #atelier-graphe .ag-cadre{grid-template-columns:minmax(0,1fr);max-width:38rem;gap:1.35rem}
+  body.mobile #ag-dessin{max-height:none}
+  @media(max-width:820px) {
+    #atelier-graphe .ag-cadre{grid-template-columns:minmax(0,1fr);gap:1.35rem}
+    #ag-dessin{max-height:none}
+    #ag-matrice th{width:min(12.8vw,3.15rem)}
+    #atelier-graphe .ag-exemples button{padding:.45rem .15rem}
+    #atelier-graphe .ag-exemples span{display:block;margin:.2rem 0 0}
+    #atelier-graphe .ag-reglages label{font-size:.86rem}
+    #ag-parcours strong{font-size:clamp(.87rem,4vw,1.12rem)}
+  }
+}
+@media print{#atelier-graphe{display:none!important}}
 </style>
 </head>
 
 <body>
 <div class="progress" id="prog"></div>
-<div class="deck">
 
-<section class="slide cover active">
-  <div class="eyebrow"><span class="dot"></span>Chapitre 6 · Maths expertes · Terminale</div>
-  <h1>Matrices</h1>
-  <p class="lead" style="margin-top:1rem">Un <b>tableau de nombres</b> qu'on sait additionner, multiplier et élever à une puissance. Les matrices permettent de condenser des systèmes linéaires, d'étudier des suites couplées, d'écrire les transformations géométriques et de modéliser des phénomènes évolutifs (suites de matrices, chaînes de Markov).</p>
+<main class="deck">
+
+<!-- COUVERTURE -->
+
+
+
+<section class="slide cover active" id="accueil">
+ <div class="mat-cover">
+  <div>
+   <div class="eyebrow"><span class="dot"></span>Chapitre 6 · Maths expertes · Terminale</div>
+   <h1>Calcul matriciel<br>et applications<br>aux graphes</h1>
+   <p class="lead" style="margin-top:1.35rem;max-width:42ch">Combien de chemins mènent de A à C en empruntant exactement trois arcs&nbsp;?</p>
+   <p class="sm muted" style="margin-top:.95rem">Cinq méthodes résolues et deux ateliers interactifs</p>
+  </div>
+  <svg viewBox="0 0 430 370" role="img" aria-labelledby="titre-graphe">
+   <title id="titre-graphe">Cinq sommets et sept arcs. Le trajet A vers D, puis E et C, est mis en évidence.</title>
+   <defs>
+    <marker id="fleche-titre" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L11 6L0 11L2 6Z" fill="var(--violet-soft)"/></marker>
+    <marker id="fleche-chemin" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L11 6L0 11L2 6Z" fill="var(--green)"/></marker>
+   </defs>
+   <g stroke="var(--violet-soft)" stroke-width="2.1" marker-end="url(#fleche-titre)" fill="none">
+    <path d="M68 64H361"/><path d="M42 262V92"/><path d="M191 191L66 274"/><path d="M388 262V92"/>
+   </g>
+   <g stroke="var(--green)" stroke-width="4" marker-end="url(#fleche-chemin)">
+    <path d="M65 79L191 160"/><path d="M238 191L364 273"/><path d="M362 288H70"/>
+   </g>
+   <g font-family="Fraunces,serif" font-size="26" text-anchor="middle" fill="var(--indigo)" stroke-width="2.5">
+    <circle cx="42" cy="64" r="25" stroke="var(--amber)"/><circle cx="388" cy="64" r="25" stroke="var(--violet-soft)"/>
+    <circle cx="215" cy="176" r="25" stroke="var(--green)"/><circle cx="388" cy="288" r="25" stroke="var(--green)"/><circle cx="42" cy="288" r="25" stroke="var(--amber)"/>
+    <g fill="currentColor"><text x="42" y="73">A</text><text x="388" y="73">B</text><text x="42" y="297">C</text><text x="215" y="185">D</text><text x="388" y="297">E</text></g>
+   </g>
+  </svg>
+ </div>
+ <div class="documents">
+  <a href="Matrices-Graphes-Cours.pdf">Cours <span>PDF</span></a>
+  <a href="#atelier-produit">Produit pas à pas</a>
+  <a href="#atelier-graphe">Compter les chemins</a>
+  <a href="#synthese">L’essentiel</a>
+ </div>
+ <div class="mat-signature"><a class="back" href="../index.html">← Maths expertes</a><span>Gymnase Jean Sturm · M. Elophe · 2026–2027</span></div>
 </section>
 
-<!-- ============ §1 DÉFINITION ============ -->
-<section class="slide section">
+<section class="slide section" id="matrices">
   <div class="num-big">1</div>
-  <h1>Vocabulaire<br>d'une matrice</h1>
+  <h1>Lire et additionner <br>des matrices</h1>
 </section>
 
-<section class="slide">
+<section class="slide" id="format">
+  <div class="eyebrow"><span class="dot"></span>Définition et notation</div>
+  <h2>La ligne d’abord, la colonne ensuite</h2>
   <div class="two-col">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Définition</div>
-      <h2>Un tableau rectangulaire<br>de nombres</h2>
       <div class="card">
-        <span class="tag">Définition</span>
-        <p class="sm">Une <b>matrice</b> <span data-tex>A</span> de <b>format <span data-tex>n \times p</span></b> (<i>n</i> lignes, <i>p</i> colonnes) est un tableau de <span data-tex>n\times p</span> nombres réels :</p>
-        <div data-tex-display>A = \begin{pmatrix} a_{1,1} & a_{1,2} & \cdots & a_{1,p} \\ a_{2,1} & a_{2,2} & \cdots & a_{2,p} \\ \vdots & \vdots & & \vdots \\ a_{n,1} & a_{n,2} & \cdots & a_{n,p} \end{pmatrix}</div>
-        <p class="sm"><span data-tex>a_{i,j}</span> est le <b>coefficient</b> situé à la <i>i</i>-ème ligne et à la <i>j</i>-ème colonne.</p>
+        <span class="tag">Format</span>
+        <p class="sm">Pour deux entiers strictement positifs <span data-tex>n</span> et <span data-tex>p</span>, une <b>matrice réelle de format <span data-tex>n\times p</span></b> est un tableau de nombres réels disposés sur <b><span data-tex>n</span> lignes</b> et <b><span data-tex>p</span> colonnes</b>.</p>
+        <div data-tex-display>A=(a_{ij})=\begin{pmatrix}
+          a_{11}&amp;\cdots&amp;a_{1p}\\
+          \vdots&amp;\ddots&amp;\vdots\\
+          a_{n1}&amp;\cdots&amp;a_{np}
+        \end{pmatrix}.</div>
+        <p class="sm">On note <span data-tex>a_{ij}</span> le coefficient à l’intersection de la ligne <span data-tex>i</span> et de la colonne <span data-tex>j</span>. Les indices commencent à <span data-tex>1</span>.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Égalité</span>
+        <p class="sm">Deux matrices sont égales si et seulement si elles ont le même format et les mêmes coefficients aux mêmes emplacements.</p>
       </div>
     </div>
-    <div style="text-align:center">
-      <div class="mat" style="grid-template-columns:repeat(3,auto)">
-        <div class="cell">2</div><div class="cell hi">5</div><div class="cell">−1</div>
-        <div class="cell">0</div><div class="cell">3</div><div class="cell">4</div>
-      </div>
-      <p class="sm muted" style="margin-top:.6rem">Format <b>2 × 3</b>. Le coefficient en orange est <span data-tex>a_{1,2} = 5</span>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Quelques matrices particulières</div>
-  <h2>Vocabulaire indispensable</h2>
-  <div class="grid2">
-    <div class="card">
-      <span class="tag">Matrice carrée</span>
-      <p class="sm">Un format <span data-tex>n \times n</span> : autant de lignes que de colonnes. On parle alors de matrice <b>d'ordre <span data-tex>n</span></b>.</p>
-    </div>
-    <div class="card">
-      <span class="tag">Matrice ligne / colonne</span>
-      <p class="sm">Format <span data-tex>1 \times p</span> : une seule ligne. Format <span data-tex>n \times 1</span> : une seule colonne. On note souvent une colonne par <span data-tex>X</span> et on y range les inconnues d'un système.</p>
-    </div>
-    <div class="card amber">
-      <span class="tag">Matrice nulle</span>
-      <p class="sm">Tous les coefficients valent 0. On la note <span data-tex>O_{n,p}</span> ou simplement <span data-tex>0</span>.</p>
-    </div>
-    <div class="card amber">
-      <span class="tag">Matrice identité</span>
-      <p class="sm"><span data-tex>I_n</span>, carrée d'ordre <span data-tex>n</span>, avec des 1 sur la diagonale et des 0 ailleurs. Elle joue pour les matrices le rôle du nombre 1.</p>
-    </div>
-    <div class="card green">
-      <span class="tag">Matrice diagonale</span>
-      <p class="sm">Carrée, tous les coefficients hors de la diagonale sont nuls. Exemple : <span data-tex>\operatorname{diag}(2, -1, 7)</span>.</p>
-    </div>
-    <div class="card green">
-      <span class="tag">Matrice triangulaire</span>
-      <p class="sm">Supérieure si tous les coefficients <b>sous</b> la diagonale sont nuls ; inférieure si tous ceux <b>au-dessus</b> sont nuls.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Exemples visuels</div>
-  <h2>Quatre matrices types</h2>
-  <div class="mat-wrap">
-    <div style="text-align:center">
-      <div class="mat" style="grid-template-columns:repeat(3,auto)">
-        <div class="cell hr">1</div><div class="cell">0</div><div class="cell">0</div>
-        <div class="cell">0</div><div class="cell hr">1</div><div class="cell">0</div>
-        <div class="cell">0</div><div class="cell">0</div><div class="cell hr">1</div>
-      </div>
-      <p class="sm muted"><span data-tex>I_3</span></p>
-    </div>
-    <div style="text-align:center">
-      <div class="mat" style="grid-template-columns:repeat(3,auto)">
-        <div class="cell hr">2</div><div class="cell">0</div><div class="cell">0</div>
-        <div class="cell">0</div><div class="cell hr">−1</div><div class="cell">0</div>
-        <div class="cell">0</div><div class="cell">0</div><div class="cell hr">7</div>
-      </div>
-      <p class="sm muted">diagonale</p>
-    </div>
-    <div style="text-align:center">
-      <div class="mat" style="grid-template-columns:repeat(3,auto)">
-        <div class="cell">2</div><div class="cell">5</div><div class="cell">1</div>
-        <div class="cell">0</div><div class="cell">3</div><div class="cell">4</div>
-        <div class="cell">0</div><div class="cell">0</div><div class="cell">1</div>
-      </div>
-      <p class="sm muted">triangulaire sup.</p>
-    </div>
-    <div style="text-align:center">
-      <div class="mat" style="grid-template-columns:repeat(3,auto)">
-        <div class="cell">0</div><div class="cell">0</div><div class="cell">0</div>
-        <div class="cell">0</div><div class="cell">0</div><div class="cell">0</div>
-      </div>
-      <p class="sm muted">nulle <span data-tex>O_{2,3}</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ §2 OPÉRATIONS ============ -->
-<section class="slide section">
-  <div class="num-big">2</div>
-  <h1>Addition et<br>produit par un scalaire</h1>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Addition</div>
-  <h2>Coefficient par coefficient</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Soient <span data-tex>A = (a_{i,j})</span> et <span data-tex>B = (b_{i,j})</span> <b>deux matrices de même format</b> <span data-tex>n\times p</span>. Leur somme est la matrice <span data-tex>A + B</span> définie par :</p>
-    <div data-tex-display>(A + B)_{i,j} = a_{i,j} + b_{i,j}</div>
-    <p class="sm">On n'additionne <b>que</b> des matrices de même format. L'addition est <b>commutative</b> et <b>associative</b>, et la matrice nulle est son élément neutre.</p>
-  </div>
-  <div class="mat-wrap" style="margin-top:1rem">
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell">1</div><div class="cell">3</div><div class="cell">2</div><div class="cell">0</div></div>
-    <span class="op">+</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell">4</div><div class="cell">−1</div><div class="cell">1</div><div class="cell">5</div></div>
-    <span class="op">=</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell hr">5</div><div class="cell hr">2</div><div class="cell hr">3</div><div class="cell hr">5</div></div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Produit par un réel</div>
-  <h2>On multiplie chaque case</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Soient <span data-tex>A = (a_{i,j})</span> une matrice et <span data-tex>\lambda\in\mathbb{R}</span>. La matrice <span data-tex>\lambda A</span> a pour coefficients :</p>
-    <div data-tex-display>(\lambda A)_{i,j} = \lambda\, a_{i,j}</div>
-  </div>
-  <div class="mat-wrap" style="margin-top:1rem">
-    <span class="op">3 ·</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell">1</div><div class="cell">−2</div><div class="cell">4</div><div class="cell">0</div></div>
-    <span class="op">=</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell hr">3</div><div class="cell hr">−6</div><div class="cell hr">12</div><div class="cell hr">0</div></div>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Combinaison linéaire</span>
-    <p class="sm">On combine ces deux opérations : pour <span data-tex>\lambda, \mu\in\mathbb{R}</span>, la matrice <span data-tex>\lambda A + \mu B</span> est elle aussi une matrice de même format que <span data-tex>A</span> et <span data-tex>B</span>. L'<b>ensemble des matrices</b> de format <span data-tex>n\times p</span> est stable pour ces opérations.</p>
-  </div>
-</section>
-
-<!-- ============ §3 PRODUIT ============ -->
-<section class="slide section">
-  <div class="num-big">3</div>
-  <h1>Produit<br>matriciel</h1>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Compatibilité</div>
-  <h2>Il faut que les formats collent</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Soient <span data-tex>A</span> de format <span data-tex>n \times p</span> et <span data-tex>B</span> de format <span data-tex>p \times q</span> (<b>même nombre</b> <span data-tex>p</span> de colonnes de <span data-tex>A</span> et de lignes de <span data-tex>B</span>). Alors le <b>produit</b> <span data-tex>AB</span> est une matrice de format <span data-tex>n \times q</span>, dont le coefficient <span data-tex>(i,j)</span> est :</p>
-    <div data-tex-display>(AB)_{i,j} = \sum_{k=1}^{p} a_{i,k}\,b_{k,j}</div>
-    <p class="sm">C'est la <b>somme des produits</b> ligne-de-A par colonne-de-B.</p>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">À retenir</span>
-    <p class="sm">« (<b>n × p</b>) × (<b>p × q</b>) donne (<b>n × q</b>) » : les deux <span data-tex>p</span> « se simplifient ». Si les formats ne collent pas, le produit <b>n'existe pas</b>.</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>En pratique</div>
-  <h2>Un produit détaillé</h2>
-  <div class="mat-wrap">
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell hi">1</div><div class="cell hi">2</div><div class="cell">3</div><div class="cell">0</div></div>
-    <span class="op">×</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell hi">4</div><div class="cell">5</div><div class="cell hi">−1</div><div class="cell">7</div></div>
-    <span class="op">=</span>
-    <div class="mat" style="grid-template-columns:repeat(2,auto)"><div class="cell hr">2</div><div class="cell">19</div><div class="cell">12</div><div class="cell">15</div></div>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Détail de chaque coefficient</span>
-    <ul class="props sm">
-      <li>(1,1) : <span data-tex>1\times 4 + 2\times(-1) = 4 - 2 = 2</span></li>
-      <li>(1,2) : <span data-tex>1\times 5 + 2\times 7 = 5 + 14 = 19</span></li>
-      <li>(2,1) : <span data-tex>3\times 4 + 0\times(-1) = 12 + 0 = 12</span></li>
-      <li>(2,2) : <span data-tex>3\times 5 + 0\times 7 = 15 + 0 = 15</span></li>
-    </ul>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Astuce visuelle</span>
-    <p class="sm">Pour trouver le coefficient (i, j) du produit, on « glisse » la i-ème ligne de la première matrice au-dessus de la j-ème colonne de la seconde, et on multiplie en vis-à-vis puis on additionne.</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Attention</div>
-  <h2>Le produit matriciel<br>n'est pas commutatif</h2>
-  <div class="card amber">
-    <span class="tag">En général : AB ≠ BA</span>
-    <p class="sm">C'est une rupture majeure avec les nombres réels. Deux conséquences :</p>
-    <ul class="props sm">
-      <li>Il peut arriver que <span data-tex>AB</span> existe mais que <span data-tex>BA</span> <b>n'existe pas</b> (formats incompatibles).</li>
-      <li>Même quand les deux existent, les deux produits sont généralement <b>différents</b>.</li>
-    </ul>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Contre-exemple</span>
-    <p class="sm">Pour <span data-tex>A = \begin{pmatrix}1 & 2\\0 & 1\end{pmatrix}</span> et <span data-tex>B = \begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}</span> :</p>
-    <div data-tex-display>AB = \begin{pmatrix}2 & 1\\1 & 0\end{pmatrix} \qquad BA = \begin{pmatrix}0 & 1\\1 & 2\end{pmatrix}</div>
-    <p class="sm">Deux matrices différentes. ⚠</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Propriétés quand même utiles</div>
-  <h2>Associativité et distributivité</h2>
-  <div class="card">
-    <span class="tag">Règles à connaître</span>
-    <p class="sm">Pour des matrices de formats compatibles et <span data-tex>\lambda\in\mathbb{R}</span> :</p>
-    <ul class="props sm">
-      <li><b>Associativité</b> : <span data-tex>(AB)C = A(BC)</span>.</li>
-      <li><b>Distributivité</b> : <span data-tex>A(B+C) = AB + AC</span> et <span data-tex>(A+B)C = AC + BC</span>.</li>
-      <li>Produit par un scalaire : <span data-tex>\lambda(AB) = (\lambda A)B = A(\lambda B)</span>.</li>
-      <li>Pour toute matrice carrée <span data-tex>A</span> d'ordre <span data-tex>n</span> : <span data-tex>A\,I_n = I_n\,A = A</span>.</li>
-    </ul>
-  </div>
-  <div class="card rose" style="margin-top:.8rem">
-    <span class="tag">Attention — identités remarquables</span>
-    <p class="sm">Comme le produit n'est pas commutatif, les identités remarquables scolaires <b>ne s'appliquent plus telles quelles</b> : <span data-tex>(A+B)^2 = A^2 + AB + BA + B^2</span> (et non pas <span data-tex>A^2 + 2AB + B^2</span>) ; <span data-tex>(A-B)(A+B) = A^2 + AB - BA - B^2</span> (et non <span data-tex>A^2 - B^2</span>).</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Une première application</div>
-  <h2>Matrices et transformations<br>du plan</h2>
-  <div class="card">
-    <span class="tag">Principe</span>
-    <p class="sm">Dans un repère orthonormé, on range les coordonnées d'un point <span data-tex>M(x\,;y)</span> dans une colonne. Une matrice carrée <span data-tex>A</span> d'ordre 2 lui associe le point <span data-tex>M'(x'\,;y')</span> défini par :</p>
-    <div data-tex-display>\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}</div>
-  </div>
-  <div class="exrow">
-    <div><span class="lb">symétrie d'axe (Ox)</span><span data-tex>\begin{pmatrix}1&0\\0&-1\end{pmatrix}</span></div>
-    <div><span class="lb">symétrie de centre O</span><span data-tex>\begin{pmatrix}-1&0\\0&-1\end{pmatrix}</span></div>
-    <div><span class="lb">homothétie (O, k)</span><span data-tex>\begin{pmatrix}k&0\\0&k\end{pmatrix}</span></div>
-    <div class="hi"><span class="lb">rotation (O, θ)</span><span data-tex>\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}</span></div>
-  </div>
-  <div class="card green" style="margin-top:.5rem">
-    <span class="tag">Composer, c'est multiplier</span>
-    <p class="sm">Appliquer la transformation de matrice <span data-tex>A</span> puis celle de matrice <span data-tex>B</span> revient à appliquer celle de matrice <span data-tex>BA</span>. Exemple : le quart de tour direct a pour matrice <span data-tex>R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}</span>, et <span data-tex>R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}</span> : deux quarts de tour font un demi-tour.</p>
-  </div>
-</section>
-
-<!-- ============ §4 PUISSANCES ============ -->
-<section class="slide section">
-  <div class="num-big">4</div>
-  <h1>Puissances<br>d'une matrice</h1>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Définition</div>
-  <h2>A × A × … × A</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Pour toute matrice <b>carrée</b> <span data-tex>A</span> d'ordre <span data-tex>n</span> et tout entier naturel <span data-tex>k</span>, on définit :</p>
-    <div data-tex-display>A^0 = I_n, \qquad A^{k+1} = A^k \times A</div>
-    <p class="sm">Par convention, <span data-tex>A^1 = A</span> et <span data-tex>A^2 = A\times A</span>. L'ordre est préservé puisqu'on multiplie <span data-tex>A</span> par elle-même : <span data-tex>A^k \times A^\ell = A^{k+\ell}</span> et <span data-tex>(A^k)^\ell = A^{k\ell}</span>.</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple — puissances d'une matrice simple</span>
-    <p class="sm">Soit <span data-tex>D = \begin{pmatrix}2 & 0\\0 & 3\end{pmatrix}</span> (diagonale). Un calcul direct montre que :</p>
-    <div data-tex-display>D^2 = \begin{pmatrix}4 & 0\\0 & 9\end{pmatrix}, \quad D^3 = \begin{pmatrix}8 & 0\\0 & 27\end{pmatrix}, \quad D^k = \begin{pmatrix}2^k & 0\\0 & 3^k\end{pmatrix}</div>
-    <p class="sm">Pour une matrice diagonale, les puissances se calculent en élevant <b>chaque coefficient diagonal</b> à la puissance. Dommage : la plupart des matrices ne sont pas diagonales…</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Conjecturer puis démontrer</div>
-  <h2>La méthode à suivre</h2>
-  <div class="card amber">
-    <span class="tag">Méthode — trouver A<sup>n</sup></span>
-    <ol class="props sm">
-      <li>Calculer <span data-tex>A^2</span>, <span data-tex>A^3</span>, <span data-tex>A^4</span> à la main.</li>
-      <li><b>Conjecturer</b> une formule explicite pour <span data-tex>A^n</span> en fonction de <span data-tex>n</span>.</li>
-      <li>La <b>démontrer par récurrence</b> sur <span data-tex>n</span>.</li>
-    </ol>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Exemple — une matrice triangulaire</span>
-    <p class="sm">Soit <span data-tex>A = \begin{pmatrix}1 & 1\\0 & 1\end{pmatrix}</span>. On calcule :</p>
-    <div data-tex-display>A^2 = \begin{pmatrix}1 & 2\\0 & 1\end{pmatrix}, \quad A^3 = \begin{pmatrix}1 & 3\\0 & 1\end{pmatrix}, \quad A^4 = \begin{pmatrix}1 & 4\\0 & 1\end{pmatrix}</div>
-    <p class="sm">Conjecture : <span data-tex>A^n = \begin{pmatrix}1 & n\\0 & 1\end{pmatrix}</span>. Preuve par récurrence immédiate : <span data-tex>A^{n+1} = A^n \times A = \begin{pmatrix}1 & n\\0 & 1\end{pmatrix}\begin{pmatrix}1 & 1\\0 & 1\end{pmatrix} = \begin{pmatrix}1 & n+1\\0 & 1\end{pmatrix}</span>. ✓</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Quand l'énoncé fournit P et D</div>
-  <h2>Puissances avec A = PDP<sup>−1</sup></h2>
-  <div class="card amber">
-    <span class="tag">Propriété</span>
-    <p class="sm">Si <span data-tex>A=PDP^{-1}</span> avec <span data-tex>P</span> inversible, alors pour tout entier naturel <span data-tex>n</span> : <span data-tex>A^n=PD^nP^{-1}</span>. Si <span data-tex>D</span> est diagonale, <span data-tex>D^n</span> s'écrit immédiatement.</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Démonstration par récurrence</span>
-    <p class="sm">Pour <span data-tex>n=0</span> : <span data-tex>PD^0P^{-1}=PP^{-1}=I=A^0</span>. Si <span data-tex>A^n=PD^nP^{-1}</span>, alors <span data-tex>A^{n+1}=A^nA=PD^n\,(P^{-1}P)\,DP^{-1}=PD^{n+1}P^{-1}</span>. ■</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <p class="sm"><span data-tex>A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}</span>, <span data-tex>P=\begin{pmatrix}1&2\\1&1\end{pmatrix}</span>, <span data-tex>D=\begin{pmatrix}2&0\\0&3\end{pmatrix}</span>. On vérifie que <span data-tex>AP=PD</span> et que <span data-tex>P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}</span>. Alors :</p>
-    <div data-tex-display>A^n=P\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}P^{-1}=\begin{pmatrix}2\times3^n-2^n & 2^{n+1}-2\times3^n\\ 3^n-2^n & 2^{n+1}-3^n\end{pmatrix}</div>
-    <p class="sm">Contrôle pour <span data-tex>n=1</span> : on retrouve bien <span data-tex>A</span>.</p>
-  </div>
-</section>
-
-<!-- ============ §5 INVERSE ============ -->
-<section class="slide section">
-  <div class="num-big">5</div>
-  <h1>Matrice<br>inverse</h1>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Définition</div>
-  <h2>Jouer le rôle de 1/a</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Une matrice carrée <span data-tex>A</span> d'ordre <span data-tex>n</span> est <b>inversible</b> s'il existe une matrice <span data-tex>B</span>, également carrée d'ordre <span data-tex>n</span>, telle que :</p>
-    <div data-tex-display>A \times B = B \times A = I_n</div>
-    <p class="sm">Si elle existe, cette matrice <span data-tex>B</span> est <b>unique</b> ; on la note <span data-tex>A^{-1}</span>, <b>l'inverse</b> de <span data-tex>A</span>.</p>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Attention — toutes les matrices n'ont pas d'inverse</span>
-    <p class="sm">Même carrée, une matrice peut ne pas être inversible. On dit alors qu'elle est <b>singulière</b>. L'analogie avec les réels : seul <span data-tex>0</span> n'a pas d'inverse ; côté matrices, c'est tout un ensemble de matrices (celles dont le déterminant est nul).</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Règles de calcul</div>
-  <h2>Propriétés de l'inverse</h2>
-  <div class="card">
-    <span class="tag">Propriétés</span>
-    <ul class="props sm">
-      <li><b>Une seule vérification suffit</b> (admis) : si <span data-tex>A</span> et <span data-tex>B</span> sont carrées d'ordre <span data-tex>n</span> et <span data-tex>AB=I_n</span>, alors <span data-tex>BA=I_n</span> ; <span data-tex>A</span> est inversible et <span data-tex>A^{-1}=B</span>.</li>
-      <li>Si <span data-tex>A</span> est inversible, <span data-tex>A^{-1}</span> l'est aussi et <span data-tex>(A^{-1})^{-1}=A</span>.</li>
-      <li>Si <span data-tex>A</span> et <span data-tex>B</span> sont inversibles, <span data-tex>AB</span> l'est aussi et <span data-tex>(AB)^{-1}=B^{-1}A^{-1}</span> (attention à l'ordre).</li>
-    </ul>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Démonstrations</span>
-    <p class="sm"><b>Unicité.</b> Si <span data-tex>B</span> et <span data-tex>C</span> sont deux inverses de <span data-tex>A</span> : <span data-tex>B=BI_n=B(AC)=(BA)C=I_nC=C</span>.</p>
-    <p class="sm" style="margin-top:.3rem"><b>Produit.</b> <span data-tex>(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I_n</span>. ■</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Méthode — inverse à partir d'une relation</span>
-    <p class="sm">Si <span data-tex>A^2-3A+2I=0</span>, alors <span data-tex>A(3I-A)=2I</span>, donc <span data-tex>A\times\tfrac12(3I-A)=I</span> : <span data-tex>A</span> est inversible et <span data-tex>A^{-1}=\tfrac12(3I-A)</span>. Pour une matrice d'ordre 3 sans relation fournie, on utilise la calculatrice.</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Formule pour les 2 × 2</div>
-  <h2>Déterminant et inverse</h2>
-  <div class="card">
-    <span class="tag">Théorème</span>
-    <p class="sm">Soit <span data-tex>A = \begin{pmatrix}a & b\\c & d\end{pmatrix}</span>. On pose <span data-tex>\det(A) = ad - bc</span> (le <b>déterminant</b> de <span data-tex>A</span>). Alors :</p>
-    <ul class="props sm">
-      <li><span data-tex>A</span> est inversible si et seulement si <span data-tex>\det(A) \neq 0</span> ;</li>
-      <li>dans ce cas :</li>
-    </ul>
-    <div data-tex-display>A^{-1} = \dfrac{1}{\det(A)}\begin{pmatrix}d & -b\\-c & a\end{pmatrix}</div>
-    <p class="sm">On échange les coefficients diagonaux, on change les signes des deux autres, et on divise par le déterminant.</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Exemples</div>
-  <h2>Deux matrices,<br>deux cas</h2>
-  <div class="grid2">
-    <div class="card green">
-      <span class="tag">Inversible — det ≠ 0</span>
-      <p class="sm"><span data-tex>A = \begin{pmatrix}2 & 1\\3 & 4\end{pmatrix}</span></p>
-      <p class="sm"><span data-tex>\det(A) = 8 - 3 = 5</span></p>
-      <div data-tex-display>A^{-1} = \tfrac{1}{5}\begin{pmatrix}4 & -1\\-3 & 2\end{pmatrix}</div>
-      <p class="sm">Vérification : <span data-tex>A\,A^{-1} = \begin{pmatrix}1 & 0\\0 & 1\end{pmatrix} = I_2</span>. ✓</p>
-    </div>
-    <div class="card rose">
-      <span class="tag">Non inversible — det = 0</span>
-      <p class="sm"><span data-tex>B = \begin{pmatrix}1 & 2\\2 & 4\end{pmatrix}</span></p>
-      <p class="sm"><span data-tex>\det(B) = 4 - 4 = 0</span></p>
-      <p class="sm">La ligne 2 est le double de la ligne 1 : <span data-tex>B</span> est singulière, pas d'inverse.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Application</div>
-  <h2>Résoudre un système<br>avec les matrices</h2>
-  <div class="card">
-    <span class="tag">Écriture matricielle</span>
-    <p class="sm">Un système linéaire s'écrit <span data-tex>A X = B</span>, où :</p>
-    <ul class="props sm">
-      <li><span data-tex>A</span> contient les coefficients du système,</li>
-      <li><span data-tex>X</span> est la colonne des inconnues,</li>
-      <li><span data-tex>B</span> est la colonne des seconds membres.</li>
-    </ul>
-    <p class="sm" style="margin-top:.4rem">Si <span data-tex>A</span> est inversible, le système admet une <b>unique solution</b> donnée par <span data-tex>X = A^{-1} B</span>.</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <p class="sm">Résolvons <span data-tex>\begin{cases} 2x + y = 7 \\ 3x + 4y = 13 \end{cases}</span>. On a <span data-tex>A = \begin{pmatrix}2 & 1\\3 & 4\end{pmatrix}</span>, <span data-tex>B = \begin{pmatrix}7\\13\end{pmatrix}</span>. D'après l'exemple précédent, <span data-tex>A^{-1} = \tfrac15\begin{pmatrix}4 & -1\\-3 & 2\end{pmatrix}</span>, donc :</p>
-    <div data-tex-display>X = A^{-1}B = \tfrac15\begin{pmatrix}4 & -1\\-3 & 2\end{pmatrix}\begin{pmatrix}7\\13\end{pmatrix} = \tfrac15\begin{pmatrix}15\\5\end{pmatrix} = \begin{pmatrix}3\\1\end{pmatrix}</div>
-    <p class="sm">D'où <span class="result">x = 3, y = 1</span>. On vérifie : <span data-tex>2(3)+1 = 7</span> ✓, <span data-tex>3(3)+4(1) = 13</span> ✓.</p>
-  </div>
-</section>
-
-<!-- ============ §6 SUITES ============ -->
-<section class="slide section">
-  <div class="num-big">6</div>
-  <h1>Applications<br>aux suites</h1>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Suites couplées</div>
-  <h2>Deux suites qui s'entraînent<br>l'une l'autre</h2>
-  <div class="card">
-    <span class="tag">Situation type</span>
-    <p class="sm">On considère deux suites <span data-tex>(u_n)</span> et <span data-tex>(v_n)</span> définies par un système :</p>
-    <div data-tex-display>\begin{cases} u_{n+1} = a\,u_n + b\,v_n \\ v_{n+1} = c\,u_n + d\,v_n \end{cases}</div>
-    <p class="sm">Posons <span data-tex>X_n = \begin{pmatrix}u_n\\v_n\end{pmatrix}</span> et <span data-tex>A = \begin{pmatrix}a & b\\c & d\end{pmatrix}</span>. Le système se réécrit :</p>
-    <div data-tex-display>X_{n+1} = A \, X_n</div>
-    <p class="sm">Et par récurrence immédiate : <span data-tex>X_n = A^n\,X_0</span>. <b>Calculer <span data-tex>A^n</span>, c'est connaître toutes les valeurs <span data-tex>u_n</span> et <span data-tex>v_n</span> d'un coup.</b></p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Exemple complet</div>
-  <h2>Un modèle proie–prédateur<br>simplifié</h2>
-  <div class="card green">
-    <span class="tag">Énoncé</span>
-    <p class="sm">On modélise deux populations : <span data-tex>u_n</span> le nombre de lapins l'année <span data-tex>n</span>, <span data-tex>v_n</span> le nombre de renards. On observe :</p>
-    <div data-tex-display>\begin{cases} u_{n+1} = 1{,}2\,u_n - 0{,}1\,v_n \\ v_{n+1} = 0{,}05\,u_n + 0{,}8\,v_n \end{cases}</div>
-    <p class="sm">Avec <span data-tex>u_0 = 100</span>, <span data-tex>v_0 = 10</span>. Que donne la 3<sup>e</sup> année ?</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Avec les matrices</span>
-    <p class="sm"><span data-tex>A = \begin{pmatrix}1{,}2 & -0{,}1\\0{,}05 & 0{,}8\end{pmatrix}</span>, <span data-tex>X_0 = \begin{pmatrix}100\\10\end{pmatrix}</span>. Alors :</p>
-    <div data-tex-display>X_3 = A^3\,X_0</div>
-    <p class="sm">On calcule <span data-tex>A^2 = \begin{pmatrix}1{,}435 & -0{,}2\\0{,}1 & 0{,}635\end{pmatrix}</span>, puis <span data-tex>A^3 = \begin{pmatrix}1{,}712 & -0{,}3035\\0{,}1518 & 0{,}498\end{pmatrix}</span> (à <span data-tex>10^{-4}</span> près), et enfin <span data-tex>X_3 \approx \begin{pmatrix}168\\20\end{pmatrix}</span>.</p>
-    <p class="sm">Interprétation : au bout de 3 ans, environ 168 lapins et 20 renards.</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Avec un second membre</div>
-  <h2>Suites U<sub>n+1</sub> = AU<sub>n</sub> + B</h2>
-  <div class="card amber">
-    <span class="tag">Méthode — chercher l'état stable</span>
-    <ol class="props sm">
-      <li><b>1.</b> Chercher une matrice colonne <b>constante</b> <span data-tex>S</span> telle que <span data-tex>S=AS+B</span>, c'est-à-dire <span data-tex>(I-A)S=B</span>. Si <span data-tex>I-A</span> est inversible : <span data-tex>S=(I-A)^{-1}B</span>.</li>
-      <li><b>2.</b> Poser <span data-tex>V_n=U_n-S</span>. Par soustraction, <span data-tex>V_{n+1}=AU_n+B-(AS+B)=AV_n</span>, donc <span data-tex>V_n=A^nV_0</span>.</li>
-      <li><b>3.</b> Conclure : <span data-tex>U_n=A^n(U_0-S)+S</span>.</li>
-    </ol>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <p class="sm"><span data-tex>A=\begin{pmatrix}0{,}6&0{,}2\\0{,}1&0{,}7\end{pmatrix}</span> et <span data-tex>B=\begin{pmatrix}10\\20\end{pmatrix}</span>. Alors <span data-tex>I-A=\begin{pmatrix}0{,}4&-0{,}2\\-0{,}1&0{,}3\end{pmatrix}</span>, de déterminant <span data-tex>0{,}1</span>, et <span data-tex>(I-A)^{-1}=\begin{pmatrix}3&2\\1&4\end{pmatrix}</span>.</p>
-    <p class="sm" style="margin-top:.3rem">D'où <span data-tex>S=\begin{pmatrix}3&2\\1&4\end{pmatrix}\begin{pmatrix}10\\20\end{pmatrix}=\begin{pmatrix}70\\90\end{pmatrix}</span>. On vérifie : <span data-tex>AS+B=\begin{pmatrix}42+18+10\\7+63+20\end{pmatrix}=S</span>. ✓</p>
-  </div>
-  <div class="card" style="margin-top:.8rem">
-    <span class="tag">Convergence</span>
-    <p class="sm">Si les coefficients de <span data-tex>A^n</span> tendent vers 0 quand <span data-tex>n</span> tend vers <span data-tex>+\infty</span>, alors <span data-tex>(U_n)</span> converge vers l'état stable <span data-tex>S</span>, quel que soit <span data-tex>U_0</span>. C'est le cas dans l'exemple.</p>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Suite récurrente d'ordre 2</div>
-  <h2>Fibonacci en matrice</h2>
-  <div class="card">
-    <span class="tag">Mise en matrice</span>
-    <p class="sm">La suite de Fibonacci est définie par <span data-tex>F_0 = 0, F_1 = 1, F_{n+2} = F_{n+1} + F_n</span>. On pose <span data-tex>X_n = \begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}</span>. Alors :</p>
-    <div data-tex-display>X_{n+1} = \begin{pmatrix}F_{n+2}\\F_{n+1}\end{pmatrix} = \begin{pmatrix}F_{n+1} + F_n\\F_{n+1}\end{pmatrix} = \begin{pmatrix}1 & 1\\1 & 0\end{pmatrix}\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}</div>
-    <p class="sm">Donc <span data-tex>X_n = A^n X_0</span>, où <span data-tex>A = \begin{pmatrix}1 & 1\\1 & 0\end{pmatrix}</span> et <span data-tex>X_0 = \begin{pmatrix}1\\0\end{pmatrix}</span>.</p>
-    <p class="sm">On montre par récurrence : <span data-tex>A^n = \begin{pmatrix}F_{n+1} & F_n\\F_n & F_{n-1}\end{pmatrix}</span>. Les coefficients de la matrice <span data-tex>A^n</span> sont donc exactement les nombres de Fibonacci — une identité élégante.</p>
-  </div>
-</section>
-
-<!-- ============ §7 CHAÎNES DE MARKOV ============ -->
-<section class="slide section">
-  <div class="num-big">7</div>
-  <h1>Chaînes<br>de Markov</h1>
-</section>
-
-<section class="slide">
-  <div class="two-col top">
-    <div>
-      <div class="eyebrow"><span class="dot"></span>Modéliser une évolution aléatoire</div>
-      <h2>États, transitions,<br>graphe probabiliste</h2>
-      <div class="card">
-        <span class="tag">Définition</span>
-        <p class="sm">Une <b>chaîne de Markov</b> décrit un système qui, à chaque étape, se trouve dans l'un de deux ou trois <b>états</b>, et passe de l'un à l'autre avec des probabilités qui ne dépendent <b>que de l'état présent</b>, pas du passé.</p>
-        <p class="sm" style="margin-top:.4rem">On la représente par un <b>graphe probabiliste</b> : un graphe orienté pondéré dont les sommets sont les états, et où l'arc de <span data-tex>i</span> vers <span data-tex>j</span> porte la probabilité de passer de <span data-tex>i</span> à <span data-tex>j</span>. La <b>somme des poids des arcs issus d'un même sommet vaut 1</b>.</p>
-      </div>
-      <div class="card green" style="margin-top:.8rem">
-        <span class="tag">Exemple — ville / campagne</span>
-        <p class="sm">Chaque année, 20&nbsp;% des citadins partent à la campagne et 10&nbsp;% des ruraux viennent en ville. Deux états : <b>V</b> (ville) et <b>C</b> (campagne).</p>
-      </div>
-    </div>
-    <div style="text-align:center">
-      <svg viewBox="0 0 360 190" style="width:min(40vw,430px);height:auto;overflow:visible" role="img" aria-label="Graphe probabiliste à deux états V et C">
-        <defs><marker id="mk" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#B79CFF"/></marker></defs>
-        <path d="M118,78 Q180,38 242,78" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
-        <path d="M242,112 Q180,152 118,112" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
-        <path d="M72,80 C28,40 28,150 72,110" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
-        <path d="M288,80 C332,40 332,150 288,110" fill="none" stroke="#B79CFF" stroke-width="2" marker-end="url(#mk)"/>
-        <circle cx="95" cy="95" r="26" fill="#2D2A45" stroke="#F0A202" stroke-width="2.5"/>
-        <circle cx="265" cy="95" r="26" fill="#2D2A45" stroke="#3ECF8E" stroke-width="2.5"/>
-        <text x="95" y="101" text-anchor="middle" font-family="Fraunces,serif" font-size="20" font-weight="600" fill="#FAF8FF">V</text>
-        <text x="265" y="101" text-anchor="middle" font-family="Fraunces,serif" font-size="20" font-weight="600" fill="#FAF8FF">C</text>
-        <text x="180" y="48" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,2</text>
-        <text x="180" y="158" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,1</text>
-        <text x="22" y="100" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,8</text>
-        <text x="338" y="100" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#F0A202">0,9</text>
+    <figure style="text-align:center">
+      <svg viewBox="0 0 450 250" role="img" aria-label="Matrice de format deux par trois. La première ligne contient 2, moins 5 et 1. La deuxième contient 0,5, 4 et moins racine de 2. Le coefficient de ligne 1 et de colonne 2 vaut moins 5." style="width:100%;max-width:31rem;display:block;margin:auto">
+        <rect x="114" y="85" width="297" height="62" rx="8" fill="#b79cff" fill-opacity=".12" stroke="#b79cff" stroke-width="1.5"/>
+        <rect x="220" y="62" width="85" height="159" rx="8" fill="#f0a202" fill-opacity=".1" stroke="#f0a202" stroke-width="1.5"/>
+        <path d="M110 65Q86 141 110 218M416 65Q440 141 416 218" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <g text-anchor="middle" font-size="16"><text x="262" y="26" fill="#f0a202">Colonne 2</text><text x="39" y="122" fill="#b79cff">Ligne 1</text></g>
+        <path d="M262 36V55l-4 -6m4 6 4 -6" stroke="#f0a202" stroke-width="1.7" fill="none"/>
+        <path d="M74 116H107l-6 -4m6 4 -6 4" stroke="#b79cff" stroke-width="1.7" fill="none"/>
+        <g fill="currentColor" text-anchor="middle" font-size="30" font-family="Fraunces,serif">
+          <text x="161" y="126">2</text><text x="262" y="126" fill="#ffd172" font-weight="600">−5</text><text x="365" y="126">1</text>
+          <text x="161" y="194">0,5</text><text x="262" y="194">4</text><text x="365" y="194">−√2</text>
+        </g>
       </svg>
-      <p class="sm muted" style="margin-top:.4rem">De V partent 0,8 + 0,2 = 1 ; de C partent 0,1 + 0,9 = 1.</p>
-    </div>
+      <figcaption class="sm">Dans cette matrice de format <span data-tex>2\times3</span>, on lit <span data-tex>a_{12}=-5</span> et <span data-tex>a_{21}=0{,}5</span>.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>La matrice associée</div>
-  <h2>Matrice de transition</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Les états étant numérotés, la <b>matrice de transition</b> est la matrice carrée <span data-tex>P=(p_{i,j})</span> où <span data-tex>p_{i,j}</span> est la <b>probabilité de passer de l'état <span data-tex>i</span> à l'état <span data-tex>j</span></b>. Tous ses coefficients sont dans <span data-tex>[0\,;1]</span> et la somme de <b>chaque ligne</b> vaut 1 : on dit que <span data-tex>P</span> est une matrice <b>stochastique</b>.</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple (états dans l'ordre V, C)</span>
-    <div data-tex-display>P=\begin{pmatrix}0{,}8 & 0{,}2\\ 0{,}1 & 0{,}9\end{pmatrix}\qquad\begin{array}{l}\text{ligne 1 : depuis V, vers V puis vers C}\\ \text{ligne 2 : depuis C, vers V puis vers C}\end{array}</div>
-    <p class="sm">On lit la ligne de l'état de <b>départ</b> et la colonne de l'état d'<b>arrivée</b> : <span data-tex>p_{1,2}=0{,}2</span> est la probabilité de passer de la ville à la campagne.</p>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Distribution</span>
-    <p class="sm">L'état du système à l'étape <span data-tex>n</span> est décrit par une <b>matrice ligne</b> <span data-tex>\pi_n</span> : la liste des probabilités d'être dans chaque état. Ses coefficients sont positifs et de somme 1. <span data-tex>\pi_0</span> est la <b>distribution initiale</b>. Ici <span data-tex>\pi_n=\begin{pmatrix}v_n & c_n\end{pmatrix}</span>.</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Faire évoluer la distribution</div>
-  <h2>D'une étape à la suivante</h2>
-  <div class="card">
-    <span class="tag">Propriété</span>
-    <p class="sm">Pour tout entier naturel <span data-tex>n</span> :</p>
-    <div data-tex-display>\pi_{n+1}=\pi_n\,P\qquad\text{et donc}\qquad \pi_n=\pi_0\,P^{\,n}</div>
-    <p class="sm">La matrice ligne se place <b>à gauche</b> de <span data-tex>P</span>. De plus, le coefficient <span data-tex>(i,j)</span> de <span data-tex>P^{\,n}</span> est la probabilité de passer de l'état <span data-tex>i</span> à l'état <span data-tex>j</span> en exactement <span data-tex>n</span> transitions.</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Pourquoi — formule des probabilités totales</span>
-    <p class="sm">Être en ville à l'étape <span data-tex>n+1</span>, c'est y être resté ou y être arrivé : <span data-tex>v_{n+1}=0{,}8\,v_n+0{,}1\,c_n</span>. De même <span data-tex>c_{n+1}=0{,}2\,v_n+0{,}9\,c_n</span>. C'est exactement le produit <span data-tex>\begin{pmatrix}v_n & c_n\end{pmatrix}P</span>.</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <p class="sm">Au départ, la population est répartie à parts égales : <span data-tex>\pi_0=\begin{pmatrix}0{,}5 & 0{,}5\end{pmatrix}</span>.</p>
-    <div data-tex-display>\pi_1=\pi_0P=\begin{pmatrix}0{,}45 & 0{,}55\end{pmatrix}\qquad \pi_2=\pi_1P=\begin{pmatrix}0{,}415 & 0{,}585\end{pmatrix}</div>
-    <p class="sm">Avec <span data-tex>P^2=\begin{pmatrix}0{,}66 & 0{,}34\\ 0{,}17 & 0{,}83\end{pmatrix}</span>, un citadin a une probabilité 0,34 d'être à la campagne deux ans plus tard.</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>À long terme</div>
-  <h2>Distribution invariante</h2>
-  <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Une distribution <span data-tex>\pi</span> est <b>invariante</b> (on dit aussi état stable) lorsque <span data-tex>\pi P=\pi</span> : si le système suit cette distribution, il la conserve à toutes les étapes suivantes.</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Recherche pour l'exemple</span>
-    <p class="sm">On cherche <span data-tex>\pi=\begin{pmatrix}v & c\end{pmatrix}</span> avec <span data-tex>v+c=1</span> et <span data-tex>\pi P=\pi</span>. La première colonne donne <span data-tex>0{,}8v+0{,}1c=v</span>, soit <span data-tex>c=2v</span>. Avec <span data-tex>v+c=1</span> : <span data-tex>v=\tfrac13</span> et <span data-tex>c=\tfrac23</span>.</p>
-    <p class="sm" style="margin-top:.3rem">Vérification : <span data-tex>\begin{pmatrix}\tfrac13 & \tfrac23\end{pmatrix}P=\begin{pmatrix}\tfrac{0{,}8+0{,}2}{3} & \tfrac{0{,}2+1{,}8}{3}\end{pmatrix}=\begin{pmatrix}\tfrac13 & \tfrac23\end{pmatrix}</span>. ✓</p>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Propriété (admise) — convergence</span>
-    <p class="sm">Pour une chaîne à deux ou trois états dont la matrice de transition <b>ne contient aucun 0</b>, il existe une <b>unique</b> distribution invariante <span data-tex>\pi</span>, et la suite <span data-tex>(\pi_n)</span> converge vers <span data-tex>\pi</span> <b>quelle que soit la distribution initiale</b>.</p>
-    <p class="sm" style="margin-top:.3rem">Ici : à long terme, un tiers de la population vit en ville et deux tiers à la campagne.</p>
-  </div>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Deux précautions</div>
-  <h2>Ce qu'il ne faut pas confondre</h2>
-  <div class="card rose">
-    <span class="tag">Ligne à gauche, pas colonne à droite</span>
-    <p class="sm">Le programme de terminale écrit les distributions en <b>lignes</b> : <span data-tex>\pi_{n+1}=\pi_nP</span>, avec des <b>lignes</b> de <span data-tex>P</span> de somme 1. Certains ouvrages (et beaucoup de sujets de physique ou d'économie) utilisent des <b>colonnes</b> : <span data-tex>X_{n+1}=MX_n</span>, où <span data-tex>M</span> est la matrice <b>transposée</b> de <span data-tex>P</span> et où ce sont les colonnes qui somment à 1. Les deux écritures décrivent la même chaîne ; il faut seulement lire l'énoncé.</p>
-  </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Une matrice avec des 0 peut ne pas converger</span>
-    <p class="sm">Pour <span data-tex>P=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}</span> (on change d'état à chaque étape), <span data-tex>\pi_0=\begin{pmatrix}1 & 0\end{pmatrix}</span> donne <span data-tex>\pi_1=\begin{pmatrix}0 & 1\end{pmatrix}</span>, <span data-tex>\pi_2=\begin{pmatrix}1 & 0\end{pmatrix}</span>… La suite oscille, alors que <span data-tex>\begin{pmatrix}0{,}5 & 0{,}5\end{pmatrix}</span> est invariante.</p>
-  </div>
-  <div class="card" style="margin-top:.8rem">
-    <span class="tag">Pour aller plus loin</span>
-    <p class="sm">Le résultat de convergence est un cas particulier du <b>théorème de Perron–Frobenius</b>. C'est lui qui fait fonctionner l'algorithme <code>PageRank</code> : le classement d'une page web est sa probabilité dans la distribution invariante d'un « surfeur aléatoire ».</p>
-  </div>
-</section>
-
-<!-- ============ §8 PYTHON ============ -->
-<section class="slide section">
-  <div class="num-big">8</div>
-  <h1>En Python<br>avec numpy</h1>
-</section>
-
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Calculer sans peine</div>
-  <h2>numpy fait tout</h2>
-  <p class="sm" style="max-width:70ch;margin-bottom:.6rem">La bibliothèque <code>numpy</code> fournit un type <code>array</code> qui joue le rôle des matrices. Toutes les opérations du chapitre se font en une ligne.</p>
-
-<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
-
-A = np.<span class="fn">array</span>([[<span class="nb">2</span>, <span class="nb">1</span>], [<span class="nb">3</span>, <span class="nb">4</span>]])
-B = np.<span class="fn">array</span>([[<span class="nb">1</span>, <span class="nb">0</span>], [<span class="nb">0</span>, <span class="nb">1</span>]])
-
-A + B                    <span class="cm"># addition</span>
-<span class="nb">3</span> * A                    <span class="cm"># produit par un scalaire</span>
-A @ B                    <span class="cm"># produit matriciel  (noter @)</span>
-np.linalg.<span class="fn">matrix_power</span>(A, <span class="nb">5</span>)  <span class="cm"># A^5</span>
-np.linalg.<span class="fn">det</span>(A)         <span class="cm"># déterminant : 5.0</span>
-np.linalg.<span class="fn">inv</span>(A)         <span class="cm"># inverse</span>
-
-<span class="cm"># Résoudre A X = B'</span>
-Bp = np.<span class="fn">array</span>([<span class="nb">7</span>, <span class="nb">13</span>])
-X = np.linalg.<span class="fn">solve</span>(A, Bp)
-<span class="fn">print</span>(X)                 <span class="cm"># [3. 1.]</span></pre>
-
-  <div class="card amber" style="margin-top:.9rem">
-    <span class="tag">Attention — * vs @</span>
-    <p class="sm">En numpy, <code>A * B</code> effectue la multiplication <b>coefficient par coefficient</b> (produit de Hadamard), pas le produit matriciel. Il faut utiliser <code>A @ B</code> ou <code>np.dot(A, B)</code> pour le vrai produit.</p>
-  </div>
-
-  <div class="card green" style="margin-top:.9rem">
-    <span class="tag">Exemple — Fibonacci par matrice</span>
-<pre class="code" style="margin:.4rem 0 0"><span class="kw">def</span> <span class="fn">fibo</span>(n):
-    A = np.<span class="fn">array</span>([[<span class="nb">1</span>, <span class="nb">1</span>], [<span class="nb">1</span>, <span class="nb">0</span>]])
-    An = np.linalg.<span class="fn">matrix_power</span>(A, n)
-    <span class="kw">return</span> An[<span class="nb">0</span>, <span class="nb">1</span>]        <span class="cm"># c'est F_n</span>
-
-<span class="fn">fibo</span>(<span class="nb">10</span>)      <span class="cm"># → 55</span>
-<span class="fn">fibo</span>(<span class="nb">50</span>)      <span class="cm"># → 12586269025</span></pre>
-  </div>
-
-  <div class="card green" style="margin-top:.9rem">
-    <span class="tag">Exemple — chaîne de Markov ville / campagne</span>
-<pre class="code" style="margin:.4rem 0 0">P = np.<span class="fn">array</span>([[<span class="nb">0.8</span>, <span class="nb">0.2</span>], [<span class="nb">0.1</span>, <span class="nb">0.9</span>]])
-pi0 = np.<span class="fn">array</span>([<span class="nb">0.5</span>, <span class="nb">0.5</span>])            <span class="cm"># matrice ligne</span>
-
-pi0 @ P                              <span class="cm"># → [0.45 0.55]</span>
-pi0 @ np.linalg.<span class="fn">matrix_power</span>(P, <span class="nb">20</span>)  <span class="cm"># → [0.3335 0.6665]  proche de (1/3, 2/3)</span></pre>
-  </div>
-</section>
-
-<!-- ============ L'ESSENTIEL ============ -->
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Fiche de révision</div>
-  <h2>L'essentiel du chapitre</h2>
+<section class="slide" id="matrices-particulieres">
+  <div class="eyebrow"><span class="dot"></span>Vocabulaire</div>
+  <h2>Reconnaître les matrices usuelles</h2>
   <div class="grid2">
     <div class="card">
-      <span class="tag">Format et vocabulaire</span>
-      <p class="sm">Matrice <span data-tex>n \times p</span>. Carrée, nulle, identité <span data-tex>I_n</span>, diagonale, triangulaire. Coefficient <span data-tex>a_{i,j}</span>.</p>
+      <span class="tag">Ligne et colonne</span>
+      <p class="sm">Une matrice ligne a une seule ligne. Une matrice colonne a une seule colonne.</p>
+      <div data-tex-display>L=\begin{pmatrix}2&amp;1&amp;-5\end{pmatrix},\qquad X=\begin{pmatrix}3\\2\end{pmatrix}.</div>
     </div>
+    <div class="card">
+      <span class="tag">Matrice nulle</span>
+      <p class="sm">Tous ses coefficients sont nuls. On note <span data-tex>O_n</span> la matrice nulle carrée d’ordre <span data-tex>n</span>. Pour un format rectangulaire, on précise les deux dimensions.</p>
+      <div data-tex-display>O_{2,3}=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}.</div>
+    </div>
+    <div class="card green">
+      <span class="tag">Carrée, diagonale, identité</span>
+      <p class="sm">Une matrice carrée d’ordre <span data-tex>n</span> a pour format <span data-tex>n\times n</span>. Elle est <b>diagonale</b> si <span data-tex>a_{ij}=0</span> dès que <span data-tex>i\ne j</span>. Si tous les <span data-tex>a_{ii}</span> valent en outre <span data-tex>1</span>, on obtient l’<b>identité</b> <span data-tex>I_n</span>.</p>
+      <div data-tex-display>D=\begin{pmatrix}2&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;7\end{pmatrix},\quad I_3=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.</div>
+      <p class="sm">On note aussi <span data-tex>D=\operatorname{diag}(2,-1,7)</span>.</p>
+    </div>
+    <div class="card amber">
+      <span class="tag">Matrices triangulaires</span>
+      <p class="sm">Une matrice carrée est <b>triangulaire supérieure</b> si tous les coefficients sous la diagonale sont nuls. Elle est <b>triangulaire inférieure</b> si tous ceux au-dessus sont nuls.</p>
+      <div data-tex-display>U=\begin{pmatrix}2&amp;5&amp;1\\0&amp;3&amp;4\\0&amp;0&amp;1\end{pmatrix},\quad V=\begin{pmatrix}2&amp;0&amp;0\\5&amp;3&amp;0\\1&amp;4&amp;1\end{pmatrix}.</div>
+      <p class="sm">Les lignes de <span data-tex>U</span> sont les colonnes de <span data-tex>V</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="transposee">
+  <div class="eyebrow"><span class="dot"></span>Échanger les indices</div>
+  <h2>Transposée et symétrie</h2>
+  <div class="card">
+    <span class="tag">Transposer</span>
+    <p class="sm">La <b>transposée</b> de <span data-tex>A</span>, notée <span data-tex>A^{\mathsf T}</span> ou <span data-tex>{}^{\mathrm t}\!A</span>, s’obtient en écrivant les lignes de <span data-tex>A</span> en colonnes. Son format est <span data-tex>p\times n</span> si celui de <span data-tex>A</span> est <span data-tex>n\times p</span>. Ainsi <span data-tex>(A^{\mathsf T})_{ij}=a_{ji}</span>.</p>
+    <div data-tex-display>A=\begin{pmatrix}2&amp;-5&amp;1\\0{,}5&amp;4&amp;-\sqrt{2}\end{pmatrix}
+      \quad\Longrightarrow\quad
+      A^{\mathsf T}=\begin{pmatrix}2&amp;0{,}5\\-5&amp;4\\1&amp;-\sqrt{2}\end{pmatrix}.</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Matrice symétrique</span>
+    <p class="sm">Une matrice carrée <span data-tex>S</span> est <b>symétrique</b> si <span data-tex>S^{\mathsf T}=S</span>. Les coefficients de part et d’autre de la diagonale se correspondent deux à deux.</p>
+    <div data-tex-display>S=\begin{pmatrix}2&amp;-3&amp;5\\-3&amp;0&amp;4\\5&amp;4&amp;-11\end{pmatrix},
+      \qquad s_{13}=s_{31}=5.</div>
+    <p class="sm">Dans un réseau de liaisons à double sens, on compte autant de liaisons de <span data-tex>i</span> vers <span data-tex>j</span> que de <span data-tex>j</span> vers <span data-tex>i</span>. On retrouvera cette symétrie dans la matrice d’adjacence.</p>
+  </div>
+</section>
+
+<section class="slide" id="addition-scalaire">
+  <div class="eyebrow"><span class="dot"></span>Opérations</div>
+  <h2>Calculer coefficient par coefficient</h2>
+  <div class="card">
+    <span class="tag">Somme, opposé et multiplication par un réel</span>
+    <p class="sm">Pour <span data-tex>A</span> et <span data-tex>B</span> de <b>même format</b> et <span data-tex>\lambda\in\mathbb R</span>, les opérations suivantes conservent le format des matrices.</p>
+    <div data-tex-display>(A+B)_{ij}=a_{ij}+b_{ij},\qquad
+      (\lambda A)_{ij}=\lambda a_{ij}.</div>
+    <p class="sm">L’opposé de <span data-tex>B</span> est <span data-tex>-B=(-1)B</span>. On définit la différence par <span data-tex>A-B=A+(-B)</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <div data-tex-display>A=\begin{pmatrix}1&amp;-5&amp;0\\2&amp;3&amp;-1\end{pmatrix},\qquad
+      B=\begin{pmatrix}4&amp;3&amp;2\\-3&amp;-3&amp;-1\end{pmatrix}.</div>
+    <div data-tex-display>A+B=\begin{pmatrix}5&amp;-2&amp;2\\-1&amp;0&amp;-2\end{pmatrix},\quad
+      2A-3B=\begin{pmatrix}-10&amp;-19&amp;-6\\13&amp;15&amp;1\end{pmatrix}.</div>
+    <p class="sm">À la deuxième ligne et à la première colonne, on trouve <span data-tex>2\times2-3\times(-3)=13</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="combinaisons-lineaires">
+  <div class="eyebrow"><span class="dot"></span>Propriétés et démonstration</div>
+  <h2>Les combinaisons linéaires</h2>
+  <p class="lead">Soient <span data-tex>A,B,C</span> de même format et <span data-tex>\lambda,\mu</span> deux réels. La matrice <span data-tex>\lambda A+\mu B</span> est une <b>combinaison linéaire</b> de <span data-tex>A</span> et <span data-tex>B</span>.</p>
+  <div class="grid2" style="margin:.9rem 0">
     <div class="card">
       <span class="tag">Addition</span>
-      <p class="sm">Même format, coefficient par coefficient. Commutative, associative.</p>
+      <div data-tex-display>\begin{aligned}
+        A+B&amp;=B+A,\\
+        (A+B)+C&amp;=A+(B+C),\\
+        A+O&amp;=A,\qquad A+(-A)=O.
+      \end{aligned}</div>
     </div>
-    <div class="card amber">
-      <span class="tag">Produit</span>
-      <p class="sm">(n×p)·(p×q) = (n×q). <span data-tex>(AB)_{i,j} = \sum_k a_{i,k} b_{k,j}</span>. <b>Pas commutatif</b> : <span data-tex>AB \neq BA</span>.</p>
+    <div class="card">
+      <span class="tag">Multiplication par un scalaire</span>
+      <div data-tex-display>\begin{aligned}
+        1A&amp;=A,\quad \lambda(\mu A)=(\lambda\mu)A,\\
+        (\lambda+\mu)A&amp;=\lambda A+\mu A,\\
+        \lambda(A+B)&amp;=\lambda A+\lambda B.
+      \end{aligned}</div>
     </div>
-    <div class="card amber">
-      <span class="tag">Puissance</span>
-      <p class="sm"><span data-tex>A^0 = I_n</span>, <span data-tex>A^{k+1} = A^k A</span>. Conjecturer puis récurrence, ou <span data-tex>A^n=PD^nP^{-1}</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Pourquoi ces règles restent-elles vraies&nbsp;?</span>
+    <p class="sm">Il suffit de vérifier l’égalité à chaque emplacement en appliquant les règles du calcul dans <span data-tex>\mathbb R</span>. Pour la dernière identité, par exemple,</p>
+    <div data-tex-display>\bigl(\lambda(A+B)\bigr)_{ij}
+      =\lambda(a_{ij}+b_{ij})
+      =\lambda a_{ij}+\lambda b_{ij}
+      =(\lambda A+\lambda B)_{ij}.</div>
+  </div>
+</section>
+
+<section class="slide section" id="produit">
+  <div class="num-big">2</div>
+  <h1>Produits, puissances <br>et transformations du plan</h1>
+</section>
+
+<section class="slide" id="ligne-colonne">
+  <div class="eyebrow"><span class="dot"></span>Le produit d’une ligne par une colonne</div>
+  <h2>Quel est le bilan du club&nbsp;?</h2>
+  <div class="two-col">
+    <div>
+      <div class="card amber">
+        <span class="tag">Recettes et dépenses</span>
+        <p class="sm">Pour un tournoi, le club encaisse quatre inscriptions à 8&nbsp;€. Il achète deux lots à 3&nbsp;€ et une affiche à 2&nbsp;€.</p>
+        <div class="table-wrap">
+          <table class="restes">
+            <thead><tr><th scope="col">Poste</th><th scope="col">Quantité</th><th scope="col">Montant unitaire</th></tr></thead>
+            <tbody><tr><th scope="row">Inscription</th><td>4</td><td>8&nbsp;€</td></tr>
+              <tr><th scope="row">Lot</th><td>2</td><td>−3&nbsp;€</td></tr>
+              <tr><th scope="row">Affiche</th><td>1</td><td>−2&nbsp;€</td></tr></tbody>
+          </table>
+        </div>
+        <p class="sm">Les quantités et les montants signés doivent apparaître dans le même ordre.</p>
+      </div>
     </div>
-    <div class="card green">
-      <span class="tag">Inverse 2×2</span>
-      <p class="sm"><span data-tex>\det(A) = ad - bc</span>. Inversible ssi <span data-tex>\det \neq 0</span>. <span data-tex>A^{-1} = \tfrac{1}{\det A}\begin{pmatrix}d & -b\\-c & a\end{pmatrix}</span>.</p>
-    </div>
-    <div class="card green">
-      <span class="tag">Système</span>
-      <p class="sm"><span data-tex>AX = B</span> → <span data-tex>X = A^{-1}B</span> (si <span data-tex>A</span> inversible). Unique solution.</p>
-    </div>
-    <div class="card rose">
-      <span class="tag">Suites couplées</span>
-      <p class="sm"><span data-tex>X_{n+1} = AX_n</span> → <span data-tex>X_n = A^n X_0</span>. Avec second membre : état stable <span data-tex>S=AS+B</span>, puis <span data-tex>U_n=A^n(U_0-S)+S</span>.</p>
-    </div>
-    <div class="card rose">
-      <span class="tag">Chaînes de Markov</span>
-      <p class="sm">Matrice de transition <span data-tex>P</span> (lignes de somme 1), distribution ligne <span data-tex>\pi_{n+1}=\pi_nP</span>, <span data-tex>\pi_n=\pi_0P^n</span>. Distribution invariante : <span data-tex>\pi P=\pi</span>.</p>
+    <div>
+      <div class="card">
+        <span class="tag">Calcul du total en euros</span>
+        <div data-tex-display>\begin{pmatrix}4&amp;2&amp;1\end{pmatrix}
+        \begin{pmatrix}8\\-3\\-2\end{pmatrix}=4\times8-2\times3-1\times2=24.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">Cas général</span>
+        <p class="sm">Pour une ligne <span data-tex>L</span> de longueur <span data-tex>p</span> et une colonne <span data-tex>C</span> de hauteur <span data-tex>p</span>, le produit <span data-tex>LC</span> est une matrice de format <span data-tex>1\times1</span>. On l’identifie à son unique coefficient.</p>
+        <div data-tex-display>LC=\ell_1 c_1+\cdots+\ell_p c_p=\sum_{k=1}^p\ell_kc_k.</div>
+      </div>
     </div>
   </div>
 </section>
 
+<section class="slide" id="formats-produit">
+  <div class="eyebrow"><span class="dot"></span>Produit de deux matrices</div>
+  <h2>Quelles dimensions faut-il comparer&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    <p class="sm">Le nombre de <b>colonnes de la première matrice</b> doit égaler le nombre de <b>lignes de la seconde</b>. Pour trouver le coefficient de rang <span data-tex>(i,j)</span>, on multiplie la ligne <span data-tex>i</span> de <span data-tex>A</span> par la colonne <span data-tex>j</span> de <span data-tex>B</span>.</p>
+    <div data-tex-display>\underbrace{A}_{n\times p}\ \underbrace{B}_{p\times q}
+      =\underbrace{C}_{n\times q},\qquad
+      \boxed{c_{ij}=\sum_{k=1}^p a_{ik}b_{kj}}.</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Un calcul complet</span>
+    <div data-tex-display>\begin{pmatrix}1&amp;2\\3&amp;0\end{pmatrix}
+      \begin{pmatrix}4&amp;5\\-1&amp;7\end{pmatrix}
+      =\begin{pmatrix}
+        1\times4+2\times(-1)&amp;1\times5+2\times7\\
+        3\times4+0\times(-1)&amp;3\times5+0\times7
+      \end{pmatrix}
+      =\begin{pmatrix}2&amp;19\\12&amp;15\end{pmatrix}.</div>
+    <p class="sm">Le coefficient <span data-tex>19</span> provient de la première ligne et de la deuxième colonne. Son emplacement dans le résultat est donc <span data-tex>(1,2)</span>.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-1" data-method="1">
+  <div class="eyebrow"><span class="dot"></span>Méthode 1 sur 5</div>
+  <h2>Choisir les produits définis et les calculer</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">On donne les quatre matrices suivantes.</p>
+        <div data-tex-display>A=\begin{pmatrix}2&amp;3&amp;-1\end{pmatrix},\quad
+          B=\begin{pmatrix}1\\4\\-2\end{pmatrix},</div>
+        <div data-tex-display>C=\begin{pmatrix}2&amp;3&amp;-1\\1&amp;-5&amp;0\end{pmatrix},\quad
+          D=\begin{pmatrix}1&amp;0\\4&amp;-1\\-2&amp;-3\end{pmatrix}.</div>
+        <p class="sm">Parmi <span data-tex>AB,\ AC,\ CD,\ BC</span>, quels produits peut-on former&nbsp;? Les calculer.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Écrire le format sous chaque matrice. Repérer ensuite où apparaissent <span data-tex>A</span> dans <span data-tex>C</span> et <span data-tex>B</span> dans <span data-tex>D</span>.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-1">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-1">
+      <div class="card green">
+        <span class="tag">Les produits possibles</span>
+        <p class="sm">Les formats <span data-tex>1\times3</span> et <span data-tex>3\times1</span> donnent</p>
+        <div data-tex-display>AB=2\times1+3\times4+(-1)\times(-2)=16.</div>
+        <p class="sm">Le produit <span data-tex>CD</span> a pour format <span data-tex>2\times2</span>. On retrouve <span data-tex>AB</span> en haut à gauche.</p>
+        <div data-tex-display>CD=\begin{pmatrix}
+          16&amp;0-3+3\\1-20+0&amp;0+5+0
+        \end{pmatrix}=\boxed{\begin{pmatrix}16&amp;0\\-19&amp;5\end{pmatrix}}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">Les deux impossibilités</span>
+        <p class="sm">Pour <span data-tex>AC</span>, les trois colonnes de <span data-tex>A</span> ne correspondent pas aux deux lignes de <span data-tex>C</span>.</p>
+        <p class="sm">Pour <span data-tex>BC</span>, on compare une colonne à deux lignes. En revanche, <span data-tex>CB</span> existe. C’est la première colonne de <span data-tex>CD</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="atelier-produit" aria-labelledby="ap-titre">
+  <div class="eyebrow tp"><span class="dot"></span>Atelier interactif · Produit matriciel</div>
+  <h2 id="ap-titre">Une ligne, une colonne, un coefficient</h2>
+  <div class="ap-cadre">
+    <div class="ap-entete">
+      <div class="ap-options" role="group" aria-label="Produit à étudier">
+        <button type="button" data-ap="CD" aria-pressed="true">C × D</button>
+        <button type="button" data-ap="DC" aria-pressed="false">D × C</button>
+        <button type="button" data-ap="CC" aria-pressed="false">C × C</button>
+      </div>
+      <p class="sm" id="ap-consigne">Choisis une case du produit, puis vérifie ton calcul par étapes.</p>
+    </div>
+    <div class="ap-matrices">
+      <div class="ap-facteur" id="ap-gauche"></div>
+      <span class="ap-signe" aria-hidden="true">×</span>
+      <div class="ap-facteur" id="ap-droite"></div>
+      <span class="ap-signe" id="ap-egal" aria-hidden="true">=</span>
+      <div id="ap-produit"></div>
+    </div>
+    <div class="ap-detail">
+      <div id="ap-lecture" aria-live="polite" aria-atomic="true">
+        <p id="ap-selection" class="sm"></p>
+        <div id="ap-calcul"></div>
+      </div>
+      <div id="ap-actions">
+        <button type="button" id="ap-suite" aria-controls="ap-lecture ap-produit">Effectuer les multiplications</button>
+        <button type="button" id="ap-tout" aria-controls="ap-lecture ap-produit">Tout afficher</button>
+        <button type="button" id="ap-effacer" aria-controls="ap-lecture ap-produit">Recommencer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" id="regles-produit">
+  <div class="eyebrow"><span class="dot"></span>Propriétés du produit</div>
+  <h2>Changer le regroupement des facteurs</h2>
+  <p class="lead">Les égalités ci-dessous supposent que les formats permettent toutes les opérations. Le scalaire <span data-tex>\lambda</span> est réel.</p>
+  <div class="grid2" style="margin:.9rem 0">
+    <div class="card">
+      <span class="tag">Associativité et distributivité</span>
+      <div data-tex-display>\begin{aligned}
+        (AB)C&amp;=A(BC),\\
+        A(B+C)&amp;=AB+AC,\\
+        (A+B)C&amp;=AC+BC.
+      \end{aligned}</div>
+    </div>
+    <div class="card green">
+      <span class="tag">Scalaire et identités</span>
+      <div data-tex-display>\lambda(AB)=(\lambda A)B=A(\lambda B).</div>
+      <p class="sm">Si <span data-tex>A</span> a pour format <span data-tex>n\times p</span>, alors</p>
+      <div data-tex-display>I_nA=A=AI_p.</div>
+    </div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Preuve de l’associativité</span>
+    <p class="sm">Si <span data-tex>B</span> a pour format <span data-tex>p\times q</span>, on développe un coefficient puis on permute deux sommes finies.</p>
+    <div data-tex-display>\begin{aligned}
+      ((AB)C)_{ij}
+      &amp;=\sum_{\ell=1}^{q}\Bigl(\sum_{k=1}^{p} a_{ik}b_{k\ell}\Bigr)c_{\ell j}\\
+      &amp;=\sum_{k=1}^{p}a_{ik}\Bigl(\sum_{\ell=1}^{q}b_{k\ell}c_{\ell j}\Bigr)=(A(BC))_{ij}.
+    \end{aligned}</div>
+  </div>
+</section>
+
+<section class="slide" id="non-commutativite">
+  <div class="eyebrow"><span class="dot"></span>Deux contre-exemples</div>
+  <h2>Peut-on intervertir les facteurs&nbsp;?</h2>
+  <div class="card amber">
+    <span class="tag">Non-commutativité du produit matriciel</span>
+    <p class="sm">Même pour deux matrices carrées de même ordre, le résultat peut dépendre de l’ordre des facteurs. Prenons</p>
+    <div data-tex-display>A=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix},\qquad B=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.</div>
+    <div data-tex-display>AB=\begin{pmatrix}2&amp;1\\1&amp;0\end{pmatrix}
+      \ne\begin{pmatrix}0&amp;1\\1&amp;2\end{pmatrix}=BA.</div>
+    <p class="sm">À droite, <span data-tex>B</span> échange les <b>colonnes</b> de <span data-tex>A</span>. À gauche, elle échange ses <b>lignes</b>.</p>
+  </div>
+  <div class="card rose">
+    <span class="tag">Un produit nul avec deux facteurs non nuls</span>
+    <div data-tex-display>N=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\ne O_2,\qquad
+      NN=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}
+      \begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}=O_2.</div>
+    <p class="sm">Ainsi <span data-tex>NN=NO_2</span>, bien que <span data-tex>N\ne O_2</span>. Un facteur commun non nul ne suffit donc pas pour simplifier une égalité de matrices.</p>
+  </div>
+</section>
+
+<section class="slide" id="puissances">
+  <div class="eyebrow"><span class="dot"></span>Puissances d’une matrice carrée</div>
+  <h2>Multiplier une matrice par elle-même</h2>
+  <div class="card">
+    <span class="tag">Définition et règles de calcul</span>
+    <p class="sm">Soit <span data-tex>A</span> une matrice carrée d’ordre <span data-tex>n</span>. Pour tous entiers naturels <span data-tex>k</span> et <span data-tex>\ell</span>,</p>
+    <div data-tex-display>\boxed{A^0=I_n,\qquad A^{k+1}=A^k A},\qquad
+      A^kA^\ell=A^{k+\ell},\quad (A^k)^\ell=A^{k\ell}.</div>
+    <p class="sm">L’associativité du produit permet de regrouper les facteurs. Ainsi <span data-tex>A^5=A^2A^3</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Cas d’une matrice diagonale</span>
+    <p class="sm">Dans le produit de deux matrices diagonales, seuls les produits des termes diagonaux de même rang peuvent être non nuls. Ainsi,</p>
+    <div data-tex-display>D=\begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix},\qquad
+      D^2=\begin{pmatrix}4&amp;0\\0&amp;9\end{pmatrix},\qquad
+      D^k=\begin{pmatrix}2^k&amp;0\\0&amp;3^k\end{pmatrix}.</div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Développer sans changer l’ordre des facteurs</span>
+    <p class="sm">Si <span data-tex>A</span> et <span data-tex>B</span> sont carrées de même ordre, la distributivité donne</p>
+    <div data-tex-display>(A+B)^2=A^2+AB+BA+B^2,\quad
+      (A-B)(A+B)=A^2+AB-BA-B^2.</div>
+    <p class="sm">Les identités remarquables usuelles se retrouvent lorsque <span data-tex>AB=BA</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="puissances-recurrence">
+  <div class="eyebrow"><span class="dot"></span>Raisonnement par récurrence</div>
+  <h2>Une matrice triangulaire à la puissance n</h2>
+  <div class="card">
+    <span class="tag">Conjecturer à partir des premiers calculs</span>
+    <div data-tex-display>T=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\quad
+      T^2=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix},\quad
+      T^3=\begin{pmatrix}1&amp;3\\0&amp;1\end{pmatrix},\quad
+      T^4=\begin{pmatrix}1&amp;4\\0&amp;1\end{pmatrix}.</div>
+    <p class="sm">Seul le coefficient de la première ligne et de la deuxième colonne change. Vaut-il toujours l’exposant&nbsp;?</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démontrer</span>
+    <p class="sm">Au rang <span data-tex>0</span>, <span data-tex>T^0=I_2</span> a bien le coefficient attendu en haut à droite. Supposons que pour un entier naturel <span data-tex>n</span>, on ait <span data-tex>T^n=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}</span>. Alors</p>
+    <div data-tex-display>T^{n+1}=T^nT=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}
+      \begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}
+      =\begin{pmatrix}1&amp;n+1\\0&amp;1\end{pmatrix}.</div>
+    <p class="sm">La formule est donc vraie pour tout entier naturel <span data-tex>n</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Interprétation</span>
+    <p class="sm">Multiplier une colonne <span data-tex>\begin{pmatrix}x\\y\end{pmatrix}</span> par <span data-tex>T</span> à gauche transforme <span data-tex>x</span> en <span data-tex>x+y</span> et conserve <span data-tex>y</span>. Après <span data-tex>n</span> répétitions, la première coordonnée vaut <span data-tex>x+ny</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="transformations">
+  <div class="eyebrow"><span class="dot"></span>Géométrie du plan</div>
+  <h2>Transformer les coordonnées d’un point</h2>
+  <div class="card">
+    <span class="tag">Transformations linéaires</span>
+    <p class="sm">Dans un repère orthonormé direct d’origine <span data-tex>O</span>, on représente le point <span data-tex>M(x\,;y)</span> par la colonne <span data-tex>X=\begin{pmatrix}x\\y\end{pmatrix}</span>. Une transformation linéaire de matrice <span data-tex>A</span> donne <span data-tex>X'=AX</span>. Elle fixe toujours <span data-tex>O</span>.</p>
+  </div>
+  <div class="exrow">
+    <div><span class="lb">Symétrie d’axe (Ox)</span><div data-tex-display>\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}</div></div>
+    <div><span class="lb">Symétrie de centre O</span><div data-tex-display>-I_2=\begin{pmatrix}-1&amp;0\\0&amp;-1\end{pmatrix}</div></div>
+    <div><span class="lb">Homothétie de centre O</span><div data-tex-display>k I_2=\begin{pmatrix}k&amp;0\\0&amp;k\end{pmatrix}</div></div>
+    <div class="hi"><span class="lb">Rotation de centre O</span><div data-tex-display>\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card green">
+      <span class="tag">Composer deux transformations linéaires</span>
+      <p class="sm">Appliquer <span data-tex>A</span> puis <span data-tex>B</span> donne <span data-tex>B(AX)=(BA)X</span>. Deux quarts de tour directs donnent ainsi un demi-tour.</p>
+      <div data-tex-display>R=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\quad R^2=-I_2.</div>
+    </div>
+    <div class="card amber">
+      <span class="tag">Translation</span>
+      <p class="sm">Pour une translation de vecteur <span data-tex>\vec u</span> de coordonnées <span data-tex>(a\,;b)</span>, on ajoute la colonne <span data-tex>U=\begin{pmatrix}a\\b\end{pmatrix}</span>.</p>
+      <div data-tex-display>X'=X+U=\begin{pmatrix}x+a\\y+b\end{pmatrix}.</div>
+      <p class="sm">Cette transformation est affine. Si <span data-tex>U\ne O_{2,1}</span>, elle déplace l’origine, ce qui exclut une écriture de la forme <span data-tex>AX</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-2" data-method="2">
+  <div class="eyebrow"><span class="dot"></span>Méthode 2 sur 5</div>
+  <h2>Dans quel ordre composer deux transformations&nbsp;?</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Dans un repère orthonormé direct, on fait tourner <span data-tex>M(2\,;1)</span> d’un quart de tour direct autour de l’origine. On applique ensuite la translation de vecteur <span data-tex>\vec u(3\,;1)</span>.</p>
+        <p class="sm">Calculer les coordonnées du point obtenu. Obtient-on le même point en inversant l’ordre des deux transformations&nbsp;?</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">La rotation agit par multiplication et la translation par addition. Poser</p>
+        <div data-tex-display>X=\begin{pmatrix}2\\1\end{pmatrix},\quad R=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\quad U=\begin{pmatrix}3\\1\end{pmatrix}.</div>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-2">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-2">
+      <div class="card green">
+        <span class="tag">Rotation puis translation</span>
+        <div data-tex-display>RX+U=\begin{pmatrix}-1\\2\end{pmatrix}+\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix}.</div>
+      </div>
+      <div class="card amber">
+        <span class="tag">Translation puis rotation</span>
+        <div data-tex-display>R(X+U)=R\begin{pmatrix}5\\2\end{pmatrix}=\begin{pmatrix}-2\\5\end{pmatrix}.</div>
+        <p class="sm">Cette fois, la rotation s’applique aussi au vecteur de translation, puisque <span data-tex>R(X+U)=RX+RU</span>.</p>
+      </div>
+      <figure style="text-align:center;margin-top:.7rem">
+        <svg viewBox="0 0 405 262" role="img" aria-label="Le trajet vert passe par le point de coordonnées moins un et deux et se termine en deux et trois. Le trajet orange passe par cinq et deux et se termine en moins deux et cinq." style="width:100%;max-width:23rem;display:block;margin:auto">
+          <path d="M44 28V230M80 28V230M152 28V230M188 28V230M224 28V230M260 28V230M296 28V230M332 28V230M22 40H347M22 76H347M22 112H347M22 148H347M22 184H347" stroke="currentColor" opacity=".14" fill="none"/>
+          <path d="M22 220H357l-7 -3m7 3 -7 3M116 237V10l-3 7m3 -7 3 7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <g font-size="14" fill="currentColor">
+            <text x="100" y="238">O</text><text x="148" y="238">1</text><text x="101" y="189">1</text><text x="362" y="224">x</text><text x="124" y="19">y</text><text x="183" y="205">M</text>
+          </g>
+          <g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M188 184A80.5 80.5 0 0 0 80 148L188 112M84 142l-4 6 8 1M178 111l10 1 -7 6" stroke="#3ecf8e"/>
+            <path d="M188 184L296 148A193.87 193.87 0 0 0 44 40M287 147l9 1 -7 6M49 33l-5 7 9 2" stroke="#f0a202"/>
+          </g>
+          <circle cx="188" cy="184" r="4" fill="currentColor"/>
+          <g fill="#3ecf8e" font-size="15">
+            <circle cx="80" cy="148" r="3.1"/><circle cx="188" cy="112" r="3.7"/>
+            <text x="17" y="160">(−1 ; 2)</text><text x="196" y="113">(2 ; 3)</text>
+          </g>
+          <g fill="#f0a202" font-size="15">
+            <circle cx="296" cy="148" r="3.1"/><circle cx="44" cy="40" r="3.7"/>
+            <text x="306" y="152">(5 ; 2)</text><text x="9" y="61">(−2 ; 5)</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" id="inverse"><div class="num-big">3</div><h1>Inverse, systèmes<br>et puissances</h1></section>
+<section class="slide" id="definition-inverse">
+<div class="eyebrow"><span class="dot"></span>Définition</div>
+<h2>Comment revenir au point de départ ?</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Matrice inversible</span>
+<p class="sm">Une matrice carrée <span data-tex>A</span> d’ordre <span data-tex>n</span> est <b>inversible</b> s’il existe une matrice <span data-tex>B</span> du même ordre telle que</p>
+<div data-tex-display>AB=BA=I_n.</div>
+<p class="sm">On note alors <span data-tex>B=A^{-1}</span>. Une matrice carrée sans inverse est dite <b>singulière</b>.</p>
 </div>
+<div class="card demo"><span class="tag">Pourquoi l’inverse est-il unique ?</span>
+<p class="sm">Si <span data-tex>B</span> et <span data-tex>C</span> conviennent, alors</p>
+<div data-tex-display>B=BI_n=B(AC)=(BA)C=C.</div>
+</div>
+</div>
+<div>
+<div class="card green"><span class="tag">Exemple du quart de tour</span>
+<div data-tex-display>R=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\qquad R^2=-I_2.</div>
+<p class="sm">Ainsi <span data-tex>R(-R)=(-R)R=I_2</span> et <span data-tex>R^{-1}=-R</span>. Le quart de tour en sens inverse ramène tout point à sa position initiale.</p>
+</div>
+<div class="card amber"><span class="tag">Un contre-exemple</span>
+<p class="sm">La matrice <span data-tex>H=\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}</span> envoie les colonnes <span data-tex>\begin{pmatrix}0\\0\end{pmatrix}</span> et <span data-tex>\begin{pmatrix}{2}\\{-1}\end{pmatrix}</span> sur la même colonne nulle. Un inverse ne pourrait pas retrouver deux colonnes distinctes à partir de cette seule image.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="ordre-inverse">
+<div class="eyebrow"><span class="dot"></span>Propriétés</div>
+<h2>Inverser un produit</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Trois propriétés</span>
+<p class="sm">Pour des matrices carrées du même ordre, on admet que <span data-tex>AB=I_n</span> suffit à prouver <span data-tex>BA=I_n</span>.</p>
+<p class="sm">Si <span data-tex>A</span> est inversible, <span data-tex>(A^{-1})^{-1}=A</span>.</p>
+<p class="sm">Si <span data-tex>A</span> et <span data-tex>B</span> sont inversibles, <span data-tex>AB</span> l’est aussi et</p>
+<div data-tex-display>\boxed{(AB)^{-1}=B^{-1}A^{-1}}.</div>
+</div>
+<div class="card demo"><span class="tag">Démonstration</span>
+<div data-tex-display>(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=I_n.</div>
+<p class="sm">On défait en premier la dernière transformation appliquée.</p>
+</div>
+</div>
+<div>
+<div class="card green"><span class="tag">Exploiter une relation</span>
+<p class="sm">Supposons <span data-tex>A^2-3A+2I_n=O_n</span>. Pour faire apparaître l’identité, on regroupe les termes contenant <span data-tex>A</span>.</p>
+<div data-tex-display>\begin{aligned}3A-A^2&amp;=2I_n,\\ A(3I_n-A)&amp;=2I_n,\\ A\left(\frac{3I_n-A}{2}\right)&amp;=I_n.\end{aligned}</div>
+<p class="sm">Ces égalités prouvent que <span data-tex>A</span> est inversible et donnent directement son inverse.</p>
+<div data-tex-display>\boxed{A^{-1}=\tfrac12(3I_n-A)}</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="determinant">
+<div class="eyebrow"><span class="dot"></span>Théorème et démonstration</div>
+<h2>Quand une matrice d’ordre 2 est-elle inversible ?</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Déterminant</span>
+<div data-tex-display>A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix},\qquad\det(A)=ad-bc.</div>
+<p class="sm">La matrice <span data-tex>A</span> est inversible si et seulement si <span data-tex>\det(A)\ne0</span>. Son inverse est alors</p>
+<div data-tex-display>A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}.</div>
+</div>
+<div class="card amber"><span class="tag">Geste de calcul</span>
+<p class="sm">Échanger les deux termes diagonaux, changer le signe des deux autres, puis diviser toute la matrice obtenue par le déterminant.</p>
+</div>
+</div>
+<div>
+<div class="card demo"><span class="tag">Les deux implications</span>
+<p class="sm">Posons <span data-tex>J=\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}</span>. Par multiplication,</p>
+<div data-tex-display>AJ=JA=\begin{pmatrix}ad-bc&amp;0\\0&amp;ad-bc\end{pmatrix}.</div>
+<p class="sm">Si <span data-tex>ad-bc\ne0</span>, diviser <span data-tex>J</span> par ce nombre fournit bien l’inverse de <span data-tex>A</span>.</p>
+<p class="sm">Si <span data-tex>ad-bc=0</span> et si <span data-tex>A</span> était inversible, on aurait <span data-tex>J=A^{-1}(AJ)=O_2</span>. Alors <span data-tex>A=O_2</span>, ce qui contredit l’inversibilité.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="systemes">
+<div class="eyebrow"><span class="dot"></span>Écriture matricielle</div>
+<h2>Une équation par ligne</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Du système à la matrice</span>
+<div data-tex-display>\begin{cases}ax+by=e\\ cx+dy=f\end{cases}</div>
+<div data-tex-display> \underbrace{\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}}_A\underbrace{\begin{pmatrix}x\\y\end{pmatrix}}_X=\underbrace{\begin{pmatrix}e\\f\end{pmatrix}}_B</div>
+<p class="sm">Si <span data-tex>A</span> est inversible, il existe une unique solution.</p>
+<div data-tex-display>AX=B\iff X=A^{-1}B.</div>
+<p class="sm">Pour l’obtenir, multiplier <b>à gauche</b> par <span data-tex>A^{-1}</span>. En sens inverse, <span data-tex>A(A^{-1}B)=B</span>.</p>
+</div>
+</div>
+<div>
+<div class="card rose"><span class="tag">Si le déterminant est nul</span>
+<p class="sm">Les deux systèmes suivants ont la même matrice de coefficients, de déterminant <span data-tex>4-4=0</span>.</p>
+<div data-tex-display>\begin{cases}x+2y=3\\2x+4y=6\end{cases}</div>
+<p class="sm">La seconde ligne est le double de la première. Il y a une infinité de solutions <span data-tex>(3-2t,t)</span>, avec <span data-tex>t\in\mathbb R</span>.</p>
+<div data-tex-display>\begin{cases}x+2y=3\\2x+4y=7\end{cases}</div>
+<p class="sm">Cette fois, les deux lignes sont incompatibles. Le système n’a aucune solution.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide method" data-method="3" id="methode-3">
+<div class="eyebrow"><span class="dot"></span>Méthode 3 sur 5</div>
+<h2>Résoudre un système à l’aide de l’inverse</h2>
+<div class="two-col">
+<div>
+<div class="card amber"><span class="tag">Énoncé</span>
+<p class="sm">Résoudre le système suivant.</p>
+<div data-tex-display>\begin{cases}2x+y=7\\3x+4y=13.\end{cases}</div>
+<p class="sm">Que devient la solution si le premier total passe de <span data-tex>7</span> à <span data-tex>8</span> et si le second reste égal à <span data-tex>13</span> ?</p>
+</div>
+<div class="card demo"><span class="tag">Indication</span>
+<p class="sm">La matrice des coefficients reste la même. On peut réutiliser son inverse pour mesurer la variation de la solution.</p>
+</div>
+<button class="reveal" type="button" aria-expanded="false" aria-controls="solution-3">Afficher la solution</button>
+</div>
+<div class="answer" hidden id="solution-3">
+<div class="card green"><span class="tag">Calcul de la solution</span>
+<p class="sm">Le déterminant vaut <span data-tex>2\times4-3=5</span>. On a donc</p>
+<div data-tex-display>A^{-1}=\frac15\begin{pmatrix}4&amp;-1\\-3&amp;2\end{pmatrix}.</div>
+<div data-tex-display>X=A^{-1}\begin{pmatrix}7\\{13}\end{pmatrix}=\frac15\begin{pmatrix}{15}\\{5}\end{pmatrix}=\boxed{\begin{pmatrix}3\\1\end{pmatrix}}.</div>
+<p class="sm">Contrôle&nbsp;: <span data-tex>2\times3+1=7</span> et <span data-tex>3\times3+4=13</span>.</p>
+</div>
+<div class="card green"><span class="tag">Un changement de second membre</span>
+<p class="sm">On ajoute à <span data-tex>X</span> la première colonne de l’inverse.</p>
+<div data-tex-display>X'=X+A^{-1}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}+\tfrac15\begin{pmatrix}4\\{-3}\end{pmatrix}=\begin{pmatrix}{19/5}\\{2/5}\end{pmatrix}.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="diagonalisation">
+<div class="eyebrow"><span class="dot"></span>Puissances et inverse</div>
+<h2>Exploiter une matrice diagonale</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Propriété</span>
+<p class="sm">Supposons <span data-tex>P</span> inversible et <span data-tex>A=PDP^{-1}</span>. Pour tout entier <span data-tex>n\geqslant0</span>,</p>
+<div data-tex-display>\boxed{A^n=PD^nP^{-1}}.</div>
+<p class="sm">Lorsque <span data-tex>D</span> est diagonale, on peut lire directement <span data-tex>D^n</span> pour <span data-tex>n\ge1</span> en élevant chaque terme diagonal à la puissance <span data-tex>n</span>.</p>
+</div>
+</div>
+<div>
+<div class="card demo"><span class="tag">Démonstration par récurrence</span>
+<p class="sm">Au rang <span data-tex>0</span>, on a <span data-tex>PD^0P^{-1}=PP^{-1}=I=A^0</span>.</p>
+<p class="sm">Supposons la formule vraie au rang <span data-tex>n</span>. On calcule</p>
+<div data-tex-display>\begin{aligned}A^{n+1}&amp;=A^n A\\&amp;=PD^n\underbrace{P^{-1}P}_{I}DP^{-1}\\&amp;=PD^{n+1}P^{-1}.\end{aligned}</div>
+<p class="sm">La formule est donc vraie à tout rang.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="exemple-puissance">
+<div class="eyebrow"><span class="dot"></span>Exemple complet</div>
+<h2>Retrouver les coefficients de la puissance</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Données</span>
+<div data-tex-display>A=\begin{pmatrix}4&amp;-2\\1&amp;1\end{pmatrix},\qquad P=\begin{pmatrix}1&amp;2\\1&amp;1\end{pmatrix}</div>
+<div data-tex-display>D=\begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix},\qquad P^{-1}=\begin{pmatrix}-1&amp;2\\1&amp;-1\end{pmatrix}</div>
+<p class="sm">On vérifie <span data-tex>PP^{-1}=I_2</span> et</p>
+<div data-tex-display>AP=PD=\begin{pmatrix}2&amp;6\\2&amp;3\end{pmatrix}.</div>
+<p class="sm">En multipliant à droite par <span data-tex>P^{-1}</span>, on obtient <span data-tex>A=PDP^{-1}</span>.</p>
+</div>
+</div>
+<div>
+<div class="card green"><span class="tag">Calcul</span>
+<div data-tex-display>PD^n=\begin{pmatrix}2^n&amp;2\cdot3^n\\2^n&amp;3^n\end{pmatrix}.</div>
+<p class="sm">On multiplie ensuite à droite par <span data-tex>P^{-1}</span>.</p>
+<div data-tex-display>A^n=\begin{pmatrix}2\cdot3^n-2^n&amp;2^{n+1}-2\cdot3^n\\3^n-2^n&amp;2^{n+1}-3^n\end{pmatrix}.</div>
+</div>
+<div class="card demo"><span class="tag">Contrôle</span>
+<p class="sm">Les rangs <span data-tex>0</span> et <span data-tex>1</span> redonnent <span data-tex>I_2</span> et <span data-tex>A</span>. Au rang <span data-tex>2</span>, le produit direct confirme</p>
+<div data-tex-display>A^2=\begin{pmatrix}14&amp;-10\\5&amp;-1\end{pmatrix}.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide section" id="graphes">
+  <div class="num-big">4</div>
+  <h1>Les graphes</h1>
+</section>
+
+<section class="slide" id="gr-sommets">
+  <div class="eyebrow"><span class="dot"></span>Modéliser un réseau</div>
+  <h2>Trois maisons, deux points de distribution</h2>
+  <div class="two-col">
+    <figure style="text-align:center">
+      <svg viewBox="0 0 340 240" role="img" aria-label="Trois maisons M1, M2 et M3 sont chacune reliées aux deux lieux K et L." style="display:block;width:100%;max-width:25rem;margin:0 auto .85rem">
+        <path d="M60 30L290 167 M60 120L290 167 M60 210L290 167" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M60 30L290 73 M60 120L290 73 M60 210L290 73" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="60" cy="30" r="7.5"/><circle cx="60" cy="120" r="7.5"/><circle cx="60" cy="210" r="7.5"/><circle cx="290" cy="73" r="7.5"/><circle cx="290" cy="167" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="31" y="37">M₁</text><text x="31" y="127">M₂</text><text x="31" y="217">M₃</text><text x="314" y="80">K</text><text x="314" y="174">L</text></g>
+        </svg>
+      <figcaption class="sm muted">Chaque maison est reliée aux deux points de distribution. Les trois liaisons de <span data-tex>K</span> sont en évidence.</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <span class="tag">Sommets et arêtes</span>
+        <p class="sm">Un <b>graphe non orienté</b> est formé de sommets et d’arêtes reliant des paires de sommets. Son <b>ordre</b> est le nombre de sommets.</p>
+        <p class="sm">Ici, l’ordre vaut <b>5</b> et on compte <b>6 arêtes</b>. Les croisements sans point ne créent aucun sommet.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Degré d’un sommet</span>
+        <p class="sm">On compte les extrémités d’arêtes en ce sommet. Une boucle, si le graphe en comporte, contribue donc pour deux.</p>
+        <div data-tex-display>\deg(M_i)=2\quad (1\le i\le3),\qquad \deg(K)=\deg(L)=3.</div>
+        <p class="sm">Chaque arête a deux extrémités. La somme des degrés vaut le double du nombre d’arêtes.</p>
+        <div data-tex-display>3\times2+2\times3=12=2\times6.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="gr-complet">
+  <div class="eyebrow"><span class="dot"></span>Adjacence</div>
+  <h2>Tous les sommets sont-ils voisins deux à deux&nbsp;?</h2>
+  <p class="lead">Deux sommets sont <b>adjacents</b> si une arête les relie. Un graphe est <b>complet</b> si deux sommets distincts quelconques sont adjacents.</p>
+  <div class="grid2" style="margin:1rem 0;text-align:center">
+    <figure>
+      <svg viewBox="0 0 300 280" role="img" aria-label="Graphe complet sur cinq sommets. Les quatre arêtes issues de A sont mises en évidence." style="display:block;width:100%;max-width:19rem;margin:0 auto .85rem">
+        <path d="M265 116L220 248 M265 116L80 248 M265 116L35 116 M220 248L80 248 M220 248L35 116 M80 248L35 116" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 33L265 116 M150 33L220 248 M150 33L80 248 M150 33L35 116" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="150" cy="33" r="7.5"/><circle cx="265" cy="116" r="7.5"/><circle cx="220" cy="248" r="7.5"/><circle cx="80" cy="248" r="7.5"/><circle cx="35" cy="116" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="150" y="18">A</text><text x="284" y="119">B</text><text x="229" y="273">C</text><text x="73" y="273">D</text><text x="16" y="119">E</text></g>
+        </svg>
+      <figcaption class="sm"><b class="ok">Graphe complet</b> · Chacun des cinq sommets a quatre voisins.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 300 280" role="img" aria-label="Cycle à cinq sommets. Il manque en particulier la liaison directe de A à C." style="display:block;width:100%;max-width:19rem;margin:0 auto .85rem">
+        <path d="M265 116L220 248 M220 248L80 248 M80 248L35 116" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 33L265 116 M150 33L35 116" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="150" cy="33" r="7.5"/><circle cx="265" cy="116" r="7.5"/><circle cx="220" cy="248" r="7.5"/><circle cx="80" cy="248" r="7.5"/><circle cx="35" cy="116" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="150" y="18">A</text><text x="284" y="119">B</text><text x="229" y="273">C</text><text x="73" y="273">D</text><text x="16" y="119">E</text></g>
+        </svg>
+      <figcaption class="sm"><b class="result">Graphe incomplet</b> · Les seuls voisins de <span data-tex>A</span> sont <span data-tex>B</span> et <span data-tex>E</span>.</figcaption>
+    </figure>
+  </div>
+  <div class="card demo">
+    <span class="tag">Compter les arêtes sans les énumérer</span>
+    <p class="sm">Un graphe <b>simple</b> ne comporte ni boucle ni arêtes multiples. Dans le graphe complet simple <span data-tex>K_n</span>, chaque sommet a pour degré <span data-tex>n-1</span>. En divisant la somme des degrés par deux, on trouve <span data-tex>\dfrac{n(n-1)}2</span> arêtes. Ainsi <span data-tex>K_5</span> possède dix arêtes.</p>
+  </div>
+</section>
+
+<section class="slide" id="gr-marches">
+  <div class="eyebrow"><span class="dot"></span>Chaînes et chemins</div>
+  <h2>Dans quel sens peut-on circuler&nbsp;?</h2>
+  <div class="two-col">
+    <figure style="text-align:center">
+      <svg viewBox="0 0 370 220" role="img" aria-label="Arcs de A vers B et D, de C vers A, de D vers C et E, de E vers B et C. Le trajet C, A, D, C est orienté." style="display:block;width:100%;max-width:24rem;margin:0 auto .85rem">
+        <path d="M35 35L335 35 M176 110L335 185 M335 185L335 35 M335 185L35 185" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="var(--violet-soft)"><polygon points="235.1 35 218.9 29.2 218.9 40.8"/><polygon points="285 161.4 272.9 149.4 268 159.8"/><polygon points="335 81 329.2 97 340.8 97"/><polygon points="134.9 185 151.1 190.8 151.1 179.2"/></g>
+        <path d="M35 35L176 110 M35 185L35 35 M176 110L35 185" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--green)"><polygon points="132.3 86.8 120.8 74.1 115.4 84.3"/><polygon points="35 102 29.2 118 40.8 118"/><polygon points="78.7 161.8 95.6 159.3 90.2 149.1"/></g>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="35" cy="35" r="7.5"/><circle cx="335" cy="35" r="7.5"/><circle cx="35" cy="185" r="7.5"/><circle cx="176" cy="110" r="7.5"/><circle cx="335" cy="185" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="18" y="24">A</text><text x="352" y="24">B</text><text x="18" y="207">C</text><text x="176" y="90">D</text><text x="352" y="207">E</text></g>
+        </svg>
+      <figcaption class="sm">Le chemin <span data-tex>C\to A\to D\to C</span> est de longueur <b>3</b>.<br>Il revient à son point de départ.</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <span class="tag">Les déplacements autorisés</span>
+        <p class="sm">Dans un graphe non orienté, une <b>chaîne</b> est une succession de déplacements le long d’arêtes. Sa <b>longueur</b> est le nombre d’arêtes parcourues.</p>
+        <p class="sm">Dans un <b>graphe orienté</b>, les liaisons sont des <b>arcs</b>. Un <b>chemin</b> suit chacun de ces arcs dans le sens de sa flèche. Sa longueur est le nombre d’arcs parcourus.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Convention pour les puissances de matrices</span>
+        <p class="sm">Dans ce cours, les chaînes et chemins peuvent repasser par un sommet, une arête ou un arc. On parle aussi de <b>marches</b>. Chaque passage compte pour une unité de longueur.</p>
+        <p class="sm">Le chemin <span data-tex>C\to A\to D\to C\to A</span> a donc pour longueur <b>4</b>. L’arc <span data-tex>C\to A</span> y figure deux fois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="gr-connexite">
+  <div class="eyebrow"><span class="dot"></span>Connexité</div>
+  <h2>Peut-on atteindre tous les sommets&nbsp;?</h2>
+  <p class="lead">Un graphe non orienté est <b>connexe</b> si toute paire de sommets peut être reliée par une chaîne, éventuellement en passant par des intermédiaires.</p>
+  <div class="grid2" style="margin:1.1rem 0;text-align:center">
+    <figure>
+      <svg viewBox="0 0 300 280" role="img" aria-label="Cinq sommets en une composante connexe. Les arêtes sont RB, RD, RC, DC et EB." style="display:block;width:100%;max-width:17rem;margin:0 auto .85rem">
+        <path d="M150 33L220 248" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 33L265 116 M150 33L80 248 M80 248L220 248 M35 116L265 116" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="150" cy="33" r="7.5"/><circle cx="265" cy="116" r="7.5"/><circle cx="220" cy="248" r="7.5"/><circle cx="80" cy="248" r="7.5"/><circle cx="35" cy="116" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="150" y="18">R</text><text x="284" y="119">B</text><text x="229" y="273">C</text><text x="73" y="273">D</text><text x="16" y="119">E</text></g>
+        </svg>
+      <figcaption class="sm"><b class="ok">Connexe</b> · La chaîne <span data-tex>E-B-R-D-C</span> passe par les cinq sommets.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 300 280" role="img" aria-label="Deux composantes connexes. E, B et D d’un côté, R et C de l’autre." style="display:block;width:100%;max-width:17rem;margin:0 auto .85rem">
+        <path d="M150 33L220 248" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M35 116L265 116 M265 116L80 248" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="150" cy="33" r="7.5"/><circle cx="265" cy="116" r="7.5"/><circle cx="220" cy="248" r="7.5"/><circle cx="80" cy="248" r="7.5"/><circle cx="35" cy="116" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="150" y="18">R</text><text x="284" y="119">B</text><text x="229" y="273">C</text><text x="73" y="273">D</text><text x="16" y="119">E</text></g>
+        </svg>
+      <figcaption class="sm"><b class="result">Deux composantes</b> · Depuis <span data-tex>E</span>, on atteint <span data-tex>B</span> et <span data-tex>D</span>. Aucun de ces trois sommets ne donne accès à <span data-tex>R</span> ou à <span data-tex>C</span>.</figcaption>
+    </figure>
+  </div>
+  <div class="card demo">
+    <span class="tag">Un seul départ suffit</span>
+    <p class="sm">Il suffit de montrer qu’à partir d’un sommet fixé on atteint tous les autres. Pour relier deux sommets quelconques, on peut alors revenir au sommet fixé, puis repartir vers la destination.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-4" data-method="4">
+  <div class="eyebrow"><span class="dot"></span>Méthode 4 sur 5</div>
+  <h2>Graphe complet, graphe connexe</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <svg viewBox="0 0 360 338" role="img" aria-label="Graphe non orienté à sept sommets. Les arêtes sont AC, AE, AG, BE, BF, BG, CD, CG, DE, DF et EG." style="display:block;width:100%;max-width:16rem;margin:0 auto .85rem">
+        <path d="M180 37L330 206 M180 37L111 303 M180 37L59 87 M301 87L111 303 M301 87L30 206 M301 87L59 87 M330 206L249 303 M330 206L59 87 M249 303L111 303 M249 303L30 206 M111 303L59 87" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="180" cy="37" r="7.5"/><circle cx="301" cy="87" r="7.5"/><circle cx="330" cy="206" r="7.5"/><circle cx="249" cy="303" r="7.5"/><circle cx="111" cy="303" r="7.5"/><circle cx="30" cy="206" r="7.5"/><circle cx="59" cy="87" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="180" y="21">A</text><text x="321" y="86">B</text><text x="350" y="211">C</text><text x="262" y="327">D</text><text x="99" y="327">E</text><text x="11" y="211">F</text><text x="39" y="86">G</text></g>
+        </svg>
+        <p class="sm">Ce graphe est-il complet&nbsp;? Est-il connexe&nbsp;? Justifier chaque réponse.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-4">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-4">
+      <div class="card green">
+        <span class="tag">1 · Chercher deux sommets non adjacents</span>
+        <p class="sm">Les voisins de <span data-tex>A</span> sont <span data-tex>C</span>, <span data-tex>E</span> et <span data-tex>G</span>. Il manque notamment l’arête <span data-tex>AB</span>. Le graphe est <b>incomplet</b>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">2 · Relier tous les sommets</span>
+        <p class="sm">On peut suivre la chaîne</p>
+        <div data-tex-display>A-C-D-E-G-B-F.</div>
+        <p class="sm">Les six arêtes existent et la chaîne passe par les sept sommets. On peut en suivre une portion, dans un sens ou dans l’autre, pour relier n’importe quelle paire. Le graphe est <b>connexe</b>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Une autre vérification</span>
+        <p class="sm">Depuis <span data-tex>A</span>, on atteint <span data-tex>C,E,G</span> en un pas, puis <span data-tex>B,D</span> en deux pas. On atteint enfin <span data-tex>F</span> en trois pas, par exemple par <span data-tex>A-E-B-F</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" id="adjacence">
+  <div class="num-big">5</div>
+  <h1>Du graphe à sa<br>matrice d’adjacence</h1>
+</section>
+
+<section class="slide" id="gr-matrice">
+  <div class="eyebrow"><span class="dot"></span>Lecture par lignes</div>
+  <h2>Une ligne pour chaque sommet de départ</h2>
+  <p class="lead">On fixe un ordre des <span data-tex>n</span> sommets. La <b>matrice d’adjacence</b> <span data-tex>M=(m_{ij})</span> est carrée d’ordre <span data-tex>n</span>. Le coefficient <span data-tex>m_{ij}</span> compte les liaisons directes de <span data-tex>i</span> vers <span data-tex>j</span>. On compte chaque boucle une fois sur la diagonale.</p>
+  <div class="two-col" style="margin-top:1.2rem">
+    <figure style="text-align:center">
+      <svg viewBox="0 0 360 338" role="img" aria-label="Graphe non orienté à sept sommets. Les arêtes sont AC, AE, AG, BE, BF, BG, CD, CG, DE, DF et EG. Les voisins de A sont C, E et G." style="display:block;width:100%;max-width:21rem;margin:0 auto .85rem">
+        <path d="M301 87L111 303 M301 87L30 206 M301 87L59 87 M330 206L249 303 M330 206L59 87 M249 303L111 303 M249 303L30 206 M111 303L59 87" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M180 37L330 206 M180 37L111 303 M180 37L59 87" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="180" cy="37" r="7.5"/><circle cx="301" cy="87" r="7.5"/><circle cx="330" cy="206" r="7.5"/><circle cx="249" cy="303" r="7.5"/><circle cx="111" cy="303" r="7.5"/><circle cx="30" cy="206" r="7.5"/><circle cx="59" cy="87" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="180" y="21">A</text><text x="321" y="86">B</text><text x="350" y="211">C</text><text x="262" y="327">D</text><text x="99" y="327">E</text><text x="11" y="211">F</text><text x="39" y="86">G</text></g>
+        </svg>
+      <figcaption class="sm muted">On choisit l’ordre <span data-tex>A,B,C,D,E,F,G</span> pour les lignes et les colonnes.</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <span class="tag">Graphe simple non orienté</span>
+        <div data-tex-display>M=\begin{pmatrix}
+          0&amp;0&amp;\mathbf1&amp;0&amp;\mathbf1&amp;0&amp;\mathbf1\\
+          0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;1\\
+          1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1\\
+          0&amp;0&amp;1&amp;0&amp;1&amp;1&amp;0\\
+          1&amp;1&amp;0&amp;1&amp;0&amp;0&amp;1\\
+          0&amp;1&amp;0&amp;1&amp;0&amp;0&amp;0\\
+          1&amp;1&amp;1&amp;0&amp;1&amp;0&amp;0
+        \end{pmatrix}.</div>
+        <p class="sm">La ligne de <span data-tex>A</span> porte un <span data-tex>1</span> dans les colonnes <span data-tex>C,E,G</span>. Sa somme redonne <span data-tex>\deg(A)=3</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Deux contrôles</span>
+        <p class="sm">Chaque arête se parcourt dans les deux sens. La matrice est donc <b>symétrique</b>. Sa diagonale est nulle puisque le graphe est sans boucle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="gr-orientation">
+  <div class="eyebrow"><span class="dot"></span>Graphe orienté</div>
+  <h2>Deux arcs vers B, aucun dans l’autre sens</h2>
+  <div class="two-col">
+    <figure style="text-align:center">
+      <svg viewBox="0 0 360 216" role="img" aria-label="Deux arcs de A vers B, un de B vers C et un de C vers A." style="display:block;width:100%;max-width:22rem;margin:0 auto .85rem">
+        <path d="M50 55Q180 -27 310 55 M50 55Q180 137 310 55 M310 55L180 180 M180 180L50 55" stroke="var(--violet-soft)" fill="none" stroke-width="2.4"/>
+        <g fill="var(--violet-soft)"><polygon points="188.1 14 171.9 8.2 171.9 19.8"/><polygon points="188.1 96 171.9 90.2 171.9 101.8"/><polygon points="239.2 123.1 254.8 116.1 246.8 107.8"/><polygon points="109.2 111.9 116.8 127.2 124.8 118.9"/></g>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="50" cy="55" r="7.5"/><circle cx="310" cy="55" r="7.5"/><circle cx="180" cy="180" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="27" y="61">A</text><text x="333" y="61">B</text><text x="180" y="209">C</text></g>
+      </svg>
+      <figcaption class="sm muted">Deux services distincts relient <span data-tex>A</span> à <span data-tex>B</span>. Les flèches indiquent le sens de circulation.</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <span class="tag">Ordre des sommets A, B, C</span>
+        <p class="sm">On compte les arcs qui partent du sommet de la <b>ligne</b> et arrivent au sommet de la <b>colonne</b>.</p>
+        <div data-tex-display>N=\begin{pmatrix}0&amp;2&amp;0\\0&amp;0&amp;1\\1&amp;0&amp;0\end{pmatrix}.</div>
+        <p class="sm">Ainsi <span data-tex>n_{AB}=2</span> et <span data-tex>n_{BA}=0</span>. Une matrice d’adjacence orientée peut être asymétrique.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Lire les degrés</span>
+        <p class="sm">La somme de la ligne de <span data-tex>B</span> donne son <b>degré sortant</b>, égal à <span data-tex>1</span>. La somme de sa colonne donne son <b>degré entrant</b>, égal à <span data-tex>2</span>. Son degré total vaut donc <span data-tex>3</span>.</p>
+        <p class="sm">Dans une marche, choisir l’un ou l’autre des deux arcs <span data-tex>A\to B</span> donne deux possibilités distinctes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="gr-deux-pas">
+  <div class="eyebrow"><span class="dot"></span>Retour au graphe à sept sommets</div>
+  <h2>Deux arêtes, un sommet intermédiaire</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Aller de C à E en deux pas</span>
+        <p class="sm">La ligne de <span data-tex>C</span> indique les départs possibles. La colonne de <span data-tex>E</span> indique les arrivées possibles.</p>
+        <div data-tex-display>\begin{array}{c|ccccccc}
+          &amp;A&amp;B&amp;C&amp;D&amp;E&amp;F&amp;G\\\hline
+          m_{Cr}&amp;1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1\\
+          m_{rE}&amp;1&amp;1&amp;0&amp;1&amp;0&amp;0&amp;1\\\hline
+          m_{Cr}m_{rE}&amp;1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;1
+        \end{array}</div>
+        <p class="sm">Seuls les sommets <span data-tex>A,D,G</span> sont voisins à la fois de <span data-tex>C</span> et de <span data-tex>E</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Les trois chaînes</span>
+        <div data-tex-display>C-A-E,\quad C-D-E,\quad C-G-E.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card amber">
+        <span class="tag">Retrouver le produit matriciel</span>
+        <p class="sm">La somme de la dernière ligne est précisément le coefficient de <span data-tex>M^2</span> situé à la ligne de <span data-tex>C</span> et à la colonne de <span data-tex>E</span>.</p>
+        <div data-tex-display>(M^2)_{CE}=\sum_{r}m_{Cr}m_{rE}=3.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Et de B à F&nbsp;?</span>
+        <p class="sm">Les voisins de <span data-tex>B</span> sont <span data-tex>E,F,G</span>. Ceux de <span data-tex>F</span> sont <span data-tex>B,D</span>. Il n’y a aucun voisin commun.</p>
+        <div data-tex-display>m_{BF}=1,\qquad (M^2)_{BF}=0.</div>
+        <p class="sm">Un trajet direct existe, mais aucun trajet en <b>exactement deux pas</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="gr-puissances">
+  <div class="eyebrow"><span class="dot"></span>Théorème et démonstration par récurrence</div>
+  <h2>Ce que compte une puissance de M</h2>
+  <div class="card amber">
+    <span class="tag">Pour tout entier naturel k</span>
+    <p class="sm">Soit <span data-tex>M</span> la matrice d’adjacence d’un graphe d’ordre <span data-tex>n</span>. Le coefficient <span data-tex>(M^k)_{ij}</span> est le <b>nombre de marches de longueur exactement <span data-tex>k</span></b> du sommet <span data-tex>i</span> vers le sommet <span data-tex>j</span>, dans le respect des orientations éventuelles.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Initialisation</span>
+    <p class="sm">Pour <span data-tex>k=0</span>, la matrice <span data-tex>M^0=I_n</span> donne une marche vide de chaque sommet à lui-même et aucune entre deux sommets distincts.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Hérédité</span>
+    <p class="sm">Supposons le résultat établi au rang <span data-tex>k</span>. Fixons l’avant-dernier sommet <span data-tex>r</span> d’une marche de longueur <span data-tex>k+1</span>. Il y a <span data-tex>(M^k)_{ir}</span> façons de parvenir en <span data-tex>r</span> en <span data-tex>k</span> pas, puis <span data-tex>m_{rj}</span> choix pour le dernier pas.</p>
+    <div data-tex-display>\underbrace{\sum_{r=1}^n(M^k)_{ir}\,m_{rj}}_{\text{tous les avant-derniers sommets}}=(M^kM)_{ij}=(M^{k+1})_{ij}.</div>
+    <p class="sm">Chaque marche possède un unique avant-dernier sommet. La somme compte donc chaque marche une fois. Le résultat est établi par récurrence.</p>
+  </div>
+</section>
+
+<section class="slide" id="gr-quatre-pas">
+  <div class="eyebrow"><span class="dot"></span>Calculer un seul coefficient</div>
+  <h2>De C à E en quatre pas</h2>
+  <div class="two-col">
+    <div class="card">
+      <span class="tag">Deux pas avant et après le milieu</span>
+      <p class="sm">On conserve l’ordre alphabétique des sept sommets. Posons <span data-tex>S=M^2</span>.</p>
+      <div data-tex-display>S=\begin{pmatrix}
+        3&amp;2&amp;1&amp;2&amp;1&amp;0&amp;2\\
+        2&amp;3&amp;1&amp;2&amp;1&amp;0&amp;1\\
+        1&amp;1&amp;3&amp;0&amp;3&amp;1&amp;1\\
+        2&amp;2&amp;0&amp;3&amp;0&amp;0&amp;2\\
+        1&amp;1&amp;3&amp;0&amp;4&amp;2&amp;2\\
+        0&amp;0&amp;1&amp;0&amp;2&amp;2&amp;1\\
+        2&amp;1&amp;1&amp;2&amp;2&amp;1&amp;4
+      \end{pmatrix}.</div>
+      <p class="sm">La diagonale redonne les degrés. Pour revenir en deux pas à son point de départ dans un graphe simple non orienté, on choisit un voisin puis on revient par la même arête.</p>
+    </div>
+    <div>
+      <div class="card green">
+        <span class="tag">Ligne de C et colonne de E</span>
+        <p class="sm">Comme <span data-tex>M^4=S^2</span>, il suffit de multiplier les deux lignes du tableau ci-dessous terme à terme, puis d’additionner les produits.</p>
+        <div data-tex-display>\begin{array}{c|ccccccc}
+          r&amp;A&amp;B&amp;C&amp;D&amp;E&amp;F&amp;G\\\hline
+          s_{Cr}&amp;1&amp;1&amp;3&amp;0&amp;3&amp;1&amp;1\\
+          s_{rE}&amp;1&amp;1&amp;3&amp;0&amp;4&amp;2&amp;2\\\hline
+          s_{Cr}s_{rE}&amp;1&amp;1&amp;9&amp;0&amp;12&amp;2&amp;2
+        \end{array}</div>
+        <div data-tex-display>(M^4)_{CE}=1+1+9+0+12+2+2=\boxed{27}.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Pourquoi douze marches passent-elles par E à mi-parcours&nbsp;?</span>
+        <p class="sm">Trois chaînes mènent de <span data-tex>C</span> à <span data-tex>E</span> en deux pas. Pour chacune, quatre allers-retours depuis <span data-tex>E</span> sont possibles. La chaîne <span data-tex>C-A-E-G-E</span> en est un exemple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-5" data-method="5">
+  <div class="eyebrow"><span class="dot"></span>Méthode 5 sur 5</div>
+  <h2>Compter des chemins dans un graphe orienté</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <svg viewBox="0 0 370 220" role="img" aria-label="Arcs de A vers B et D, de C vers A, de D vers C et E, de E vers B et C." style="display:block;width:100%;max-width:20rem;margin:0 auto .85rem">
+        <path d="M35 35L335 35 M35 35L176 110 M35 185L35 35 M176 110L35 185 M176 110L335 185 M335 185L335 35 M335 185L35 185" fill="none" stroke="var(--violet-soft)" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="var(--violet-soft)"><polygon points="235.1 35 218.9 29.2 218.9 40.8"/><polygon points="132.3 86.8 120.8 74.1 115.4 84.3"/><polygon points="35 102 29.2 118 40.8 118"/><polygon points="78.7 161.8 95.6 159.3 90.2 149.1"/><polygon points="285 161.4 272.9 149.4 268 159.8"/><polygon points="335 81 329.2 97 340.8 97"/><polygon points="134.9 185 151.1 190.8 151.1 179.2"/></g>
+        <g fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"><circle cx="35" cy="35" r="7.5"/><circle cx="335" cy="35" r="7.5"/><circle cx="35" cy="185" r="7.5"/><circle cx="176" cy="110" r="7.5"/><circle cx="335" cy="185" r="7.5"/></g>
+        <g fill="currentColor" font-family="Fraunces,serif" font-size="21" font-weight="600" text-anchor="middle"><text x="18" y="24">A</text><text x="352" y="24">B</text><text x="18" y="207">C</text><text x="176" y="90">D</text><text x="352" y="207">E</text></g>
+        </svg>
+        <p class="sm">1. Écrire la matrice d’adjacence <span data-tex>M</span> dans l’ordre alphabétique des sommets.</p>
+        <p class="sm">2. Combien de chemins de longueur <span data-tex>3</span> vont de <span data-tex>A</span> à <span data-tex>C</span>&nbsp;? Et de <span data-tex>C</span> à <span data-tex>B</span>&nbsp;?</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-5">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-5">
+      <div class="card green">
+        <span class="tag">1 · Lire les arcs sortants</span>
+        <p class="sm">De <span data-tex>A</span>, on va vers <span data-tex>B</span> ou <span data-tex>D</span>. Aucun arc ne part de <span data-tex>B</span>. On complète ainsi les cinq lignes, puis on calcule le cube.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;column-gap:1rem">
+          <div data-tex-display>M=\begin{pmatrix}
+          0&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;0&amp;0\\1&amp;0&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;1\\0&amp;1&amp;1&amp;0&amp;0
+        \end{pmatrix},</div>
+          <div data-tex-display>M^3=\begin{pmatrix}
+          1&amp;1&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;1\\1&amp;1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1&amp;0
+        \end{pmatrix}.</div>
+        </div>
+      </div>
+      <div class="card green">
+        <span class="tag">2 · Vérifier en suivant les flèches</span>
+        <p class="sm"><span data-tex>(M^3)_{AC}=1</span>. L’unique chemin est <span data-tex>A\to D\to E\to C</span>.</p>
+        <p class="sm"><span data-tex>(M^3)_{CB}=0</span>. Depuis <span data-tex>C</span>, le départ <span data-tex>C\to A\to B</span> bloque au deuxième pas. Après <span data-tex>C\to A\to D</span>, le troisième pas mène à <span data-tex>C</span> ou à <span data-tex>E</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="atelier-graphe" aria-labelledby="ag-titre">
+  <div class="eyebrow tp"><span class="dot"></span>Atelier interactif · Matrice d’adjacence</div>
+  <h2 id="ag-titre">Combien de chemins de longueur <i>k</i> ?</h2>
+  <div class="ag-cadre">
+    <div class="ag-gauche">
+      <div class="ag-reglages">
+        <label for="ag-source">Départ
+          <select id="ag-source"><option selected>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        </label>
+        <label for="ag-cible">Arrivée
+          <select id="ag-cible"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option></select>
+        </label>
+        <label for="ag-k"><span>Longueur <i>k</i> <output id="ag-valeur" for="ag-k">3</output></span>
+          <input id="ag-k" type="range" min="0" max="8" value="3" step="1">
+        </label>
+      </div>
+      <figure>
+        <svg id="ag-dessin" viewBox="0 0 520 254" role="img" aria-labelledby="ag-nom ag-description">
+          <title id="ag-nom">Graphe orienté à cinq sommets</title>
+          <desc id="ag-description">Depuis A, on peut aller à B ou D. Aucun arc ne part de B. Depuis C, on rejoint A. Depuis D, on rejoint C ou E. Depuis E, on rejoint B ou C.</desc>
+          <defs>
+            <marker id="ag-fleche" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="14" refX="14" refY="7" orient="auto">
+              <path d="M0 0 15 7 0 14 3 7Z" fill="var(--muted)"/>
+            </marker>
+            <marker id="ag-active" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto">
+              <path d="M0 0 16 8 0 16 3 8Z" fill="var(--green)"/>
+            </marker>
+          </defs>
+          <g id="ag-arcs"></g>
+          <g id="ag-sommets"></g>
+        </svg>
+        <figcaption class="sm" id="ag-parcours" aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+      <div class="ag-exemples" role="group" aria-label="Exemples de trajets à étudier">
+        <button type="button" data-ag="AC3">A → C <span><i>k</i> = 3</span></button>
+        <button type="button" data-ag="CB3">C → B <span><i>k</i> = 3</span></button>
+        <button type="button" data-ag="DC5">D → C <span><i>k</i> = 5</span></button>
+      </div>
+    </div>
+    <div class="ag-droite">
+      <p class="sm" id="ag-consigne">Choisis une case de la matrice pour changer de trajet.</p>
+      <table id="ag-matrice" aria-describedby="ag-consigne">
+        <thead><tr><th id="ag-puissance"><i>M</i><sup>3</sup></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
+        <tbody id="ag-corps"></tbody>
+      </table>
+      <div class="ag-lecture" aria-live="polite" aria-atomic="true">
+        <p id="ag-coeff"></p>
+        <p class="sm" id="ag-bilan"></p>
+      </div>
+      <div id="ag-feuilleter" hidden>
+        <button type="button" id="ag-precedent" aria-label="Chemin précédent">←</button>
+        <span id="ag-rang" class="sm"></span>
+        <button type="button" id="ag-suivant" aria-label="Chemin suivant">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" id="gr-critere">
+  <div class="eyebrow"><span class="dot"></span>Prolongement</div>
+  <h2>Tester la connexité avec une somme de matrices</h2>
+  <div class="card amber">
+    <span class="tag">Critère</span>
+    <p class="sm">Pour un graphe non orienté d’ordre <span data-tex>n\ge1</span>, de matrice d’adjacence <span data-tex>M</span>, posons</p>
+    <div data-tex-display>T=I_n+M+M^2+\cdots+M^{n-1}=\sum_{k=0}^{n-1}M^k.</div>
+    <p class="sm">Le graphe est <b>connexe</b> si et seulement si <b>tous les coefficients</b> de <span data-tex>T</span> sont <b>strictement positifs</b>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Pourquoi s’arrêter à n − 1&nbsp;?</span>
+    <p class="sm">Si le graphe est connexe, prenons une chaîne de longueur minimale entre deux sommets. Aucun sommet ne s’y répète, car on pourrait supprimer une portion qui revient au même sommet. Il y a donc au plus <span data-tex>n</span> sommets, soit au plus <span data-tex>n-1</span> arêtes.</p>
+    <p class="sm">Réciproquement, si <span data-tex>t_{ij}&gt;0</span>, au moins l’un des termes de la somme <span data-tex>\sum_{k=0}^{n-1}(M^k)_{ij}</span> est positif. Il existe alors une chaîne entre <span data-tex>i</span> et <span data-tex>j</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Distance</span>
+    <p class="sm">Le premier exposant <span data-tex>k\ge0</span> pour lequel <span data-tex>(M^k)_{ij}&gt;0</span>, s’il existe, donne la longueur minimale d’une chaîne de <span data-tex>i</span> à <span data-tex>j</span>. Dans le graphe à sept sommets, <span data-tex>d(A,F)=3</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="numpy">
+<div class="eyebrow"><span class="dot"></span>Python · NumPy</div>
+<h2>Contrôler un produit et une puissance</h2>
+<div class="two-col">
+<div>
+<div class="card "><span class="tag">Système linéaire</span>
+<p class="sm">Le tableau <span data-tex>A</span> contient les coefficients et <span data-tex>B</span> les deux seconds membres de la méthode 3.</p>
+<pre class="code">import numpy as np
+A = np.array([[2, 1], [3, 4]])
+B = np.array([7, 13])
+X = np.linalg.solve(A, B)
+print(X)  <span class="cm"># [3. 1.]</span>
+assert np.allclose(A @ X, B)</pre>
+<p class="sm">Pour calculer l’inverse lui-même, on dispose de <code>np.linalg.inv(A)</code>. Pour le déterminant, on utilise <code>np.linalg.det(A)</code>.</p>
+</div>
+</div>
+<div>
+<div class="card green"><span class="tag">Matrice d’adjacence</span>
+<p class="sm">On reprend le graphe orienté de la méthode 5. Les indices en Python commencent à zéro.</p>
+<pre class="code">import numpy as np
+M = np.array([[0, 1, 0, 1, 0],
+              [0, 0, 0, 0, 0],
+              [1, 0, 0, 0, 0],
+              [0, 0, 1, 0, 1],
+              [0, 1, 1, 0, 0]])
+M3 = np.linalg.matrix_power(M, 3)
+print(M3[0, 2], M3[2, 1])  <span class="cm"># 1 0</span></pre>
+</div>
+<div class="card amber"><span class="tag">Attention aux opérateurs</span>
+<p class="sm"><code>M @ M @ M</code> donne <span data-tex>M^3</span>. L’expression <code>M**3</code> élève chaque coefficient au cube et laisserait ici le tableau inchangé.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" id="synthese">
+<div class="eyebrow"><span class="dot"></span>Fiche de révision</div>
+<h2>L’essentiel du chapitre 6</h2>
+<div class="grid2">
+<div class="card "><span class="tag">Former le produit</span>
+<p class="sm">Pour <span data-tex>A</span> de format <span data-tex>m\times p</span> et <span data-tex>B</span> de format <span data-tex>p\times n</span>, le produit <span data-tex>AB</span> a pour format <span data-tex>m\times n</span>.</p>
+<div data-tex-display>(AB)_{ij}=\sum_{r=1}^p a_{ir}b_{rj}.</div>
+</div>
+<div class="card green"><span class="tag">Inverser et résoudre</span>
+<p class="sm">Pour <span data-tex>A</span> inversible, <span data-tex>AX=B\iff X=A^{-1}B</span>. Si <span data-tex>A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> et <span data-tex>ad-bc\ne0</span>, alors</p>
+<div data-tex-display>A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}.</div>
+</div>
+<div class="card demo"><span class="tag">Distinguer complet et connexe</span>
+<p class="sm">Dans un graphe simple complet, toute paire de sommets distincts est reliée par une arête. Dans un graphe connexe, une chaîne suffit.</p>
+</div>
+<div class="card amber"><span class="tag">Compter des trajets</span>
+<p class="sm">La ligne désigne le départ, la colonne l’arrivée. Le coefficient <span data-tex>(M^k)_{ij}</span> compte les trajets de longueur <b>exactement</b> <span data-tex>k</span> de <span data-tex>i</span> vers <span data-tex>j</span>, répétitions autorisées.</p>
+</div>
+</div>
+<div class="documents"><a href="Matrices-Graphes-Cours.pdf">Cours <span>PDF</span></a><a href="../chapitre_8_graphes/graphes-COURS.html">Graphes – Approfondissement</a><a href="../chapitre_8_algorithmique/algorithmique.html#graphes">Cahier Python</a><a href="#accueil">Retour au début</a></div>
+</section>
+</main>
 
 <div class="controls">
-  <button id="prev">‹</button>
-  <span class="num"><span id="cur">1</span>/<span id="tot">1</span></span>
-  <button id="next">›</button>
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
   <span class="sep"></span>
-  <button id="tocBtn">Sommaire</button>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
   <span class="sep"></span>
-  <label class="toggle"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
+  <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
   <span class="sep"></span>
-  <button id="printBtn">Imprimer PDF</button>
+  <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
 </div>
 
-<div class="toc-back" id="tocBack"></div>
-<nav class="toc" id="toc" aria-hidden="true">
-  <h4>Sommaire</h4>
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Matrices-Graphes-Cours.pdf">Cours <span>PDF</span></a>
+  </div>
   <ol id="tocList"></ol>
-</nav>
+</dialog>
 
 <script>
-function renderMath(){
-  document.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-  document.querySelectorAll('[data-tex-display]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{displayMode:true,throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
+const slides = Array.from(document.querySelectorAll('.slide'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+function renderMath() {
+
+  if (!window.katex) {
+    document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {el.style.overflowWrap='anywhere'});
+    return;
+  }
+  document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {
+    katex.render(el.textContent, el, { displayMode:el.hasAttribute('data-tex-display'), throwOnError:false, strict:false });
+    el.dataset.done = '1';
+  });
 }
-window.addEventListener('load',()=>setTimeout(renderMath,150));
-const slides=[...document.querySelectorAll('.slide')];let i=0;
-const cur=document.getElementById('cur'),tot=document.getElementById('tot'),prog=document.getElementById('prog');
-tot.textContent=slides.length;
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));cur.textContent=i+1;prog.style.width=((i+1)/slides.length*100)+'%';if(slides[i].scrollTop!==undefined)slides[i].scrollTop=0;}
-document.getElementById('next').onclick=()=>show(i+1);
-document.getElementById('prev').onclick=()=>show(i-1);
-document.addEventListener('keydown',e=>{if(document.body.classList.contains('mobile'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
-document.getElementById('printBtn').onclick=()=>window.print();
-const toc=document.getElementById('toc'),tocBack=document.getElementById('tocBack'),tocList=document.getElementById('tocList');
-function titleOf(h){if(!h)return'Partie';const c=h.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(document.createTextNode(' ')));return c.textContent.replace(/\s+/g,' ').trim();}
-(function buildToc(){
-  const entries=[{n:'↑',t:'Début',k:0}];
-  slides.forEach((s,k)=>{if(!s.classList.contains('section'))return;const num=s.querySelector('.num-big');entries.push({n:num?num.textContent.trim():'',t:titleOf(s.querySelector('h1')),k});});
-  entries.forEach(e=>{const li=document.createElement('li'),b=document.createElement('button');b.dataset.i=e.k;const sp=document.createElement('span');sp.className='tnum';sp.textContent=e.n;b.append(sp,document.createTextNode(e.t));li.append(b);tocList.append(li);});
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return title.textContent.replace(/\s+/g,' ').trim();
+}
+slides.forEach((s,k) => {
+  if (!s.id) s.id = 'page-'+(k+1);
+  const li = document.createElement('li'), button = document.createElement('button');
+  const num = document.createElement('span');
+  num.className = 'tnum';
+  num.textContent = String(k+1).padStart(2,'0');
+  if (s.classList.contains('section')) li.className='part';
+  if (s.dataset.method) li.className='item-method';
+  const prefix = s.dataset.method ? 'Méthode '+s.dataset.method+' · ' : '';
+  button.append(num,document.createTextNode(prefix+heading(s)));
+  button.addEventListener('click',()=>{toc.close(); goTo(k);});
+  li.append(button);
+  tocList.append(li);
+});
+function progress() {
+  const root = document.documentElement;
+  const scrollHeight = root.scrollHeight-root.clientHeight;
+  const value = mobileToggle.checked ? (scrollHeight>0 ? root.scrollTop/scrollHeight : 1) : (current+1)/slides.length;
+  byId('prog').style.width = (100*Math.min(1,Math.max(0,value)))+'%';
+}
+function goTo(k,remember=true) {
+  current = Math.max(0,Math.min(slides.length-1,k));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  byId('cur').textContent = current+1;
+  byId('prev').disabled = current===0;
+  byId('next').disabled = current===slides.length-1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({block:'start'});
+  else target.scrollTop = 0;
+  if (remember && location.protocol!=='file:') history.replaceState(null,'','#'+target.id);
+  progress();
+}
+function fromHash() {
+  const k = slides.findIndex(s=>'#'+s.id===location.hash);
+  goTo(k<0?0:k,false);
+}
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile',value);
+  mobileToggle.checked=value;
+  if(!value) window.scrollTo(0,0);
+  goTo(k,false);
+}
+function getMobilePosition(){
+  const k=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.25);
+  return k<0?slides.length-1:k;
+}
+byId('next').onclick=()=>goTo(current+1);
+byId('prev').onclick=()=>goTo(current-1);
+byId('printBtn').onclick=()=>window.print();
+byId('tocBtn').onclick=()=>{
+  const k=mobileToggle.checked?getMobilePosition():current;
+  Array.from(tocList.children).forEach((li,n)=>li.firstChild.setAttribute('aria-current',String(k===n)));
+  toc.showModal();
+  tocList.children[k].scrollIntoView({block:'center'});
+};
+byId('closeToc').onclick=()=>toc.close();
+toc.addEventListener('click',event=>{
+  if(event.target!==toc) return;
+  const box=toc.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) toc.close();
+});
+document.addEventListener('keydown',e=>{
+  if (e.defaultPrevented || toc.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight*.8;
+  if (e.key==='ArrowRight') goTo(current+1);
+  else if (e.key==='ArrowLeft') goTo(current-1);
+  else if (e.key==='PageDown'||e.key===' ') {
+    if (s.scrollTop+s.clientHeight<s.scrollHeight-2) s.scrollBy(0,amount);
+    else goTo(current+1);
+  } else if (e.key==='PageUp') {
+    if (s.scrollTop>1) s.scrollBy(0,-amount);
+    else goTo(current-1);
+  } else if(e.key==='Home') goTo(0);
+  else if(e.key==='End') goTo(slides.length-1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change',()=>{manual=true;setMobile(mobileToggle.checked)});
+mq.addEventListener('change',()=>{if(!manual)setMobile(mq.matches)});
+window.addEventListener('scroll',()=>{if(mobileToggle.checked)progress()},{passive:true});
+window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.slide a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    const k=slides.findIndex(s=>s.id===link.hash.slice(1));
+    if(k<0) return;
+    event.preventDefault();
+    goTo(k);
+  });
+});
+document.querySelectorAll('.reveal').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const el=byId(button.getAttribute('aria-controls'));
+    el.hidden=!el.hidden;
+    button.setAttribute('aria-expanded',String(!el.hidden));
+    button.textContent=el.hidden?'Afficher la solution':'Masquer la solution';
+    progress();
+  });
+});
+
+;(() => {
+  const section = document.getElementById('atelier-produit');
+  const el = id => document.getElementById('ap-' + id);
+  const options = Array.from(section.querySelectorAll('[data-ap]'));
+  const matrices = {
+    C: [[2,3,-1],[1,-5,0]],
+    D: [[1,0],[4,-1],[-2,-3]]
+  };
+  const nombre = x => String(x).replace('-', '−');
+  const facteur = x => x < 0 ? '(' + nombre(x) + ')' : nombre(x);
+  const connus = new Set();
+  let nom, gauche, droite, cases, indice, etape;
+
+  function grille(m,n,titre) {
+    const grille = document.createElement('div');
+    grille.className = 'ap-tableau';
+    grille.style.setProperty('--ap-col',n);
+    grille.setAttribute('role','group');
+    grille.setAttribute('aria-label',titre + ', ' + m + ' lignes et ' + n + ' colonnes');
+    return grille;
+  }
+
+  function format(lettre,m,n,cote) {
+    const texte = document.createElement('p');
+    texte.className = 'ap-format';
+    const lignes = cote === 'droite' ? '<b>' + m + '</b>' : m;
+    const colonnes = cote === 'gauche' ? '<b>' + n + '</b>' : n;
+    texte.innerHTML = '<i>' + lettre + '</i>' + lignes + ' × ' + colonnes;
+    return texte;
+  }
+
+  function dessinerFacteur(cote,lettre) {
+    const M = matrices[lettre], m = M.length, n = M[0].length;
+    const table = grille(m,n,'Matrice ' + lettre);
+    M.forEach(ligne => ligne.forEach(x => {
+      const cellule = document.createElement('span');
+      cellule.textContent = nombre(x);
+      table.append(cellule);
+    }));
+    el(cote).replaceChildren(table,format(lettre,m,n,cote));
+  }
+
+  function changer(code) {
+    nom = code;
+    gauche = matrices[code[0]];
+    droite = matrices[code[1]];
+    const p = gauche[0].length, q = droite.length;
+    const m = gauche.length, n = droite[0].length;
+    connus.clear();
+    options.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.ap === code)));
+    section.classList.toggle('ap-impossible',p !== q);
+    el('actions').hidden = p !== q;
+    dessinerFacteur('gauche',code[0]);
+    dessinerFacteur('droite',code[1]);
+    if (p !== q) {
+      cases = [];
+      el('consigne').textContent = 'Peut-on multiplier cette matrice par elle-même ?';
+      el('egal').textContent = '↛';
+      el('produit').innerHTML = '<p class="ap-erreur">Produit non défini</p>';
+      el('selection').innerHTML = '<b class="ap-erreur">3 ≠ 2</b>';
+      el('calcul').textContent = 'Chaque ligne de C contient trois termes. Chaque colonne en contient deux. On ne peut donc pas les associer terme à terme.';
+      return;
+    }
+    el('consigne').textContent = 'Choisis une case du produit, puis vérifie ton calcul par étapes.';
+    el('egal').textContent = '=';
+    const table = grille(m,n,'Coefficients de ' + code);
+    cases = Array.from({length:m*n},(_,k) => {
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.setAttribute('aria-controls','ap-lecture');
+      bouton.addEventListener('click',() => choisir(k));
+      bouton.addEventListener('keydown',evt => {
+        if (evt.altKey || evt.metaKey || evt.ctrlKey) return;
+        const pas = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[evt.key];
+        if (!pas) return;
+        evt.stopPropagation();
+        evt.preventDefault();
+        const suivant = k + pas;
+        if (!cases[suivant] || (Math.abs(pas) === 1 && Math.floor(suivant/n) !== Math.floor(k/n))) return;
+        choisir(suivant);
+        cases[suivant].focus();
+      });
+      table.append(bouton);
+      return bouton;
+    });
+    el('produit').replaceChildren(table,format(code,m,n,'produit'));
+    choisir(0);
+  }
+
+  // La position est comptée à partir de zéro, de gauche à droite puis de haut en bas.
+  function detail(k) {
+    const n = droite[0].length, i = Math.floor(k/n), j = k%n;
+    const termes = gauche[i].map((x,r) => [x,droite[r][j]]);
+    const produits = termes.map(([x,y]) => x*y);
+    return {i,j,termes,produits,valeur:produits.reduce((s,x) => s+x,0)};
+  }
+
+  function choisir(k) {
+    indice = k;
+    etape = connus.has(k) ? 2 : 0;
+    afficher();
+  }
+
+  function afficher() {
+    const {i,j,termes,produits,valeur} = detail(indice);
+    const surligner = (cote,test) => {
+      Array.from(el(cote).firstElementChild.children).forEach((cellule,k) => {
+        cellule.classList.toggle('ap-actif',test(k));
+      });
+    };
+    surligner('gauche',k => Math.floor(k/gauche[0].length) === i);
+    surligner('droite',k => k%droite[0].length === j);
+    cases.forEach((b,k) => {
+      const d = detail(k), connu = connus.has(k);
+      b.textContent = connu ? nombre(d.valeur) : '?';
+      b.classList.toggle('ap-connu',connu);
+      b.setAttribute('aria-pressed',String(k === indice));
+      b.setAttribute('aria-label','Ligne ' + (d.i+1) + ', colonne ' + (d.j+1) + (connu ? ', valeur ' + d.valeur : ', à calculer'));
+    });
+
+    el('selection').innerHTML = 'On associe la <b class="ap-lig">ligne ' + (i+1) + ' de ' + nom[0] +
+      '</b> à la <b class="ap-col">colonne ' + (j+1) + ' de ' + nom[1] + '</b>.';
+    let texte = '<span>(<i>' + nom + '</i>)<sub>' + (i+1) + ',' + (j+1) + '</sub> = </span> ';
+    texte += termes.map(([x,y],r) => '<span>' + (r ? '+ ' : '') +
+      '<em class="ap-lig">' + facteur(x) + '</em> × <em class="ap-col">' + facteur(y) + '</em></span>').join(' ');
+    if (etape >= 1) {
+      const somme = produits.map((x,r) => !r ? nombre(x) : (x < 0 ? '− ' : '+ ') + Math.abs(x)).join(' ');
+      texte += ' <span>= ' + somme + '</span>';
+    }
+    if (etape === 2) texte += ' <span>= <strong>' + nombre(valeur) + '</strong></span>';
+    el('calcul').innerHTML = texte;
+    const complet = connus.size === cases.length;
+    el('suite').textContent = ['Effectuer les multiplications','Calculer la somme',complet ? 'Revoir le calcul' : 'Coefficient suivant →'][etape];
+    el('tout').disabled = complet;
+  }
+
+  el('suite').addEventListener('click',() => {
+    if (etape === 2) {
+      if (connus.size === cases.length) {
+        connus.delete(indice);
+        choisir(indice);
+      } else {
+        let suivant = indice;
+        do { suivant = (suivant+1)%cases.length; } while (connus.has(suivant));
+        choisir(suivant);
+      }
+      return;
+    }
+    if (++etape === 2) connus.add(indice);
+    afficher();
+  });
+  el('tout').addEventListener('click',() => {
+    cases.forEach((_,k) => connus.add(k));
+    choisir(indice);
+  });
+  el('effacer').addEventListener('click',() => changer(nom));
+  options.forEach(b => b.addEventListener('click',() => changer(b.dataset.ap)));
+  changer('CD');
 })();
-function openToc(o){toc.classList.toggle('open',o);tocBack.classList.toggle('open',o);toc.setAttribute('aria-hidden',String(!o));}
-document.getElementById('tocBtn').onclick=()=>openToc(!toc.classList.contains('open'));
-tocBack.onclick=()=>openToc(false);
-tocList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.i;openToc(false);if(document.body.classList.contains('mobile')){if(n===0)window.scrollTo({top:0,behavior:'smooth'});else slides[n].scrollIntoView({behavior:'smooth',block:'start'});}else show(n);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openToc(false)});
-const mobileToggle=document.getElementById('mobileToggle');
-const mq=window.matchMedia('(max-width: 820px)');let manual=false;
-function scrollProg(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.width=(max>4?Math.min(100,h.scrollTop/max*100):100)+'%';}
-function setMobile(on){document.body.classList.toggle('mobile',on);mobileToggle.checked=on;openToc(false);if(on){requestAnimationFrame(()=>{if(i>0)slides[i].scrollIntoView({block:'start'});scrollProg();});}else{window.scrollTo(0,0);show(i);}}
-mobileToggle.addEventListener('change',e=>{manual=true;setMobile(e.target.checked)});
-mq.addEventListener('change',e=>{if(!manual)setMobile(e.matches)});
-window.addEventListener('scroll',()=>{if(document.body.classList.contains('mobile'))scrollProg()},{passive:true});
-show(0);setMobile(mq.matches);
+
+;(() => {
+  const ag = id => document.getElementById('ag-' + id);
+  const source = ag('source'), cible = ag('cible'), curseur = ag('k');
+  const exemples = document.querySelectorAll('#atelier-graphe [data-ag]');
+  const lettres = [...'ABCDE'];
+  const coord = [[56,42],[464,42],[56,212],[242,127],[464,212]];
+  const voisins = [[1,3],[],[0],[2,4],[1,2]];
+  const libelle = suite => suite.map(i => lettres[i]).join(' → ');
+  const exposant = k => '<i>M</i><sup>' + k + '</sup>';
+  let trajets = [], rang = 0;
+
+  // M^0 = I. Pour passer de M^k à M^(k+1), on ajoute un dernier arc.
+  const puissances = [lettres.map((_,i) => lettres.map((_,j) => Number(i === j)))];
+  for (let k = 1; k <= Number(curseur.max); k++) {
+    puissances.push(puissances[k-1].map(ligne => {
+      const suite = lettres.map(() => 0);
+      ligne.forEach((effectif,s) => voisins[s].forEach(t => suite[t] += effectif));
+      return suite;
+    }));
+  }
+  // Une deuxième méthode donne les trajets eux-mêmes, répétitions autorisées.
+  function lister(i, j, k) {
+    const liste = [];
+    function ajouter(chemin, sommet, reste) {
+      if (reste === 0) {
+        if (sommet === j) liste.push(chemin);
+        return;
+      }
+      voisins[sommet].forEach(t => ajouter([...chemin,t],t,reste-1));
+    }
+    ajouter([i],i,k);
+    return liste;
+  }
+
+  // Les numéros sur un arc donnent ses positions successives dans le chemin.
+  function dessiner(i,j,chemin) {
+    const arcs = [];
+    voisins.forEach((sorties,s) => sorties.forEach(t => {
+      const [x,y] = coord[s], [X,Y] = coord[t], d = Math.hypot(X-x,Y-y);
+      const u = (X-x)/d, v = (Y-y)/d;
+      const passages = [];
+      for (let n=1; n<chemin.length; n++) {
+        if (chemin[n-1]===s && chemin[n]===t) passages.push(n);
+      }
+      const emprunte = passages.length > 0;
+      const couleur = emprunte ? 'green' : 'muted';
+      const pointe = emprunte ? 'active' : 'fleche';
+      arcs.push(`<line x1="${x+24*u}" y1="${y+24*v}" x2="${X-29*u}" y2="${Y-29*v}"
+        stroke="var(--${couleur})" stroke-width="${emprunte?4:2.4}" marker-end="url(#ag-${pointe})"/>`);
+      if (emprunte) {
+        const largeur = 28 + (passages.length-1)*19;
+        arcs.push(`<g transform="translate(${(x+X)/2} ${(y+Y)/2})">
+          <rect x="${-largeur/2}" y="-14" width="${largeur}" height="28" rx="14" fill="var(--green)"/>
+          <text y="6">${passages.join(', ')}</text></g>`);
+      }
+    }));
+    ag('arcs').innerHTML = arcs.join('');
+    ag('sommets').innerHTML = coord.map(([x,y],s) => {
+      const fond = s===i ? 'violet-soft' : s===j ? 'amber' : 'ink';
+      const bord = s===j ? 'amber' : s===i ? 'violet-soft' : 'muted';
+      return `<g transform="translate(${x} ${y})">
+        <circle r="23" fill="var(--${fond})" stroke="var(--${bord})" stroke-width="${s===i&&s===j?5:2}"/>
+        <text y="8" fill="var(--${s===i||s===j?'indigo':'paper'})">${lettres[s]}</text></g>`;
+    }).join('');
+  }
+
+  const entetes = ag('matrice').tHead.rows[0].cells;
+  const cases = lettres.map((lettre,i) => {
+    const ligne = ag('corps').insertRow();
+    const titre = document.createElement('th');
+    titre.scope = 'row';
+    titre.textContent = lettre;
+    ligne.append(titre);
+    return lettres.map((_,j) => {
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      ligne.insertCell().append(bouton);
+      bouton.addEventListener('click',() => choisir(i,j,curseur.valueAsNumber));
+      bouton.addEventListener('keydown',e => {
+        const direction = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+        if (!direction || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const r = i+direction[0], c = j+direction[1];
+        if (cases[r] && cases[r][c]) {
+          choisir(r,c,curseur.valueAsNumber);
+          cases[r][c].focus();
+        }
+      });
+      return bouton;
+    });
+  });
+  function afficherTrajet() {
+    const i = source.selectedIndex, j = cible.selectedIndex, k = curseur.valueAsNumber;
+    const chemin = trajets[rang] || [];
+    dessiner(i,j,chemin);
+    const texte = ag('parcours');
+    if (!k) {
+      texte.textContent = 'En zéro étape, on reste au sommet de départ.';
+    } else if (chemin.length) {
+      texte.innerHTML = '<strong>' + libelle(chemin) + '</strong>';
+    } else {
+      const atteints = lettres.filter((_,t) => puissances[k][i][t] > 0);
+      const liste = atteints.length > 1 ? atteints.slice(0,-1).join(', ') + ' et ' + atteints.at(-1) : atteints[0];
+      texte.textContent = atteints.length ?
+        'En exactement ' + k + (k===1?' étape':' étapes') + ', on peut rejoindre uniquement ' + liste + '.' :
+        'Aucun arc ne part de ' + lettres[i] + '.';
+    }
+    ag('feuilleter').hidden = trajets.length < 2;
+    ag('rang').textContent = trajets.length ? 'Chemin ' + (rang+1) + ' sur ' + trajets.length : '';
+  }
+  function actualiser() {
+    const i = source.selectedIndex, j = cible.selectedIndex, k = curseur.valueAsNumber;
+    const P = puissances[k], n = P[i][j];
+    ag('valeur').textContent = k;
+    ag('puissance').innerHTML = exposant(k);
+    ag('matrice').setAttribute('aria-label','Matrice d’adjacence à la puissance ' + k);
+    cases.forEach((ligne,s) => {
+      const tr = ag('corps').rows[s];
+      tr.classList.toggle('ag-ligne',s===i);
+      tr.cells[0].classList.toggle('ag-dep',s===i);
+      entetes[s+1].classList.toggle('ag-arr',s===j);
+      ligne.forEach((bouton,t) => {
+        const actif = s===i && t===j;
+        bouton.parentElement.classList.toggle('ag-colonne',t===j);
+        bouton.textContent = P[s][t];
+        bouton.setAttribute('aria-label',lettres[s] + ' vers ' + lettres[t] + ', coefficient ' + P[s][t]);
+        bouton.setAttribute('aria-pressed',String(actif));
+        bouton.tabIndex = actif?0:-1;
+      });
+    });
+    ag('coeff').innerHTML = '(' + exposant(k) + ')<sub>' + (i+1) + ',' + (j+1) + '</sub> = <b>' + n + '</b>';
+    ag('bilan').textContent = (n===0?'Aucun chemin':n===1?'Un seul chemin':n+' chemins') +
+      ' de longueur ' + k + ' du sommet ' + lettres[i] + ' au sommet ' + lettres[j] + '.';
+    exemples.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.ag === lettres[i]+lettres[j]+k)));
+    trajets = lister(i,j,k);
+    rang = 0;
+    afficherTrajet();
+  }
+  function choisir(i,j,k) {
+    source.selectedIndex = i;
+    cible.selectedIndex = j;
+    curseur.value = String(k);
+    actualiser();
+  }
+  exemples.forEach(b => b.addEventListener('click',() => {
+    const [a,bis,k] = b.dataset.ag;
+    choisir(lettres.indexOf(a),lettres.indexOf(bis),k);
+  }));
+  for (const [id,pas] of [['precedent',-1],['suivant',1]]) {
+    ag(id).addEventListener('click',() => {
+      if (trajets.length < 2) return;
+      rang = (rang+pas+trajets.length)%trajets.length;
+      afficherTrajet();
+    });
+  }
+  source.addEventListener('change',actualiser);
+  cible.addEventListener('change',actualiser);
+  curseur.addEventListener('input',actualiser);
+  actualiser();
+})();
+
+setMobile(mq.matches);
+fromHash();
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMath();
+  if(location.hash && mobileToggle.checked) document.fonts.ready.then(fromHash);
+  progress();
+});
 </script>
 </body>
 </html>

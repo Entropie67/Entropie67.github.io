@@ -8,6 +8,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../logo.png">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .topic-title .a-venir{font-size:.72rem;font-weight:600;line-height:1.55;display:inline-flex;align-items:center;gap:.45rem;color:#ffd18d;background:#fdb95d12;border:1px solid #ffc06d4d;margin-left:.65rem;vertical-align:middle;border-radius:20px;padding:.13rem .62rem;white-space:nowrap}
+    .a-venir::before{content:"";height:.4rem;width:.4rem;border-radius:50%;background:#ffbf69}
+    .topic.preparation:hover{background:var(--bg-card)}
+    .topic-num.complement{font-size:.72rem;min-width:40px}
+    .topic-docs a:focus-visible,.topic:focus-visible{outline:2px solid var(--accent-maths);outline-offset:3px}
+    .topic-desc{color:#a7abbe}
+    @media(max-width:500px){
+      .topic-docs{margin-left:.9rem;padding-left:1rem}
+      .topic-title .a-venir{margin-left:.25rem}
+      .topic{padding:.8rem;align-items:flex-start}
+      .topic-title{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,7 +40,7 @@
   <main>
     <div class="section-header">
       <h1>Maths expertes <span class="badge badge-maths">Terminale</span></h1>
-      <p class="subtitle">Mathématiques expertes — option Terminale générale. Nombres complexes, arithmétique, matrices et graphes.</p>
+      <p class="subtitle">Mathématiques expertes — option Terminale générale. Nombres complexes, arithmétique, matrices, graphes et programmation.</p>
     </div>
 
     <div class="level-group">
@@ -95,13 +109,12 @@
           </div>
         </li>
         <li>
-          <a href="chapitre_5_nombres_premiers/nombres-premiers-COURS.html" class="topic">
+          <div class="topic preparation" aria-disabled="true" role="group">
             <span class="topic-num maths-num">5</span>
             <div class="topic-info">
-              <div class="topic-title">Nombres premiers</div>
-              <div class="topic-desc">Ensemble des nombres premiers (crible, infinité), décomposition unique en facteurs premiers, petit théorème de Fermat ; TP Python : <code>is_prime</code>, décomposition, test probabiliste de Fermat, chiffrement RSA complet</div>
+              <div class="topic-title">Nombres premiers <span class="a-venir">À venir</span></div>
             </div>
-          </a>
+          </div>
         </li>
       </ul>
     </div>
@@ -113,19 +126,58 @@
           <a href="chapitre_7_matrices/matrices-COURS.html" class="topic">
             <span class="topic-num maths-num">6</span>
             <div class="topic-info">
-              <div class="topic-title">Matrices</div>
-              <div class="topic-desc">Vocabulaire, addition et produit par un scalaire, produit matriciel (non commutatif), transformations du plan, puissances (récurrence, A = PDP<sup>−1</sup>), inverse 2×2 et déterminant, résolution d'un système AX=B, suites U<sub>n+1</sub> = AU<sub>n</sub> + B et Fibonacci, chaînes de Markov (matrice de transition, distribution invariante), calcul avec numpy</div>
+              <div class="topic-title">Calcul matriciel et applications aux graphes</div>
+              <div class="topic-desc">Opérations, transformations du plan, inverse et systèmes linéaires. Graphes orientés et non orientés, connexité, matrice d’adjacence et dénombrement des chemins.</div>
             </div>
           </a>
+          <div class="topic-docs">
+            <a href="chapitre_7_matrices/Matrices-Graphes-Cours.pdf">Cours <span>PDF</span></a>
+            <a href="chapitre_7_matrices/matrices-COURS.html#atelier-produit">Produit matriciel <span>Pas à pas</span></a>
+            <a href="chapitre_7_matrices/matrices-COURS.html#atelier-graphe">Compter les chemins <span>Interactif</span></a>
+          </div>
         </li>
         <li>
           <a href="chapitre_8_graphes/graphes-COURS.html" class="topic">
-            <span class="topic-num maths-num">7</span>
+            <span class="topic-num maths-num complement">6 bis</span>
             <div class="topic-info">
-              <div class="topic-title">Graphes</div>
-              <div class="topic-desc">Vocabulaire, graphes orientés, matrice d'adjacence et comptage de chaînes avec M<sup>k</sup>, coloration et nombre chromatique (plannings, fréquences, cartes…), parcours eulériens, Dijkstra pour le plus court chemin. Pour l'implémentation Python et les parcours DFS/BFS, voir le chapitre NSI « Structures de données ».</div>
+              <div class="topic-title">Graphes – Approfondissement</div>
+              <div class="topic-desc">Coloration et nombre chromatique, algorithme de Welsh-Powell, parcours eulériens, plus courts chemins et parcours en largeur ou en profondeur.</div>
             </div>
           </a>
+          <div class="topic-docs">
+            <a href="chapitre_8_graphes/graphes-COURS.html#coloration">Coloration</a>
+            <a href="chapitre_8_graphes/graphes-COURS.html#euler">Parcours eulériens</a>
+            <a href="chapitre_8_graphes/graphes-COURS.html#atelier-dijkstra">Dijkstra <span>Pas à pas</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="topic preparation" aria-disabled="true" role="group">
+            <span class="topic-num maths-num">7</span>
+            <div class="topic-info">
+              <div class="topic-title">Suites et matrices <span class="a-venir">À venir</span></div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="level-group">
+      <h2>Cahier Python</h2>
+      <ul class="topics">
+        <li>
+          <a href="chapitre_8_algorithmique/algorithmique.html" class="topic">
+            <span class="topic-num maths-num">8</span>
+            <div class="topic-info">
+              <div class="topic-title">Algorithmique et programmation</div>
+              <div class="topic-desc">Huit programmes commentés à essayer et à modifier dans un carnet Jupyter.</div>
+            </div>
+          </a>
+          <div class="topic-docs">
+            <a href="chapitre_8_algorithmique/algorithmique.html#complexes">Nombres complexes <span>Python</span></a>
+            <a href="chapitre_8_algorithmique/algorithmique.html#arithmetique">Arithmétique <span>Python</span></a>
+            <a href="chapitre_8_algorithmique/algorithmique.html#markov">Chaînes de Markov <span>Python</span></a>
+            <a href="chapitre_8_algorithmique/algorithmique.html#graphes">Graphes et matrices <span>Python</span></a>
+          </div>
         </li>
       </ul>
     </div>
