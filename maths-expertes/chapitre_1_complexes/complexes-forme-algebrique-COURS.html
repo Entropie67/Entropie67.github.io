@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nombres complexes — Forme algébrique · Terminale maths expertes</title>
+<title>Nombres complexes et forme algébrique · Terminale maths expertes</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 
@@ -15,7 +15,7 @@
 :root{
   --indigo:#1E1B3A; --ink:#2D2A45; --violet:#7C4DFF; --violet-soft:#B79CFF;
   --amber:#F0A202; --paper:#FAF8FF; --paper-dim:#EDE9F7; --muted:#9B95C4;
-  --line:rgba(183,156,255,.22); --green:#3ECF8E;
+  --line:rgba(183,156,255,.22); --green:#3ECF8E; --rose:#FF8CB4;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -25,21 +25,14 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--indigo);color:var
 .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:5.5vh 8vw;opacity:0;transition:opacity .4s ease}
 .slide.active{display:flex;opacity:1}
 .slide.scroll{justify-content:flex-start;overflow-y:auto}
-.card.green{background:rgba(62,207,142,.08);border-left-color:var(--green)}
-.card.green .tag{color:var(--green)}
-.pascal{border-collapse:collapse;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92rem;margin:.4rem auto 0}
-.pascal td{padding:.12rem .55rem;text-align:center;color:var(--paper)}
-.pascal td.n{color:var(--muted);font-size:.78rem;padding-right:1rem}
-.pascal tr.hi td{color:var(--amber);font-weight:600}
-@media print{.card.green{background:#E8F7F0;border-left-color:var(--green)} .card.green .tag{color:#1F8A70} .pascal td{color:var(--ink)} .pascal tr.hi td{color:#B8730C}}
 
-/* section divider slides */
 .slide.section{justify-content:center}
 .slide.section .num-big{font-family:'Fraunces';font-size:clamp(4rem,12vw,10rem);color:rgba(183,156,255,.18);line-height:.8;font-weight:600}
 .slide.section h1{margin-top:-2rem}
 
 .eyebrow{font-size:clamp(.7rem,1.05vw,.92rem);font-weight:600;color:var(--violet-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
 .eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber)}
+.eyebrow.tp .dot{background:var(--green)}
 
 h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,5.5vw,4.6rem);line-height:1.02;letter-spacing:-.015em}
 h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,3.3vw,2.7rem);line-height:1.1;margin-bottom:1.3rem;letter-spacing:-.01em}
@@ -49,46 +42,53 @@ h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.3
 .muted{color:var(--muted)}
 .result{color:var(--amber);font-weight:600}
 .imag{color:var(--violet-soft);font-weight:600}
+.ok{color:var(--green);font-weight:600}
 
 .card{background:rgba(124,77,255,.08);border-left:3px solid var(--violet);border-radius:0 14px 14px 0;padding:1.3rem 1.6rem;max-width:66ch}
 .card.amber{background:rgba(240,162,2,.09);border-left-color:var(--amber)}
 .card.demo{background:rgba(255,255,255,.03);border-left-color:var(--muted)}
+.card.green{background:rgba(62,207,142,.08);border-left-color:var(--green)}
+.card.rose{background:rgba(255,140,180,.08);border-left-color:var(--rose)}
 .card + .card{margin-top:.9rem}
 .tag{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--violet-soft);text-transform:uppercase;display:block;margin-bottom:.45rem}
 .card.amber .tag{color:var(--amber)}
 .card.demo .tag{color:var(--muted)}
+.card.green .tag{color:var(--green)}
+.card.rose .tag{color:var(--rose)}
 
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
 .two-col.top{align-items:start}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 
 .katex{font-size:1.04em}
 [data-tex-display]{margin:.5rem 0}
 .ex{font-size:clamp(.95rem,1.4vw,1.22rem);line-height:1.9}
-.ex .step{opacity:.5}
-.props li{margin:.35rem 0;list-style:none}
-.props{padding:0}
+ul.props,ul.list{padding:0;margin-top:.5rem}
+ul.props li,ul.list li{margin:.35rem 0;list-style:none}
+ul.props li::before{content:"• ";color:var(--violet-soft)}
 
-/* plan complexe */
-.plane-wrap{display:flex;justify-content:center;align-items:center}
-svg.plane{width:min(40vw,480px);height:auto;overflow:visible}
-.plane .axis{stroke:var(--muted);stroke-width:1.5}
-.plane .grid{stroke:var(--line);stroke-width:1}
-.plane .ax-re{stroke:var(--amber)} .plane .ax-im{stroke:var(--violet)}
-.plane .lbl{font-family:'Inter';font-size:15px;fill:var(--paper)}
-.plane .lbl-re{fill:var(--amber);font-weight:600}
-.plane .lbl-im{fill:var(--violet-soft);font-weight:600}
-.plane .proj{stroke:var(--violet-soft);stroke-width:1.4;stroke-dasharray:5 5;opacity:0}
-.plane .pt{fill:var(--paper)} .plane .pt-halo{fill:var(--violet);opacity:.25}
-.slide[data-anim].active .proj{animation:draw .5s ease forwards}
-.slide[data-anim].active .proj.p1{animation-delay:.3s}
-.slide[data-anim].active .proj.p2{animation-delay:.6s}
-.slide[data-anim].active .ptgroup{opacity:0;animation:pop .4s ease .9s forwards}
-@keyframes draw{to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-.ptgroup{transform-origin:center;transform-box:fill-box}
+/* exemples row */
+.exrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:.9rem 0}
+.exrow > div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.88rem}
+.exrow > div .lb{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;display:block}
+.exrow > div .vl{font-family:'JetBrains Mono', monospace;color:var(--paper);font-size:.95rem}
+.exrow > div.hi{border-color:var(--amber)}
+.exrow > div.hi .vl{color:var(--amber)}
 
-/* controls */
+/* code pour TP */
+pre.code{font-family:'JetBrains Mono', monospace;font-size:.84rem;line-height:1.6;background:#0c0e15;
+    border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:1rem 0;
+    overflow-x:auto;color:#d6dae6;white-space:pre;font-variant-ligatures:none;max-width:70ch}
+pre.code .kw{color:#c792ea} pre.code .fn{color:#82aaff} pre.code .nb{color:#f78c6c}
+pre.code .st{color:#c3e88d} pre.code .cm{color:#6b7188;font-style:italic}
+
+.tp-badge{display:inline-block;background:rgba(62,207,142,.14);border:1px solid rgba(62,207,142,.4);color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:.25rem .55rem;border-radius:5px;text-transform:uppercase;margin-bottom:.8rem}
+
+/* table de calculs posés */
+.calc{font-family:'JetBrains Mono', monospace;font-size:.95rem;line-height:1.7;background:var(--ink);border-radius:10px;padding:.9rem 1.2rem;color:var(--paper);display:inline-block}
+.calc .hl{color:var(--amber);font-weight:600}
+
 .controls{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;align-items:center;background:rgba(45,42,69,.85);backdrop-filter:blur(10px);padding:.45rem .6rem;border-radius:100px;border:1px solid var(--line);z-index:50;font-size:.85rem}
 .controls button{font-family:inherit;font-size:.85rem;background:transparent;color:var(--paper);border:none;cursor:pointer;padding:.4rem .65rem;border-radius:100px;transition:background .2s}
 .controls button:hover{background:rgba(124,77,255,.25)}
@@ -102,12 +102,7 @@ svg.plane{width:min(40vw,480px);height:auto;overflow:visible}
 .toggle input:checked + .track{background:var(--amber)}
 .toggle input:checked + .track::after{transform:translateX(15px)}
 
-/* progress */
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--violet);z-index:60;transition:width .3s}
-
-/* mots-clés du cours : rendus en texte normal (l'ancien « mode élève » à trous a été retiré) */
-.blank{color:inherit}
-.hint-print{display:none}
 
 @media print{
   @page{size:A4 portrait;margin:15mm 14mm}
@@ -123,73 +118,47 @@ svg.plane{width:min(40vw,480px);height:auto;overflow:visible}
   .eyebrow{color:var(--violet);margin-bottom:.25rem;font-size:8pt}
   h1{font-size:22pt;color:var(--ink)} h2{font-size:14pt;color:var(--violet);margin:0 0 2.5mm} h3{font-size:11pt;color:var(--violet)}
   .lead,.sm,.ex{font-size:10pt;color:var(--ink);max-width:none;line-height:1.5}
-  .two-col,.grid2{grid-template-columns:1fr;gap:0}
+  .two-col,.grid2,.grid3{grid-template-columns:1fr;gap:0}
   .card{background:#F4F0FF;border-left:3px solid var(--violet);color:var(--ink);max-width:none;padding:2.5mm 4mm;border-radius:0 5px 5px 0;margin-bottom:2mm}
   .card.amber{background:#FDF6E7;border-left-color:var(--amber)}
   .card.demo{background:#F6F6FA;border-left-color:#999}
-  .tag{color:var(--violet)} .card.amber .tag{color:#B8730C}
-  .result{color:#B8730C} .imag{color:#6B3FD6}
-  .plane-wrap{page-break-inside:avoid} svg.plane{width:62mm}
-  .plane .lbl{fill:var(--ink)}
-  .proj,.ptgroup{opacity:1 !important}
-  .hint-print{display:block;font-size:8pt;color:#999;font-style:italic;margin-top:1.5mm}
-  .result-tex{color:#B8730C}
-}
-.result-tex{color:var(--amber)}
-
-/* ---- diagramme des ensembles emboîtés ---- */
-:root{--n:#B79CFF;--z:#FF8CB4;--d:#78B4FF;--q:#3ECF8E;--r:#F0A202;--cc:#7C4DFF}
-.sets-wrap{display:flex;justify-content:center;align-items:center}
-.sets-svg{width:min(38vw,440px);height:auto}
-.sets-svg .setlbl{font-family:'Fraunces',serif;font-size:22px;font-weight:600;text-anchor:middle}
-.setlist li{display:flex;align-items:center;gap:.6rem;margin:.3rem 0}
-.setlist .chip{width:.85rem;height:.85rem;border-radius:4px;background:var(--c);flex:none}
-.openbox{margin-top:1.1rem;padding:.7rem .9rem;border:1px dashed var(--muted);border-radius:10px;max-width:52ch}
-/* animation : révélation de N vers C */
-.slide[data-sets] .layer{opacity:0}
-.slide[data-sets].active .layer{animation:setin .5s ease forwards}
-.slide[data-sets].active .lN{animation-delay:.15s}.slide[data-sets].active .lZ{animation-delay:.35s}
-.slide[data-sets].active .lD{animation-delay:.55s}.slide[data-sets].active .lQ{animation-delay:.75s}
-.slide[data-sets].active .lR{animation-delay:.95s}.slide[data-sets].active .lC{animation-delay:1.15s}
-.slide[data-sets].active .lH{animation-delay:1.4s}
-@keyframes setin{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.slide[data-sets] .layer{animation:none;opacity:1}}
-@media print{
-  .sets-svg{width:70mm}
-  .sets-svg .setlbl{font-size:11pt}
-  .slide[data-sets] .layer{opacity:1 !important;animation:none}
-  .sets-svg .lN ellipse,.layer{fill-opacity:1}
-  .openbox{border-color:#bbb}
+  .card.green{background:#E8F7F0;border-left-color:var(--green)}
+  .card.rose{background:#FDE8F0;border-left-color:var(--rose)}
+  .tag{color:var(--violet)} .card.amber .tag{color:#B8730C} .card.green .tag{color:#1F8A70} .card.rose .tag{color:#B23A48}
+  .result{color:#B8730C}
+  pre.code{background:#1a1c25;color:#f0f0f0;padding:3mm;font-size:8pt}
+  .tp-badge{background:#E8F7F0;color:#1F8A70;border:1px solid #1F8A70}
+  .exrow > div{background:#f8f8fc;border:1px solid #ddd;color:var(--ink)}
+  .exrow > div .lb{color:#777}
+  .calc{background:#f0f0f0;color:#333}
 }
 
-/* ================= SOMMAIRE ================= */
-.toc-back{position:fixed;inset:0;background:rgba(20,18,40,.62);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
-.toc-back.open{opacity:1;pointer-events:auto}
-.toc{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(430px,92vw);max-height:76vh;overflow-y:auto;
-     background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.1rem 1.2rem;
-     opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.toc.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.toc h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;color:var(--violet-soft);margin-bottom:.6rem;padding-left:.5rem}
+
+.toc{position:fixed;inset:0;margin:auto;width:min(610px,94vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;
+     background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 1rem 1rem;box-shadow:0 18px 50px #0007}
+.toc::backdrop{background:rgba(20,18,40,.72);backdrop-filter:blur(3px)}
+.toc .title-row{position:sticky;top:0;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:.8rem .35rem;border-bottom:1px solid var(--line)}
+.toc h2{font-size:1.35rem;margin:0}
 .toc ol{list-style:none;padding:0;margin:0}
-.toc button{width:100%;display:flex;gap:.75rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
-            font-family:inherit;font-size:.97rem;line-height:1.35;color:var(--paper);padding:.62rem .55rem;border-radius:9px;transition:background .18s}
-.toc button:hover,.toc button:focus-visible{background:rgba(124,77,255,.22);outline:none}
-.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.8rem;min-width:1.1rem;flex:none}
-
-/* ================= MODE PORTABLE ================= */
+.toc button,.reveal{display:flex;gap:.6rem;align-items:baseline;text-align:left;background:transparent;border:none;cursor:pointer;
+            font-family:inherit;font-size:.94rem;line-height:1.35;color:var(--paper);padding:.6rem .5rem;border-radius:9px}
+.toc li button{width:100%}
+.toc button:hover,.toc button:focus-visible,.toc button[aria-current="true"],.reveal:hover{background:rgba(124,77,255,.25)}
+.toc .tnum{color:var(--violet-soft);font-weight:600;font-size:.82rem;min-width:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.toc .part{font-weight:bold;margin-top:.4rem;border-top:1px solid var(--line);padding-top:.25rem}
+.toc .part button{font-weight:700;color:var(--violet-soft)}
+.toc .item-method button{color:#ffd172}
+.toc .documents{margin:.5rem 0 1rem}
+.toc .documents a{font-size:.84rem;padding:.5rem .7rem}
 body.mobile{overflow:visible;height:auto;min-height:100%;-webkit-text-size-adjust:100%}
 body.mobile .deck{position:static;inset:auto}
 body.mobile .slide{position:static;inset:auto;display:flex !important;opacity:1 !important;overflow:visible;
                    justify-content:flex-start;padding:1.7rem 1.15rem 1.9rem;border-bottom:1px solid var(--line);scroll-margin-top:0}
 body.mobile .slide:last-of-type{border-bottom:none;padding-bottom:6.5rem}
-
-/* couverture et intertitres */
 body.mobile .slide.cover{padding-top:3rem;padding-bottom:2.6rem}
 body.mobile .slide.section{background:rgba(124,77,255,.09);border-bottom:none;padding:2.2rem 1.15rem 1.6rem;align-items:flex-start}
 body.mobile .slide.section .num-big{font-size:3.4rem;line-height:.8;margin-bottom:.3rem}
 body.mobile .slide.section h1{margin-top:0}
-
-/* typographie : tailles fixes, plus de vw */
 body.mobile h1{font-size:1.95rem;line-height:1.12}
 body.mobile .slide.cover h1{font-size:2.25rem}
 body.mobile h2{font-size:1.42rem;margin-bottom:.85rem}
@@ -198,650 +167,1972 @@ body.mobile .lead{font-size:1.02rem;line-height:1.6;max-width:none}
 body.mobile .sm{font-size:.95rem;line-height:1.55}
 body.mobile .ex{font-size:1rem;line-height:1.8}
 body.mobile .eyebrow{font-size:.78rem;margin-bottom:.7rem}
+body.mobile .two-col,body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr;gap:1.3rem}
+body.mobile .card{max-width:none}
+body.mobile pre.code{max-width:none;font-size:.78rem}
 
-/* une seule colonne, cartes pleine largeur */
-body.mobile .two-col,body.mobile .grid2{grid-template-columns:1fr;gap:1.3rem}
-body.mobile .card{max-width:none;padding:1rem 1.1rem;border-radius:0 12px 12px 0}
-body.mobile .openbox{max-width:none}
+:root{--muted:#bbb6d5}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.documents{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem}
+.documents a{display:inline-flex;align-items:center;gap:.85rem;padding:.8rem 1rem;text-decoration:none;
+ color:var(--paper);border-radius:.6rem;border:1px solid #baadff77;font-size:.95rem;font-weight:600}
+.documents a:first-child{background:var(--paper);color:var(--indigo)}
+.documents a span{font-size:.72rem;letter-spacing:.03em;opacity:.8}
+.documents a:hover{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.back{align-self:flex-start;margin-top:1.45rem;font-size:.89rem;color:var(--violet-soft);text-underline-offset:.25rem}
+.card p+p{margin-top:.65rem}
+.reveal{margin-top:1rem;border:1px solid var(--line);color:var(--violet-soft)}
+.table-wrap{max-width:100%;margin:.9rem 0;overflow:auto}
+.restes{border-collapse:collapse;min-width:100%;font-size:.95rem}
+.restes caption{font-size:.82rem;text-align:left;color:var(--muted);padding-bottom:.5rem}
+.restes td,.restes th{border:1px solid #b5aac658;padding:.42rem .65rem;text-align:center;white-space:nowrap;line-height:1.45}
+.restes th{background:#b79cff1a;font-weight:600}
+.restes td b,.restes .match{color:var(--amber);font-weight:700}
+.parametres{display:flex;gap:.9rem;flex-wrap:wrap}
+.parametres label{font-size:.85rem;font-weight:600;flex:1 1 8rem}
+.parametres input{font:inherit;font-size:1rem;display:block;margin-top:.4rem;background:var(--indigo);color:var(--paper);padding:.5rem .6rem;border:1px solid #b79cff88;border-radius:6px;width:100%}
+.exrow .vl{display:block}
+pre.code .cm{color:#a7aec6}
+.grid2 > .card{margin-top:0}
+.grid2 > div,.two-col > div{min-width:0}
+.katex-display{margin:.25rem 0!important;overflow-x:auto;overflow-y:hidden;padding:.22rem 0}
+[data-tex-display]{max-width:100%}
+[data-tex]:not([data-done]){overflow-wrap:anywhere}
+.toggle input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.toggle input:focus-visible+.track{outline:2px solid var(--amber);outline-offset:3px}
+@media screen{
+  .deck{bottom:4.7rem}
+  .slide{padding:4vh 7vw;overflow:auto;justify-content:flex-start;justify-content:safe center}
+  .slide > *{flex-shrink:0;min-width:0}
+  .slide > .card{max-width:min(86ch,100%)}
+  .slide > .card.atelier{max-width:min(90ch,100%)}
+  .slide > .card .katex-display{font-size:1.1em}
+  .slide.section{justify-content:safe center}
+  .slide .two-col{gap:2rem;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)}
+  .method .card{max-width:none}
+  .method .two-col:has(.answer[hidden]){grid-template-columns:minmax(0,80ch)}
+  .method .answer[hidden]{display:none}
+  .method .reveal{color:var(--paper);border-color:#b79cff80;padding:.65rem .95rem}
+  .slide pre.code{max-width:min(95ch,100%)}
+  .controls{white-space:nowrap;bottom:.9rem}
+  .controls button:disabled{opacity:.45;cursor:default}
+  .controls #next,.controls #prev{font-size:1.45rem;line-height:1;padding:.28rem .7rem}
+  body.mobile .controls{max-width:calc(100vw - 1rem);background:var(--ink);bottom:max(.6rem,env(safe-area-inset-bottom))}
+  body.mobile #next,body.mobile #prev,body.mobile .controls .num,body.mobile .controls .sep:first-of-type{display:none}
+  body.mobile .controls .num+.sep,body.mobile #next+.sep{display:none}
+  body.mobile .slide > .card{max-width:100%}
+  body.mobile .slide .two-col{grid-template-columns:1fr;gap:1rem}
+  body.mobile .card{padding:1rem}
+  body.mobile .restes th,body.mobile .restes td{padding:.35rem .45rem}
+  body.mobile .documents{gap:.65rem}
+  body.mobile .documents a{font-size:.87rem;padding:.68rem .72rem;gap:.5rem}
+  body.mobile pre.code{max-width:100%}
+  @media(max-width:600px){
+    .controls .sep,.controls #printBtn,.controls .toggle span:last-child{display:none}
+    .controls .toggle::after{content:"Portable"}
+    .controls{gap:.1rem}
+    .controls .toggle,.controls #tocBtn,.controls #prev,.controls #next{padding:.45rem}
+    .controls .num{min-width:2.6rem}
+    .slide{padding:1.65rem 1rem}
+    .card{padding:.88rem}
+    .slide .two-col,.grid2{grid-template-columns:1fr;gap:1rem}
+    .slide .sm,.slide .lead{overflow-wrap:anywhere}
+    .slide .katex{white-space:normal}
+    .slide .katex .base{white-space:nowrap}
+    .slide [data-tex]{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%;padding-block:.15rem}
+    .slide .restes [data-tex]{padding-block:0;overflow:visible}
+  }
+}
+@media print{
+  :root{--indigo:#000;--ink:#000;--muted:#000;--paper:#fff;--amber:#000;--violet:#000;--violet-soft:#000;--green:#000;--rose:#000}
+  .reveal,.documents,.back,.toc,#atelier-quotient,#atelier-delta{display:none!important}
+  .answer[hidden],body.mobile .slide{display:block!important}
+  body.mobile .slide,body.mobile .slide.section{padding:0;margin:0 0 5mm}
+  .slide.scroll{break-inside:auto;overflow:visible}
+  .slide h1,.slide h2,.slide h3,.slide.section,.tp-badge{break-after:avoid}
+  .card,.table-wrap,.exrow,pre.code{break-inside:avoid}
+  .deck .slide *:not(.katex *),body.mobile .slide.section{color:#000!important;background:none!important;border-color:#333}
+  .slide .exrow{display:grid;grid-template-columns:repeat(2,1fr)}
+  .slide pre.code,body.mobile .slide pre.code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:8pt}
+  .slide .katex-display{overflow:visible}
+  .slide .card{margin:0 0 2mm;max-width:none}
+}
+@media screen {
+  .alg-cover{display:grid;grid-template-columns: minmax(0,1.66fr) minmax(0,1fr);align-items:center;gap:3vw;max-width:88rem}
+  .alg-cover svg{display:block;width:100%;max-height:47vh}
+  .alg-cover h1{font-size:clamp(2.2rem,4.95vw,4.7rem);line-height:1.08}
+  body.mobile .alg-cover{grid-template-columns:1fr;gap:1.2rem}
+  body.mobile .alg-cover svg{max-height:32vh;max-width:25rem;justify-self:center}
+  #synthese .card{max-width:none}
+  #synthese .grid2{max-width:127ch}
 
-/* figures : pleine largeur */
-body.mobile .sets-wrap,body.mobile .plane-wrap{margin-top:.4rem}
-body.mobile svg.plane{width:min(84vw,420px)}
-body.mobile .sets-svg{width:min(86vw,430px)}
-
-/* formules longues : scroll horizontal plutôt que débordement */
-body.mobile [data-tex-display],body.mobile .katex-display{overflow-x:auto;overflow-y:hidden;padding-bottom:.35rem}
-body.mobile .katex-display>.katex{text-align:left}
-
-/* barre d'outils compacte, collée en bas */
-body.mobile .controls{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:0;border-left:none;border-right:none;border-bottom:none;
-                      justify-content:space-between;gap:.3rem;
-                      padding:.5rem max(.8rem,env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom)) max(.8rem,env(safe-area-inset-right))}
-body.mobile #prev,body.mobile #next,body.mobile .num,body.mobile #printBtn,body.mobile .sep{display:none}
-body.mobile .controls button,body.mobile .toggle{padding:.55rem .8rem}
-
-/* sommaire en feuille depuis le bas */
-body.mobile .toc{top:auto;bottom:0;left:0;width:100%;max-height:72vh;transform:translateY(14px);
-                 border-radius:18px 18px 0 0;border-bottom:none;padding-bottom:calc(1.3rem + env(safe-area-inset-bottom))}
-body.mobile .toc.open{transform:translateY(0)}
-body.mobile .toc button{padding:.75rem .55rem;font-size:1rem}
-
-/* toutes les diapos étant affichées, les animations « au passage » sont figées en état final */
-body.mobile .slide[data-sets] .layer{opacity:1;animation:none}
-body.mobile .plane .proj,body.mobile .ptgroup{opacity:1 !important;animation:none}
-
-@media print{.toc,.toc-back{display:none !important}}
+  .alg-signature{display:flex;align-items:baseline;gap:.9rem 2rem;flex-wrap:wrap;font-size:.81rem;color:var(--muted);margin-top:1.35rem}
+  .alg-signature .back{margin-top:0}
+  .slide .katex-display>.katex{min-width:max-content}
+  .slide svg[role="img"]{max-width:100%}
+  @media(max-width:820px) {
+    .alg-cover{grid-template-columns:1fr}
+    .alg-cover svg{max-height:31vh}
+  }
+}
+@media print{
+  .deck .alg-cover svg,.alg-signature{display:none}
+  .deck svg[role="img"]{max-width:80mm!important;max-height:70mm!important}
+  .deck svg[role="img"] text{fill:black!important;stroke:none!important}
+  .deck svg[role="img"] [stroke]:not([stroke="none"]){stroke:black!important}
+}
+@media screen {
+  #atelier-quotient .aq-cadre{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);align-items:center;gap:clamp(1.35rem,4vw,4.5rem);max-width:83rem}
+  #atelier-quotient .aq-reglages{display:grid;gap:clamp(1rem,3vh,1.8rem);min-width:0}
+  #atelier-quotient .aq-ligne{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:clamp(.93rem,1.15vw,1.1rem);padding-bottom:.5rem;gap:.45rem;flex-wrap:wrap}
+  #atelier-quotient .aq-ligne strong{font:500 clamp(1.35rem,2vw,1.9rem) 'Fraunces',serif;color:var(--violet-soft)}
+  #atelier-quotient #aq-w{color:var(--amber)}
+  #atelier-quotient .aq-valeurs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,2rem);margin-top:.65rem}
+  #atelier-quotient label{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(.8rem,1.03vw,1rem);gap:.25rem;flex-wrap:wrap}
+  #atelier-quotient output{font-size:1rem;font-variant-numeric:tabular-nums;font-weight:600}
+  #atelier-quotient input{width:100%;margin:0;display:block;height:2.1rem;cursor:pointer;accent-color:var(--violet-soft)}
+  #atelier-quotient :is(#aq-c,#aq-d){accent-color:var(--amber)}
+  #atelier-quotient button{font:600 clamp(.79rem,1.05vw,.98rem)/1.35 'Inter',sans-serif;color:var(--paper);min-height:2.6rem;border:1px solid #b79cff77;border-radius:.5rem;padding:.45rem .65rem;background:var(--ink);cursor:pointer}
+  #atelier-quotient button:enabled:hover{border-color:var(--amber)}
+  #atelier-quotient button:disabled{opacity:.5;cursor:default}
+  #atelier-quotient .aq-presets{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+  #atelier-quotient .aq-presets button{flex:1 0 auto}
+  #atelier-quotient button[aria-pressed=true]{color:var(--indigo);background:var(--paper)}
+  #atelier-quotient .aq-calcul{min-width:0;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2vw,1.7rem);display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)}
+  #atelier-quotient .aq-etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  #atelier-quotient .aq-etapes button{border:0;border-bottom:2px solid var(--line);border-radius:0;color:var(--muted);background:none;padding:.25rem .1rem}
+  #atelier-quotient .aq-etapes button[aria-pressed=true]{color:var(--amber);border-color:var(--amber)}
+  #aq-lecture{min-height:clamp(15.6rem,30vh,19rem);display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
+  #aq-formules{font:500 clamp(1.1rem,1.5vw,1.45rem)/1.5 'Fraunces',serif;text-align:center;overflow-wrap:anywhere}
+  #aq-formules>div{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.23rem 0}
+  #aq-formules .katex-display{margin:0!important;padding:.15em 0}
+  #aq-formules>div:last-child{color:var(--green)}
+  #atelier-quotient .aq-final #aq-formules>div:nth-child(2){color:var(--green);font-size:1.15em}
+  #atelier-quotient .aq-final #aq-formules>div:last-child{color:var(--paper-dim);font-size:.92em}
+  #aq-note{color:var(--muted)}
+  #atelier-quotient .aq-navigation{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  #atelier-quotient #aq-suite{background:var(--paper);color:var(--indigo);padding-inline:1rem}
+  #atelier-quotient .aq-invalide #aq-formules>div{color:var(--rose)}
+  body.mobile #atelier-quotient .aq-cadre{grid-template-columns:minmax(0,1fr);gap:1.25rem;max-width:38rem}
+  @media(max-width:820px) {
+    #atelier-quotient .aq-cadre{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+    #atelier-quotient .aq-calcul{padding:.75rem;gap:.75rem}
+    #atelier-quotient .aq-reglages{gap:.85rem}
+    #atelier-quotient .aq-presets{display:grid;grid-template-columns:1fr 1fr}
+    #atelier-quotient .aq-etapes button{font-size:clamp(.72rem,3.2vw,.91rem)}
+    #aq-formules{font-size:clamp(1rem,4.7vw,1.25rem)}
+    #aq-lecture{min-height:15rem}
+    #atelier-quotient button{min-height:2.75rem}
+  }
+}
+@media print{body .deck #atelier-quotient{display:none!important}}
+@media screen {
+  #atelier-delta .ad-cadre{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);max-width:81rem}
+  #atelier-delta figure{margin:0;min-width:0}
+  #ad-figure{display:block;width:100%;height:auto;max-height:53vh;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:1rem}
+  #atelier-delta .ad-reperes{fill:var(--paper-dim);text-anchor:middle;font:500 19px 'Inter',sans-serif}
+  #atelier-delta .ad-labels{font:italic 600 27px 'Fraunces',serif;text-anchor:middle;paint-order:stroke;stroke:var(--indigo);stroke-width:6;stroke-linejoin:round}
+  #atelier-delta figcaption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem;margin-top:.85rem;font-size:clamp(.85rem,1.2vw,1.05rem)}
+  #atelier-delta .ad-losange{display:inline-block;width:.68em;height:.68em;background:var(--amber);transform:rotate(45deg);margin-right:.25rem}
+  #ad-milieu,#ad-z0{color:var(--amber)}
+  #atelier-delta .ad-panneau{display:grid;gap:clamp(.65rem,1.75vh,1.1rem);min-width:0}
+  #atelier-delta .ad-resultats{display:grid;text-align:center;align-items:center;gap:.35rem;font:500 clamp(1.02rem,1.65vw,1.5rem)/1.4 'Fraunces',serif}
+  #ad-equation{font-size:1.3em}
+  #ad-calcul{color:var(--paper-dim)}
+  #atelier-delta .ad-racines{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;min-height:3.15em;padding:.35rem 0;border-block:1px solid var(--line)}
+  #ad-z1{color:var(--rose)}
+  #ad-z2{color:var(--green)}
+  #ad-nature{font-family:'Inter',sans-serif}
+  #atelier-delta .ad-reglages label{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(.94rem,1.18vw,1.06rem)}
+  #atelier-delta .ad-reglages output{color:var(--violet-soft);font-weight:700;font-variant-numeric:tabular-nums}
+  #atelier-delta .ad-reglages input{display:block;width:100%;accent-color:var(--violet-soft);height:1.9rem;cursor:pointer;margin:0}
+  #atelier-delta .ad-reglages input+label{margin-top:.35rem}
+  #atelier-delta .ad-choix{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  #atelier-delta .ad-choix button{border:1px solid #b79cff77;border-radius:.5rem;background:var(--ink);font:500 1rem 'Inter',sans-serif;min-height:2.55rem;padding:.4rem .65rem;flex:1 0 auto;color:var(--paper);cursor:pointer}
+  #atelier-delta .ad-choix button[aria-pressed=true]{color:var(--indigo);background:var(--paper)}
+  #atelier-delta .ad-choix button:hover{border-color:var(--amber)}
+  body.mobile #atelier-delta .ad-cadre{grid-template-columns:minmax(0,1fr);gap:1rem;max-width:38rem}
+  @media(max-width:820px) {
+    #atelier-delta .ad-cadre{grid-template-columns:minmax(0,1fr);gap:1rem}
+    #atelier-delta .ad-reperes{font-size:21px}
+    #atelier-delta .ad-choix button{min-height:2.75rem;padding-inline:.35rem}
+  }
+  @media(max-width:390px) {
+    #ad-exemples{flex-basis:100%}
+  }
+}
+@media print{#atelier-delta{display:none!important}}
 </style>
 </head>
+
 <body>
 <div class="progress" id="prog"></div>
-<div class="deck">
 
-<!-- ===== COUVERTURE ===== -->
-<section class="slide cover active">
-  <div class="eyebrow"><span class="dot"></span>Maths expertes · Terminale</div>
-  <h1>Nombres complexes<br><span style="color:var(--violet-soft)">forme algébrique</span></h1>
-  <p class="lead" style="margin-top:1.5rem">Un nouvel ensemble de nombres, noté <span style="font-family:Fraunces">ℂ</span>, où l'équation <span data-tex>x^2=-1</span> a enfin des solutions.</p>
-  <p class="muted" style="margin-top:2.2rem;font-size:.95rem">Gymnase Jean Sturm · M. Elophe · 2026–2027</p>
-</section>
+<main class="deck">
 
-<!-- ===== §1 SECTION ===== -->
-<section class="slide section">
-  <div class="num-big">1</div>
-  <h1>Présentation<br>des nombres complexes</h1>
-</section>
+<!-- COUVERTURE -->
 
-<!-- 1.0 diagramme des ensembles emboîtés -->
-<section class="slide sets" data-sets>
-  <div class="two-col top">
+
+<section class="slide cover active" id="accueil">
+  <div class="alg-cover">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Une histoire d'inclusions</div>
-      <h2>Chaque ensemble<br>en contient un autre</h2>
-      <p class="lead" style="margin-bottom:1.1rem"><span data-tex>\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}</span></p>
-      <ul class="props sm setlist">
-        <li><span class="chip" style="--c:var(--n)"></span><span data-tex>\mathbb{N}</span> entiers naturels <span class="muted">— <span data-tex>0,\ 7</span></span></li>
-        <li><span class="chip" style="--c:var(--z)"></span><span data-tex>\mathbb{Z}</span> entiers relatifs <span class="muted">— <span data-tex>-3</span></span></li>
-        <li><span class="chip" style="--c:var(--d)"></span><span data-tex>\mathbb{D}</span> décimaux <span class="muted">— <span data-tex>1{,}25</span></span></li>
-        <li><span class="chip" style="--c:var(--q)"></span><span data-tex>\mathbb{Q}</span> rationnels <span class="muted">— <span data-tex>\tfrac13</span></span></li>
-        <li><span class="chip" style="--c:var(--r)"></span><span data-tex>\mathbb{R}</span> réels <span class="muted">— <span data-tex>\sqrt2,\ \pi</span></span></li>
-        <li><span class="chip" style="--c:var(--cc)"></span><span data-tex>\mathbb{C}</span> complexes <span class="muted">— <span data-tex>2+3\mathrm{i}</span></span></li>
-      </ul>
-      <p class="sm muted openbox">Pour les curieux : au-delà de <span data-tex>\mathbb{C}</span> vivent les <span class="imag">quaternions</span> <span data-tex>\mathbb{H}</span> (dimension 4, la multiplication n'y est plus commutative !).</p>
+      <div class="eyebrow"><span class="dot"></span>Chapitre 1 · Maths expertes · Terminale</div>
+      <h1>Nombres complexes<br>et forme algébrique</h1>
+      <p class="lead" style="margin-top:1.35rem;max-width:45ch">Peut-on trouver deux nombres dont la somme et le produit valent tous deux 2&nbsp;?</p>
+      <p class="sm muted" style="margin-top:.95rem">De l’unité imaginaire aux racines d’un polynôme · Sept méthodes résolues</p>
     </div>
-
-    <div class="sets-wrap">
-      <svg class="sets-svg" viewBox="0 0 420 400" role="img" aria-label="Ensembles de nombres emboîtés de N à C">
-        <!-- H : ouverture curieux (pointillé) -->
-        <rect class="layer lH" x="6" y="6" width="408" height="388" rx="26" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <text class="setlbl" x="28" y="386" fill="var(--muted)" style="font-size:16px">ℍ</text>
-        <!-- C -->
-        <ellipse class="layer lC" cx="210" cy="205" rx="196" ry="168" fill="rgba(124,77,255,.10)" stroke="var(--cc)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="60" fill="var(--cc)">ℂ</text>
-        <!-- R -->
-        <ellipse class="layer lR" cx="210" cy="218" rx="168" ry="140" fill="rgba(240,162,2,.10)" stroke="var(--r)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="98" fill="var(--r)">ℝ</text>
-        <!-- Q -->
-        <ellipse class="layer lQ" cx="210" cy="230" rx="140" ry="112" fill="rgba(62,207,142,.10)" stroke="var(--q)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="134" fill="var(--q)">ℚ</text>
-        <!-- D -->
-        <ellipse class="layer lD" cx="210" cy="242" rx="112" ry="86" fill="rgba(120,180,255,.10)" stroke="var(--d)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="170" fill="var(--d)">𝔻</text>
-        <!-- Z -->
-        <ellipse class="layer lZ" cx="210" cy="254" rx="84" ry="62" fill="rgba(255,140,180,.10)" stroke="var(--z)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="205" fill="var(--z)">ℤ</text>
-        <!-- N -->
-        <ellipse class="layer lN" cx="210" cy="266" rx="52" ry="38" fill="rgba(183,156,255,.16)" stroke="var(--n)" stroke-width="2"/>
-        <text class="setlbl" x="210" y="272" fill="var(--n)">ℕ</text>
-      </svg>
-    </div>
+    <svg viewBox="0 0 385 320" role="img" aria-labelledby="titre-couple">
+      <title id="titre-couple">Les deux nombres conjugués 1 + i et 1 − i occupent des positions symétriques par rapport à l’axe réel.</title>
+      <defs>
+        <pattern id="quadrillage-titre" width="54" height="54" x="30" y="52" patternUnits="userSpaceOnUse">
+          <path d="M0 54V0H54" fill="none" stroke="var(--violet-soft)" stroke-opacity=".33" stroke-width="1.2"/>
+        </pattern>
+      </defs>
+      <rect x="10" y="9" width="355" height="296" fill="url(#quadrillage-titre)"/>
+      <path d="M12 160H372l-8 -4m8 4 -8 4M84 303V9l-4 8m4 -8 4 8" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+      <path d="M84 160L192 52 300 160 192 268Z" fill="rgba(183,156,255,.07)"/>
+      <path d="M84 52H192V268H84" stroke="var(--violet-soft)" stroke-width="1.85" stroke-dasharray="5 6" fill="none"/>
+      <path d="M84 160L192 52M192 268L300 160" fill="none" stroke="var(--green)" stroke-width="3.1"/>
+      <path d="M84 160L192 268M192 52L300 160" fill="none" stroke="var(--amber)" stroke-width="3.1"/>
+      <g fill="var(--paper)" stroke="var(--indigo)" stroke-width="2">
+        <circle cx="84" cy="160" r="4.5"/><circle cx="300" cy="160" r="4.5"/>
+        <circle cx="192" cy="52" r="6" fill="var(--green)"/><circle cx="192" cy="268" r="6" fill="var(--amber)"/>
+      </g>
+      <g fill="var(--paper)" font-family="Fraunces,serif" font-size="21">
+        <text x="58" y="183" font-style="italic">O</text>
+        <text x="201" y="183">1</text><text x="305" y="183">2</text>
+        <text x="64" y="58">i</text><text x="47" y="274">−i</text>
+        <text x="207" y="48" font-size="27" fill="var(--green)">1 + i</text>
+        <text x="207" y="287" font-size="27" fill="var(--amber)">1 − i</text>
+      </g>
+    </svg>
   </div>
+  <div class="documents">
+    <a href="Complexes-Algebre-Cours.pdf">Cours <span>PDF</span></a>
+    <a href="#atelier-quotient">Quotient pas à pas</a>
+    <a href="#atelier-delta">Racines du trinôme</a>
+    <a href="#synthese">L’essentiel</a>
+  </div>
+  <div class="alg-signature"><a class="back" href="../index.html">← Maths expertes</a><span>Gymnase Jean Sturm · M. Elophe · 2026–2027</span></div>
 </section>
 
-<!-- 1.1 plan complexe animé -->
-<section class="slide" data-anim>
+<section class="slide section" id="ensemble">
+  <div class="num-big">1</div>
+  <h1>L’ensemble des<br>nombres complexes</h1>
+</section>
+
+<section class="slide" id="inclusions">
+  <div class="eyebrow"><span class="dot"></span>Des entiers aux complexes</div>
+  <h2>Pourquoi agrandir l’ensemble des nombres&nbsp;?</h2>
   <div class="two-col">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Le plan complexe</div>
-      <h2>À chaque point du plan,<br>un nombre</h2>
-      <p class="lead">Le plan est muni d'un repère orthonormé direct <span data-tex>(O,\vec u,\vec v)</span>. À tout point <span data-tex>M(x\,;\,y)</span> on associe le nombre <span data-tex>z_M=x+\mathrm{i}\,y</span>.</p>
-      <p class="lead" style="margin-top:.9rem"><span data-tex>z_M</span> est <span class="result">l'affixe</span> de <span data-tex>M</span> ; <span data-tex>M</span> est <span class="result">l'image</span> de <span data-tex>z_M</span>.</p>
+      <div class="card">
+        <span class="tag">Trois obstacles déjà rencontrés</span>
+        <p class="sm">Dans <span data-tex>\mathbb N</span>, l’équation <span data-tex>x+3=0</span> n’a aucune solution. Dans <span data-tex>\mathbb Z</span>, on trouve <span data-tex>x=-3</span>.</p>
+        <p class="sm">Pour résoudre <span data-tex>3x=1</span>, les décimaux ne suffisent plus. La fraction <span data-tex>1/3</span> appartient à <span data-tex>\mathbb Q</span>.</p>
+        <p class="sm">L’équation <span data-tex>x^2=2</span> a deux solutions réelles, <span data-tex>-\sqrt2</span> et <span data-tex>\sqrt2</span>. Toutes deux sont irrationnelles.</p>
+      </div>
+      <div class="card amber">
+        <span class="tag">Un nouvel obstacle</span>
+        <p class="sm">Le carré d’un réel est positif ou nul. Peut-on donner un sens à l’équation suivante en conservant les règles du calcul algébrique&nbsp;?</p>
+        <div data-tex-display>x^2=-1</div>
+      </div>
     </div>
-    <div class="plane-wrap">
-      <svg class="plane" viewBox="-30 -178 300 207">
-        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--paper)"/></marker></defs>
-        <g class="grid"><line x1="60" y1="-160" x2="60" y2="20"/><line x1="120" y1="-160" x2="120" y2="20"/><line x1="180" y1="-160" x2="180" y2="20"/><line x1="0" y1="-40" x2="220" y2="-40"/><line x1="0" y1="-80" x2="220" y2="-80"/><line x1="0" y1="-120" x2="220" y2="-120"/></g>
-        <line class="axis ax-re" x1="-20" y1="0" x2="230" y2="0" marker-end="url(#arrow)"/>
-        <line class="axis ax-im" x1="0" y1="20" x2="0" y2="-165" marker-end="url(#arrow)"/>
-        <text class="lbl lbl-re" x="205" y="18">axe réel</text>
-        <text class="lbl lbl-im" x="8" y="-155">axe imaginaire</text>
-        <circle cx="60" cy="0" r="2.5" class="pt"/><text class="lbl" x="55" y="16">1</text>
-        <circle cx="0" cy="-40" r="2.5" class="pt"/><text class="lbl lbl-im" x="-14" y="-36">i</text>
-        <line class="proj p1" x1="150" y1="0" x2="150" y2="-120"/>
-        <line class="proj p2" x1="0" y1="-120" x2="150" y2="-120"/>
-        <text class="lbl lbl-re proj p1" x="140" y="17">x</text>
-        <text class="lbl lbl-im proj p2" x="-16" y="-116">y</text>
-        <g class="ptgroup"><circle cx="150" cy="-120" r="9" class="pt-halo"/><circle cx="150" cy="-120" r="3.5" class="pt"/><text class="lbl" x="158" y="-124" style="font-family:Fraunces;font-style:italic">M</text></g>
+    <figure style="text-align:center">
+      <svg viewBox="0 0 442 340" role="img" aria-label="Les ensembles de nombres sont strictement emboîtés. L’entier 7 est naturel, moins 3 est relatif, 1,25 est décimal, un tiers est rationnel, la racine carrée de 2 est réelle et i est complexe." style="width:100%;max-width:31rem;display:block;margin:auto">
+        <g stroke-width="1.6">
+          <rect x="4" y="6" width="434" height="328" rx="20" stroke="#b79cff" fill="#b79cff" fill-opacity=".06"/>
+          <rect x="20" y="53" width="402" height="267" rx="17" stroke="#f0a202" fill="#f0a202" fill-opacity=".055"/>
+          <rect x="36" y="100" width="370" height="206" rx="15" stroke="#3ecf8e" fill="#3ecf8e" fill-opacity=".055"/>
+          <rect x="52" y="147" width="338" height="145" rx="13" stroke="#8ac4ff" fill="#8ac4ff" fill-opacity=".055"/>
+          <rect x="68" y="194" width="306" height="84" rx="11" stroke="#ff8cb4" fill="#ff8cb4" fill-opacity=".055"/>
+          <rect x="84" y="235" width="274" height="36" rx="9" stroke="#b79cff" fill="#b79cff" fill-opacity=".1"/>
+        </g>
+        <g font-size="17" fill="currentColor">
+          <text x="24" y="36">Complexes</text><text x="40" y="83">Réels</text>
+          <text x="56" y="130">Rationnels</text><text x="72" y="177">Décimaux</text>
+          <text x="88" y="221">Entiers relatifs</text><text x="104" y="259">Entiers naturels</text>
+        </g>
+        <g text-anchor="end" font-family="Fraunces,serif" font-size="21">
+          <text x="415" y="36" fill="#b79cff">i</text><text x="399" y="83" fill="#f0a202">√2</text>
+          <text x="383" y="130" fill="#3ecf8e">1/3</text><text x="367" y="177" fill="#8ac4ff">1,25</text>
+          <text x="351" y="221" fill="#ff8cb4">−3</text><text x="335" y="260" fill="#b79cff">7</text>
+        </g>
       </svg>
-    </div>
+      <figcaption class="sm"><span data-tex>\mathbb N\subsetneq\mathbb Z\subsetneq\mathbb D\subsetneq\mathbb Q\subsetneq\mathbb R\subsetneq\mathbb C</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- 1.2 le corps des complexes -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Le corps ℂ</div>
-  <h2>Un ensemble qui prolonge ℝ</h2>
+<section class="slide" id="forme-algebrique">
+  <div class="eyebrow"><span class="dot"></span>Définitions</div>
+  <h2>Une nouvelle unité, deux réels</h2>
   <div class="card">
-    <span class="tag">Définition</span>
-    <p class="lead">L'ensemble <span data-tex>\mathbb{C}</span> contient <span data-tex>\mathbb{R}</span> et vérifie :</p>
-    <ul class="props sm" style="margin-top:.5rem">
-      <li>• une addition et une multiplication qui <span class="blank">prolongent</span> celles de <span data-tex>\mathbb{R}</span> ;</li>
-      <li>• il existe un élément <span data-tex>\mathrm{i}</span> tel que <span data-tex>\mathrm{i}^2=\htmlClass{result-tex}{-1}</span> ;</li>
-      <li>• tout <span data-tex>z</span> s'écrit de manière <span class="blank">unique</span> <span data-tex>z=x+\mathrm{i}y</span> avec <span data-tex>x,y\in\mathbb{R}</span>.</li>
-    </ul>
-    <p class="hint-print">prolongent … i²=−1 … unique</p>
+    <span class="tag">L’ensemble des nombres complexes</span>
+    <p class="sm">On admet l’existence d’un ensemble <span data-tex>\mathbb C</span> contenant <span data-tex>\mathbb R</span>. L’addition et la multiplication y prolongent celles des réels et gardent leurs propriétés algébriques.</p>
+    <p class="sm">On choisit un nombre <span data-tex>\mathrm i</span> tel que <span data-tex>\mathrm i^2=-1</span>. Comme <span data-tex>(-\mathrm i)^2=-1</span>, l’équation <span data-tex>x^2=-1</span> admet deux solutions distinctes. Tout complexe s’écrit de manière unique sous la <b>forme algébrique</b></p>
+    <div data-tex-display>\boxed{z=a+\mathrm i b},\qquad a,b\in\mathbb R.</div>
   </div>
-  <div class="card amber" style="margin-top:1rem">
+  <div class="card amber">
     <span class="tag">Vocabulaire</span>
-    <p class="sm"><span data-tex>x=\operatorname{Re}(z)</span> : <span class="blank">partie réelle</span> · <span data-tex>y=\operatorname{Im}(z)</span> : <span class="blank">partie imaginaire</span> (un réel !). Si <span data-tex>x=0</span> : <span class="blank">imaginaire pur</span> ; si <span data-tex>y=0</span> : <span class="blank">réel</span>.</p>
-    <p class="hint-print">partie réelle · partie imaginaire · imaginaire pur · réel</p>
+    <p class="sm">Le réel <span data-tex>a</span> est la <b>partie réelle</b> de <span data-tex>z</span>. Le réel <span data-tex>b</span> est sa <b>partie imaginaire</b>. Pour <span data-tex>z=3-2\mathrm i</span>, on obtient</p>
+    <div data-tex-display>\operatorname{Re}(z)=3,\qquad \operatorname{Im}(z)=-2.</div>
   </div>
-  <p class="sm muted" style="margin-top:.8rem;max-width:66ch"><b class="imag">Attention :</b> il n'y a pas d'ordre dans <span data-tex>\mathbb{C}</span>. Un complexe non réel n'est ni positif ni négatif, et l'on n'écrit jamais d'inégalité entre deux complexes.</p>
+  <div class="card demo">
+    <span class="tag">Pourquoi renoncer aux inégalités dans le calcul complexe&nbsp;?</span>
+    <p class="sm">Pour un ordre total compatible avec les opérations, tout carré est positif ou nul. Or <span data-tex>\mathrm i^2=-1</span>. Aucun ordre total sur <span data-tex>\mathbb C</span> ne peut donc prolonger l’ordre usuel de <span data-tex>\mathbb R</span> tout en restant compatible avec l’addition et la multiplication.</p>
+  </div>
 </section>
 
-<!-- 1.2 unicité — égalité -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Conséquence de l'unicité</div>
-  <h2>Égalité de deux complexes</h2>
+<section class="slide" id="image-complexe">
+  <div class="eyebrow"><span class="dot"></span>Lecture graphique</div>
+  <h2>Du nombre au point du plan</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Affixe et image</span>
+        <p class="sm">Dans un repère orthonormé direct, <span data-tex>M(a\,;b)</span> est l’<b>image</b> du nombre <span data-tex>z=a+\mathrm i b</span>. En sens inverse, <span data-tex>z</span> est l’<b>affixe</b> du point <span data-tex>M</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">Les deux axes</span>
+        <p class="sm">Sur l’axe horizontal, <span data-tex>b=0</span>. On retrouve les <b>réels</b>.</p>
+        <p class="sm">Sur l’axe vertical, <span data-tex>a=0</span>. On trouve les <b>imaginaires purs</b>, qui forment l’ensemble</p>
+        <div data-tex-display>\mathrm i\mathbb R=\{\mathrm i b\mid b\in\mathbb R\}.</div>
+        <p class="sm">Le seul nombre à la fois réel et imaginaire pur est <span data-tex>0</span>, représenté par l’origine.</p>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-110 -127 335 273" role="img" aria-label="Le point M de coordonnées trois et moins deux, d’affixe trois moins deux i. Les projections sur les deux axes donnent les parties réelle et imaginaire." style="display:block;width:100%;max-width:29rem;margin:auto">
+        <path stroke="currentColor" opacity=".14" fill="none" d="M-100 -100V100 M-50 -100V100 M50 -100V100 M100 -100V100 M150 -100V100 M200 -100V100 M-100 -100H200 M-100 -50H200 M-100 50H200 M-100 100H200"/>
+        <path stroke="#f0a202" stroke-width="1.6" fill="none" d="M-100 0H212l-7 -3m7 3 -7 3"/>
+        <path stroke="#b79cff" stroke-width="1.6" fill="none" d="M0 125V-118l-3 7m3 -7 3 7"/>
+        <path stroke="#3ecf8e" stroke-width="1.4" stroke-dasharray="4 3" fill="none" d="M0 100H150V0"/>
+        <g fill="#f0a202"><circle cx="50" cy="0" r="2.4"/><circle cx="150" cy="0" r="3.3"/></g>
+        <g fill="#b79cff"><circle cx="0" cy="-50" r="2.4"/><circle cx="0" cy="100" r="3.3"/></g>
+        <circle cx="150" cy="100" r="4" fill="#3ecf8e"/>
+        <g font-size="13">
+          <text x="188" y="-10" fill="#f0a202">Re</text><text x="9" y="-106" fill="#b79cff">Im</text>
+          <text x="-17" y="17" fill="currentColor">O</text>
+          <text x="46" y="-9" fill="#f0a202">1</text><text x="146" y="-9" fill="#f0a202">3</text>
+          <text x="-15" y="-46" fill="#b79cff">1</text><text x="-27" y="104" fill="#b79cff">−2</text>
+          <text x="157" y="96" fill="#3ecf8e" font-style="italic">M</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted">L’affixe de <span data-tex>M(3\,;-2)</span> est <span data-tex>3-2\mathrm i</span>. Son ordonnée vaut <span data-tex>-2</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="egalite">
+  <div class="eyebrow"><span class="dot"></span>Unicité de la forme algébrique</div>
+  <h2>Deux complexes égaux, deux égalités réelles</h2>
   <div class="card amber">
-    <span class="tag">Propriété</span>
-    <p class="lead">Deux complexes sont égaux si et seulement s'ils ont la même partie réelle <span class="muted">et</span> la même partie imaginaire :</p>
-    <div data-tex-display>z=z' \iff \operatorname{Re}(z)=\operatorname{Re}(z') \ \text{ et } \ \operatorname{Im}(z)=\operatorname{Im}(z')</div>
+    <span class="tag">Critères</span>
+    <p class="sm">Pour <span data-tex>a,b,c,d\in\mathbb R</span>,</p>
+    <div data-tex-display>\begin{aligned}
+      a+\mathrm i b=0 &amp;\iff a=0\ \text{et}\ b=0,\\
+      a+\mathrm i b=c+\mathrm i d &amp;\iff a=c\ \text{et}\ b=d.
+    \end{aligned}</div>
   </div>
-  <div class="card demo" style="margin-top:1rem">
-    <span class="tag">Démonstration — unicité</span>
-    <p class="sm">Si <span data-tex>x+\mathrm{i}y=0</span> avec <span data-tex>(x,y)\neq(0,0)</span> : si <span data-tex>y\neq0</span>, alors <span data-tex>\mathrm{i}=-\tfrac{x}{y}\in\mathbb{R}</span> — absurde. Donc <span data-tex>y=0</span>, puis <span data-tex>x=0</span>. L'écriture est unique.</p>
+  <div class="card demo">
+    <span class="tag">Démonstration</span>
+    <p class="sm">Supposons <span data-tex>a+\mathrm i b=0</span>. Si <span data-tex>b\ne 0</span>, on aurait <span data-tex>\mathrm i=-a/b\in\mathbb R</span>. C’est impossible, car le carré d’un réel ne peut valoir <span data-tex>-1</span>. Ainsi <span data-tex>b=0</span>, puis <span data-tex>a=0</span>. Réciproquement, <span data-tex>0+\mathrm i\times0=0</span>.</p>
+    <p class="sm">Il suffit alors de soustraire les deux expressions.</p>
+    <div data-tex-display>a+\mathrm i b=c+\mathrm i d\iff (a-c)+\mathrm i(b-d)=0.</div>
+    <p class="sm">Le premier critère donne exactement <span data-tex>a-c=0</span> et <span data-tex>b-d=0</span>.</p>
   </div>
+  <p class="sm muted" style="margin-top:.9rem">Avant d’identifier les parties réelle et imaginaire, vérifier que les deux coefficients sont réels.</p>
 </section>
 
-<!-- ===== §2 SECTION ===== -->
-<section class="slide section">
-  <div class="num-big">2</div>
-  <h1>Opérations<br>dans ℂ</h1>
-</section>
-
-<!-- 2.1 addition multiplication -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Addition et multiplication</div>
-  <h2>On calcule comme dans ℝ,<br>avec <span data-tex>\mathrm{i}^2=-1</span></h2>
-  <div class="card">
-    <span class="tag">Propriété</span>
-    <p class="sm">Pour <span data-tex>z=x+\mathrm{i}y</span> et <span data-tex>z'=x'+\mathrm{i}y'</span> :</p>
-    <div data-tex-display>z+z' = (x+x') + \mathrm{i}(y+y')</div>
-    <div data-tex-display>z\times z' = \htmlClass{result-tex}{(xx'-yy')} + \mathrm{i}\,(xy'+yx')</div>
-  </div>
-  <div class="card demo" style="margin-top:.9rem">
-    <span class="tag">Démonstration — produit</span>
-    <p class="sm"><span data-tex>(x+\mathrm{i}y)(x'+\mathrm{i}y')=xx'+\mathrm{i}xy'+\mathrm{i}yx'+\mathrm{i}^2yy'=(xx'-yy')+\mathrm{i}(xy'+yx')</span> car <span data-tex>\mathrm{i}^2=-1</span>.</p>
-  </div>
-</section>
-
-<!-- 2.1 exemples -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Applications</div>
-  <h2>Quelques calculs</h2>
-  <div class="ex">
-    <div data-tex-display>\mathrm{i}-(3+2\mathrm{i}) = \htmlClass{result-tex}{-3-\mathrm{i}}</div>
-    <div data-tex-display>(1+\mathrm{i})^2 = 1+2\mathrm{i}+\mathrm{i}^2 = \htmlClass{result-tex}{2\mathrm{i}}</div>
-    <div data-tex-display>\frac{1-\mathrm{i}}{1+\mathrm{i}} = \frac{(1-\mathrm{i})^2}{(1+\mathrm{i})(1-\mathrm{i})} = \frac{-2\mathrm{i}}{2} = \htmlClass{result-tex}{-\mathrm{i}}</div>
-  </div>
-  <p class="sm muted" style="margin-top:1rem">Le dernier calcul annonce la <span class="imag">technique de l'expression conjuguée</span> (§3).</p>
-</section>
-
-<!-- 2 remarquables -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Identités remarquables</div>
-  <h2>Elles restent valables dans ℂ</h2>
-  <div class="card amber">
-    <span class="tag">Conséquences</span>
-    <div data-tex-display>(a+\mathrm{i}b)^2 = a^2-b^2+2\mathrm{i}ab</div>
-    <div data-tex-display>(a-\mathrm{i}b)^2 = a^2-b^2-2\mathrm{i}ab</div>
-    <div data-tex-display>(a+\mathrm{i}b)(a-\mathrm{i}b) = \htmlClass{result-tex}{a^2+b^2}</div>
-  </div>
-  <p class="sm muted" style="margin-top:1rem">La dernière est la clé pour diviser : le produit d'un complexe par son conjugué est un <span class="result">réel positif</span>.</p>
-</section>
-
-<!-- 2 binôme de Newton -->
-<section class="slide">
+<section class="slide method" id="methode-1" data-method="1">
+  <div class="eyebrow"><span class="dot"></span>Méthode 1 sur 7</div>
+  <h2>Déterminer les valeurs d’un paramètre réel</h2>
   <div class="two-col top">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Au-delà du carré</div>
-      <h2>La formule du binôme<br>de Newton</h2>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">Pour <span data-tex>x\in\mathbb R</span>, on pose</p>
+        <div data-tex-display>\begin{aligned}
+          z&amp;=x^2-x-2+3\mathrm i x,\\
+          z'&amp;=-2x+\mathrm i(x^2+x+1).
+        \end{aligned}</div>
+        <p class="sm">Étudier séparément les trois conditions <span data-tex>z\in\mathrm i\mathbb R</span>, <span data-tex>z'\in\mathbb R</span> et <span data-tex>z=z'</span>. Dans chaque cas, déterminer les valeurs de <span data-tex>x</span> qui conviennent et calculer le ou les complexes concernés.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Dans les deux premières questions, quelle partie doit s’annuler&nbsp;? Dans la dernière, les deux égalités doivent être vérifiées pour la <b>même</b> valeur de <span data-tex>x</span>.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-1">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-1">
+      <div class="card green">
+        <span class="tag">1 · Imaginaire pur</span>
+        <p class="sm">On résout <span data-tex>\operatorname{Re}(z)=(x+1)(x-2)=0</span>. Pour <span data-tex>x=-1</span>, on trouve <span data-tex>z=-3\mathrm i</span>. Pour <span data-tex>x=2</span>, on trouve <span data-tex>z=6\mathrm i</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">2 · Réel</span>
+        <div data-tex-display>\operatorname{Im}(z')=x^2+x+1=\left(x+\tfrac12\right)^2+\tfrac34&gt;0.</div>
+        <p class="sm">Aucune valeur réelle de <span data-tex>x</span> ne convient.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">3 · Égalité</span>
+        <div data-tex-display>z=z'\iff\begin{cases}
+          x^2+x-2=0,\\ x^2-2x+1=0
+        \end{cases}\iff\begin{cases}
+          (x-1)(x+2)=0,\\ (x-1)^2=0.
+        \end{cases}</div>
+        <p class="sm">Seul <span data-tex>x=1</span> convient. On vérifie que <span data-tex>z=z'=-2+3\mathrm i</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="somme-difference">
+  <div class="eyebrow"><span class="dot"></span>Opérations</div>
+  <h2>Ajouter et soustraire composante par composante</h2>
+  <div class="card">
+    <span class="tag">Règles de calcul</span>
+    <p class="sm">Écrivons <span data-tex>z=a+\mathrm i b</span> et <span data-tex>w=c+\mathrm i d</span>, avec <span data-tex>a,b,c,d\in\mathbb R</span>. Pour tout réel <span data-tex>\lambda</span>,</p>
+    <div data-tex-display>\begin{aligned}
+      z+w&amp;=(a+c)+\mathrm i(b+d),\\
+      z-w&amp;=(a-c)+\mathrm i(b-d),\\
+      \lambda z&amp;=\lambda a+\mathrm i\lambda b.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">En retirant les parenthèses, on change les deux signes du second terme.</p>
+    <div data-tex-display>(3+2\mathrm i)-(3\mathrm i-2)=3+2\mathrm i-3\mathrm i+2=5-\mathrm i.</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Linéarité sur les réels</span>
+    <p class="sm">On peut extraire la partie réelle ou imaginaire avant d’effectuer une combinaison à coefficients réels <span data-tex>\lambda,\mu</span>.</p>
+    <div data-tex-display>\begin{aligned}
+      \operatorname{Re}(\lambda z+\mu w)&amp;=\lambda\operatorname{Re}(z)+\mu\operatorname{Re}(w),\\
+      \operatorname{Im}(\lambda z+\mu w)&amp;=\lambda\operatorname{Im}(z)+\mu\operatorname{Im}(w).
+    \end{aligned}</div>
+  </div>
+</section>
+
+<section class="slide" id="produit">
+  <div class="eyebrow"><span class="dot"></span>Opérations</div>
+  <h2>Multiplier deux nombres complexes</h2>
+  <div class="card amber">
+    <span class="tag">Double distributivité</span>
+    <p class="sm">Pour <span data-tex>a,b,c,d\in\mathbb R</span>, on développe, puis on remplace <span data-tex>\mathrm i^2</span> par <span data-tex>-1</span>.</p>
+    <div data-tex-display>\begin{aligned}
+      (a+\mathrm i b)(c+\mathrm i d)
+      &amp;=ac+\mathrm i ad+\mathrm i bc+\mathrm i^2bd\\
+      &amp;=\boxed{(ac-bd)+\mathrm i(ad+bc)}.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <div data-tex-display>\begin{aligned}
+      (3-2\mathrm i)(2+3\mathrm i)
+      &amp;=6+9\mathrm i-4\mathrm i-6\mathrm i^2\\
+      &amp;=6+5\mathrm i+6=12+5\mathrm i.
+    \end{aligned}</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Propriétés algébriques</span>
+    <p class="sm">L’addition et la multiplication sont commutatives et associatives. Leurs éléments neutres sont respectivement <span data-tex>0</span> et <span data-tex>1</span>. La multiplication est distributive sur l’addition.</p>
+    <p class="sm">La règle du produit nul s’applique aussi dans <span data-tex>\mathbb C</span>.</p>
+    <div data-tex-display>zw=0\iff z=0\ \text{ou}\ w=0.</div>
+    <p class="sm">En effet, si <span data-tex>zw=0</span> et <span data-tex>z\ne0</span>, multiplier par l’inverse de <span data-tex>z</span>, construit dans la deuxième partie, donne <span data-tex>w=0</span>. La réciproque est immédiate.</p>
+  </div>
+</section>
+
+<section class="slide" id="puissances-i">
+  <div class="eyebrow"><span class="dot"></span>Puissances de l’unité imaginaire</div>
+  <h2>Quatre valeurs qui se répètent</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Le cycle</span>
+        <p class="sm">Partons de <span data-tex>\mathrm i^2=-1</span> et multiplions deux fois par <span data-tex>\mathrm i</span>.</p>
+        <div data-tex-display>\mathrm i^3=-\mathrm i,\qquad \mathrm i^4=1.</div>
+        <p class="sm">Pour tout <span data-tex>n\in\mathbb N</span>, la division euclidienne par <span data-tex>4</span> donne <span data-tex>n=4q+r</span> avec <span data-tex>0\leqslant r&lt;4</span>. Alors</p>
+        <div data-tex-display>\mathrm i^n=(\mathrm i^4)^q\mathrm i^r=\mathrm i^r.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">Exemple</span>
+        <p class="sm">Comme <span data-tex>2027=4\times506+3</span>, on obtient</p>
+        <div data-tex-display>\mathrm i^{2027}=\mathrm i^3=-\mathrm i.</div>
+      </div>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="-145 -145 290 290" role="img" aria-label="Cycle des puissances de i dans le sens direct. En multipliant par i, on passe de un à i, puis à moins un, puis à moins i, puis à un." style="width:100%;max-width:23rem;display:block;margin:auto">
+        <defs>
+          <marker id="alg-cycle-fleche" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b79cff"/></marker>
+        </defs>
+        <path stroke="currentColor" opacity=".19" d="M-91 0H91 M0 -91V91"/>
+        <g fill="none" stroke="#b79cff" stroke-width="2.1" marker-end="url(#alg-cycle-fleche)">
+          <path d="M88 -22A91 91 0 0 0 22 -88"/>
+          <path d="M-22 -88A91 91 0 0 0 -88 -22"/>
+          <path d="M-88 22A91 91 0 0 0 -22 88"/>
+          <path d="M22 88A91 91 0 0 0 88 22"/>
+        </g>
+        <g stroke-width="1.5" fill-opacity=".09">
+          <circle cx="91" cy="0" r="18" stroke="#f0a202" fill="#f0a202"/>
+          <circle cx="0" cy="-91" r="18" stroke="#3ecf8e" fill="#3ecf8e"/>
+          <circle cx="-91" cy="0" r="18" stroke="#f0a202" fill="#f0a202"/>
+          <circle cx="0" cy="91" r="18" stroke="#3ecf8e" fill="#3ecf8e"/>
+        </g>
+        <g font-family="Fraunces,serif" text-anchor="middle" font-size="18">
+          <text x="91" y="6" fill="#f0a202">1</text><text x="0" y="-85" fill="#3ecf8e">i</text>
+          <text x="-91" y="6" fill="#f0a202">−1</text><text x="0" y="97" fill="#3ecf8e">−i</text>
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="13">
+          <text x="116" y="39">r = 0</text><text x="0" y="-118">r = 1</text>
+          <text x="-116" y="39">r = 2</text><text x="0" y="128">r = 3</text>
+
+        </g>
+      </svg>
+      <figcaption class="sm muted">Chaque flèche représente une multiplication par <span data-tex>\mathrm i</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="identites-remarquables">
+  <div class="eyebrow"><span class="dot"></span>Identités remarquables</div>
+  <h2>Le signe qui change tout</h2>
+  <div class="card amber">
+    <span class="tag">Deux carrés et un produit</span>
+    <p class="sm">Pour tous réels <span data-tex>a,b</span>, le carré de <span data-tex>\mathrm i b</span> vaut <span data-tex>-b^2</span>. On en déduit</p>
+    <div data-tex-display>\begin{aligned}
+      (a+\mathrm i b)^2&amp;=a^2-b^2+2\mathrm i ab,\\
+      (a-\mathrm i b)^2&amp;=a^2-b^2-2\mathrm i ab,\\
+      (a+\mathrm i b)(a-\mathrm i b)&amp;=a^2-(\mathrm i b)^2=a^2+b^2.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Un carré imaginaire pur</span>
+    <div data-tex-display>(1+\mathrm i)^2=1+2\mathrm i+\mathrm i^2=2\mathrm i.</div>
+    <p class="sm">Ici <span data-tex>\operatorname{Re}((1+\mathrm i)^2)=0</span>, alors que <span data-tex>(\operatorname{Re}(1+\mathrm i))^2=1</span>. En général, le carré de la partie réelle diffère de la partie réelle du carré.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Préparer une division</span>
+    <p class="sm">Le produit <span data-tex>(a+\mathrm i b)(a-\mathrm i b)</span> est réel et strictement positif dès que <span data-tex>a+\mathrm i b\ne0</span>. Par exemple, <span data-tex>(1+\mathrm i)(1-\mathrm i)=2</span>. Cette observation permettra de rendre un dénominateur réel.</p>
+  </div>
+</section>
+
+<section class="slide" id="binome-newton">
+  <div class="eyebrow"><span class="dot"></span>Développer une puissance</div>
+  <h2>La formule du binôme de Newton</h2>
+  <div class="two-col">
+    <div>
       <div class="card amber">
         <span class="tag">Théorème</span>
-        <p class="sm">Pour tous complexes <span data-tex>u</span> et <span data-tex>v</span> et tout entier naturel <span data-tex>n</span> :</p>
-        <div data-tex-display>(u+v)^n=\sum_{k=0}^{n}\binom{n}{k}\,u^{\,n-k}\,v^{k}</div>
-        <p class="sm">Les coefficients binomiaux <span data-tex>\binom{n}{k}</span> sont ceux du cours de dénombrement ; on les lit dans le <b>triangle de Pascal</b>.</p>
+        <p class="sm">Pour tous <span data-tex>u,v\in\mathbb C</span> et tout <span data-tex>n\in\mathbb N</span>,</p>
+        <div data-tex-display>\boxed{(u+v)^n=\sum_{k=0}^n\binom nk u^{n-k}v^k}.</div>
+        <p class="sm">Dans chaque terme, la somme des deux exposants vaut <span data-tex>n</span>. Pour cette formule, on adopte la convention <span data-tex>0^0=1</span>.</p>
       </div>
-      <div class="card green" style="margin-top:.8rem">
-        <span class="tag">Exemples</span>
-        <p class="sm"><span data-tex>(1+2\mathrm{i})^3=1+3(2\mathrm{i})+3(2\mathrm{i})^2+(2\mathrm{i})^3=1+6\mathrm{i}-12-8\mathrm{i}=\htmlClass{result-tex}{-11-2\mathrm{i}}</span></p>
-        <p class="sm" style="margin-top:.4rem"><span data-tex>(1+\mathrm{i})^4=1+4\mathrm{i}+6\mathrm{i}^2+4\mathrm{i}^3+\mathrm{i}^4=1+4\mathrm{i}-6-4\mathrm{i}+1=\htmlClass{result-tex}{-4}</span></p>
-      </div>
-    </div>
-    <div>
       <div class="card">
-        <span class="tag">Triangle de Pascal</span>
-        <table class="pascal">
-          <tr><td class="n">n = 0</td><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><td class="n">n = 1</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td class="n">n = 2</td><td>1</td><td>2</td><td>1</td><td></td><td></td><td></td></tr>
-          <tr class="hi"><td class="n">n = 3</td><td>1</td><td>3</td><td>3</td><td>1</td><td></td><td></td></tr>
-          <tr class="hi"><td class="n">n = 4</td><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td><td></td></tr>
-          <tr><td class="n">n = 5</td><td>1</td><td>5</td><td>10</td><td>10</td><td>5</td><td>1</td></tr>
-        </table>
-        <p class="sm" style="margin-top:.7rem">Chaque coefficient est la somme des deux coefficients situés au-dessus de lui (relation de Pascal) :</p>
-        <div data-tex-display>\binom{n+1}{k}=\binom{n}{k}+\binom{n}{k-1}</div>
+        <span class="tag">Relation de Pascal</span>
+        <p class="sm">Chaque ligne commence et finit par <span data-tex>1</span>. À l’intérieur, on additionne les deux nombres placés juste au-dessus. Pour <span data-tex>1\leqslant k\leqslant n</span>,</p>
+        <div data-tex-display>\binom{n+1}{k}=\binom n{k-1}+\binom nk.</div>
       </div>
-      <p class="sm muted" style="margin-top:.8rem">Penser à réduire les puissances de <span data-tex>\mathrm{i}</span> : <span data-tex>\mathrm{i}^2=-1</span>, <span data-tex>\mathrm{i}^3=-\mathrm{i}</span>, <span data-tex>\mathrm{i}^4=1</span>, puis le cycle recommence.</p>
+    </div>
+    <figure style="text-align:center">
+      <svg viewBox="0 0 360 265" role="img" aria-label="Triangle de Pascal. Les lignes de zéro à cinq sont 1, puis 1 1, puis 1 2 1, puis 1 3 3 1, puis 1 4 6 4 1 et enfin 1 5 10 10 5 1. Le 4 et le 6 de la quatrième ligne donnent le 10 de la cinquième." style="display:block;width:100%;max-width:28rem;margin:auto">
+        <path stroke="currentColor" opacity=".18" d="M71 5V251"/>
+        <g text-anchor="middle" font-size="13" fill="#b79cff">
+          <text x="35" y="25">n = 0</text><text x="35" y="68">n = 1</text><text x="35" y="111">n = 2</text>
+          <text x="35" y="154">n = 3</text><text x="35" y="197">n = 4</text><text x="35" y="240">n = 5</text>
+        </g>
+        <path d="M171 202L184 222 M205 202L192 222" stroke="#f0a202" stroke-width="1.8"/>
+        <g fill-opacity=".15" stroke-width="1">
+          <circle cx="164" cy="192" r="15" stroke="#f0a202" fill="#f0a202"/>
+          <circle cx="212" cy="192" r="15" stroke="#f0a202" fill="#f0a202"/>
+          <circle cx="188" cy="235" r="16" stroke="#3ecf8e" fill="#3ecf8e"/>
+        </g>
+        <g fill="currentColor" font-size="17" text-anchor="middle" font-family="Inter,system-ui,sans-serif">
+          <text x="212" y="26">1</text>
+          <text x="188" y="69">1</text><text x="236" y="69">1</text>
+          <text x="164" y="112">1</text><text x="212" y="112">2</text><text x="260" y="112">1</text>
+          <text x="140" y="155">1</text><text x="188" y="155">3</text><text x="236" y="155">3</text><text x="284" y="155">1</text>
+          <text x="116" y="198">1</text><text x="164" y="198" fill="#f0a202">4</text><text x="212" y="198" fill="#f0a202">6</text><text x="260" y="198">4</text><text x="308" y="198">1</text>
+          <text x="92" y="241">1</text><text x="140" y="241">5</text><text x="188" y="241" fill="#3ecf8e">10</text><text x="236" y="241">10</text><text x="284" y="241">5</text><text x="332" y="241">1</text>
+        </g>
+      </svg>
+      <figcaption class="sm muted">On lit <span data-tex>\binom52=\binom41+\binom42=4+6=10</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="preuve-binome">
+  <div class="eyebrow"><span class="dot"></span>Démonstration par récurrence</div>
+  <h2>Pourquoi retrouve-t-on le triangle de Pascal&nbsp;?</h2>
+  <div class="card demo">
+    <span class="tag">Initialisation et hypothèse</span>
+    <p class="sm">Fixons <span data-tex>u,v\in\mathbb C</span>. Pour <span data-tex>n=0</span>, les deux membres de la formule valent <span data-tex>1</span>. Supposons-la vraie à un rang <span data-tex>n\in\mathbb N</span>. Multiplions le développement de <span data-tex>(u+v)^n</span> par <span data-tex>u+v</span>.</p>
+    <div data-tex-display>(u+v)^{n+1}=\sum_{k=0}^n\binom nk u^{n+1-k}v^k+\sum_{j=0}^n\binom nj u^{n-j}v^{j+1}.</div>
+  </div>
+  <div class="card">
+    <span class="tag">Hérédité</span>
+    <p class="sm">Dans la seconde somme, posons <span data-tex>k=j+1</span>. L’indice <span data-tex>k</span> varie de <span data-tex>1</span> à <span data-tex>n+1</span>. Pour chaque <span data-tex>k</span> compris entre <span data-tex>1</span> et <span data-tex>n</span>, les deux sommes contiennent alors le même monôme. En isolant les termes extrêmes, on obtient</p>
+    <div data-tex-display>(u+v)^{n+1}=u^{n+1}+\sum_{k=1}^n\left[\binom nk+\binom n{k-1}\right]u^{n+1-k}v^k+v^{n+1}.</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Conclusion</span>
+    <p class="sm">Le crochet vaut <span data-tex>\binom{n+1}k</span> par la relation de Pascal. Les deux coefficients extrêmes valent <span data-tex>1</span>. On reconnaît la formule au rang <span data-tex>n+1</span>. Elle est donc vraie pour tout entier naturel.</p>
+  </div>
+</section>
+
+<section class="slide" id="exemples-binome">
+  <div class="eyebrow"><span class="dot"></span>Binôme de Newton</div>
+  <h2>Réduire les puissances de l’unité imaginaire</h2>
+  <div class="card">
+    <span class="tag">Un cube</span>
+    <p class="sm">La ligne de rang <span data-tex>3</span> donne les coefficients <span data-tex>1,3,3,1</span>.</p>
+    <div data-tex-display>\begin{aligned}
+      (2+\mathrm i)^3&amp;=2^3+3\times2^2\mathrm i+3\times2\mathrm i^2+\mathrm i^3\\
+      &amp;=8+12\mathrm i-6-\mathrm i=\boxed{2+11\mathrm i}.
+    \end{aligned}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Une puissance cinquième</span>
+    <p class="sm">La ligne de rang <span data-tex>5</span> donne <span data-tex>1,5,10,10,5,1</span>. Pour développer <span data-tex>(1-\mathrm i)^5</span>, on prend <span data-tex>v=-\mathrm i</span>. Les puissances impaires de <span data-tex>v</span> changent de signe par rapport à celles de <span data-tex>\mathrm i</span>.</p>
+    <div data-tex-display>\begin{aligned}
+      (1-\mathrm i)^5&amp;=1-5\mathrm i+10\mathrm i^2-10\mathrm i^3+5\mathrm i^4-\mathrm i^5\\
+      &amp;=1-5\mathrm i-10+10\mathrm i+5-\mathrm i\\
+      &amp;=\boxed{-4+4\mathrm i}.
+    \end{aligned}</div>
+  </div>
+  <p class="sm muted" style="margin-top:.9rem">Parmi les puissances de <span data-tex>\mathrm i</span>, celles d’exposant pair sont réelles et celles d’exposant impair sont imaginaires pures.</p>
+</section>
+
+<section class="slide method" id="methode-2" data-method="2">
+  <div class="eyebrow"><span class="dot"></span>Méthode 2 sur 7</div>
+  <h2>Choisir entre le binôme et les carrés successifs</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">On pose <span data-tex>z_1=1+\mathrm i</span> et <span data-tex>z_2=2-3\mathrm i</span>. Donner la forme algébrique de chacun des nombres</p>
+        <div data-tex-display>z=z_1^2+z_2^2,\qquad z'=z_1^5,\qquad z''=z_2^4.</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Commencer par les deux carrés. Pour les deux puissances suivantes, utiliser le triangle de Pascal. Les carrés déjà calculés offrent une vérification rapide.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-2">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-2">
+      <div class="card green">
+        <span class="tag">1 · Somme de deux carrés</span>
+        <p class="sm">On a <span data-tex>z_1^2=2\mathrm i</span> et <span data-tex>z_2^2=4-12\mathrm i-9=-5-12\mathrm i</span>.</p>
+        <div data-tex-display>z=2\mathrm i-5-12\mathrm i=\boxed{-5-10\mathrm i}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2 · Puissance cinquième</span>
+        <div data-tex-display>\begin{aligned}
+          z'&amp;=1+5\mathrm i+10\mathrm i^2+10\mathrm i^3+5\mathrm i^4+\mathrm i^5\\
+             &amp;=1+5\mathrm i-10-10\mathrm i+5+\mathrm i=\boxed{-4-4\mathrm i}.
+        \end{aligned}</div>
+      </div>
+      <div class="card green">
+        <span class="tag">3 · Puissance quatrième</span>
+        <div data-tex-display>\begin{aligned}
+          z''&amp;=16+32(-3\mathrm i)+24(-3\mathrm i)^2+8(-3\mathrm i)^3+(-3\mathrm i)^4\\
+              &amp;=16-96\mathrm i-216+216\mathrm i+81\\
+              &amp;=\boxed{-119+120\mathrm i}.
+        \end{aligned}</div>
+        <p class="sm">On retrouve les deux derniers résultats avec <span data-tex>z'=(2\mathrm i)^2(1+\mathrm i)</span> et <span data-tex>z''=(-5-12\mathrm i)^2</span>.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Démonstration exigible</div>
-  <h2>Le binôme par récurrence</h2>
-  <div class="card demo" style="max-width:78ch">
-    <span class="tag">Démonstration</span>
-    <p class="sm"><b>Initialisation.</b> Pour <span data-tex>n=0</span> : <span data-tex>(u+v)^0=1</span> et <span data-tex>\binom00u^0v^0=1</span> (avec la convention <span data-tex>0^0=1</span>).</p>
-    <p class="sm" style="margin-top:.5rem"><b>Hérédité.</b> Supposons la formule vraie au rang <span data-tex>n</span>. Alors :</p>
-    <div data-tex-display>(u+v)^{n+1}=(u+v)\sum_{k=0}^{n}\binom nk u^{n-k}v^k=\sum_{k=0}^{n}\binom nk u^{n+1-k}v^k+\sum_{k=0}^{n}\binom nk u^{n-k}v^{k+1}</div>
-    <p class="sm">Dans la seconde somme, on remplace <span data-tex>k+1</span> par <span data-tex>k</span> : elle devient <span data-tex>\sum_{k=1}^{n+1}\binom{n}{k-1}u^{n+1-k}v^{k}</span>. On isole les termes <span data-tex>u^{n+1}</span> et <span data-tex>v^{n+1}</span>, puis on regroupe :</p>
-    <div data-tex-display>(u+v)^{n+1}=u^{n+1}+\sum_{k=1}^{n}\left[\binom nk+\binom n{k-1}\right]u^{n+1-k}v^k+v^{n+1}</div>
-    <p class="sm">La relation de Pascal donne <span data-tex>\binom nk+\binom n{k-1}=\binom{n+1}{k}</span>, et <span data-tex>\binom{n+1}{0}=\binom{n+1}{n+1}=1</span> : c'est la formule au rang <span data-tex>n+1</span>. ■</p>
-  </div>
+<section class="slide section" id="conjugaison">
+  <div class="num-big">2</div>
+  <h1>Conjugué, inverse<br>et quotient</h1>
 </section>
 
-<!-- ===== §3 SECTION ===== -->
-<section class="slide section">
-  <div class="num-big">3</div>
-  <h1>Conjugué,<br>inverse et quotient</h1>
-</section>
-
-<!-- 3 conjugué def + illustration -->
-<section class="slide" >
+<section class="slide" id="conjugue">
+  <div class="eyebrow"><span class="dot"></span>Nombres complexes conjugués</div>
+  <h2>Une symétrie par rapport à l’axe réel</h2>
   <div class="two-col">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Conjugué</div>
-      <h2>Le reflet par l'axe réel</h2>
       <div class="card">
         <span class="tag">Définition</span>
-        <p class="lead">Le conjugué de <span data-tex>z=x+\mathrm{i}y</span> est</p>
-        <div data-tex-display>\bar z = x - \mathrm{i}y</div>
+        <p class="sm">Soient <span data-tex>a,b\in\mathbb R</span>. Le <b>conjugué</b> de <span data-tex>z=a+\mathrm i b</span> est le complexe</p>
+        <div data-tex-display>\boxed{\bar z=a-\mathrm i b.}</div>
+        <p class="sm">La partie réelle reste la même. La partie imaginaire change de signe.</p>
       </div>
-      <p class="sm muted" style="margin-top:.8rem"><span data-tex>N(\bar z)</span> est le symétrique de <span data-tex>M(z)</span> par rapport à l'<span class="result">axe réel</span>.</p>
+      <div class="card green">
+        <span class="tag">Exemples</span>
+        <div data-tex-display>\overline{3+2\mathrm i}=3-2\mathrm i,\quad
+          \overline{\mathrm i}=-\mathrm i,\quad\overline{-5}=-5.</div>
+        <p class="sm">Les points de coordonnées <span data-tex>(3\,;2)</span> et <span data-tex>(3\,;-2)</span> sont symétriques par rapport à l’axe réel.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Conjuguer deux fois</span>
+        <div data-tex-display>\overline{\bar z}=\overline{a-\mathrm i b}=a+\mathrm i b=z.</div>
+      </div>
     </div>
-    <div class="plane-wrap">
-      <svg class="plane" viewBox="-30 -145 260 272">
-        <defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--paper)"/></marker></defs>
-        <line class="axis ax-re" x1="-20" y1="0" x2="220" y2="0" marker-end="url(#arrow2)"/>
-        <line class="axis ax-im" x1="0" y1="120" x2="0" y2="-135" marker-end="url(#arrow2)"/>
-        <circle cx="60" cy="0" r="2.5" class="pt"/><text class="lbl" x="55" y="16">1</text>
-        <line x1="150" y1="-100" x2="150" y2="100" stroke="var(--line)" stroke-dasharray="4 4"/>
-        <g><circle cx="150" cy="-100" r="8" class="pt-halo"/><circle cx="150" cy="-100" r="3.5" class="pt"/><text class="lbl" x="158" y="-102" style="font-family:Fraunces;font-style:italic">M(z)</text></g>
-        <g><circle cx="150" cy="100" r="8" class="pt-halo" style="fill:var(--amber);opacity:.25"/><circle cx="150" cy="100" r="3.5" class="pt"/><text class="lbl lbl-re" x="158" y="106" style="font-family:Fraunces;font-style:italic">N(z̄)</text></g>
-        <text class="lbl lbl-im" x="-16" y="-96">y</text><text class="lbl lbl-re" x="-20" y="106">−y</text>
+    <div>
+      <svg viewBox="0 0 352 319" role="img" aria-labelledby="cj-titre cj-description" style="display:block;width:100%;max-width:31rem;margin:auto">
+        <title id="cj-titre">Un point et son symétrique par rapport à l’axe réel</title>
+        <desc id="cj-description">Les deux points représentent 3 plus 2 i et 3 moins 2 i. Ils se trouvent sur la verticale d’abscisse 3, à deux unités de l’axe réel.</desc>
+        <g fill="none" stroke="currentColor">
+          <path d="M56 59H306M56 109H306M56 209H306M56 259H306M106 34V284M156 34V284M206 34V284M256 34V284M306 34V284" opacity=".14"/>
+          <path d="M20 159H330l-7 -4m7 4 -7 4M56 298V18l-4 7m4 -7 4 7" opacity=".82" stroke-width="1.4"/>
+          <path d="M106 155v8M156 155v8M206 155v8M256 155v8M52 59h8M52 109h8M52 209h8M52 259h8"/>
+          <path d="M56 59H206M56 259H206" stroke-dasharray="4 4" opacity=".65"/>
+          <path d="M206 59V259M200 109h12M200 209h12M206 149h10v10" stroke="var(--violet-soft)" stroke-width="1.9"/>
+        </g>
+        <g font-family="Georgia,serif" font-size="15" fill="currentColor">
+          <text x="37" y="177" font-style="italic">O</text>
+          <text x="307" y="148">Re</text><text x="24" y="27">Im</text>
+          <text x="101" y="179">1</text><text x="151" y="179">2</text><text x="191" y="179">3</text>
+          <text x="36" y="64">2</text><text x="36" y="114">1</text>
+          <text x="27" y="214">−1</text><text x="27" y="264">−2</text>
+          <g fill="var(--green)">
+            <circle cx="206" cy="59" r="4.6"/>
+            <text x="216" y="51" font-size="18" font-style="italic">z = 3 + 2i</text>
+          </g>
+          <g fill="var(--amber)">
+            <circle cx="206" cy="259" r="4.6"/>
+            <text x="216" y="278" font-size="18" font-style="italic">z = 3 − 2i</text>
+            <path d="M216 266h9" stroke="var(--amber)" stroke-width="1.3"/>
+          </g>
+        </g>
       </svg>
     </div>
   </div>
 </section>
 
-<!-- 3 propriétés conjugué -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Propriétés du conjugué</div>
-  <h2>Un outil de calcul</h2>
+<section class="slide" id="conjugue-composantes">
+  <div class="eyebrow"><span class="dot"></span>Propriétés algébriques</div>
+  <h2>Isoler la partie réelle ou imaginaire</h2>
+  <p class="lead" style="margin-bottom:1rem">Écrivons <span data-tex>z=a+\mathrm i b</span> et <span data-tex>\bar z=a-\mathrm i b</span>, avec <span data-tex>a,b\in\mathbb R</span>. Quelle composante disparaît quand on additionne ces deux nombres&nbsp;?</p>
   <div class="grid2">
     <div class="card">
-      <span class="tag">Caractérisations</span>
-      <ul class="props sm">
-        <li>• <span data-tex>z\times\bar z = \operatorname{Re}(z)^2+\operatorname{Im}(z)^2</span></li>
-        <li>• <span data-tex>z+\bar z = 2\operatorname{Re}(z)</span></li>
-        <li>• <span data-tex>z-\bar z = 2\mathrm{i}\operatorname{Im}(z)</span></li>
-        <li>• <span data-tex>z\in\mathbb{R}\iff</span> <span class="blank">z̄=z</span></li>
-        <li>• <span data-tex>z\in\mathrm{i}\mathbb{R}\iff</span> <span class="blank">z̄=−z</span></li>
-      </ul>
-      <p class="hint-print">z̄=z · z̄=−z</p>
+      <span class="tag">En additionnant</span>
+      <div data-tex-display>z+\bar z=(a+\mathrm i b)+(a-\mathrm i b)=2a.</div>
+      <div data-tex-display>\boxed{\operatorname{Re}(z)=\frac{z+\bar z}{2}.}</div>
+      <p class="sm">Ainsi <span data-tex>z</span> est <b>imaginaire pur</b> si et seulement si <span data-tex>z+\bar z=0</span>.</p>
+      <div data-tex-display>z\in\mathrm i\mathbb R\iff\bar z=-z.</div>
     </div>
     <div class="card amber">
-      <span class="tag">Compatibilité opérations</span>
-      <ul class="props sm">
-        <li>• <span data-tex>\overline{z+z'} = \bar z+\bar z'</span></li>
-        <li>• <span data-tex>\overline{z\times z'} = \bar z\times\bar z'</span></li>
-        <li>• <span data-tex>\overline{\left(\tfrac{z}{z'}\right)} = \tfrac{\bar z}{\bar z'}</span> <span data-tex>(z'\neq0)</span></li>
-        <li>• <span data-tex>\overline{z^n} = (\bar z)^n</span> <span data-tex>(n\in\mathbb{N})</span></li>
-        <li>• <span data-tex>\overline{kz}=k\bar z</span> <span data-tex>(k\in\mathbb{R})</span></li>
-      </ul>
+      <span class="tag">En soustrayant</span>
+      <div data-tex-display>z-\bar z=(a+\mathrm i b)-(a-\mathrm i b)=2\mathrm i b.</div>
+      <div data-tex-display>\boxed{\operatorname{Im}(z)=\frac{z-\bar z}{2\mathrm i}.}</div>
+      <p class="sm">Ainsi <span data-tex>z</span> est <b>réel</b> si et seulement si <span data-tex>z-\bar z=0</span>.</p>
+      <div data-tex-display>z\in\mathbb R\iff\bar z=z.</div>
     </div>
   </div>
-</section>
-
-<!-- 3 démonstrations conjugué -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Démonstrations exigibles</div>
-  <h2>Conjugué d'un produit,<br>d'un inverse, d'une puissance</h2>
-  <div class="card demo">
-    <span class="tag">Produit</span>
-    <p class="sm">Avec <span data-tex>z=x+\mathrm{i}y</span> et <span data-tex>z'=x'+\mathrm{i}y'</span> : <span data-tex>zz'=(xx'-yy')+\mathrm{i}(xy'+yx')</span>, donc <span data-tex>\overline{zz'}=(xx'-yy')-\mathrm{i}(xy'+yx')</span>.</p>
-    <p class="sm">Par ailleurs <span data-tex>\bar z\,\bar z'=(x-\mathrm{i}y)(x'-\mathrm{i}y')=(xx'-yy')-\mathrm{i}(xy'+yx')</span>. Les deux expressions sont égales. ■</p>
-  </div>
-  <div class="card demo">
-    <span class="tag">Inverse (z ≠ 0)</span>
-    <p class="sm">On conjugue l'égalité <span data-tex>z\times\tfrac1z=1</span> : d'après la règle du produit, <span data-tex>\bar z\times\overline{\left(\tfrac1z\right)}=\bar 1=1</span>. Donc <span data-tex>\overline{\left(\tfrac1z\right)}=\tfrac1{\bar z}</span>. Le quotient s'en déduit : <span data-tex>\tfrac{z}{z'}=z\times\tfrac1{z'}</span>. ■</p>
-  </div>
-  <div class="card demo">
-    <span class="tag">Puissance — par récurrence</span>
-    <p class="sm">Pour <span data-tex>n=0</span> : <span data-tex>\overline{z^0}=\bar1=1=(\bar z)^0</span>. Si <span data-tex>\overline{z^n}=(\bar z)^n</span>, alors <span data-tex>\overline{z^{n+1}}=\overline{z^n\times z}=\overline{z^n}\times\bar z=(\bar z)^n\times\bar z=(\bar z)^{n+1}</span>. ■</p>
+  <div class="card demo" style="margin-top:1rem">
+    <span class="tag">Le facteur à surveiller</span>
+    <p class="sm">Si <span data-tex>z=3+2\mathrm i</span>, alors <span data-tex>z-\bar z=4\mathrm i</span>. Il faut diviser par <span data-tex>2\mathrm i</span> pour retrouver le réel <span data-tex>\operatorname{Im}(z)=2</span>.</p>
   </div>
 </section>
 
-<!-- 3 inverse et quotient -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Inverse et quotient</div>
-  <h2>Diviser par l'expression conjuguée</h2>
+<section class="slide" id="produit-conjugue">
+  <div class="eyebrow"><span class="dot"></span>Une identité remarquable</div>
+  <h2>Obtenir un réel par multiplication</h2>
   <div class="card">
-    <span class="tag">Définition</span>
-    <p class="sm">Pour <span data-tex>z\neq0</span>, l'inverse <span data-tex>\tfrac1z</span> vérifie <span data-tex>z\times\tfrac1z=1</span>. On multiplie par <span class="result">le conjugué du dénominateur</span> :</p>
-    <div data-tex-display>\frac1z=\frac{\bar z}{z\bar z}=\frac{x-\mathrm{i}y}{x^2+y^2}</div>
+    <span class="tag">Propriété et démonstration</span>
+    <p class="sm">Pour <span data-tex>z=a+\mathrm i b</span> avec <span data-tex>a,b\in\mathbb R</span>, on reconnaît une différence de deux carrés.</p>
+    <div data-tex-display>z\bar z=(a+\mathrm i b)(a-\mathrm i b)
+      =a^2-(\mathrm i b)^2=\boxed{a^2+b^2}.</div>
+    <p class="sm">Les deux carrés réels sont positifs ou nuls. Leur somme s’annule exactement lorsque <span data-tex>a=b=0</span>. Ainsi <span data-tex>z\bar z</span> est un réel <b>strictement positif</b> dès que <span data-tex>z\ne0</span>.</p>
   </div>
-  <div class="card amber" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <div data-tex-display>\frac{2+3\mathrm{i}}{3-\mathrm{i}}=\frac{(2+3\mathrm{i})(3+\mathrm{i})}{(3-\mathrm{i})(3+\mathrm{i})}=\frac{3+11\mathrm{i}}{10}=\htmlClass{result-tex}{0{,}3+1{,}1\,\mathrm{i}}</div>
-  </div>
-</section>
-
-<!-- 3 méthode équations conjugué -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Méthode</div>
-  <h2>Résoudre une équation avec <span data-tex>\bar z</span></h2>
-  <div class="card">
-    <span class="tag">Deux cas</span>
-    <p class="sm"><b class="imag">1.</b> Si <span data-tex>\bar z</span> intervient seul : on isole <span data-tex>\bar z</span> comme dans une équation du 1<sup>er</sup> degré, puis on conjugue (<span data-tex>\overline{\bar z}=z</span>).</p>
-    <p class="sm" style="margin-top:.5rem"><b class="imag">2.</b> Si <span data-tex>z</span> et <span data-tex>\bar z</span> interviennent : on pose <span data-tex>z=x+\mathrm{i}y</span> et on identifie parties réelle et imaginaire.</p>
-  </div>
-  <div class="card demo" style="margin-top:.8rem">
-    <span class="tag">Exemple — cas 2</span>
-    <p class="sm"><span data-tex>2z+\mathrm{i}\bar z=5-2\mathrm{i}</span> avec <span data-tex>z=x+\mathrm{i}y</span> donne <span data-tex>\begin{cases}2x+y=5\\ x+2y=-2\end{cases}</span> d'où <span data-tex>z=\htmlClass{result-tex}{4-3\mathrm{i}}</span>.</p>
+  <div class="card green">
+    <span class="tag">Deux produits à distinguer</span>
+    <div data-tex-display>\begin{aligned}
+      (3+2\mathrm i)(3-2\mathrm i)&amp;=9+4=13,\\
+      (3+2\mathrm i)^2&amp;=9+12\mathrm i-4=5+12\mathrm i.
+    \end{aligned}</div>
+    <p class="sm">Dans le premier produit, les deux termes en <span data-tex>\mathrm i</span> se compensent. Dans le carré, ils s’ajoutent.</p>
   </div>
 </section>
 
-<!-- ===== §4 SECTION ===== -->
-<section class="slide section">
-  <div class="num-big">4</div>
-  <h1>Équations<br>du deuxième degré</h1>
-</section>
-
-<!-- 4 discriminant -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Discriminant</div>
-  <h2>Toujours résoluble dans ℂ</h2>
-  <div class="card amber">
-    <span class="tag">Théorème</span>
-    <p class="sm"><span data-tex>az^2+bz+c=0</span> (<span data-tex>a,b,c</span> réels, <span data-tex>a\neq0</span>), <span data-tex>\Delta=b^2-4ac</span> :</p>
-    <ul class="props sm" style="margin-top:.4rem">
-      <li>• <span data-tex>\Delta>0</span> : deux racines réelles <span data-tex>\tfrac{-b\pm\sqrt\Delta}{2a}</span></li>
-      <li>• <span data-tex>\Delta=0</span> : une racine <span data-tex>\tfrac{-b}{2a}</span></li>
-      <li>• <span data-tex>\Delta<0</span> : deux racines <span class="blank">complexes conjuguées</span> <span data-tex>z=\htmlClass{result-tex}{\dfrac{-b\pm\mathrm{i}\sqrt{-\Delta}}{2a}}</span></li>
-    </ul>
-    <p class="hint-print">complexes conjuguées</p>
-  </div>
-</section>
-
-<!-- 4 exemple + démo canonique -->
-<section class="slide">
+<section class="slide method" id="methode-3" data-method="3">
+  <div class="eyebrow"><span class="dot"></span>Méthode 3 sur 7</div>
+  <h2>Résoudre une équation avec un conjugué</h2>
   <div class="two-col top">
     <div>
-      <div class="eyebrow"><span class="dot"></span>Exemple</div>
-      <h2 style="margin-bottom:.9rem">Cas <span data-tex>\Delta<0</span></h2>
-      <div class="ex">
-        <p class="sm">Résoudre <span data-tex>z^2+z+1=0</span>.</p>
-        <div data-tex-display>\Delta = 1-4 = -3 < 0</div>
-        <div data-tex-display>z_1=\frac{-1-\mathrm{i}\sqrt3}{2},\quad z_2=\bar{z_1}=\frac{-1+\mathrm{i}\sqrt3}{2}</div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <p class="sm">Résoudre dans <span data-tex>\mathbb C</span> chacune des équations.</p>
+        <div data-tex-display>\begin{aligned}
+          1.\quad &amp;2\bar z+5-2\mathrm i=4+\mathrm i+3\bar z,\\
+          2.\quad &amp;2z+\mathrm i\bar z=5-2\mathrm i.
+        \end{aligned}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Dans la première équation, isoler <span data-tex>\bar z</span>, puis conjuguer l’égalité.</p>
+        <p class="sm">Dans la seconde, <span data-tex>z</span> et <span data-tex>\bar z</span> dépendent des deux mêmes réels. Écrire <span data-tex>z=a+\mathrm i b</span> et <span data-tex>\bar z=a-\mathrm i b</span>.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-3">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-3">
+      <div class="card green">
+        <span class="tag">1. Le conjugué seul</span>
+        <p class="sm">En retranchant <span data-tex>2\bar z+4+\mathrm i</span> aux deux membres, on obtient</p>
+        <div data-tex-display>1-3\mathrm i=\bar z\iff\boxed{z=1+3\mathrm i}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2. Le nombre et son conjugué</span>
+        <p class="sm">Comme <span data-tex>\mathrm i(a-\mathrm i b)=b+\mathrm i a</span>, le membre de gauche vaut</p>
+        <div data-tex-display>(2a+b)+\mathrm i(a+2b).</div>
+        <p class="sm">L’identification des parties réelle et imaginaire donne</p>
+        <div data-tex-display>\begin{cases}2a+b=5\\a+2b=-2\end{cases}
+          \iff\begin{cases}2a+b=5\\3b=-9\end{cases}.</div>
+        <p class="sm">On a remplacé la seconde ligne par son double moins la première. Ainsi <span data-tex>b=-3</span>, puis <span data-tex>a=4</span>.</p>
+        <div data-tex-display>\boxed{z=4-3\mathrm i.}</div>
       </div>
     </div>
-    <div class="card demo">
-      <span class="tag">Démonstration (Δ<0)</span>
-      <p class="sm">Forme canonique : <span data-tex>a\!\left(z+\tfrac{b}{2a}\right)^2-\tfrac{\Delta}{4a}</span>. Comme <span data-tex>\Delta<0</span>, on écrit <span data-tex>\Delta=\mathrm{i}^2(-\Delta)</span> et on factorise par identité remarquable, d'où les deux racines conjuguées.</p>
+  </div>
+</section>
+
+<section class="slide" id="inverse-complexe">
+  <div class="eyebrow"><span class="dot"></span>Inverse d’un complexe non nul</div>
+  <h2>Construire l’inverse à l’aide du conjugué</h2>
+  <div class="card">
+    <span class="tag">Définition</span>
+    <p class="sm">L’<b>inverse</b> de <span data-tex>z\ne0</span> est l’unique complexe <span data-tex>u</span> tel que <span data-tex>zu=1</span>. On le note <span data-tex>1/z</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Construction et unicité</span>
+    <p class="sm">Écrivons <span data-tex>z=a+\mathrm i b</span>, avec <span data-tex>a,b\in\mathbb R</span>. Le produit <span data-tex>z\bar z=a^2+b^2</span> est strictement positif. Divisons le conjugué par ce réel.</p>
+    <div data-tex-display>z\cdot\frac{\bar z}{a^2+b^2}=1
+      \qquad\text{donc}\qquad \boxed{\frac1z=\frac{a-\mathrm i b}{a^2+b^2}.}</div>
+    <p class="sm">Si <span data-tex>zu=zv=1</span>, alors <span data-tex>u=u(zv)=(uz)v=v</span>. L’inverse est donc unique.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemples</span>
+    <div data-tex-display>\frac1{\mathrm i}=-\mathrm i,\qquad
+      \frac1{1+2\mathrm i}=\frac{1-2\mathrm i}{1^2+2^2}=\frac15-\frac25\mathrm i.</div>
+    <p class="sm">Pour le premier exemple, on peut aussi remarquer que <span data-tex>\mathrm i(-\mathrm i)=-\mathrm i^2=1</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="quotient-complexe">
+  <div class="eyebrow"><span class="dot"></span>Forme algébrique d’un quotient</div>
+  <h2>Rendre le dénominateur réel</h2>
+  <div class="card">
+    <span class="tag">Principe</span>
+    <p class="sm">Pour <span data-tex>z,w\in\mathbb C</span> avec <span data-tex>w\ne0</span>, diviser par <span data-tex>w</span> revient à multiplier par son inverse. On multiplie donc le numérateur et le dénominateur par <b>le conjugué du dénominateur</b>.</p>
+    <div data-tex-display>\frac zw=z\cdot\frac1w=\frac{z\bar w}{w\bar w}.</div>
+    <p class="sm">Si <span data-tex>z=a+\mathrm i b</span> et <span data-tex>w=c+\mathrm i d</span> avec <span data-tex>a,b,c,d\in\mathbb R</span>, on obtient par développement</p>
+    <div data-tex-display>\frac{a+\mathrm i b}{c+\mathrm i d}
+      =\frac{(a+\mathrm i b)(c-\mathrm i d)}{c^2+d^2}
+      =\frac{ac+bd}{c^2+d^2}+\mathrm i\frac{bc-ad}{c^2+d^2}.</div>
+  </div>
+  <div class="grid2" style="margin-top:1rem">
+    <div class="card green">
+      <span class="tag">Dénominateur écrit dans un autre ordre</span>
+      <div data-tex-display>\begin{aligned}
+        \frac{1+\mathrm i}{2\mathrm i-3}&amp;=\frac{(1+\mathrm i)(-3-2\mathrm i)}{9+4}\\
+        &amp;=\frac{-1-5\mathrm i}{13}=-\frac1{13}-\frac5{13}\mathrm i.
+      \end{aligned}</div>
+    </div>
+    <div class="card green">
+      <span class="tag">Partie imaginaire négative au dénominateur</span>
+      <div data-tex-display>\begin{aligned}
+        \frac{2+3\mathrm i}{3-\mathrm i}&amp;=\frac{(2+3\mathrm i)(3+\mathrm i)}{9+1}\\
+        &amp;=\frac{3+11\mathrm i}{10}=\frac3{10}+\frac{11}{10}\mathrm i.
+      \end{aligned}</div>
     </div>
   </div>
 </section>
 
-<!-- 4 somme, produit, factorisation -->
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Après la résolution</div>
-  <h2>Somme, produit et factorisation</h2>
-  <div class="card amber">
-    <span class="tag">Propriété</span>
-    <p class="sm">Soient <span data-tex>z_1</span> et <span data-tex>z_2</span> les racines dans <span data-tex>\mathbb{C}</span> de <span data-tex>az^2+bz+c</span> (éventuellement égales si <span data-tex>\Delta=0</span>). Alors :</p>
-    <div data-tex-display>z_1+z_2=-\frac ba\qquad z_1z_2=\frac ca\qquad az^2+bz+c=a\,(z-z_1)(z-z_2)</div>
-    <p class="sm">Dans <span data-tex>\mathbb{C}</span>, tout trinôme à coefficients réels se factorise, même quand <span data-tex>\Delta&lt;0</span>.</p>
-  </div>
-  <div class="card green" style="margin-top:.8rem">
-    <span class="tag">Exemple</span>
-    <p class="sm"><span data-tex>z^2-4z+13</span> : <span data-tex>\Delta=16-52=-36=(6\mathrm{i})^2</span>, donc <span data-tex>z_1=2-3\mathrm{i}</span> et <span data-tex>z_2=2+3\mathrm{i}</span>.</p>
-    <p class="sm" style="margin-top:.3rem">Contrôle : <span data-tex>z_1+z_2=4</span> ✓ et <span data-tex>z_1z_2=4+9=13</span> ✓. Factorisation : <span data-tex>z^2-4z+13=(z-2+3\mathrm{i})(z-2-3\mathrm{i})</span>.</p>
-  </div>
-  <div class="card" style="margin-top:.8rem">
-    <span class="tag">Cas particulier — l'équation z² = a (a réel)</span>
-    <p class="sm">Si <span data-tex>a&gt;0</span> : <span data-tex>z=\pm\sqrt a</span>. Si <span data-tex>a=0</span> : <span data-tex>z=0</span>. Si <span data-tex>a&lt;0</span> : <span data-tex>z=\pm\,\mathrm{i}\sqrt{-a}</span>. Par exemple <span data-tex>z^2=-9</span> a pour solutions <span data-tex>3\mathrm{i}</span> et <span data-tex>-3\mathrm{i}</span>.</p>
+<section class="slide" id="atelier-quotient" aria-labelledby="aq-titre">
+  <div class="eyebrow tp"><span class="dot"></span>Atelier interactif · Calcul algébrique</div>
+  <h2 id="aq-titre">Diviser à l’aide du conjugué</h2>
+  <div class="aq-cadre">
+    <div class="aq-reglages">
+      <div role="group" aria-labelledby="aq-num">
+        <div class="aq-ligne"><span id="aq-num">Numérateur</span><strong id="aq-z">z = 1 + i</strong></div>
+        <div class="aq-valeurs">
+          <div>
+            <label for="aq-a">Partie réelle <output id="aq-va" for="aq-a">1</output></label>
+            <input id="aq-a" type="range" min="-6" max="6" step="1" value="1" aria-label="Partie réelle du numérateur">
+          </div>
+          <div>
+            <label for="aq-b">Partie imaginaire <output id="aq-vb" for="aq-b">1</output></label>
+            <input id="aq-b" type="range" min="-6" max="6" step="1" value="1" aria-label="Partie imaginaire du numérateur">
+          </div>
+        </div>
+      </div>
+      <div role="group" aria-labelledby="aq-den">
+        <div class="aq-ligne"><span id="aq-den">Dénominateur</span><strong id="aq-w">w = −3 + 2i</strong></div>
+        <div class="aq-valeurs">
+          <div>
+            <label for="aq-c">Partie réelle <output id="aq-vc" for="aq-c">−3</output></label>
+            <input id="aq-c" type="range" min="-6" max="6" step="1" value="-3" aria-label="Partie réelle du dénominateur">
+          </div>
+          <div>
+            <label for="aq-d">Partie imaginaire <output id="aq-vd" for="aq-d">2</output></label>
+            <input id="aq-d" type="range" min="-6" max="6" step="1" value="2" aria-label="Partie imaginaire du dénominateur">
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="sm muted" id="aq-exemples">Exemples du cours</p>
+        <div class="aq-presets" role="group" aria-labelledby="aq-exemples">
+          <button type="button" data-aq="1,1,-3,2">Quotient</button>
+          <button type="button" data-aq="1,0,1,2">Inverse</button>
+          <button type="button" data-aq="3,1,1,2">Méthode 4</button>
+          <button type="button" data-aq="5,1,-3,-4">Méthode 5</button>
+        </div>
+      </div>
+    </div>
+    <div class="aq-calcul">
+      <div class="aq-etapes" role="group" aria-label="Étapes du calcul">
+        <button type="button" data-aq-step="1" aria-controls="aq-lecture">1. Conjuguer</button>
+        <button type="button" data-aq-step="2" aria-controls="aq-lecture">2. Développer</button>
+        <button type="button" data-aq-step="3" aria-controls="aq-lecture">3. Simplifier</button>
+      </div>
+      <div id="aq-lecture" aria-live="polite" aria-atomic="true">
+        <p id="aq-explication" class="sm"></p>
+        <div id="aq-formules"></div>
+        <p id="aq-note" class="sm"></p>
+      </div>
+      <div class="aq-navigation">
+        <button type="button" id="aq-retour" aria-controls="aq-lecture">← Retour</button>
+        <button type="button" id="aq-suite" aria-controls="aq-lecture">Étape suivante →</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ===== §5 SECTION ===== -->
-<section class="slide section">
-  <div class="num-big">5</div>
-  <h1>Polynômes<br>de degré n</h1>
+
+<section class="slide method" id="methode-4" data-method="4">
+  <div class="eyebrow"><span class="dot"></span>Méthode 4 sur 7</div>
+  <h2>Choisir entre un quotient et un système</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <p class="sm">Résoudre dans <span data-tex>\mathbb C</span> les trois équations suivantes.</p>
+        <div data-tex-display>\begin{aligned}
+          1.\quad &amp;(1+2\mathrm i)z=3+\mathrm i,\\
+          2.\quad &amp;(3+\mathrm i)\bar z-2+4\mathrm i=0,\\
+          3.\quad &amp;(1+\mathrm i)z+(3-\mathrm i)\bar z=2-6\mathrm i.
+        \end{aligned}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Dans les deux premières, isoler le seul terme inconnu. Dans la troisième, passer à la forme algébrique pour obtenir deux équations réelles.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-4">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-4">
+      <div class="card green">
+        <span class="tag">1. Isoler l’inconnue</span>
+        <div data-tex-display>z=\frac{3+\mathrm i}{1+2\mathrm i}
+          =\frac{(3+\mathrm i)(1-2\mathrm i)}5
+          =\frac{5-5\mathrm i}5=\boxed{1-\mathrm i}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2. Isoler le conjugué, puis conjuguer</span>
+        <div data-tex-display>\bar z=\frac{(2-4\mathrm i)(3-\mathrm i)}{10}
+          =\frac{2-14\mathrm i}{10}.</div>
+        <p class="sm">En changeant le signe de la partie imaginaire, on trouve <span data-tex>\boxed{z=\tfrac15+\tfrac75\mathrm i}</span>.</p>
+      </div>
+      <div class="card green">
+        <span class="tag">3. Identifier les parties réelle et imaginaire</span>
+        <p class="sm">Écrivons <span data-tex>z=a+\mathrm i b</span> avec <span data-tex>a,b\in\mathbb R</span>. Le membre de gauche devient</p>
+        <div data-tex-display>\begin{aligned}
+          &amp;(a-b)+\mathrm i(a+b)+(3a-b)-\mathrm i(a+3b)\\
+          &amp;\qquad=(4a-2b)-2\mathrm i b.
+        \end{aligned}</div>
+        <p class="sm">On a <span data-tex>-2b=-6</span> et <span data-tex>4a-2b=2</span>, donc <span data-tex>b=3</span> et <span data-tex>a=2</span>. Ainsi <span data-tex>\boxed{z=2+3\mathrm i}</span>.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- 5 racine et factorisation -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Racines et factorisation</div>
-  <h2>Une racine, un facteur</h2>
-  <div class="card amber">
-    <span class="tag">Propriété</span>
-    <p class="sm">Pour un polynôme <span data-tex>P</span> de degré <span data-tex>n\geq1</span> et <span data-tex>a\in\mathbb{C}</span> :</p>
-    <div data-tex-display>a\text{ racine de }P \iff P(z)=(z-a)\,Q(z)</div>
-    <p class="sm"><span data-tex>Q</span> est de degré <span class="blank">n−1</span>.</p>
-    <p class="hint-print">n−1</p>
+<section class="slide" id="conjugue-operations">
+  <div class="eyebrow"><span class="dot"></span>Conjugaison et opérations</div>
+  <h2>Conjuguer une somme ou un produit</h2>
+  <p class="lead" style="margin-bottom:1rem">Posons <span data-tex>z=a+\mathrm i b</span> et <span data-tex>w=c+\mathrm i d</span>, avec <span data-tex>a,b,c,d\in\mathbb R</span>.</p>
+  <div class="card">
+    <span class="tag">Somme et multiplication par un réel</span>
+    <div data-tex-display>\overline{z+w}=(a+c)-\mathrm i(b+d)=\bar z+\bar w.</div>
+    <p class="sm">Pour tout réel <span data-tex>k</span>, on a aussi <span data-tex>\overline{kz}=ka-\mathrm i kb=k\bar z</span>. En prenant <span data-tex>k=-1</span>, on en déduit <span data-tex>\overline{z-w}=\bar z-\bar w</span>.</p>
   </div>
-  <div class="card" style="margin-top:.8rem">
-    <span class="tag">Deux conséquences</span>
-    <p class="sm">• Un polynôme de degré <span data-tex>n</span> admet <span class="blank">au plus n</span> racines.<br>• On peut résoudre par <span class="result">racine évidente</span> puis factorisation.</p>
-    <p class="hint-print">au plus n</p>
-  </div>
-</section>
-
-<!-- 5 démo télescopage -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>L'outil clé</div>
-  <h2>La factorisation de <span data-tex>z^n-a^n</span></h2>
   <div class="card demo">
-    <span class="tag">Identité (télescopage)</span>
-    <div data-tex-display>z^n-a^n=(z-a)\sum_{k=0}^{n-1} z^{\,n-1-k}a^{k}</div>
-    <p class="sm">En développant, tous les termes se simplifient deux à deux sauf <span data-tex>z^n</span> et <span data-tex>-a^n</span>. C'est cette identité qui fonde la propriété « une racine → un facteur ».</p>
+    <span class="tag">Produit</span>
+    <p class="sm">Calculons le produit avant de conjuguer, puis effectuons les opérations dans l’ordre inverse.</p>
+    <div data-tex-display>\begin{aligned}
+      \overline{zw}&amp;=\overline{(ac-bd)+\mathrm i(ad+bc)}
+        =(ac-bd)-\mathrm i(ad+bc),\\
+      \bar z\,\bar w&amp;=(a-\mathrm i b)(c-\mathrm i d)
+        =(ac-bd)-\mathrm i(ad+bc).
+    \end{aligned}</div>
+    <p class="sm">Les deux calculs donnent la même expression. Ainsi <span data-tex>\boxed{\overline{zw}=\bar z\,\bar w}</span>.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Un coefficient complexe doit lui aussi être conjugué</span>
+    <div data-tex-display>\overline{\mathrm i z}=\overline{\mathrm i}\,\bar z=-\mathrm i\bar z.</div>
   </div>
 </section>
 
-<!-- 5 démonstrations -->
-<section class="slide scroll">
-  <div class="eyebrow"><span class="dot"></span>Démonstrations exigibles</div>
-  <h2>Pourquoi une racine donne un facteur</h2>
-  <div class="card demo" style="max-width:76ch">
-    <span class="tag">Si P(a) = 0, alors P se factorise par z − a</span>
-    <p class="sm">Écrivons <span data-tex>P(z)=\sum_{k=0}^{n}\alpha_kz^k</span>. Comme <span data-tex>P(a)=0</span> :</p>
-    <div data-tex-display>P(z)=P(z)-P(a)=\sum_{k=1}^{n}\alpha_k\,(z^k-a^k)</div>
-    <p class="sm">D'après l'identité précédente, chaque <span data-tex>z^k-a^k</span> est le produit de <span data-tex>z-a</span> par un polynôme de degré <span data-tex>k-1</span>. On met <span data-tex>z-a</span> en facteur dans la somme : <span data-tex>P(z)=(z-a)\,Q(z)</span> avec <span data-tex>Q</span> de degré <span data-tex>n-1</span>. La réciproque est immédiate. ■</p>
+<section class="slide" id="conjugue-puissances">
+  <div class="eyebrow"><span class="dot"></span>Conjugaison et opérations · Démonstrations</div>
+  <h2>Inverses, quotients et puissances entières</h2>
+  <div class="card demo">
+    <span class="tag">Inverse et quotient</span>
+    <p class="sm">Pour <span data-tex>w\ne0</span>, conjuguons l’égalité <span data-tex>w\cdot(1/w)=1</span>. La règle du produit donne</p>
+    <div data-tex-display>\bar w\cdot\overline{\left(\frac1w\right)}=1
+      \quad\Longrightarrow\quad
+      \boxed{\overline{\left(\frac1w\right)}=\frac1{\bar w}}.</div>
+    <p class="sm">Le conjugué de l’inverse est donc l’inverse du conjugué. Pour tout <span data-tex>z\in\mathbb C</span>, on obtient</p>
+    <div data-tex-display>\overline{\left(\frac zw\right)}
+      =\overline{z\cdot\frac1w}
+      =\bar z\cdot\frac1{\bar w}=\boxed{\frac{\bar z}{\bar w}}.</div>
   </div>
-  <div class="card demo" style="max-width:76ch">
-    <span class="tag">Un polynôme de degré n a au plus n racines — par récurrence</span>
-    <p class="sm">Un polynôme de degré 0 est une constante non nulle : il n'a aucune racine. Supposons la propriété vraie au degré <span data-tex>n</span> et soit <span data-tex>P</span> de degré <span data-tex>n+1</span>. Si <span data-tex>P</span> n'a pas de racine, c'est terminé. Sinon, pour une racine <span data-tex>a</span>, <span data-tex>P(z)=(z-a)Q(z)</span> avec <span data-tex>Q</span> de degré <span data-tex>n</span> ; toute autre racine de <span data-tex>P</span> annule <span data-tex>Q</span>, qui en a au plus <span data-tex>n</span>. Donc <span data-tex>P</span> a au plus <span data-tex>n+1</span> racines. ■</p>
-  </div>
-  <div class="card green" style="max-width:76ch">
-    <span class="tag">Méthode — degré 3 avec une racine connue</span>
-    <p class="sm"><span data-tex>P(z)=z^3-3z^2+4z-2</span> et <span data-tex>P(1)=0</span>. On cherche <span data-tex>P(z)=(z-1)(z^2+bz+c)</span> : en développant et en identifiant, <span data-tex>b=-2</span> et <span data-tex>c=2</span>. Puis <span data-tex>z^2-2z+2=0</span> donne <span data-tex>z=1\pm\mathrm{i}</span>. Les racines sont <span data-tex>1</span>, <span data-tex>1+\mathrm{i}</span> et <span data-tex>1-\mathrm{i}</span>.</p>
+  <div class="card">
+    <span class="tag">Puissances entières</span>
+    <p class="sm">Pour tout entier relatif <span data-tex>n</span>, on a <span data-tex>\boxed{\overline{z^n}=(\bar z)^n}</span> dès que la puissance est définie.</p>
+    <p class="sm">Pour <span data-tex>n=1</span>, l’égalité est immédiate. Si elle est vraie à un rang <span data-tex>n\ge1</span>, alors</p>
+    <div data-tex-display>\overline{z^{n+1}}=\overline{z^n z}
+      =\overline{z^n}\,\bar z=(\bar z)^n\bar z=(\bar z)^{n+1}.</div>
+    <p class="sm">La récurrence prouve le résultat pour <span data-tex>n\ge1</span>. Au rang zéro, les deux membres valent <span data-tex>1</span> avec la convention <span data-tex>0^0=1</span> de ce chapitre. Pour <span data-tex>n=-p&lt;0</span> et <span data-tex>z\ne0</span>, la règle de l’inverse donne</p>
+    <div data-tex-display>\overline{z^{-p}}=\frac1{\overline{z^p}}
+      =\frac1{(\bar z)^p}=(\bar z)^{-p}.</div>
   </div>
 </section>
 
-<!-- 5 Viète -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Relations coefficients–racines</div>
+<section class="slide" id="conjugue-exemples">
+  <div class="eyebrow"><span class="dot"></span>Conjugaison et opérations · Exemples</div>
+  <h2>Jusqu’où porte la barre de conjugaison&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Un produit</span>
+    <p class="sm">La barre porte sur le produit entier. On conjugue donc ses deux facteurs.</p>
+    <div data-tex-display>\overline{(1-2\mathrm i)(2+3\mathrm i)}
+      =(1+2\mathrm i)(2-3\mathrm i)=2+6+\mathrm i(4-3)=8+\mathrm i.</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Un quotient</span>
+    <p class="sm">On conjugue le numérateur et le dénominateur, puis on rend le dénominateur réel.</p>
+    <div data-tex-display>\overline{\left(\frac{\mathrm i}{1+\mathrm i}\right)}
+      =\frac{-\mathrm i}{1-\mathrm i}
+      =\frac{-\mathrm i(1+\mathrm i)}{2}
+      =\frac12-\frac12\mathrm i.</div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Une puissance</span>
+    <p class="sm">On conjugue la base et on conserve l’exposant. On peut aussi calculer le cube d’abord.</p>
+    <div data-tex-display>\overline{\mathrm i^3}=(-\mathrm i)^3=\mathrm i,
+      \qquad \overline{\mathrm i^3}=\overline{-\mathrm i}=\mathrm i.</div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-5" data-method="5">
+  <div class="eyebrow"><span class="dot"></span>Méthode 5 sur 7</div>
+  <h2>Conjuguer avant de développer</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Question</span>
+        <p class="sm">On considère le nombre complexe</p>
+        <div data-tex-display>z=\frac{(3+2\mathrm i)(1-\mathrm i)}{(1+2\mathrm i)^2}.</div>
+        <p class="sm">Déterminer la forme algébrique de <span data-tex>\bar z</span>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Conjuguer séparément les deux facteurs du numérateur et la base de la puissance au dénominateur. Réduire ensuite ce quotient à un dénominateur réel.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-5">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-5">
+      <div class="card green">
+        <span class="tag">1. Conjuguer chaque facteur</span>
+        <div data-tex-display>\begin{aligned}
+          \bar z&amp;=\frac{(3-2\mathrm i)(1+\mathrm i)}{(1-2\mathrm i)^2}\\
+          &amp;=\frac{3+2+\mathrm i(3-2)}{1-4\mathrm i-4}
+          =\frac{5+\mathrm i}{-3-4\mathrm i}.
+        \end{aligned}</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2. Multiplier par le conjugué du dénominateur</span>
+        <div data-tex-display>\begin{aligned}
+          \bar z&amp;=\frac{(5+\mathrm i)(-3+4\mathrm i)}{(-3)^2+4^2}\\
+          &amp;=\frac{-15-4+\mathrm i(20-3)}{25}\\
+          &amp;=\boxed{-\frac{19}{25}+\frac{17}{25}\mathrm i}.
+        \end{aligned}</div>
+        <p class="sm">Pour vérifier, on multiplie le résultat par <span data-tex>-3-4\mathrm i</span>. On retrouve bien <span data-tex>5+\mathrm i</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" id="polynomes">
+  <div class="num-big">3</div>
+  <h1>Équations du second degré<br>et polynômes</h1>
+</section>
+
+<section class="slide" id="carre-reel">
+  <div class="eyebrow"><span class="dot"></span>Du carré au second degré</div>
+  <h2>Un carré peut-il être négatif&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Un premier exemple</span>
+    <p class="sm">Dans <span data-tex>\mathbb R</span>, aucun carré ne vaut <span data-tex>-9</span>. Dans <span data-tex>\mathbb C</span>, on a <span data-tex>(3\mathrm i)^2=-9</span>. Une différence de deux carrés fait apparaître toutes les solutions.</p>
+    <div data-tex-display>\begin{aligned}
+      z^2=-9 &amp;\iff z^2-(3\mathrm i)^2=0\\
+             &amp;\iff (z-3\mathrm i)(z+3\mathrm i)=0\\
+             &amp;\iff z=3\mathrm i\quad\text{ou}\quad z=-3\mathrm i.
+    \end{aligned}</div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Équation générale</span>
+    <p class="sm">Pour <span data-tex>t\in\mathbb R</span>, les solutions complexes de <span data-tex>z^2=t</span> sont données par</p>
+    <div data-tex-display>\begin{array}{c|c|c}
+      t&gt;0 &amp; t=0 &amp; t&lt;0\\ \hline
+      z=\pm\sqrt{t} &amp; z=0 &amp; z=\pm\mathrm i\sqrt{-t}
+    \end{array}</div>
+    <p class="sm">Lorsque <span data-tex>t\ne0</span>, on obtient deux solutions opposées. Sous chaque radical figure un réel positif.</p>
+  </div>
+</section>
+
+<section class="slide" id="discriminant">
+  <div class="eyebrow"><span class="dot"></span>Second degré à coefficients réels</div>
+  <h2>Combien y a-t-il de solutions&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Discriminant</span>
+    <p class="sm">On cherche les solutions dans <span data-tex>\mathbb C</span> de l’équation <span data-tex>az^2+bz+c=0</span>, où <span data-tex>a,b,c</span> sont réels et <span data-tex>a\ne0</span>. Le <b>discriminant</b> du trinôme est le réel</p>
+    <div data-tex-display>\boxed{\Delta=b^2-4ac.}</div>
+  </div>
+  <div class="table-wrap" style="max-width:min(88ch,100%)">
+    <table class="restes">
+      <caption>Les trois cas du théorème du second degré</caption>
+      <thead><tr><th scope="col">Signe</th><th scope="col">Racines</th><th scope="col">Valeurs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span data-tex>\Delta&gt;0</span></th><td>Deux réelles distinctes</td><td><span data-tex>\dfrac{-b\pm\sqrt\Delta}{2a}</span></td></tr>
+        <tr><th scope="row"><span data-tex>\Delta=0</span></th><td>Une réelle double</td><td><span data-tex>-\dfrac b{2a}</span></td></tr>
+        <tr><th scope="row"><span data-tex>\Delta&lt;0</span></th><td>Deux non réelles conjuguées</td><td><span data-tex>\dfrac{-b\pm\mathrm i\sqrt{-\Delta}}{2a}</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Pour <span data-tex>z^2-4z+5=0</span>, on calcule <span data-tex>\Delta=16-20=-4</span>. On obtient <span data-tex>z=(4\pm2\mathrm i)/2</span>, soit <span data-tex>2+\mathrm i</span> et <span data-tex>2-\mathrm i</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="preuve-second-degre">
+  <div class="eyebrow"><span class="dot"></span>Démonstration du théorème</div>
+  <h2>Retrouver les trois cas avec un seul carré</h2>
+  <div class="card demo">
+    <span class="tag">Compléter le carré</span>
+    <p class="sm">En multipliant le trinôme par <span data-tex>4a</span>, on évite les fractions dans la forme canonique.</p>
+    <div data-tex-display>\begin{aligned}
+      4a(az^2+bz+c)&amp;=4a^2z^2+4abz+b^2-b^2+4ac\\
+                    &amp;=(2az+b)^2-\Delta.
+    \end{aligned}</div>
+    <p class="sm">Puisque <span data-tex>4a\ne0</span>, on a <span data-tex>az^2+bz+c=0\iff(2az+b)^2=\Delta</span>. On reconnaît l’équation précédente avec <span data-tex>t=\Delta</span>.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Le cas d’un discriminant négatif</span>
+    <p class="sm">Si <span data-tex>\Delta&lt;0</span>, alors <span data-tex>-\Delta&gt;0</span> et <span data-tex>(\mathrm i\sqrt{-\Delta})^2=\Delta</span>. Ainsi</p>
+    <div data-tex-display>2az+b=\pm\mathrm i\sqrt{-\Delta}\quad\iff\quad
+      z=\frac{-b\pm\mathrm i\sqrt{-\Delta}}{2a}.</div>
+    <p class="sm">Les deux valeurs ont même partie réelle et des parties imaginaires opposées, toutes deux non nulles.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Pour <span data-tex>z^2+z+1=0</span>, l’équation devient <span data-tex>(2z+1)^2=-3</span>. Les solutions sont <span data-tex>\dfrac{-1+\mathrm i\sqrt3}{2}</span> et <span data-tex>\dfrac{-1-\mathrm i\sqrt3}{2}</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="atelier-delta" aria-labelledby="ad-titre">
+  <div class="eyebrow tp"><span class="dot"></span>Atelier interactif · Second degré</div>
+  <h2 id="ad-titre">Quand les deux racines se rejoignent</h2>
+  <div class="ad-cadre">
+    <figure>
+      <svg id="ad-figure" viewBox="-305 -208 610 406" role="img" aria-labelledby="ad-svg-titre ad-desc">
+        <title id="ad-svg-titre">Racines du trinôme dans le plan complexe</title>
+        <desc id="ad-desc">Les points représentent les solutions de l’équation. Le losange marque leur milieu.</desc>
+        <defs>
+          <pattern id="ad-grille" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M50 0H0V50" stroke="var(--violet-soft)" stroke-width="1.5" stroke-opacity=".35" fill="none"/>
+          </pattern>
+          <marker id="ad-pointe" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5 0 10 2.5 5Z" fill="var(--paper-dim)"/>
+          </marker>
+        </defs>
+        <rect x="-250" y="-150" width="500" height="300" fill="url(#ad-grille)" stroke="var(--line)"/>
+        <g fill="none" stroke="var(--paper-dim)" stroke-width="1.6">
+          <path d="M-259 0H288" marker-end="url(#ad-pointe)"/>
+          <path d="M0 159V-190" marker-end="url(#ad-pointe)"/>
+          <path d="M-250 -4v8M-200 -4v8M-150 -4v8M-100 -4v8M-50 -4v8M50 -4v8M100 -4v8M150 -4v8M200 -4v8M250 -4v8M-4 -150h8M-4 -100h8M-4 -50h8M-4 50h8M-4 100h8M-4 150h8"/>
+        </g>
+        <g class="ad-reperes">
+          <text x="-250" y="181">−5</text><text x="-200" y="181">−4</text><text x="-150" y="181">−3</text>
+          <text x="-100" y="181">−2</text><text x="-50" y="181">−1</text><text x="0" y="181">0</text>
+          <text x="50" y="181">1</text><text x="100" y="181">2</text><text x="150" y="181">3</text>
+          <text x="200" y="181">4</text><text x="250" y="181">5</text>
+          <text x="-277" y="-143">3</text><text x="-277" y="-93">2</text><text x="-277" y="-43">1</text>
+          <text x="-277" y="57">−1</text><text x="-277" y="107">−2</text><text x="-277" y="157">−3</text>
+          <text x="279" y="26">Re</text><text x="25" y="-177">Im</text>
+        </g>
+        <path id="ad-verticale" d="M0 -150V150" stroke="var(--amber)" stroke-dasharray="5 6" stroke-width="2" opacity=".8"/>
+        <line id="ad-segment" stroke="var(--violet-soft)" stroke-width="4" stroke-linecap="round"/>
+        <g id="ad-paire" stroke="var(--paper)" stroke-width="2.25">
+          <circle id="ad-a" r="8" fill="var(--rose)"/>
+          <circle id="ad-b" r="8" fill="var(--green)"/>
+        </g>
+        <path id="ad-centre" d="M0 -9L9 0 0 9 -9 0Z" fill="var(--amber)" stroke="var(--indigo)" stroke-width="2"/>
+        <g class="ad-labels">
+          <text id="ad-la" fill="var(--rose)">z₁</text>
+          <text id="ad-lb" fill="var(--green)">z₂</text>
+          <text id="ad-double" fill="var(--amber)" y="-23">z₁ = z₂</text>
+        </g>
+      </svg>
+      <figcaption><span class="ad-losange" aria-hidden="true"></span>Affixe du milieu <span id="ad-milieu"></span></figcaption>
+    </figure>
+    <div class="ad-panneau">
+      <div class="ad-resultats" aria-live="polite" aria-atomic="true">
+        <div id="ad-equation"></div>
+        <div id="ad-calcul"></div>
+        <div class="ad-racines">
+          <span id="ad-z1"></span><span id="ad-z2"></span><span id="ad-z0"></span>
+        </div>
+        <p id="ad-nature" class="sm"></p>
+      </div>
+      <div class="ad-reglages">
+        <label for="ad-p"><span>Coefficient <i>p</i> de <i>z</i></span><output id="ad-vp" for="ad-p">−4</output></label>
+        <input id="ad-p" type="range" min="-4" max="4" step="1" value="-4">
+        <label for="ad-q"><span>Terme constant <i>q</i></span><output id="ad-vq" for="ad-q">5</output></label>
+        <input id="ad-q" type="range" min="-4" max="9" step="1" value="5">
+      </div>
+      <div class="ad-choix" role="group" aria-labelledby="ad-exemples">
+        <span class="sm" id="ad-exemples">Pour <i>p</i> = −4</span>
+        <button type="button" data-ad="3"><i>q</i> = 3</button>
+        <button type="button" data-ad="4"><i>q</i> = 4</button>
+        <button type="button" data-ad="5"><i>q</i> = 5</button>
+      </div>
+      <p class="sm muted" id="ad-note">À <i>p</i> fixé, augmente <i>q</i>. Les racines se rapprochent sur l’axe réel, se confondent pour <i>q</i> = <i>p</i>²/4 puis s’écartent à la verticale.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" id="somme-produit">
+  <div class="eyebrow"><span class="dot"></span>Racines d’un trinôme</div>
+  <h2>Vérifier les solutions par leur somme et leur produit</h2>
+  <div class="card">
+    <span class="tag">Factorisation</span>
+    <p class="sm">Notons <span data-tex>z_1,z_2</span> les racines, avec <span data-tex>z_1=z_2</span> si <span data-tex>\Delta=0</span>. Pour <span data-tex>\delta^2=\Delta</span>, la différence des carrés donne</p>
+    <div data-tex-display>\begin{aligned}
+      az^2+bz+c &amp;=\frac{(2az+b-\delta)(2az+b+\delta)}{4a}\\
+                 &amp;=a(z-z_1)(z-z_2).
+    \end{aligned}</div>
+  </div>
+  <div class="card amber">
+    <span class="tag">Somme et produit</span>
+    <p class="sm">Le développement donne <span data-tex>az^2-a(z_1+z_2)z+az_1z_2</span>. En identifiant les coefficients de <span data-tex>z</span> et les termes constants, on obtient</p>
+    <div data-tex-display>\boxed{z_1+z_2=-\frac ba,\qquad z_1z_2=\frac ca.}</div>
+  </div>
+  <div class="card green">
+    <span class="tag">Vérification</span>
+    <p class="sm">Les nombres <span data-tex>2+3\mathrm i</span> et <span data-tex>2-3\mathrm i</span> ont pour somme <span data-tex>4</span> et pour produit <span data-tex>2^2+3^2=13</span>. On retrouve exactement le trinôme attendu.</p>
+    <div data-tex-display>(z-2-3\mathrm i)(z-2+3\mathrm i)=z^2-4z+13.</div>
+  </div>
+</section>
+
+<section class="slide method" id="methode-6" data-method="6">
+  <div class="eyebrow"><span class="dot"></span>Méthode 6 sur 7</div>
+  <h2>Se ramener au second degré</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <p class="sm">Résoudre dans <span data-tex>\mathbb C</span> les deux équations suivantes.</p>
+        <div data-tex-display>\begin{aligned}
+          1.\ &amp;9z^2-6z+5=0\\[3pt]
+          2.\ &amp;z=2-\frac2z
+        \end{aligned}</div>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Dans la seconde équation, quelle valeur faut-il exclure avant de multiplier par <span data-tex>z</span>&nbsp;? Vérifier ensuite que les solutions trouvées sont admissibles.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-6">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-6">
+      <div class="card green">
+        <span class="tag">1 · Calcul direct</span>
+        <div data-tex-display>\Delta=(-6)^2-4\times9\times5=-144.</div>
+        <p class="sm">On a <span data-tex>\sqrt{-\Delta}=12</span>. Les deux racines sont donc</p>
+        <div data-tex-display>z=\frac{6\pm12\mathrm i}{18}=\boxed{\frac13\pm\frac23\mathrm i}.</div>
+      </div>
+      <div class="card green">
+        <span class="tag">2 · Équation avec un quotient</span>
+        <p class="sm">L’équation exige <span data-tex>z\ne0</span>. Sous cette condition,</p>
+        <div data-tex-display>z=2-\frac2z\iff z^2-2z+2=0.</div>
+        <p class="sm">Comme <span data-tex>\Delta=4-8=-4</span>, les deux racines sont <span data-tex>1+\mathrm i</span> et <span data-tex>1-\mathrm i</span>. Elles sont non nulles, donc</p>
+        <div data-tex-display>\boxed{S=\{1+\mathrm i,\ 1-\mathrm i\}.}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="degre-racine">
+  <div class="eyebrow"><span class="dot"></span>Équations polynomiales</div>
+  <h2>Lire le degré et reconnaître une racine</h2>
+  <div class="card">
+    <span class="tag">Définitions</span>
+    <p class="sm">Soient <span data-tex>n\in\mathbb N</span> et <span data-tex>a_0,\ldots,a_n</span> des nombres complexes avec <span data-tex>a_n\ne0</span>. La fonction <span data-tex>P</span> définie sur <span data-tex>\mathbb C</span> par</p>
+    <div data-tex-display>P(z)=\sum_{k=0}^n a_kz^k</div>
+    <p class="sm">est une fonction <b>polynôme de degré</b> <span data-tex>n</span>. On note <span data-tex>\deg P=n</span>. Si <span data-tex>n=0</span>, c’est la constante non nulle <span data-tex>a_0</span>. Le polynôme est <b>unitaire</b> si <span data-tex>a_n=1</span>. Il est <b>à coefficients réels</b> si tous les <span data-tex>a_k</span> sont réels.</p>
+    <p class="sm">Une <b>racine</b> de <span data-tex>P</span> est un nombre <span data-tex>\alpha</span> tel que <span data-tex>P(\alpha)=0</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <p class="sm">Le polynôme <span data-tex>P(z)=z^3-3z^2+4z-2</span> est unitaire de degré <span data-tex>3</span>. Comme <span data-tex>P(1)=1-3+4-2=0</span>, le nombre <span data-tex>1</span> est l’une de ses racines.</p>
+  </div>
+  <div class="card rose">
+    <span class="tag">Le polynôme nul</span>
+    <p class="sm">Si tous les coefficients sont nuls, tout complexe est racine. Aucune valeur de <span data-tex>n</span> ne vérifie alors la condition <span data-tex>a_n\ne0</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="racines-conjuguees">
+  <div class="eyebrow"><span class="dot"></span>Polynômes à coefficients réels</div>
+  <h2>Pourquoi les racines non réelles vont-elles par paires&nbsp;?</h2>
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <span class="tag">Propriété et démonstration</span>
+        <p class="sm">Si les coefficients de <span data-tex>P</span> sont réels, chacun vérifie <span data-tex>\overline{a_k}=a_k</span>. En conjuguant terme à terme, on obtient</p>
+        <div data-tex-display>\overline{P(z)}=\sum_{k=0}^n a_k\bar z^{\,k}=P(\bar z).</div>
+        <p class="sm">Si <span data-tex>P(\alpha)=0</span>, alors <span data-tex>P(\bar\alpha)=\overline{0}=0</span>. Si <span data-tex>\alpha</span> n’est pas réel, son conjugué est donc une seconde racine, distincte de <span data-tex>\alpha</span>.</p>
+      </div>
+      <div class="card rose">
+        <span class="tag">Importance de l’hypothèse</span>
+        <p class="sm">Le polynôme <span data-tex>R(z)=z-\mathrm i</span> a un coefficient non réel. On a <span data-tex>R(\mathrm i)=0</span> mais <span data-tex>R(-\mathrm i)=-2\mathrm i\ne0</span>.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 344 227" role="img" aria-label="Les points qui représentent les racines 2 plus i et 2 moins i sont symétriques par rapport à l’axe réel." style="width:100%;display:block;max-height:17rem;margin:auto">
+        <path d="M16 50H326M16 178H326M134 14V214M198 14V214M262 14V214" fill="none" stroke="#9B95C4" stroke-width=".8" opacity=".5"/>
+        <path d="M13 114H332M70 215V9" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M332 114l-8-4v8zM70 9l-4 8h8z" fill="currentColor"/>
+        <path d="M198 50V178" fill="none" stroke="#B79CFF" stroke-width="1.7" stroke-dasharray="4 4"/>
+        <path d="M191 82h14M191 146h14M185 114v-13h13" fill="none" stroke="#B79CFF" stroke-width="1.6"/>
+        <path d="M134 110v8M66 50h8M66 178h8" stroke="currentColor" stroke-width="1.4"/>
+        <g fill="currentColor" font-size="13">
+          <text x="52" y="131">O</text><text x="129" y="131">1</text><text x="206" y="131">2</text>
+          <text x="56" y="54">i</text><text x="44" y="182">−i</text><text x="304" y="104">Re</text><text x="79" y="21">Im</text>
+        </g>
+        <g fill="#F0A202"><circle cx="198" cy="50" r="4.6"/><text x="210" y="42" font-size="16">2 + i</text></g>
+        <g fill="#3ECF8E"><circle cx="198" cy="178" r="4.6"/><text x="210" y="198" font-size="16">2 − i</text></g>
+      </svg>
+      <div class="card green">
+        <span class="tag">Exemple</span>
+        <p class="sm">Les deux racines de <span data-tex>z^2-4z+5</span> se correspondent par symétrie par rapport à l’axe réel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="difference-puissances">
+  <div class="eyebrow"><span class="dot"></span>Identité remarquable</div>
+  <h2>Factoriser une différence de puissances</h2>
+  <div class="card">
+    <span class="tag">Du carré au cube</span>
+    <div data-tex-display>\begin{aligned}
+      z^2-\alpha^2&amp;=(z-\alpha)(z+\alpha),\\
+      z^3-\alpha^3&amp;=(z-\alpha)(z^2+\alpha z+\alpha^2).
+    \end{aligned}</div>
+    <p class="sm">Dans le second facteur, l’exposant de <span data-tex>z</span> diminue d’une unité quand celui de <span data-tex>\alpha</span> augmente d’une unité.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Formule générale</span>
+    <p class="sm">Pour tous <span data-tex>z,\alpha\in\mathbb C</span> et tout entier <span data-tex>n\ge1</span>,</p>
+    <div data-tex-display>\boxed{z^n-\alpha^n=(z-\alpha)\sum_{k=0}^{n-1}z^{n-1-k}\alpha^k.}</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration par télescopage</span>
+    <p class="sm">Posons <span data-tex>u_k=z^{n-k}\alpha^k</span> pour <span data-tex>0\le k\le n</span>. En distribuant le facteur <span data-tex>z-\alpha</span>, le terme d’indice <span data-tex>k</span> devient <span data-tex>u_k-u_{k+1}</span>. Les termes intermédiaires s’annulent deux à deux.</p>
+    <div data-tex-display>\sum_{k=0}^{n-1}(u_k-u_{k+1})=u_0-u_n=z^n-\alpha^n.</div>
+  </div>
+</section>
+
+<section class="slide" id="racine-facteur">
+  <div class="eyebrow"><span class="dot"></span>Théorème de factorisation</div>
+  <h2>Passer d’une racine à un facteur</h2>
+  <div class="card amber">
+    <span class="tag">Équivalence</span>
+    <p class="sm">Soient <span data-tex>P</span> un polynôme de degré <span data-tex>n\ge1</span> et <span data-tex>\alpha\in\mathbb C</span>. Le nombre <span data-tex>\alpha</span> est racine de <span data-tex>P</span> si et seulement s’il existe un polynôme <span data-tex>Q</span> de degré <span data-tex>n-1</span> tel que</p>
+    <div data-tex-display>\forall z\in\mathbb C,\qquad P(z)=(z-\alpha)Q(z).</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Sens direct</span>
+    <p class="sm">Supposons <span data-tex>P(\alpha)=0</span>. Soustraire cette valeur fait apparaître des différences de puissances.</p>
+    <div data-tex-display>\begin{aligned}
+      P(z)&amp;=P(z)-P(\alpha)=\sum_{k=1}^n a_k(z^k-\alpha^k)\\
+          &amp;=(z-\alpha)\underbrace{\sum_{k=1}^n a_k\sum_{j=0}^{k-1}z^{k-1-j}\alpha^j}_{Q(z)}.
+    \end{aligned}</div>
+    <p class="sm">Le terme de plus haut degré de <span data-tex>Q</span> est <span data-tex>a_n z^{n-1}</span>. Seuls <span data-tex>k=n</span> et <span data-tex>j=0</span> le produisent, et <span data-tex>a_n\ne0</span>. Ainsi <span data-tex>\deg Q=n-1</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Réciproque</span>
+    <p class="sm">En remplaçant <span data-tex>z</span> par <span data-tex>\alpha</span> dans la forme factorisée, on trouve <span data-tex>P(\alpha)=(\alpha-\alpha)Q(\alpha)=0</span>.</p>
+  </div>
+</section>
+
+<section class="slide" id="nombre-racines">
+  <div class="eyebrow"><span class="dot"></span>Démonstration par récurrence</div>
+  <h2>Combien de racines distinctes au maximum&nbsp;?</h2>
+  <div class="card amber">
+    <span class="tag">Théorème</span>
+    <p class="sm">Pour tout <span data-tex>n\in\mathbb N</span>, un polynôme non nul de degré <span data-tex>n</span> admet <b>au plus <span data-tex>n</span> racines distinctes</b> dans <span data-tex>\mathbb C</span>.</p>
+  </div>
+  <div class="card demo">
+    <span class="tag">Initialisation et hérédité</span>
+    <p class="sm"><b>Au degré zéro</b>, une constante non nulle n’a aucune racine.</p>
+    <p class="sm"><b>Passage du degré <span data-tex>n</span> au degré <span data-tex>n+1</span>.</b> Supposons la propriété vraie au degré <span data-tex>n</span>. Soit <span data-tex>P</span> de degré <span data-tex>n+1</span>. S’il n’a aucune racine, la borne est vérifiée. Sinon, choisissons une racine <span data-tex>\alpha</span> et écrivons</p>
+    <div data-tex-display>P(z)=(z-\alpha)Q(z),\qquad \deg Q=n.</div>
+    <p class="sm">Pour toute autre racine <span data-tex>\beta\ne\alpha</span>, on a <span data-tex>0=(\beta-\alpha)Q(\beta)</span>. Comme <span data-tex>\beta-\alpha\ne0</span>, il vient <span data-tex>Q(\beta)=0</span>. Par hypothèse de récurrence, il y a donc au plus <span data-tex>n</span> autres racines. En comptant <span data-tex>\alpha</span>, on en trouve au plus <span data-tex>n+1</span>. La propriété est démontrée.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Quand peut-on s’arrêter&nbsp;?</span>
+    <p class="sm">Reprenons le polynôme de degré trois étudié plus haut. On vérifie en développant que</p>
+    <div data-tex-display>z^3-3z^2+4z-2=(z-1)(z^2-2z+2).</div>
+    <p class="sm">La méthode 6 a donné les zéros du second facteur. On a donc trois racines distinctes, <span data-tex>1</span>, <span data-tex>1+\mathrm i</span> et <span data-tex>1-\mathrm i</span>. La liste est complète.</p>
+  </div>
+</section>
+
+<section class="slide method" id="methode-7" data-method="7">
+  <div class="eyebrow"><span class="dot"></span>Méthode 7 sur 7</div>
+  <h2>Résoudre une équation du troisième degré</h2>
+  <div class="two-col top">
+    <div>
+      <div class="card amber">
+        <span class="tag">Questions</span>
+        <p class="sm">On pose <span data-tex>P(z)=2z^3+3z-5</span>.</p>
+        <p class="sm"><b>1.</b> Vérifier que <span data-tex>1</span> est une racine de <span data-tex>P</span>.</p>
+        <p class="sm"><b>2.</b> Déterminer les réels <span data-tex>a,b,c</span> tels que, pour tout <span data-tex>z\in\mathbb C</span>,</p>
+        <div data-tex-display>P(z)=(z-1)(az^2+bz+c).</div>
+        <p class="sm"><b>3.</b> Résoudre <span data-tex>P(z)=0</span> dans <span data-tex>\mathbb C</span>.</p>
+      </div>
+      <div class="card demo">
+        <span class="tag">Indication</span>
+        <p class="sm">Le coefficient de <span data-tex>z^2</span> dans <span data-tex>P</span> est nul. Il fournit une équation au même titre que les trois autres coefficients.</p>
+      </div>
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="solution-7">Afficher la solution</button>
+    </div>
+    <div class="answer" hidden id="solution-7">
+      <div class="card green">
+        <span class="tag">1 et 2 · Identifier les coefficients</span>
+        <p class="sm">On a <span data-tex>P(1)=2+3-5=0</span>. Le facteur <span data-tex>z-1</span> convient. En développant le produit proposé, on obtient</p>
+        <div data-tex-display>az^3+(b-a)z^2+(c-b)z-c.</div>
+        <p class="sm">L’identification donne <span data-tex>a=2</span>, <span data-tex>b-a=0</span>, <span data-tex>c-b=3</span> et <span data-tex>-c=-5</span>. Ainsi <span data-tex>(a,b,c)=(2,2,5)</span> et</p>
+        <div data-tex-display>P(z)=(z-1)(2z^2+2z+5).</div>
+      </div>
+      <div class="card green">
+        <span class="tag">3 · Résoudre</span>
+        <p class="sm">Le premier facteur s’annule en <span data-tex>1</span>. Le second a pour discriminant <span data-tex>2^2-4\times2\times5=-36</span>. Il s’annule pour <span data-tex>z=(-2\pm6\mathrm i)/4</span>. Finalement,</p>
+        <div data-tex-display>\boxed{S=\left\{1,\ -\frac12+\frac32\mathrm i,\ -\frac12-\frac32\mathrm i\right\}.}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="multiplicite">
+  <div class="eyebrow"><span class="dot"></span>Factorisation complète</div>
+  <h2>Comment compter une racine répétée&nbsp;?</h2>
+  <div class="card">
+    <span class="tag">Multiplicité</span>
+    <p class="sm">Une racine <span data-tex>\alpha</span> de <span data-tex>P</span> est de <b>multiplicité</b> <span data-tex>m\ge1</span> si l’on peut écrire</p>
+    <div data-tex-display>P(z)=(z-\alpha)^m Q(z),\qquad Q(\alpha)\ne0.</div>
+    <p class="sm">La condition <span data-tex>Q(\alpha)\ne0</span> signifie que l’on a extrait tous les facteurs <span data-tex>z-\alpha</span>. Pour <span data-tex>m=1</span>, la racine est simple. Pour <span data-tex>m=2</span>, elle est double.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Exemple</span>
+    <div data-tex-display>(z-2)^2(z+1)=z^3-3z^2+4.</div>
+    <p class="sm">Il y a deux racines distinctes, <span data-tex>2</span> et <span data-tex>-1</span>. Avec leurs multiplicités, la liste est <span data-tex>2,\ 2,\ -1</span>.</p>
+  </div>
+  <div class="card amber">
+    <span class="tag">Théorème de d’Alembert-Gauss · admis</span>
+    <p class="sm">Tout polynôme complexe de degré <span data-tex>n\ge1</span> se décompose en facteurs du premier degré sur <span data-tex>\mathbb C</span>. Si son coefficient dominant est <span data-tex>a_n</span>, on peut donc écrire</p>
+    <div data-tex-display>P(z)=a_n(z-z_1)\cdots(z-z_n).</div>
+    <p class="sm">La liste <span data-tex>z_1,\ldots,z_n</span> contient exactement <span data-tex>n</span> racines, <b>comptées avec leur multiplicité</b>.</p>
+  </div>
+</section>
+
+<section class="slide" id="viete">
+  <div class="eyebrow"><span class="dot"></span>Relations entre racines et coefficients</div>
   <h2>Les formules de Viète</h2>
   <div class="card amber">
-    <span class="tag">Propriété (admise)</span>
-    <p class="sm">Pour <span data-tex>P(z)=\sum_{k=0}^{n}\alpha_k z^k</span> (degré <span data-tex>n</span>, <span data-tex>\alpha_n\neq0</span>) :</p>
-    <div data-tex-display>\text{somme des racines} = -\frac{\alpha_{n-1}}{\alpha_n}</div>
-    <div data-tex-display>\text{produit des racines} = (-1)^n\frac{\alpha_0}{\alpha_n}</div>
+    <span class="tag">Somme et produit des racines</span>
+    <p class="sm">Soit <span data-tex>P(z)=\sum_{k=0}^n a_k z^k</span>, avec <span data-tex>n\ge1</span> et <span data-tex>a_n\ne0</span>. En comptant les racines <span data-tex>z_1,\ldots,z_n</span> de <span data-tex>P</span> avec leur multiplicité, on a</p>
+    <div data-tex-display>\boxed{\sum_{k=1}^{n}z_k=-\frac{a_{n-1}}{a_n},\qquad \prod_{k=1}^{n}z_k=(-1)^n\frac{a_0}{a_n}.}</div>
+  </div>
+  <div class="card demo">
+    <span class="tag">Démonstration à partir de la factorisation complète</span>
+    <p class="sm">Développons <span data-tex>a_n(z-z_1)\cdots(z-z_n)</span> en ne regardant que deux coefficients.</p>
+    <p class="sm"><b>Pour obtenir <span data-tex>z^{n-1}</span></b>, on choisit <span data-tex>-z_k</span> dans un seul facteur et <span data-tex>z</span> dans chacun des autres. En sommant ces <span data-tex>n</span> contributions, on trouve <span data-tex>a_{n-1}=-a_n(z_1+\cdots+z_n)</span>.</p>
+    <p class="sm"><b>Pour le terme constant</b>, on choisit <span data-tex>-z_k</span> dans tous les facteurs. On obtient <span data-tex>a_0=a_n(-1)^nz_1\cdots z_n</span>. Il reste à diviser par <span data-tex>a_n</span> et à utiliser <span data-tex>((-1)^n)^2=1</span>.</p>
+  </div>
+  <div class="card green">
+    <span class="tag">Vérification sur une racine double</span>
+    <p class="sm">Pour <span data-tex>z^3-3z^2+4</span>, on retrouve <span data-tex>2+2-1=3</span> et <span data-tex>2\times2\times(-1)=-4</span>.</p>
   </div>
 </section>
 
-<!-- 5 exemple Viète -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Application</div>
-  <h2>Racine évidente + Viète</h2>
-  <div class="ex">
-    <p class="sm"><span data-tex>P(z)=z^3-2z^2+z-2</span>. Racine évidente : <span data-tex>P(2)=0</span>.</p>
-    <div data-tex-display>z_1+z_2 = 0 \quad\text{et}\quad z_1 z_2 = 1 \;\Rightarrow\; z_1=\mathrm{i},\ z_2=-\mathrm{i}</div>
-    <div data-tex-display>P(z)=\htmlClass{result-tex}{(z-\mathrm{i})(z+\mathrm{i})(z-2)}</div>
+<section class="slide" id="viete-application">
+  <div class="eyebrow"><span class="dot"></span>Applications des formules de Viète</div>
+  <h2>Retrouver les racines ou reconstruire le polynôme</h2>
+  <div class="two-col top">
+    <div class="card">
+      <span class="tag">Chercher deux racines inconnues</span>
+      <p class="sm">Posons <span data-tex>P(z)=z^3-2z^2+z-2</span>. On vérifie que <span data-tex>P(2)=0</span>. Notons <span data-tex>u</span> et <span data-tex>v</span> les deux autres racines, comptées avec multiplicité.</p>
+      <div data-tex-display>\begin{cases}
+        2+u+v=2,\\
+        2uv=2
+      \end{cases}
+      \iff
+      \begin{cases}
+        v=-u,\\
+        uv=1.
+      \end{cases}</div>
+      <p class="sm">Ainsi <span data-tex>-u^2=1</span>. Les deux racines cherchées sont <span data-tex>\mathrm i</span> et <span data-tex>-\mathrm i</span>. On retrouve</p>
+      <div data-tex-display>\begin{aligned}
+        P(z)&amp;=(z-2)(z^2+1)\\
+            &amp;=(z-2)(z-\mathrm i)(z+\mathrm i).
+      \end{aligned}</div>
+    </div>
+    <div class="card green" style="margin-top:0">
+      <span class="tag">Partir de deux racines conjuguées</span>
+      <p class="sm">Cherchons le trinôme unitaire de racines <span data-tex>u=1+2\mathrm i</span> et <span data-tex>v=1-2\mathrm i</span>. Leur somme et leur produit valent</p>
+      <div data-tex-display>u+v=2,\qquad uv=1^2+2^2=5.</div>
+      <p class="sm">Le trinôme est donc</p>
+      <div data-tex-display>(z-u)(z-v)=z^2-2z+5.</div>
+      <p class="sm">Plus généralement, pour <span data-tex>\alpha=x+\mathrm i y</span> avec <span data-tex>x,y\in\mathbb R</span>,</p>
+      <div data-tex-display>(z-\alpha)(z-\bar\alpha)=z^2-2xz+x^2+y^2.</div>
+      <p class="sm">Ces deux racines conjuguées donnent un trinôme unitaire à coefficients réels.</p>
+    </div>
   </div>
-  <p class="sm muted" style="margin-top:1rem">Dans <span data-tex>\mathbb{R}</span> : <span data-tex>P(z)=(z^2+1)(z-2)</span>.</p>
 </section>
 
-<!-- ===== L'ESSENTIEL ===== -->
-<section class="slide">
-  <div class="eyebrow"><span class="dot"></span>Fiche de révision</div>
-  <h2>L'essentiel du chapitre</h2>
+<section class="slide" id="synthese">
+  <div class="eyebrow"><span class="dot"></span>Chapitre 1 · Synthèse</div>
+  <h2>L’essentiel du chapitre</h2>
   <div class="grid2">
     <div class="card">
-      <span class="tag">Forme algébrique</span>
-      <p class="sm"><span data-tex>z=x+\mathrm{i}y</span> unique, <span data-tex>\mathrm{i}^2=-1</span>. Égalité ⟺ mêmes parties réelle et imaginaire.</p>
+      <span class="tag">Identifier et calculer</span>
+      <p class="sm">Pour <span data-tex>z=a+\mathrm i b</span>, avec <span data-tex>a,b\in\mathbb R</span>, la partie réelle vaut <span data-tex>a</span> et la partie imaginaire vaut <span data-tex>b</span>. Le cycle <span data-tex>1,\mathrm i,-1,-\mathrm i</span> permet de réduire les puissances dans le binôme.</p>
+      <div data-tex-display>(u+v)^n=\sum_{k=0}^n\binom nk u^{n-k}v^k,\qquad n\in\mathbb N.</div>
     </div>
-    <div class="card">
-      <span class="tag">Conjugué</span>
-      <p class="sm"><span data-tex>\bar z=x-\mathrm{i}y</span>. Sert à l'inverse et au quotient (expression conjuguée).</p>
-    </div>
-    <div class="card">
-      <span class="tag">Binôme de Newton</span>
-      <p class="sm"><span data-tex>(u+v)^n=\sum_{k=0}^{n}\binom nk u^{n-k}v^k</span>, coefficients lus dans le triangle de Pascal.</p>
+    <div class="card green">
+      <span class="tag">Conjuguer et diviser</span>
+      <p class="sm">Changer le signe de la partie imaginaire donne <span data-tex>\bar z=a-\mathrm i b</span>. Le produit <span data-tex>z\bar z=a^2+b^2</span> est réel et s’annule uniquement pour <span data-tex>z=0</span>.</p>
+      <div data-tex-display>\frac zw=\frac{z\overline w}{w\overline w},\qquad w\ne0.</div>
     </div>
     <div class="card amber">
-      <span class="tag">Second degré</span>
-      <p class="sm"><span data-tex>\Delta<0</span> : deux racines conjuguées <span data-tex>\tfrac{-b\pm\mathrm{i}\sqrt{-\Delta}}{2a}</span>. Toujours : <span data-tex>az^2+bz+c=a(z-z_1)(z-z_2)</span>.</p>
+      <span class="tag">Résoudre au second degré</span>
+      <p class="sm">Pour <span data-tex>a,b,c\in\mathbb R</span> et <span data-tex>a\ne0</span>, poser <span data-tex>\Delta=b^2-4ac</span> et choisir <span data-tex>\delta</span> tel que <span data-tex>\delta^2=\Delta</span>. Si <span data-tex>\Delta&lt;0</span>, prendre <span data-tex>\delta=\mathrm i\sqrt{-\Delta}</span>.</p>
+      <div data-tex-display>az^2+bz+c=0\iff z=\frac{-b\pm\delta}{2a}.</div>
     </div>
-    <div class="card amber">
-      <span class="tag">Polynômes</span>
-      <p class="sm">Degré <span data-tex>n</span> ⟹ au plus <span data-tex>n</span> racines. Racine <span data-tex>a</span> ⟹ facteur <span data-tex>(z-a)</span>. Viète pour somme/produit.</p>
+    <div class="card rose">
+      <span class="tag">Abaisser le degré</span>
+      <p class="sm">Si <span data-tex>P(\alpha)=0</span> et <span data-tex>\deg P=n\ge1</span>, on a</p>
+      <div data-tex-display>P(X)=(X-\alpha)Q(X),\qquad\deg Q=n-1.</div>
+      <p class="sm">Il y a au plus <span data-tex>n</span> racines distinctes. Dans les formules de Viète, compter chaque racine avec sa multiplicité.</p>
     </div>
   </div>
+  <p class="sm" style="margin-top:1rem"><b>Question de départ.</b> Les deux nombres cherchés sont les racines de <span data-tex>z^2-2z+2=0</span>. Ce sont bien <span data-tex>1+\mathrm i</span> et <span data-tex>1-\mathrm i</span>.</p>
+  <div class="documents">
+    <a href="Complexes-Algebre-Cours.pdf#page=14">Fiche de synthèse <span>PDF</span></a>
+    <a href="#methode-6">Revoir la résolution</a>
+    <a href="../chapitre_2_complexes/complexes-geometrie-COURS.html">Chapitre 2 · Géométrie</a>
+    <a href="../index.html">Maths expertes</a>
+  </div>
+  <p class="sm muted" style="margin-top:1rem">Progression et applications adaptées de <i>Maths expertes, Terminale</i>, LeLivreScolaire.fr, chapitre 1, p. 20 à 30.</p>
 </section>
 
-</div>
+</main>
 
 <div class="controls">
-  <button id="prev">‹</button>
-  <span class="num"><span id="cur">1</span>/<span id="tot">1</span></span>
-  <button id="next">›</button>
+  <button id="prev" aria-label="Diapositive précédente">‹</button>
+  <span class="num" aria-live="polite"><span id="cur">1</span>/<span id="tot">1</span></span>
+  <button id="next" aria-label="Diapositive suivante">›</button>
   <span class="sep"></span>
-  <button id="tocBtn" title="Aller à une partie">Sommaire</button>
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc" title="Aller à une partie">Sommaire</button>
   <span class="sep"></span>
   <label class="toggle" title="Affichage optimisé pour smartphone"><input type="checkbox" id="mobileToggle"><span class="track"></span><span>Mode portable</span></label>
   <span class="sep"></span>
   <button id="printBtn" title="Imprimer en PDF A4">Imprimer PDF</button>
 </div>
 
-<div class="toc-back" id="tocBack"></div>
-<nav class="toc" id="toc" aria-label="Sommaire du chapitre" aria-hidden="true">
-  <h4>Sommaire</h4>
+<dialog class="toc" id="toc" aria-labelledby="sommaire">
+  <div class="title-row">
+    <h2 id="sommaire">Sommaire</h2>
+    <button id="closeToc" type="button" autofocus>Fermer ×</button>
+  </div>
+  <div class="documents">
+    <a href="Complexes-Algebre-Cours.pdf">Cours <span>PDF</span></a>
+  </div>
   <ol id="tocList"></ol>
-</nav>
+</dialog>
 
 <script>
-function renderMath(){
-  document.querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-  document.querySelectorAll('[data-tex-display]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.textContent,el,{displayMode:true,throwOnError:false,trust:true,strict:false});el.dataset.done=1}catch(e){}});
-}
-window.addEventListener('load',()=>setTimeout(renderMath,150));
+const slides = Array.from(document.querySelectorAll('.slide'));
+const byId = id => document.getElementById(id);
+const toc = byId('toc'), tocList = byId('tocList'), mobileToggle = byId('mobileToggle');
+const mq = window.matchMedia('(max-width:820px)');
+let current = 0, manual = false;
+byId('tot').textContent = slides.length;
+function renderMath() {
 
-const slides=[...document.querySelectorAll('.slide')];let i=0;
-const cur=document.getElementById('cur'),tot=document.getElementById('tot'),prog=document.getElementById('prog');
-tot.textContent=slides.length;
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));cur.textContent=i+1;prog.style.width=((i+1)/slides.length*100)+'%';if(slides[i].scrollTop!==undefined)slides[i].scrollTop=0;}
-document.getElementById('next').onclick=()=>show(i+1);
-document.getElementById('prev').onclick=()=>show(i-1);
-document.addEventListener('keydown',e=>{if(document.body.classList.contains('mobile'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
-document.getElementById('printBtn').onclick=()=>window.print();
-
-/* ---------- sommaire ---------- */
-const toc=document.getElementById('toc'),tocBack=document.getElementById('tocBack'),tocList=document.getElementById('tocList');
-function titleOf(h){
-  if(!h)return'Partie';
-  const c=h.cloneNode(true);
-  c.querySelectorAll('br').forEach(b=>b.replaceWith(document.createTextNode(' ')));
-  return c.textContent.replace(/\s+/g,' ').trim();
-}
-(function buildToc(){
-  const entries=[{n:'↑',t:'Début du cours',k:0}];
-  slides.forEach((s,k)=>{
-    if(!s.classList.contains('section'))return;
-    const num=s.querySelector('.num-big');
-    entries.push({n:num?num.textContent.trim():'',t:titleOf(s.querySelector('h1')),k});
-  });
-  entries.forEach(e=>{
-    const li=document.createElement('li'),b=document.createElement('button');
-    b.dataset.i=e.k;
-    const sp=document.createElement('span');sp.className='tnum';sp.textContent=e.n;
-    b.append(sp,document.createTextNode(e.t));
-    li.append(b);tocList.append(li);
-  });
-})();
-function openToc(o){toc.classList.toggle('open',o);tocBack.classList.toggle('open',o);toc.setAttribute('aria-hidden',String(!o));}
-document.getElementById('tocBtn').onclick=()=>openToc(!toc.classList.contains('open'));
-tocBack.onclick=()=>openToc(false);
-tocList.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const n=+b.dataset.i;openToc(false);
-  if(document.body.classList.contains('mobile')){
-    if(n===0)window.scrollTo({top:0,behavior:'smooth'});
-    else slides[n].scrollIntoView({behavior:'smooth',block:'start'});
-  }else show(n);
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openToc(false)});
-
-/* ---------- mode portable ---------- */
-const mobileToggle=document.getElementById('mobileToggle');
-const mq=window.matchMedia('(max-width: 820px)');
-let manual=false;
-function scrollProg(){
-  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-  prog.style.width=(max>4?Math.min(100,h.scrollTop/max*100):100)+'%';
-}
-function setMobile(on){
-  document.body.classList.toggle('mobile',on);
-  mobileToggle.checked=on;
-  openToc(false);
-  if(on){
-    requestAnimationFrame(()=>{
-      if(i>0)slides[i].scrollIntoView({block:'start'});
-      scrollProg();
-    });
-  }else{
-    window.scrollTo(0,0);
-    show(i);
+  if (!window.katex) {
+    document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {el.style.overflowWrap='anywhere'});
+    return;
   }
+  document.querySelectorAll('[data-tex],[data-tex-display]').forEach(el => {
+    katex.render(el.textContent, el, { displayMode:el.hasAttribute('data-tex-display'), throwOnError:false, strict:false });
+    el.dataset.done = '1';
+  });
 }
-mobileToggle.addEventListener('change',e=>{manual=true;setMobile(e.target.checked)});
-mq.addEventListener('change',e=>{if(!manual)setMobile(e.matches)});
-window.addEventListener('scroll',()=>{if(document.body.classList.contains('mobile'))scrollProg()},{passive:true});
+function heading(section) {
+  const title = section.querySelector('h1,h2').cloneNode(true);
+  title.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return title.textContent.replace(/\s+/g,' ').trim();
+}
+slides.forEach((s,k) => {
+  if (!s.id) s.id = 'page-'+(k+1);
+  const li = document.createElement('li'), button = document.createElement('button');
+  const num = document.createElement('span');
+  num.className = 'tnum';
+  num.textContent = String(k+1).padStart(2,'0');
+  if (s.classList.contains('section')) li.className='part';
+  if (s.dataset.method) li.className='item-method';
+  const prefix = s.dataset.method ? 'Méthode '+s.dataset.method+' · ' : '';
+  button.append(num,document.createTextNode(prefix+heading(s)));
+  button.addEventListener('click',()=>{toc.close(); goTo(k);});
+  li.append(button);
+  tocList.append(li);
+});
+function progress() {
+  const root = document.documentElement;
+  const scrollHeight = root.scrollHeight-root.clientHeight;
+  const value = mobileToggle.checked ? (scrollHeight>0 ? root.scrollTop/scrollHeight : 1) : (current+1)/slides.length;
+  byId('prog').style.width = (100*Math.min(1,Math.max(0,value)))+'%';
+}
+function goTo(k,remember=true) {
+  current = Math.max(0,Math.min(slides.length-1,k));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  byId('cur').textContent = current+1;
+  byId('prev').disabled = current===0;
+  byId('next').disabled = current===slides.length-1;
+  const target = slides[current];
+  if (mobileToggle.checked) target.scrollIntoView({block:'start'});
+  else target.scrollTop = 0;
+  if (remember && location.protocol!=='file:') history.replaceState(null,'','#'+target.id);
+  progress();
+}
+function fromHash() {
+  const k = slides.findIndex(s=>'#'+s.id===location.hash);
+  goTo(k<0?0:k,false);
+}
+function setMobile(value) {
+  const k = document.body.classList.contains('mobile') ? getMobilePosition() : current;
+  document.body.classList.toggle('mobile',value);
+  mobileToggle.checked=value;
+  if(!value) window.scrollTo(0,0);
+  goTo(k,false);
+}
+function getMobilePosition(){
+  const k=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.25);
+  return k<0?slides.length-1:k;
+}
+byId('next').onclick=()=>goTo(current+1);
+byId('prev').onclick=()=>goTo(current-1);
+byId('printBtn').onclick=()=>window.print();
+byId('tocBtn').onclick=()=>{
+  const k=mobileToggle.checked?getMobilePosition():current;
+  Array.from(tocList.children).forEach((li,n)=>li.firstChild.setAttribute('aria-current',String(k===n)));
+  toc.showModal();
+  tocList.children[k].scrollIntoView({block:'center'});
+};
+byId('closeToc').onclick=()=>toc.close();
+toc.addEventListener('click',event=>{
+  if(event.target!==toc) return;
+  const box=toc.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) toc.close();
+});
+document.addEventListener('keydown',e=>{
+  if (toc.open || mobileToggle.checked || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select')) return;
+  if (e.key===' ' && e.target.closest('button,a')) return;
+  const s = slides[current], amount = s.clientHeight*.8;
+  if (e.key==='ArrowRight') goTo(current+1);
+  else if (e.key==='ArrowLeft') goTo(current-1);
+  else if (e.key==='PageDown'||e.key===' ') {
+    if (s.scrollTop+s.clientHeight<s.scrollHeight-2) s.scrollBy(0,amount);
+    else goTo(current+1);
+  } else if (e.key==='PageUp') {
+    if (s.scrollTop>1) s.scrollBy(0,-amount);
+    else goTo(current-1);
+  } else if(e.key==='Home') goTo(0);
+  else if(e.key==='End') goTo(slides.length-1);
+  else return;
+  e.preventDefault();
+});
+mobileToggle.addEventListener('change',()=>{manual=true;setMobile(mobileToggle.checked)});
+mq.addEventListener('change',()=>{if(!manual)setMobile(mq.matches)});
+window.addEventListener('scroll',()=>{if(mobileToggle.checked)progress()},{passive:true});
+window.addEventListener('hashchange',fromHash);
+document.querySelectorAll('.slide a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    const k=slides.findIndex(s=>s.id===link.hash.slice(1));
+    if(k<0) return;
+    event.preventDefault();
+    goTo(k);
+  });
+});
+document.querySelectorAll('.reveal').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const el=byId(button.getAttribute('aria-controls'));
+    el.hidden=!el.hidden;
+    button.setAttribute('aria-expanded',String(!el.hidden));
+    button.textContent=el.hidden?'Afficher la solution':'Masquer la solution';
+    progress();
+  });
+});
 
-show(0);
+;(() => {
+  const section = document.getElementById('atelier-quotient');
+  const el = nom => document.getElementById('aq-' + nom);
+  const lettres = ['a', 'b', 'c', 'd'];
+  const champs = lettres.map(el);
+  const exemples = Array.from(section.querySelectorAll('[data-aq]'));
+  const etapes = Array.from(section.querySelectorAll('[data-aq-step]'));
+  let etape = 1;
+  const i = '\\mathrm{i}', conjugue = '\\overline{w}';
+  const frac = (x,y) => '\\frac{' + x + '}{' + y + '}';
+  const pgcd = (x,y) => y ? pgcd(y,x%y) : x;
+  const carre = x => (x < 0 ? '(' + x + ')' : x) + '^2';
+
+  // Les deux coefficients de (x + iy) / n sont réduits séparément, avec n > 0.
+  function complexe(x,y,n=1) {
+    function coefficient(t,imaginaire) {
+      const g = pgcd(Math.abs(t),n);
+      const u = Math.abs(t)/g, v = n/g;
+      if (v !== 1) return frac(u,v);
+      return imaginaire && u === 1 ? '' : String(u);
+    }
+    const reel = x ? (x < 0 ? '-' : '') + coefficient(x,false) : '';
+    const signe = y < 0 ? '-' : x ? '+' : '';
+    return reel + (y ? signe + coefficient(y,true) + i : '') || '0';
+  }
+
+  // Produit développé avant regroupement des termes de même nature.
+  function developpe(a,b,c,d) {
+    const somme = (x,y) => '(' + x + (y < 0 ? '' : '+') + y + ')';
+    const reel = somme(a*c,b*d), imaginaire = somme(b*c,-a*d);
+    return reel + '+' + imaginaire + i;
+  }
+
+  function produit(u,v) {
+    const facteur = t => /^(\d+|(\d+)?\\mathrm\{i\})$/.test(t) ? t : '(' + t + ')';
+    return facteur(u) + '\\times ' + facteur(v);
+  }
+
+  function afficher(noeud,tex,centre=false) {
+    if (window.katex) {
+      window.katex.render(tex,noeud,{displayMode:centre,throwOnError:false,strict:false});
+    } else {
+      noeud.textContent = tex.replaceAll(i,'i').replaceAll(conjugue,'w̄')
+        .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)')
+        .replaceAll('\\times',' × ').replaceAll('^2','²').replaceAll('-','−');
+    }
+  }
+
+  function actualiser() {
+    const valeurs = champs.map(champ => Number(champ.value));
+    const [a,b,c,d] = valeurs;
+    const z = complexe(a,b), w = complexe(c,d), wc = complexe(c,-d);
+    const n = c*c + d*d, x = a*c + b*d, y = b*c - a*d;
+    const nul = n === 0;
+    lettres.forEach((nom,k) => { el('v' + nom).textContent = String(valeurs[k]).replace('-','−'); });
+    afficher(el('z'),'z=' + z);
+    afficher(el('w'),'w=' + w);
+    exemples.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.aq === valeurs.join(','))));
+    etapes.forEach(btn => {
+      btn.disabled = nul;
+      btn.setAttribute('aria-pressed',String(!nul && etape === Number(btn.dataset.aqStep)));
+    });
+    el('retour').disabled = nul || etape === 1;
+    el('suite').textContent = nul ? 'Rétablir l’exemple' : etape === 3 ? 'Reprendre le calcul' : 'Étape suivante →';
+    el('lecture').classList.toggle('aq-invalide',nul);
+    el('lecture').classList.toggle('aq-final',!nul && etape === 3);
+
+    let explication, note, lignes;
+    if (nul) {
+      explication = 'Le dénominateur est nul. Pour définir le quotient, il faudrait un unique nombre q vérifiant';
+      lignes = ['0\\times q=' + z];
+      note = a || b ? 'Cette équation n’a aucune solution. Choisis un dénominateur non nul.'
+                    : 'Tous les complexes conviennent. Il n’y a donc pas de quotient défini pour 0 divisé par 0.';
+    } else if (etape === 1) {
+      explication = d === 0 ? 'Le dénominateur est déjà réel. Son conjugué est lui-même. La méthode reste valable.'
+                            : 'On change le signe de la partie imaginaire de w pour obtenir son conjugué.';
+      lignes = [conjugue + '=' + wc,
+                'q=' + frac('z','w') + '=' + frac(z,w) + '\\times' + frac(wc,wc)];
+      note = 'Le second facteur vaut 1. Le quotient reste inchangé et le nouveau dénominateur est réel.';
+    } else if (etape === 2) {
+      explication = 'Au dénominateur, le produit d’un complexe non nul par son conjugué est strictement positif.';
+      lignes = ['w' + conjugue + '=' + carre(c) + '+' + carre(d) + '=' + n,
+                'z' + conjugue + '=' + produit(z,wc)];
+      if (a && b && c && d) lignes.push('=' + developpe(a,b,c,d));
+      lignes.push('=' + complexe(x,y));
+      note = a && b && c && d ? 'Dans le numérateur, le produit des deux termes imaginaires est réel car i² = −1.'
+                              : 'Le dénominateur réel est la somme des carrés des deux composantes de w.';
+    } else {
+      const q = complexe(x,y,n);
+      explication = n === 1 ? 'Le nouveau dénominateur vaut 1. Le numérateur donne directement le quotient.'
+                            : 'On divise chaque composante du numérateur par ' + n + ', puis on réduit les fractions.';
+      lignes = [frac('z','w') + '=' + (n === 1 ? produit(z,wc) : frac(complexe(x,y),n)),
+                'q=' + q,
+                produit(q,w) + '=' + z];
+      note = 'Pour vérifier le résultat, on multiplie le quotient par le dénominateur initial. On doit retrouver z.';
+    }
+    el('explication').textContent = explication;
+    el('formules').replaceChildren(...lignes.map(tex => {
+      const ligne = document.createElement('div');
+      afficher(ligne,tex,true);
+      return ligne;
+    }));
+    el('note').textContent = note;
+  }
+
+  function choisir(bouton) {
+    bouton.dataset.aq.split(',').forEach((valeur,k) => { champs[k].value = valeur; });
+    etape = 1;
+    actualiser();
+  }
+  exemples.forEach(btn => btn.addEventListener('click',() => choisir(btn)));
+  champs.forEach(champ => champ.addEventListener('input',actualiser));
+  etapes.forEach(btn => btn.addEventListener('click',() => {
+    etape = Number(btn.dataset.aqStep);
+    actualiser();
+  }));
+  el('retour').addEventListener('click',() => { etape = Math.max(1,etape-1); actualiser(); });
+  el('suite').addEventListener('click',() => {
+    if (!Number(el('c').value) && !Number(el('d').value)) return choisir(exemples[0]);
+    etape = etape % 3 + 1;
+    actualiser();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',actualiser,{once:true});
+  else actualiser();
+})();
+
+;(() => {
+  const section = document.getElementById('atelier-delta');
+  const el = nom => document.getElementById('ad-' + nom);
+  const pChamp = el('p'), qChamp = el('q');
+  const exemples = section.querySelectorAll('button[data-ad]');
+  const entier = n => String(n).replace('-', '−');
+  const facteur = n => n < 0 ? '(' + n + ')' : String(n);
+  function terme(n, variable) {
+    if (n === 0) return '';
+    const coefficient = variable && Math.abs(n) === 1 ? '' : Math.abs(n);
+    return (n < 0 ? ' - ' : ' + ') + coefficient + variable;
+  }
+  // Les expressions restent lisibles si la feuille est ouverte hors connexion.
+  function ecrire(id, tex) {
+    if (window.katex) {
+      window.katex.render(tex, el(id), {throwOnError: false});
+    } else {
+      el(id).textContent = tex.replace(/\\Delta/g, 'Δ').replace(/\\times/g, '×')
+        .replace(/\\mathrm\{i\}/g, 'i').replace(/\^2/g, '²').replace(/\\sqrt\{(\d+)\}/g, '√$1')
+        .replace(/\\frac\{([^}]+)\}\{2\}/g, '($1)/2')
+        .replace(/_1/g, '₁').replace(/_2/g, '₂').replace(/-/g, '−');
+    }
+  }
+  function racine(p, delta, signe) {
+    const n = Math.abs(delta);
+    if (!n) return String(-p / 2);
+    // Extraction de tous les carrés de n, puis simplification de la fraction.
+    let facteur = Math.floor(Math.sqrt(n));
+    while (n % (facteur * facteur) !== 0) facteur--;
+    const reste = n / (facteur * facteur);
+    if (delta > 0 && reste === 1) return String((-p + signe * facteur) / 2);
+    const diviseur = p % 2 === 0 && facteur % 2 === 0 ? 2 : 1;
+    const a = -p / diviseur, b = facteur / diviseur;
+    const radical = (b === 1 ? '' : String(b)) + (delta < 0 ? '\\mathrm{i}' : '') +
+      (reste === 1 ? '' : '\\sqrt{' + reste + '}');
+    const num = a ? a + (signe < 0 ? '-' : '+') + radical : (signe < 0 ? '-' : '') + radical;
+    return diviseur === 2 ? num : '\\frac{' + num + '}{2}';
+  }
+  function tracer(p, delta) {
+    const m = -25 * p, d = 25 * Math.sqrt(Math.abs(delta));
+    const dx = delta > 0 ? d : 0, dy = delta < 0 ? d : 0;
+    const pos = (id, x, y, prefixe = '') => {
+      el(id).setAttribute(prefixe + 'x', x);
+      el(id).setAttribute(prefixe + 'y', y);
+    };
+    el('verticale').setAttribute('transform', 'translate(' + m + ' 0)');
+    el('centre').setAttribute('transform', 'translate(' + m + ' 0)');
+    el('segment').setAttribute('x1', m - dx);
+    el('segment').setAttribute('x2', m + dx);
+    el('segment').setAttribute('y1', dy);
+    el('segment').setAttribute('y2', -dy);
+    pos('a',m - dx,dy,'c');
+    pos('b',m + dx,-dy,'c');
+    for (const id of ['paire','la','lb']) el(id).setAttribute('visibility', delta ? 'visible' : 'hidden');
+    el('double').setAttribute('visibility', delta ? 'hidden' : 'visible');
+    el('double').setAttribute('x',m);
+    const retrait = m < 0 ? -31 : 31;
+    if (delta > 0) {
+      pos('la',m - dx,-22);
+      pos('lb',m + dx,-22);
+    } else {
+      pos('la',m + retrait,dy + 6);
+      pos('lb',m + retrait,-dy + 6);
+    }
+    const abscisse = String(-p / 2).replace('.', ',').replace('-', '−');
+    el('desc').textContent = el('nature').textContent + ' Le losange a pour affixe ' + abscisse + '. ' +
+      (delta > 0 ? 'Les points sont sur l’axe réel.' : delta < 0 ? 'Les points sont symétriques par rapport à l’axe réel.' : 'Les points coïncident avec le losange.');
+  }
+  function actualiser() {
+    const p = pChamp.valueAsNumber, q = qChamp.valueAsNumber, delta = p*p - 4*q;
+    el('vp').textContent = entier(p);
+    el('vq').textContent = entier(q);
+    ecrire('equation', 'z^2' + terme(p,'z') + terme(q,'') + '=0');
+    ecrire('calcul', '\\Delta=' + facteur(p) + '^2-4\\times ' + facteur(q) + '=' + delta);
+    ecrire('milieu', '-p/2=' + (p % 2 ? '\\frac{' + (-p) + '}{2}' : (-p / 2)));
+    el('z1').hidden = el('z2').hidden = !delta;
+    el('z0').hidden = !!delta;
+    if (delta) {
+      ecrire('z1', 'z_1=' + racine(p,delta,-1));
+      ecrire('z2', 'z_2=' + racine(p,delta,1));
+    } else {
+      ecrire('z0', 'z_1=z_2=' + racine(p,delta,0));
+    }
+    el('nature').textContent = delta > 0 ? 'Deux racines réelles distinctes.' :
+      delta < 0 ? 'Deux racines non réelles conjuguées.' : 'Une racine réelle double.';
+    exemples.forEach(b => b.setAttribute('aria-pressed',String(p === -4 && q === Number(b.dataset.ad))));
+    tracer(p,delta);
+  }
+  for (const champ of [pChamp,qChamp]) champ.addEventListener('input',actualiser);
+  exemples.forEach(b => b.addEventListener('click',() => {
+    pChamp.value = '-4';
+    qChamp.value = b.dataset.ad;
+    actualiser();
+  }));
+  actualiser();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',actualiser,{once:true});
+})();
+
 setMobile(mq.matches);
+fromHash();
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMath();
+  if(location.hash && mobileToggle.checked) document.fonts.ready.then(fromHash);
+  progress();
+});
 </script>
 </body>
 </html>
