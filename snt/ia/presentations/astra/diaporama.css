@@ -1,0 +1,79 @@
+:root{--bar:54px;--accent:#ff9279;color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#020714;color:#fff}
+*{box-sizing:border-box}
+body,h1,h2,p,pre{margin:0}
+[hidden]{display:none!important}
+#ecran{display:grid;place-items:center;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));touch-action:pan-y pinch-zoom}
+#cadre{width:min(100vw,calc((100vh - var(--bar))*16/9));width:min(100vw,calc((100dvh - var(--bar))*16/9));aspect-ratio:16/9;container-type:inline-size}
+.diapo{position:relative;width:100%;height:100%;overflow:hidden;font:400 16px/1.16 Arial,"Liberation Sans",sans-serif}
+.diapo>*{position:absolute;margin:0;white-space:pre}
+.diapo img{height:100%;object-fit:cover}
+.diapo pre{font:inherit}
+table{white-space:normal!important;border-collapse:collapse;font-size:1.75cqw;color:#061329;text-align:left;background:#f3efe9;font-variant-numeric:tabular-nums}
+td,th{padding:.68cqw 1cqw;font-weight:400;border:1px solid #fff}
+th[scope=col]{background:#061329;color:white;font-weight:bold;font-size:1.56cqw}
+tr:nth-child(even){background:#eae7e2}
+td:last-child,#vue11 td{text-align:right}
+#vue7 tr:last-child>*{background:#fbe2d7;color:#9e2e1d;font-weight:bold}
+nav,.milieu,#labo>div{display:flex;align-items:center}
+nav{height:var(--bar);padding:0 2vw;gap:12px;background:#0b1528;border-top:1px solid #1c2b43}
+.milieu{position:absolute;left:50%;transform:translateX(-50%);gap:8px}
+a,button,.compteur{font:inherit;color:inherit;cursor:pointer;border:none;background:none;text-decoration:none;padding:7px 10px;border-radius:6px;line-height:1.35}
+nav button,nav a{font-size:.92rem;font-weight:550;color:#d4deee}
+button:disabled{opacity:.3;cursor:default}
+button:not(:disabled):hover,a:hover,.compteur:hover{background:#ffffff19;color:white}
+:focus-visible,.compteur:focus-within{outline:2px solid #ffab84;outline-offset:1px}
+#avant,#apres,#zoom{font:26px/1 Arial,sans-serif;min-width:42px}
+.compteur{position:relative;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.compteur:after{content:" ▾";color:#a7bacd}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#notes{margin-left:auto}
+#atelier{color:var(--accent);font-weight:bold}
+dialog{background:#0b1528;color:white;border:1px solid #354057;border-radius:14px}
+dialog::backdrop{background:#000c}
+#labo[open]{inset:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;display:flex;flex-direction:column;border:none;border-radius:0}
+#labo>div{padding:3px 1vw;justify-content:space-between;font-size:.92rem}
+iframe{flex:1;width:100%;border:0}
+#secours{max-width:min(90vw,44rem);padding:2rem}
+#secours form{text-align:right}
+article p{margin:1em 0}
+article a{padding:0;text-decoration:underline;color:var(--accent)}
+article .source{font-size:.9em;color:#bccce0}
+:fullscreen{--bar:0px}
+:fullscreen nav{position:fixed;inset:auto 0 0;height:46px;transition:opacity .25s}
+:fullscreen.quiet nav:not(:focus-within){opacity:0}
+@media (max-width:680px){
+  nav{padding:0 5px;gap:2px;justify-content:space-between}
+  .milieu{position:static;transform:none;gap:0}
+  #notes{margin-left:0}
+  nav button,nav a,.compteur{font-size:13px;padding:8px 4px}
+  #avant,#apres,#zoom{min-width:32px;font-size:23px}
+}
+@media(max-height:500px) and (orientation:landscape){:root:not(:fullscreen){--bar:40px}}
+@media(max-width:680px) and (orientation:portrait){
+  #ecran{display:block;overflow:auto}
+  #cadre{width:100%;height:100%;aspect-ratio:auto}
+  .diapo{display:flex;flex-direction:column;gap:1rem;height:auto;min-height:100%;padding:1.6rem 6%;line-height:1.34}
+  .diapo>*{position:static!important;width:auto!important;font-size:1.1rem!important;white-space:normal}
+  .diapo .repere{font-size:.88rem!important}
+  .diapo :is(h1,h2,.fort){font-size:clamp(1.48rem,6.6vw,2rem)!important;line-height:1.12;text-wrap:balance}
+  .diapo .rubrique{margin-bottom:-.6rem}
+  .diapo pre{white-space:pre;overflow:auto;font-size:4vw!important}
+  .diapo img{width:calc(100% + 12vw)!important;margin:-1.6rem -6vw 0;height:31vh;object-position:center 40%}
+  .diapo table{height:auto!important;font-size:.9rem!important}
+  th[scope=col]{font-size:.8rem}td,th{padding:8px 5px}
+  #vue4 p:nth-of-type(3n+1){display:none}
+  #vue5 p.fort{word-spacing:7vw}
+  #vue13 p.fort,#vue15 p{white-space:pre-line}
+  :fullscreen .diapo{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .diapo:not([hidden]){animation:appear .24s ease-out}
+ @keyframes appear{from{opacity:.4}to{opacity:1}}
+}
+@page{size:320mm 180mm;margin:0}
+@media print{
+  :root{background:white}
+  nav,dialog{display:none!important}
+  #ecran,#cadre{display:block;width:320mm;height:auto}
+  #cadre .diapo[hidden],#cadre .diapo{display:block!important;break-after:page;width:320mm;height:180mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none}
+}
