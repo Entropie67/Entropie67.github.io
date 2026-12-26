@@ -1,0 +1,134 @@
+/* Présentation du programme — un aplat de couleur par question, une seule
+   famille de caractères, et le nuage pour toute image. Rien au-dessous de
+   20 px à 1280 × 720 : l'écran est fait pour être lu du fond de la salle. */
+:root{
+  --fond:#0b1b4d; --encre:#ffffff; --doux:#b9c6ee;
+  --police:'Bricolage Grotesque','Bahnschrift','Segoe UI',system-ui,sans-serif;
+  --code:'Cascadia Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--fond);color:var(--encre);font-family:var(--police);
+  transition:background-color 1.3s ease,color .7s ease;-webkit-font-smoothing:antialiased}
+#nuage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scene{position:fixed;left:var(--ox,0);top:var(--oy,0);width:1280px;height:720px;
+  transform-origin:0 0;transform:scale(var(--ech,1));pointer-events:none}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .8s ease .45s,visibility 0s .45s}
+.sc.on button,.sc.on input,.sc.on a{pointer-events:auto}
+.seul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- texte ---------- */
+.col{position:absolute;left:64px;top:52px;width:510px}
+h1,h2{font-weight:800;font-stretch:78%;letter-spacing:-.022em;line-height:.95;text-wrap:balance}
+h2{font-size:92px}
+h2.moyen{font-size:68px}
+.q{font-size:29px;line-height:1.24;font-weight:600;margin-top:16px;text-wrap:balance}
+p{font-size:25px;line-height:1.36;text-wrap:pretty}
+.sc p+p{margin-top:14px}
+.note{font-size:20px;line-height:1.35;color:var(--doux)}
+.etape{transition:opacity .6s ease}
+.sc:not(.e1) .e1,.sc:not(.e2) .e2,.sc:not(.e3) .e3,.sc:not(.e4) .e4{opacity:0;visibility:hidden}
+.sc.e1 .p0{opacity:0;visibility:hidden}
+
+/* ---------- réglages ---------- */
+.reg{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;margin-top:18px;font-size:22px;font-weight:600}
+.reg output{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.reg input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--encre) 28%,transparent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--encre) 28%,transparent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--encre);margin-top:-12px}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--encre)}
+.bt{font:700 22px/1 var(--police);color:var(--fond);background:var(--encre);border:2px solid var(--encre);
+  padding:13px 20px 14px;border-radius:8px;cursor:pointer}
+.bt.creux{background:transparent;color:var(--encre)}
+.bt[aria-pressed=true]{background:var(--encre);color:var(--fond)}
+.bt:disabled{opacity:.4;cursor:default}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.rang>span{font-size:22px;font-weight:600;margin-right:4px}
+:focus-visible{outline:4px solid var(--encre);outline-offset:3px}
+.mesure{font-size:32px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.etq{position:absolute;font-size:22px;font-weight:700;line-height:1.18}
+.etq.c{transform:translateX(-50%);text-align:center}
+#s5 .etq,#s7 .etq,#s8 .etq,#s13 .etq{white-space:nowrap}
+.etq small{display:block;font-size:20px;font-weight:500}
+svg.calque{position:absolute;inset:0;width:1280px;height:720px;overflow:visible}
+
+/* ---------- ouverture ---------- */
+#s0 .bas{position:absolute;left:68px;right:68px;bottom:56px;display:flex;justify-content:space-between;align-items:baseline;gap:30px}
+#s0 .bas p{font-size:32px;font-weight:600;line-height:1.2}
+
+/* ---------- un point, une donnée ---------- */
+#s1 h2{position:absolute;left:64px;top:52px;font-size:112px;width:900px}
+#s1 .bas{position:absolute;left:68px;bottom:76px;width:820px}
+#s1 .bas p{font-size:32px;font-weight:600;line-height:1.28}
+
+/* ---------- sept thèmes, cinq questions ---------- */
+#s2 h2{position:absolute;left:64px;top:52px;width:1100px;font-size:84px}
+#s2 .etq{top:520px;width:172px}
+#s2 .etq.e1{top:556px;width:226px;font-size:30px;font-weight:800}
+#s2 .etq.e1 small{font-weight:600;margin-top:6px;font-size:20px;line-height:1.25}
+
+/* ---------- programme à compléter ---------- */
+.prog{font-family:var(--code);font-size:25px;line-height:1.75;background:#141a45;color:#fff;border-radius:10px;
+  padding:16px 22px 18px;margin-top:22px;width:580px;white-space:pre}
+.prog button{font:700 25px/1.2 var(--code);color:#141a45;background:#ffc62e;border:0;border-radius:6px;padding:4px 10px 5px;cursor:pointer}
+.prog button:focus-visible{outline-color:#fff}
+
+/* ---------- générer ---------- */
+#s9 h2{position:absolute;left:64px;top:44px}
+#s9 .q{position:absolute;left:470px;top:42px;width:750px;margin:0}
+#phrase{position:absolute;left:64px;top:172px;width:1152px;height:196px;font-size:38px;font-weight:700;line-height:1.24;display:flex;align-items:flex-end}
+#phrase i{font-style:normal;opacity:.55}
+#cands .etq{top:610px;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s9 .outils{position:absolute;left:64px;top:384px;margin:0}
+#verdict{position:absolute;right:64px;top:380px;width:560px;text-align:right;font-size:22px;line-height:1.25;font-weight:700}
+
+/* ---------- iceberg ---------- */
+.echange{margin-top:20px;font-size:22px;line-height:1.34}
+.echange b{font-weight:800}
+.echange p{font-size:22px}
+
+/* ---------- soutenir, remplacer ---------- */
+#s11 h2{position:absolute;left:64px;top:52px;width:1150px;font-size:84px}
+#carte{position:absolute;left:340px;top:176px;width:600px;min-height:132px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:700;line-height:1.18}
+#s11 .rang{position:absolute;left:0;right:0;top:318px;justify-content:center;gap:16px;margin:0}
+#s11 ul{position:absolute;top:172px;width:270px;list-style:none;font-size:20px;line-height:1.24;font-weight:600}
+#s11 li+li{margin-top:9px}
+#s11 .g{left:64px}#s11 .d{right:64px;text-align:right}
+#s11 .etq{top:638px;font-size:28px;font-weight:800}
+
+/* ---------- en classe ---------- */
+#s14 h2{position:absolute;left:64px;top:46px;width:1150px;font-size:76px}
+.liste{position:absolute;top:172px;list-style:none}
+.liste li{font-size:26px;line-height:1.22;font-weight:600}
+.liste li+li{margin-top:20px}
+.liste.oui{left:104px;width:500px;top:236px}
+.liste.non{left:760px;width:450px;top:236px;color:var(--doux)}
+#s14 h3{position:absolute;top:176px;font-size:34px;font-weight:800;font-stretch:85%}
+
+/* ---------- calendrier ---------- */
+#s15 h2{position:absolute;left:64px;top:52px;width:1100px;font-size:92px}
+#s15 .etq{top:428px;width:262px;font-size:22px;font-weight:500}
+#s15 .etq b{display:block;font-size:30px;font-weight:800;margin-bottom:4px}
+#s15 .bas{position:absolute;left:64px;top:584px;width:1152px;font-size:26px;font-weight:600}
+#s15 a{color:inherit;text-underline-offset:4px}
+
+/* ---------- la page a pris des notes ---------- */
+#s16 h2{font-size:64px}
+#s16 dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:23px;line-height:1.24}
+#s16 dt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#s17 .bas{position:absolute;left:68px;right:68px;bottom:78px;display:flex;justify-content:space-between;font-size:32px;font-weight:600}
+
+/* ---------- barre du bas ---------- */
+#barre{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:0 14px 8px;height:40px}
+#barre a{flex:1;height:26px;display:flex;align-items:center;outline-offset:-2px}
+#barre a::before{content:"";display:block;width:100%;height:4px;border-radius:2px;background:var(--encre);opacity:.24;transition:opacity .3s,height .3s}
+#barre a.vu::before{opacity:.62}
+#barre a.ici::before{opacity:1;height:8px;border-radius:4px}
+#barre a:hover::before{opacity:1}
+#barre button{font:700 16px/1 var(--police);color:var(--encre);background:none;border:0;padding:6px 10px;cursor:pointer;opacity:.7}
+#barre button:hover{opacity:1}
+@media (max-width:760px){#barre button{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}

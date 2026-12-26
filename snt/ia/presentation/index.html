@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le nouveau programme de seconde : intelligence artificielle et informatique</title>
+<meta name="description" content="Présentation du projet de programme d’intelligence artificielle et informatique (ex-SNT) de seconde, par M. Elophe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="nuage" aria-hidden="true"></canvas>
+<main id="scene">
+
+<section class="sc" id="s0" aria-label="Ouverture">
+  <h1 class="seul">Intelligence artificielle et informatique</h1>
+  <div class="bas"><p>Le nouveau programme de seconde,<br>question par question</p><p>Présentation par M. Elophe</p></div>
+</section>
+
+<section class="sc" id="s1" aria-label="Le fil conducteur">
+  <h2 class="p0">Voici une donnée.</h2>
+  <h2 class="e1">En voici quarante mille.</h2>
+  <div class="bas e1"><p>Elles ne quitteront plus l’écran. C’est aussi le parti pris du programme : « Les données constituent le fil conducteur. »</p></div>
+</section>
+
+<section class="sc" id="s2" aria-label="De SNT au nouveau programme">
+  <h2 class="p0">Depuis 2019, SNT juxtapose sept thèmes</h2>
+  <h2 class="e1">Le projet suit un seul trajet, en cinq questions</h2>
+  <div class="etq c p0" style="left:136px">Internet</div>
+  <div class="etq c p0" style="left:304px">Web</div>
+  <div class="etq c p0" style="left:472px">Réseaux sociaux</div>
+  <div class="etq c p0" style="left:640px">Données structurées</div>
+  <div class="etq c p0" style="left:808px">Localisation</div>
+  <div class="etq c p0" style="left:976px">Objets connectés</div>
+  <div class="etq c p0" style="left:1144px">Photographie</div>
+  <div class="etq c e1" style="left:152px">Représenter<small>Que révèlent nos données&nbsp;?</small></div>
+  <div class="etq c e1" style="left:396px">Traiter<small>Qui fixe l’objectif&nbsp;?</small></div>
+  <div class="etq c e1" style="left:640px">Apprendre<small>D’où viennent les biais&nbsp;?</small></div>
+  <div class="etq c e1" style="left:884px">Générer<small>Peut-on faire confiance&nbsp;?</small></div>
+  <div class="etq c e1" style="left:1128px">Faire circuler<small>Avec quels impacts&nbsp;?</small></div>
+</section>
+
+<section class="sc" id="s3" aria-label="Question 1, représenter">
+  <div class="col">
+    <h2>Représenter</h2>
+    <p class="q">Question 1. Comment le monde devient-il des données et que révèlent-elles de nous&nbsp;?</p>
+    <div class="reg" style="margin-top:30px"><label for="def">Définition de l’image</label><output id="defv"></output>
+      <input type="range" id="def" min="0" max="6" step="1" value="6"></div>
+    <div class="rang" id="niv" role="group" aria-label="Niveaux par couleur"><span>Niveaux par couleur</span>
+      <button class="bt creux" data-n="2">2</button><button class="bt creux" data-n="8">8</button><button class="bt creux" data-n="256" aria-pressed="true">256</button></div>
+    <p class="mesure" id="poids" style="margin-top:24px"></p>
+    <div class="rang"><button class="bt" id="cam">Allumer la caméra</button></div>
+    <p class="note" id="camnote" style="margin-top:12px">L’image reste sur cet ordinateur. Rien n’est enregistré.</p>
+  </div>
+</section>
+
+<section class="sc" id="s4" aria-label="Question 1, les traces">
+  <div class="col">
+    <h2 class="moyen">Que révèlent-elles de nous&nbsp;?</h2>
+    <p style="margin-top:22px">Un téléphone fictif relève sa position toutes les 90 secondes. Personne n’a rien écrit d’autre.</p>
+    <div class="reg"><label for="jours">Jours enregistrés</label><output id="joursv">1</output>
+      <input type="range" id="jours" min="1" max="28" step="1" value="1"></div>
+    <p class="mesure" id="releves" style="margin-top:8px"></p>
+    <div class="rang"><button class="bt" id="deduire">Déduire</button></div>
+    <p class="note" style="margin-top:20px">En orange le jour, en bleu la nuit. Traces déclarées, enregistrées, déduites : les élèves apprennent à les distinguer, puis à exercer leurs droits.</p>
+  </div>
+  <div id="lieux"></div>
+</section>
+
+<section class="sc" id="s5" aria-label="Question 2, traiter">
+  <div class="col" style="width:600px">
+    <h2>Traiter</h2>
+    <p class="q">Question 2. Comment une machine exécute-t-elle un traitement, et qui en fixe l’objectif&nbsp;?</p>
+    <div class="prog"><span>for point in nuage:
+    if point.</span><button id="b0"></button> <button id="b1"></button> <button id="b2"></button>:
+        point.<button id="b3"></button></div>
+    <div class="rang"><button class="bt" id="exec">Exécuter</button><button class="bt creux" id="remettre">Remettre à zéro</button></div>
+    <p class="mesure" id="ops" style="font-size:25px;margin-top:16px;min-height:62px"></p>
+    <p class="note">L’élève lit, prévoit, exécute, modifie, complète. Écrire seul un programme complet n’est pas exigible.</p>
+  </div>
+  <div class="etq" style="left:742px;top:634px">0</div><div class="etq" style="left:1178px;top:634px">100</div>
+  <div class="etq c" style="left:968px;top:634px">point.x</div>
+  <div class="etq" style="left:700px;top:128px">100</div><div class="etq c" style="left:968px;top:92px" id="nuagetitre">40 000 points dans le nuage</div>
+  <div class="etq" style="left:654px;top:356px">point.y</div>
+</section>
+
+<section class="sc" id="s6" aria-label="Question 2, la règle de recommandation">
+  <div class="col">
+    <h2 class="moyen">Qui en fixe l’objectif&nbsp;?</h2>
+    <p style="margin-top:20px">Quarante mille vidéos recommandées, huit thèmes. Une seule ligne de la règle change.</p>
+    <div class="reg"><label for="regle">Poids du temps passé dans la règle</label><output id="reglev"></output>
+      <input type="range" id="regle" min="0" max="100" step="1" value="0"></div>
+    <p class="mesure" id="regler" style="margin-top:12px"></p>
+    <p style="margin-top:18px">Une application payée par la publicité a intérêt à pousser ce curseur vers la droite.</p>
+    <p class="note" style="margin-top:14px">Durées inventées pour l’exemple ; calcul fait en direct.</p>
+  </div>
+  <div id="themes"></div>
+</section>
+
+<section class="sc" id="s7" aria-label="Question 3, apprendre">
+  <div class="col">
+    <h2>Apprendre</h2>
+    <p class="q">Question 3. Comment un système d’IA est-il entraîné à partir de données et d’où viennent ses biais&nbsp;?</p>
+    <div class="reg" style="margin-top:14px"><label for="w1">Poids des liens</label><output id="w1v"></output><input type="range" id="w1" min="-3" max="3" step="0.1" value="0.4"></div>
+    <div class="reg" style="margin-top:0"><label for="w2">Poids des mots d’appât</label><output id="w2v"></output><input type="range" id="w2" min="-3" max="3" step="0.1" value="-1.6"></div>
+    <div class="reg" style="margin-top:0"><label for="se">Seuil</label><output id="sev"></output><input type="range" id="se" min="-15" max="30" step="0.1" value="-5"></div>
+    <p class="mesure" id="reus" style="margin-top:4px"></p>
+    <div class="rang" style="margin-top:10px"><button class="bt" id="train">Laisser l’outil régler</button><button class="bt creux" id="train0">Dérégler</button></div>
+    <p class="note" style="margin-top:12px">Calculer un neurone à la main : au programme. Programmer son entraînement : hors programme.</p>
+  </div>
+  <svg class="calque" aria-hidden="true"><line id="l7" stroke="#14104a" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="etq" style="left:656px;top:656px">Peu de liens</div><div class="etq" style="left:1100px;top:656px">Beaucoup</div>
+  <div class="etq" style="left:656px;top:52px">Beaucoup de mots d’appât</div>
+  <div class="etq" style="right:64px;top:52px;color:#c92a0e;text-align:right">Indésirables</div>
+  <div class="etq" style="left:656px;top:624px;color:#2b23c4">Légitimes</div>
+</section>
+
+<section class="sc" id="s8" aria-label="Question 3, les biais">
+  <div class="col">
+    <h2 class="moyen">D’où viennent ses biais&nbsp;?</h2>
+    <p style="margin-top:18px">Les mêmes messages, dont certains rédigés dans une langue rare. Le modèle est réentraîné à chaque réglage.</p>
+    <div class="reg"><label for="part">Part de la langue rare dans les exemples</label><output id="partv"></output>
+      <input type="range" id="part" min="0" max="50" step="1" value="1"></div>
+    <div id="taux" style="margin-top:10px"></div>
+    <p style="margin-top:18px;font-weight:700">Personne n’a écrit de règle défavorable. L’erreur vient des données.</p>
+    <p class="note" style="margin-top:12px">Toutes les erreurs ne se valent pas : perdre un message utile n’est pas laisser passer une arnaque.</p>
+  </div>
+  <svg class="calque" aria-hidden="true"><line id="l8" stroke="#14104a" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="etq" style="left:656px;top:656px">En couleur, la langue rare. En noir, les erreurs.</div>
+</section>
+
+<section class="sc" id="s9" aria-label="Question 4, générer">
+  <h2>Générer</h2>
+  <p class="q">Question 4. Comment un système d’IA générative produit-il un texte et peut-on lui faire confiance&nbsp;?</p>
+  <div id="phrase" aria-live="off"></div>
+  <div class="rang outils"><button class="bt" id="mot">Mot suivant</button><button class="bt creux" id="toute">Phrase entière</button><button class="bt creux" id="neuf">Recommencer</button></div>
+  <div id="verdict" aria-live="polite"></div>
+  <div id="cands"></div>
+</section>
+
+<section class="sc" id="s10" aria-label="Question 4, la confiance">
+  <div class="col">
+    <h2 class="moyen">Peut-on lui faire confiance&nbsp;?</h2>
+    <p style="margin-top:18px">On voit la demande et la réponse. Le reste est sous l’eau.</p>
+    <div class="echange">
+      <p><b>Élève :</b> « Quel goûter pour mes révisions&nbsp;? »</p>
+      <p style="margin-top:8px;min-height:122px" id="rep"></p>
+    </div>
+    <div class="e1" style="margin-top:12px"><p style="font-size:22px;font-weight:700">Instructions cachées données au même agent :</p>
+    <div class="rang" id="inst" style="margin-top:10px"><button class="bt creux" data-k="0">Site de nutrition</button><button class="bt creux" data-k="1">Marque de biscuits</button></div>
+    <p class="note" style="margin-top:12px">Échange écrit pour l’exemple.</p></div>
+  </div>
+  <div class="etq" style="left:1050px;top:112px">Demande et réponse</div>
+  <div class="etq e1" style="left:614px;top:318px;width:160px">Instructions cachées<small>le déployeur</small></div>
+  <div class="etq e2" style="left:1140px;top:436px;width:136px">Ajustement<small>le fournisseur</small></div>
+  <div class="etq e3" style="left:640px;top:556px;width:200px">Données d’entraînement<small>nous tous</small></div>
+</section>
+
+<section class="sc" id="s11" aria-label="Question 4, soutenir ou remplacer">
+  <h2>Soutenir sa réflexion, ou la remplacer&nbsp;?</h2>
+  <ul class="g" id="lg"></ul><ul class="d" id="ld"></ul>
+  <div id="carte" aria-live="polite"></div>
+  <div class="rang"><button class="bt" id="sout">Soutient</button><button class="bt" id="remp">Remplace</button></div>
+  <div class="etq c" style="left:290px">Soutient</div><div class="etq c" style="left:990px">Remplace</div>
+</section>
+
+<section class="sc" id="s12" aria-label="Question 5, faire circuler et stocker">
+  <div class="col" style="width:520px">
+    <h2 style="font-size:74px">Faire circuler et stocker</h2>
+    <p class="q" style="font-size:27px">Question 5. Que faut-il pour traiter, transmettre et stocker de grands volumes de données, et quels en sont les impacts environnementaux&nbsp;?</p>
+    <p class="mesure" id="copies" style="margin-top:20px"></p>
+    <p id="etapetexte" style="margin-top:6px;min-height:104px"></p>
+    <div class="rang" style="margin-top:8px"><button class="bt" id="voyage">Suivre la photo</button></div>
+    <p class="note" style="margin-top:14px">Trajet fictif. Le droit applicable dépend du pays et de l’organisation.</p>
+  </div>
+  <div id="villes"></div>
+</section>
+
+<section class="sc" id="s13" aria-label="Question 5, les impacts">
+  <div class="col">
+    <h2 class="moyen">Plus efficace ne veut pas dire plus sobre</h2>
+    <div class="reg" style="margin-top:26px"><label for="eff">Efficacité</label><output id="effv"></output><input type="range" id="eff" min="1" max="8" step="0.5" value="1"></div>
+    <div class="reg" style="margin-top:6px"><label for="usa">Utilisation</label><output id="usav"></output><input type="range" id="usa" min="1" max="8" step="0.5" value="1"></div>
+    <p class="mesure" id="conso" style="margin-top:14px"></p>
+    <p style="margin-top:18px">Un gain d’efficacité peut être annulé par une hausse de l’utilisation : c’est l’effet rebond.</p>
+    <p class="note" style="margin-top:12px">L’efficacité réduit l’impact à service égal. La sobriété le réduit dans l’absolu, par des choix individuels et collectifs.</p>
+  </div>
+  <svg class="calque" aria-hidden="true"><circle id="ref" cx="900" cy="350" r="96" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+  <div class="etq c" style="left:900px;top:636px">En pointillé : la consommation de départ</div>
+</section>
+
+<section class="sc" id="s14" aria-label="Ce qui est attendu en classe">
+  <h2>En classe, un programme qui a des bords</h2>
+  <h3 style="left:104px">Attendu</h3>
+  <ul class="liste oui">
+    <li>Lire, exécuter, modifier et compléter des programmes courts en Python</li>
+    <li>Travailler en groupe, débattre, manipuler parfois sans ordinateur</li>
+    <li>Une mise en forme des notions à la fin de chaque activité</li>
+    <li>Au moins une production d’élève par question</li>
+    <li>Des exemples qui donnent envie aux filles comme aux garçons</li>
+  </ul>
+  <h3 style="left:760px">Pas exigible</h3>
+  <ul class="liste non">
+    <li>Écrire seul un programme complet</li>
+    <li>Convertir du binaire en décimal</li>
+    <li>Noter la complexité d’un algorithme</li>
+    <li>Entraîner un réseau de neurones</li>
+    <li>Expliquer les algorithmes de compression ou de chiffrement</li>
+    <li>Connaître le détail du règlement européen sur l’IA</li>
+  </ul>
+</section>
+
+<section class="sc" id="s15" aria-label="Le calendrier">
+  <h2>Rien n’est encore arrêté</h2>
+  <div class="etq" style="left:64px"><b>2019</b>SNT entre en vigueur en seconde</div>
+  <div class="etq" style="left:366px"><b>Décembre 2026</b>Le Conseil supérieur des programmes publie son projet</div>
+  <div class="etq" style="left:668px"><b>En ce moment</b>Consultation : le texte peut encore évoluer</div>
+  <div class="etq" style="left:970px"><b>Date inconnue</b>Le ministre arrête le programme, publié au Bulletin officiel</div>
+  <p class="bas">En attendant, vingt-trois séances sont déjà en ligne : <a href="../index.html">entropie67.github.io/snt/ia</a></p>
+</section>
+
+<section class="sc" id="s16" aria-label="La page a pris des notes">
+  <div class="col" style="width:560px">
+    <h2 id="t16">Pendant ce temps, cette page a pris des notes</h2>
+    <dl id="notes16"></dl>
+    <div class="rang" style="margin-top:22px"><button class="bt" id="effacer">Exercer mon droit à l’effacement</button></div>
+    <p class="note" id="n16" style="margin-top:14px">Ces traces sont restées dans la mémoire de l’onglet. Rien n’a été envoyé.</p>
+  </div>
+  <div class="etq" id="leg16" style="left:690px;top:60px;width:540px"></div>
+</section>
+
+<section class="sc" id="s17" aria-label="Fin">
+  <h2 class="seul">À vous</h2>
+  <div class="bas"><p>Place à vos questions</p><p>M. Elophe</p></div>
+</section>
+</main>
+
+<nav id="barre" aria-label="Écrans"></nav>
+<script src="nuage.js"></script>
+<script src="terre.js"></script>
+<script src="corpus.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
